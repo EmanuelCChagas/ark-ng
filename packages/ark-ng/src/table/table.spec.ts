@@ -1022,7 +1022,7 @@ describe('Table', () => {
             fixture.detectChanges();
 
             // Check that reorderable row handle exists
-            const handles = fixture.nativeElement.querySelectorAll('[preorderablerowhandle]');
+            const handles = fixture.nativeElement.querySelectorAll('[arkreorderablerowhandle]');
             expect(handles).toBeDefined();
         });
 
@@ -1696,5 +1696,360 @@ describe('Table ArkNG Core Bug Fixes', () => {
         fixture.detectChanges();
         expect(table.multiSortMeta).toBeNull();
         expect(table.value.map((r) => r.id)).toEqual(['1', '2', '3']);
+    });
+
+    it('should combine resizableColumns + reorderableColumns in fit mode (0 and 1 leading static columns) preserving resized widths without zeroing columns', async () => {
+        @Component({
+            standalone: true,
+            imports: [TableModule, CommonModule],
+            template: `
+                <ark-table [value]="rows" [columns]="cols" [resizableColumns]="true" [reorderableColumns]="true" columnResizeMode="fit" [tableStyle]="{ width: '600px' }">
+                    <ng-template #header let-columns>
+                        <tr>
+                            @if (withLeadingColumn()) {
+                                <th style="width: 48px">Sel</th>
+                            }
+                            @for (col of columns; track col.field) {
+                                <th arkResizableColumn arkReorderableColumn [style.width]="col.width">{{ col.header }}</th>
+                            }
+                        </tr>
+                    </ng-template>
+                    <ng-template #body let-row let-columns="columns">
+                        <tr>
+                            @if (withLeadingColumn()) {
+                                <td>#</td>
+                            }
+                            @for (col of columns; track col.field) {
+                                <td>{{ row[col.field] }}</td>
+                            }
+                        </tr>
+                    </ng-template>
+                </ark-table>
+            `
+        })
+        class ResizeReorderFitTestComponent {
+            withLeadingColumn = signal(false);
+            cols = [
+                { field: 'code', header: 'Code', width: '150px' },
+                { field: 'name', header: 'Name', width: '250px' },
+                { field: 'category', header: 'Category', width: '200px' }
+            ];
+            rows = [{ code: 'A1', name: 'Alpha', category: 'Cat1' }];
+        }
+
+        await TestBed.configureTestingModule({
+            imports: [ResizeReorderFitTestComponent],
+            providers: [provideZonelessChangeDetection()]
+        }).compileComponents();
+
+        const fixture = TestBed.createComponent(ResizeReorderFitTestComponent);
+        fixture.detectChanges();
+        await fixture.whenStable();
+
+        const table = fixture.debugElement.query(By.directive(Table)).componentInstance as Table;
+        let headers: HTMLElement[] = Array.from(fixture.nativeElement.querySelectorAll('thead tr > th'));
+        expect(headers.length).toBe(3);
+
+        // Simulate resizing col 0 to 320px (pinned via styleElement)
+        table.updateStyleElement([150, 250, 200], 0, 320, 180);
+        expect(table.styleElement.innerHTML).toContain('th:nth-child(1)');
+        expect(table.styleElement.innerHTML).toContain('width: 320px !important');
+
+        // Reorder col 0 ("Code", 320px) past col 2 ("Category", 200px)
+        const dragStartEvt = new Event('dragstart', { bubbles: true, cancelable: true }) as any;
+        dragStartEvt.dataTransfer = { setData: () => {} };
+        table.onColumnDragStart(dragStartEvt, headers[0]);
+
+        const col2Rect = headers[2].getBoundingClientRect();
+        const dragOverEvt = new MouseEvent('dragover', { bubbles: true, cancelable: true, clientX: col2Rect.left + col2Rect.width - 2 });
+        headers[2].dispatchEvent(dragOverEvt);
+        expect(table.dropPosition).toBe(1);
+
+        const dropEvt = new Event('drop', { bubbles: true, cancelable: true });
+        headers[2].dispatchEvent(dropEvt);
+        fixture.detectChanges();
+
+        expect(table.columns?.map((c) => c.field)).toEqual(['name', 'category', 'code']);
+        const cssAfterDrop: string = table.styleElement.innerHTML;
+        expect(cssAfterDrop).not.toMatch(/\b0px\b/);
+        expect(cssAfterDrop).not.toContain('undefined');
+        // Code's 320px width must now sit at nth-child(3)
+        expect(cssAfterDrop).toMatch(/th:nth-child\(3\)[\s\S]*?width:\s*320px\s*!important/);
+    });
+
+    it('should preserve leading non-reorderable column width when reordering resized columns in fit mode', async () => {
+        @Component({
+            standalone: true,
+            imports: [TableModule, CommonModule],
+            template: `
+                <ark-table [value]="rows" [columns]="cols" [resizableColumns]="true" [reorderableColumns]="true" columnResizeMode="fit" [tableStyle]="{ width: '600px' }">
+                    <ng-template #header let-columns>
+                        <tr>
+                            <th style="width: 48px">Sel</th>
+                            @for (col of columns; track col.field) {
+                                <th arkResizableColumn arkReorderableColumn [style.width]="col.width">{{ col.header }}</th>
+                            }
+                        </tr>
+                    </ng-template>
+                    <ng-template #body let-row let-columns="columns">
+                        <tr>
+                            <td>#</td>
+                            @for (col of columns; track col.field) {
+                                <td>{{ row[col.field] }}</td>
+                            }
+                        </tr>
+                    </ng-template>
+                </ark-table>
+            `
+        })
+        class ResizeReorderLeadingTestComponent {
+            cols = [
+                { field: 'code', header: 'Code', width: '120px' },
+                { field: 'name', header: 'Name', width: '240px' },
+                { field: 'category', header: 'Category', width: '192px' }
+            ];
+            rows = [{ code: 'A1', name: 'Alpha', category: 'Cat1' }];
+        }
+
+        await TestBed.configureTestingModule({
+            imports: [ResizeReorderLeadingTestComponent],
+            providers: [provideZonelessChangeDetection()]
+        }).compileComponents();
+
+        const fixture = TestBed.createComponent(ResizeReorderLeadingTestComponent);
+        fixture.detectChanges();
+        await fixture.whenStable();
+
+        const table = fixture.debugElement.query(By.directive(Table)).componentInstance as Table;
+        const headers: HTMLElement[] = Array.from(fixture.nativeElement.querySelectorAll('thead tr > th'));
+        expect(headers.length).toBe(4);
+
+        table.updateStyleElement([48, 120, 240, 192], 1, 210, 150);
+
+        const dragStartEvt = new Event('dragstart', { bubbles: true, cancelable: true }) as any;
+        dragStartEvt.dataTransfer = { setData: () => {} };
+        table.onColumnDragStart(dragStartEvt, headers[1]); // Code (reorderable index 0, DOM index 1)
+        const targetRect = headers[3].getBoundingClientRect();
+        headers[3].dispatchEvent(new MouseEvent('dragover', { bubbles: true, cancelable: true, clientX: targetRect.left + targetRect.width - 2 }));
+        headers[3].dispatchEvent(new Event('drop', { bubbles: true, cancelable: true }));
+        fixture.detectChanges();
+
+        expect(table.columns?.map((c) => c.field)).toEqual(['name', 'category', 'code']);
+        const cssWithLeading: string = table.styleElement.innerHTML;
+        // Leading non-reorderable column keeps nth-child(1) width 48px; Code's 210px moves to nth-child(4)
+        expect(cssWithLeading).toMatch(/th:nth-child\(1\)[\s\S]*?width:\s*48px\s*!important/);
+        expect(cssWithLeading).toMatch(/th:nth-child\(4\)[\s\S]*?width:\s*210px\s*!important/);
+        expect(cssWithLeading).not.toMatch(/\b0px\b/);
+    });
+
+    it('should combine resizableColumns + reorderableColumns in expand mode before and after resize without crashing on undefined _initialColWidths', async () => {
+        @Component({
+            standalone: true,
+            imports: [TableModule, CommonModule],
+            template: `
+                <ark-table [value]="rows" [columns]="cols" [resizableColumns]="true" [reorderableColumns]="true" columnResizeMode="expand" [tableStyle]="{ width: '600px' }">
+                    <ng-template #header let-columns>
+                        <tr>
+                            @for (col of columns; track col.field) {
+                                <th arkResizableColumn arkReorderableColumn style="width: 200px">{{ col.header }}</th>
+                            }
+                        </tr>
+                    </ng-template>
+                    <ng-template #body let-row let-columns="columns">
+                        <tr>
+                            @for (col of columns; track col.field) {
+                                <td>{{ row[col.field] }}</td>
+                            }
+                        </tr>
+                    </ng-template>
+                </ark-table>
+            `
+        })
+        class ResizeReorderExpandTestComponent {
+            cols = [
+                { field: 'code', header: 'Code' },
+                { field: 'name', header: 'Name' },
+                { field: 'category', header: 'Category' }
+            ];
+            rows = [{ code: 'A1', name: 'Alpha', category: 'Cat1' }];
+        }
+
+        await TestBed.configureTestingModule({
+            imports: [ResizeReorderExpandTestComponent],
+            providers: [provideZonelessChangeDetection()]
+        }).compileComponents();
+
+        const fixture = TestBed.createComponent(ResizeReorderExpandTestComponent);
+        fixture.detectChanges();
+        await fixture.whenStable();
+
+        const table = fixture.debugElement.query(By.directive(Table)).componentInstance as Table;
+        const headers: HTMLElement[] = Array.from(fixture.nativeElement.querySelectorAll('thead tr > th'));
+
+        // Reorder BEFORE any manual resize (previously threw when _initialColWidths was undefined)
+        const dragStartEvt = new Event('dragstart', { bubbles: true, cancelable: true }) as any;
+        dragStartEvt.dataTransfer = { setData: () => {} };
+        table.onColumnDragStart(dragStartEvt, headers[0]);
+        const col2Rect = headers[2].getBoundingClientRect();
+        headers[2].dispatchEvent(new MouseEvent('dragover', { bubbles: true, cancelable: true, clientX: col2Rect.left + col2Rect.width - 2 }));
+        expect(() => headers[2].dispatchEvent(new Event('drop', { bubbles: true, cancelable: true }))).not.toThrow();
+        fixture.detectChanges();
+        expect(table.columns?.map((c) => c.field)).toEqual(['name', 'category', 'code']);
+
+        // Resize col 0 ("Name") to 340px in expand mode, then reorder col 0 to col 1
+        table.updateStyleElement([200, 200, 200], 0, 340, null);
+        const updatedHeaders: HTMLElement[] = Array.from(fixture.nativeElement.querySelectorAll('thead tr > th'));
+        table.onColumnDragStart(dragStartEvt, updatedHeaders[0]);
+        const col1Rect = updatedHeaders[1].getBoundingClientRect();
+        updatedHeaders[1].dispatchEvent(new MouseEvent('dragover', { bubbles: true, cancelable: true, clientX: col1Rect.left + col1Rect.width - 2 }));
+        updatedHeaders[1].dispatchEvent(new Event('drop', { bubbles: true, cancelable: true }));
+        fixture.detectChanges();
+
+        expect(table.columns?.map((c) => c.field)).toEqual(['category', 'name', 'code']);
+        expect(table.styleElement.innerHTML).toMatch(/th:nth-child\(2\)[\s\S]*?width:\s*340px\s*!important/);
+        expect(table.styleElement.innerHTML).not.toMatch(/\b0px\b/);
+    });
+
+    it('should isolate resizer mousedown/click from column drag and sortable click, and reset columnResizing on end', async () => {
+        @Component({
+            standalone: true,
+            imports: [TableModule, CommonModule],
+            template: `
+                <ark-table [value]="rows" [columns]="cols" [resizableColumns]="true" [reorderableColumns]="true" (onSort)="sortCount = sortCount + 1">
+                    <ng-template #header let-columns>
+                        <tr>
+                            @for (col of columns; track col.field) {
+                                <th [arkSortableColumn]="col.field" arkResizableColumn arkReorderableColumn style="width: 200px">{{ col.header }}</th>
+                            }
+                        </tr>
+                    </ng-template>
+                    <ng-template #body let-row let-columns="columns">
+                        <tr>
+                            @for (col of columns; track col.field) {
+                                <td>{{ row[col.field] }}</td>
+                            }
+                        </tr>
+                    </ng-template>
+                </ark-table>
+            `
+        })
+        class ResizerIsolationTestComponent {
+            sortCount = 0;
+            cols = [
+                { field: 'code', header: 'Code' },
+                { field: 'name', header: 'Name' }
+            ];
+            rows = [
+                { code: 'B', name: 'Beta' },
+                { code: 'A', name: 'Alpha' }
+            ];
+        }
+
+        await TestBed.configureTestingModule({
+            imports: [ResizerIsolationTestComponent],
+            providers: [provideZonelessChangeDetection()]
+        }).compileComponents();
+
+        const fixture = TestBed.createComponent(ResizerIsolationTestComponent);
+        fixture.detectChanges();
+        await fixture.whenStable();
+
+        const table = fixture.debugElement.query(By.directive(Table)).componentInstance as Table;
+        const th: HTMLElement = fixture.nativeElement.querySelector('thead tr > th')!;
+        const resizer: HTMLElement = th.querySelector('.ark-datatable-column-resizer')!;
+        expect(resizer).toBeTruthy();
+
+        // Clicking header text makes th draggable
+        th.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
+        expect(th.draggable).toBe(true);
+
+        // Pressing directly on the resizer span MUST disable draggable and enter columnResizing
+        resizer.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true, pageX: 200 } as any));
+        expect(th.draggable).toBe(false);
+        expect(table.columnResizing).toBe(true);
+
+        // Releasing mouse resets columnResizing to false
+        document.dispatchEvent(new MouseEvent('mouseup', { bubbles: true }));
+        expect(table.columnResizing).toBe(false);
+
+        // Clicking the resizer handle (or synthetic click right after resize) must NOT trigger sort
+        resizer.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+        th.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+        expect(fixture.componentInstance.sortCount).toBe(0);
+
+        // After the resize-end macrotask clears, clicking the header normally DOES sort
+        await new Promise((r) => setTimeout(r, 10));
+        th.click();
+        expect(fixture.componentInstance.sortCount).toBe(1);
+    });
+
+    it('should update dropPosition across adjacent column on dragover and clean up indicators on cancelled dragend', async () => {
+        @Component({
+            standalone: true,
+            imports: [TableModule, CommonModule],
+            template: `
+                <ark-table [value]="rows" [columns]="cols" [reorderableColumns]="true" [tableStyle]="{ width: '400px' }">
+                    <ng-template #header let-columns>
+                        <tr>
+                            @for (col of columns; track col.field) {
+                                <th arkReorderableColumn style="width: 200px">{{ col.header }}</th>
+                            }
+                        </tr>
+                    </ng-template>
+                    <ng-template #body let-row let-columns="columns">
+                        <tr>
+                            @for (col of columns; track col.field) {
+                                <td>{{ row[col.field] }}</td>
+                            }
+                        </tr>
+                    </ng-template>
+                </ark-table>
+            `
+        })
+        class AdjacentDragOverTestComponent {
+            cols = [
+                { field: 'a', header: 'Col A' },
+                { field: 'b', header: 'Col B' }
+            ];
+            rows = [{ a: 1, b: 2 }];
+        }
+
+        await TestBed.configureTestingModule({
+            imports: [AdjacentDragOverTestComponent],
+            providers: [provideZonelessChangeDetection()]
+        }).compileComponents();
+
+        const fixture = TestBed.createComponent(AdjacentDragOverTestComponent);
+        fixture.detectChanges();
+        await fixture.whenStable();
+
+        const table = fixture.debugElement.query(By.directive(Table)).componentInstance as Table;
+        const headers: HTMLElement[] = Array.from(fixture.nativeElement.querySelectorAll('thead tr > th'));
+        const dragStartEvt = new Event('dragstart', { bubbles: true, cancelable: true }) as any;
+        dragStartEvt.dataTransfer = { setData: () => {} };
+
+        // Start dragging Col A (index 0) and enter left edge of adjacent Col B (index 1)
+        table.onColumnDragStart(dragStartEvt, headers[0]);
+        const colBRect = headers[1].getBoundingClientRect();
+        headers[1].dispatchEvent(new MouseEvent('dragenter', { bubbles: true, cancelable: true, clientX: colBRect.left + 5 }));
+        expect(table.dropPosition).toBe(-1);
+
+        // Move across center to right half of Col B via dragover -> dropPosition MUST flip to 1
+        headers[1].dispatchEvent(new MouseEvent('dragover', { bubbles: true, cancelable: true, clientX: colBRect.left + colBRect.width - 5 }));
+        expect(table.dropPosition).toBe(1);
+
+        // Cancel drag via dragend without drop -> indicators hide and draggedColumn clears
+        headers[0].dispatchEvent(new Event('dragend', { bubbles: true }));
+        expect(table.draggedColumn).toBeNull();
+        expect(table.dropPosition).toBeNull();
+        expect(table.reorderIndicatorUpViewChild?.nativeElement.style.display).toBe('none');
+        expect(table.reorderIndicatorDownViewChild?.nativeElement.style.display).toBe('none');
+
+        // Start again and actually drop on right half of adjacent Col B -> columns swap!
+        table.onColumnDragStart(dragStartEvt, headers[0]);
+        headers[1].dispatchEvent(new MouseEvent('dragover', { bubbles: true, cancelable: true, clientX: colBRect.left + colBRect.width - 5 }));
+        headers[1].dispatchEvent(new Event('drop', { bubbles: true, cancelable: true }));
+        fixture.detectChanges();
+        expect(table.columns?.map((c) => c.field)).toEqual(['b', 'a']);
     });
 });

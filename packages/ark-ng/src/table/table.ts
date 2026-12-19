@@ -1196,6 +1196,8 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
 
     columnResizing: boolean = false;
 
+    _justFinishedColumnResize: boolean = false;
+
     rowGroupHeaderStyleObject: any = {};
 
     id: string = UniqueComponentId();
@@ -1413,16 +1415,13 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
         }
 
         if (simpleChange.columns) {
-            if (!this.isStateful()) {
-                this._columns = simpleChange.columns.currentValue;
-                this.tableService.onColumnsChange(simpleChange.columns.currentValue);
-            }
+            this._columns = simpleChange.columns.currentValue;
 
-            if (this._columns && this.isStateful() && this.reorderableColumns && !this.columnOrderStateRestored) {
+            if (this._columns && this.isStateful() && this.reorderableColumns && !this.columnOrderStateRestored && isPlatformBrowser(this.platformId)) {
                 this.restoreColumnOrder();
-
-                this.tableService.onColumnsChange(this._columns);
             }
+
+            this.tableService.onColumnsChange(this._columns || []);
         }
 
         if (simpleChange.sortField) {
@@ -2924,8 +2923,25 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
     }
 
     onColumnResizeEnd() {
-        const isRTL = getComputedStyle(this.el?.nativeElement ?? document.documentElement).direction === 'rtl';
-        const rawDelta = this.resizeHelperViewChild?.nativeElement.offsetLeft - <number>this.lastResizerHelperX;
+        const finishResize = () => {
+            this.columnResizing = false;
+            this._justFinishedColumnResize = true;
+            setTimeout(() => {
+                this._justFinishedColumnResize = false;
+            }, 0);
+            if (this.resizeHelperViewChild?.nativeElement) {
+                this.resizeHelperViewChild.nativeElement.style.display = 'none';
+            }
+            DomHandler.removeClass(this.el?.nativeElement, 'ark-unselectable-text');
+        };
+
+        if (!this.resizeColumnElement || !isPlatformBrowser(this.platformId)) {
+            finishResize();
+            return;
+        }
+
+        const isRTL = getComputedStyle(this.el?.nativeElement ?? this.document.documentElement).direction === 'rtl';
+        const rawDelta = (this.resizeHelperViewChild?.nativeElement?.offsetLeft ?? 0) - <number>this.lastResizerHelperX;
         const delta = isRTL ? -rawDelta : rawDelta;
         const columnWidth = this.resizeColumnElement.offsetWidth;
         const newColumnWidth = columnWidth + delta;
@@ -2934,17 +2950,18 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
 
         if (newColumnWidth >= minWidth) {
             if (this.columnResizeMode === 'fit') {
-                const nextColumn = this.resizeColumnElement.nextElementSibling as HTMLElement;
-                const nextColumnWidth = nextColumn.offsetWidth - delta;
+                const nextColumn = this.resizeColumnElement.nextElementSibling as HTMLElement | null;
+                if (nextColumn) {
+                    const nextColumnWidth = nextColumn.offsetWidth - delta;
 
-                if (newColumnWidth > 15 && nextColumnWidth > 15) {
-                    this.resizeTableCells(newColumnWidth, nextColumnWidth);
+                    if (newColumnWidth > 15 && nextColumnWidth > 15) {
+                        this.resizeTableCells(newColumnWidth, nextColumnWidth);
+                    }
                 }
             } else if (this.columnResizeMode === 'expand') {
                 const measuredWidths = this._totalTableWidth();
                 if (measuredWidths.every((w) => !w || w <= 0)) {
-                    (<ElementRef>this.resizeHelperViewChild).nativeElement.style.display = 'none';
-                    DomHandler.removeClass(this.el?.nativeElement, 'ark-unselectable-text');
+                    finishResize();
                     return;
                 }
                 this._initialColWidths = measuredWidths;
@@ -2961,29 +2978,57 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
                 delta: delta
             });
 
+            if (this.columns) {
+                this.tableService.onColumnsChange(this.columns);
+            }
+
             if (this.isStateful()) {
                 this.saveState();
             }
         }
 
-        (<ElementRef>this.resizeHelperViewChild).nativeElement.style.display = 'none';
-        DomHandler.removeClass(this.el?.nativeElement, 'ark-unselectable-text');
+        finishResize();
     }
 
     private _totalTableWidth(): number[] {
-        let widths = [];
+        let widths: number[] = [];
         const tableHead = DomHandler.findSingle(this.el.nativeElement, '[data-arkc-section="thead"]');
-        let headers = DomHandler.find(tableHead, 'tr > th');
-        headers.forEach((header) => (widths as any[]).push(DomHandler.getOuterWidth(header)));
+        let headers = tableHead ? DomHandler.find(tableHead, 'tr > th') : [];
+        headers.forEach((header) => widths.push(DomHandler.getOuterWidth(header)));
 
         return widths;
     }
 
+    private getReorderableColumnIndex(columnEl: HTMLElement | null | undefined): number {
+        if (!columnEl?.parentElement) {
+            return -1;
+        }
+
+        const children = columnEl.parentElement.children;
+        let num = 0;
+        for (let i = 0; i < children.length; i++) {
+            const child = children[i];
+            if (child === columnEl) {
+                return num;
+            }
+            if (child.hasAttribute('data-arkc-reorderable-column') || child.hasAttribute('arkreorderablecolumn')) {
+                num++;
+            }
+        }
+
+        return -1;
+    }
+
     onColumnDragStart(event: any, columnElement: any) {
+        if (!this.reorderableColumns || this.columnResizing) {
+            event?.preventDefault?.();
+            return;
+        }
+
         this.reorderIconWidth = DomHandler.getHiddenElementOuterWidth(this.reorderIndicatorUpViewChild?.nativeElement);
         this.reorderIconHeight = DomHandler.getHiddenElementOuterHeight(this.reorderIndicatorDownViewChild?.nativeElement);
         this.draggedColumn = columnElement;
-        event.dataTransfer.setData('text', 'b'); // For firefox
+        event?.dataTransfer?.setData?.('text', 'b'); // For firefox
     }
 
     onColumnDragEnter(event: any, dropHeader: any) {
@@ -2993,27 +3038,33 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
             let dropHeaderOffset = DomHandler.getOffset(dropHeader);
 
             if (this.draggedColumn != dropHeader) {
-                let dragIndex = DomHandler.indexWithinGroup(this.draggedColumn, 'preorderablecolumn');
-                let dropIndex = DomHandler.indexWithinGroup(dropHeader, 'preorderablecolumn');
                 let targetLeft = dropHeaderOffset.left - containerOffset.left;
-                let targetTop = containerOffset.top - dropHeaderOffset.top;
                 let columnCenter = dropHeaderOffset.left + dropHeader.offsetWidth / 2;
+                const pageX = typeof event.pageX === 'number' && event.pageX !== 0 ? event.pageX : typeof event.clientX === 'number' ? event.clientX + (this.document.defaultView?.scrollX || 0) : 0;
 
-                (<ElementRef>this.reorderIndicatorUpViewChild).nativeElement.style.top = dropHeaderOffset.top - containerOffset.top - (<number>this.reorderIconHeight - 1) + 'px';
-                (<ElementRef>this.reorderIndicatorDownViewChild).nativeElement.style.top = dropHeaderOffset.top - containerOffset.top + dropHeader.offsetHeight + 'px';
+                if (this.reorderIndicatorUpViewChild?.nativeElement && this.reorderIndicatorDownViewChild?.nativeElement) {
+                    this.reorderIndicatorUpViewChild.nativeElement.style.top = dropHeaderOffset.top - containerOffset.top - (<number>this.reorderIconHeight - 1) + 'px';
+                    this.reorderIndicatorDownViewChild.nativeElement.style.top = dropHeaderOffset.top - containerOffset.top + dropHeader.offsetHeight + 'px';
+                }
 
-                if (event.pageX > columnCenter) {
-                    (<ElementRef>this.reorderIndicatorUpViewChild).nativeElement.style.left = targetLeft + dropHeader.offsetWidth - Math.ceil(<number>this.reorderIconWidth / 2) + 'px';
-                    (<ElementRef>this.reorderIndicatorDownViewChild).nativeElement.style.left = targetLeft + dropHeader.offsetWidth - Math.ceil(<number>this.reorderIconWidth / 2) + 'px';
+                if (pageX > columnCenter) {
+                    if (this.reorderIndicatorUpViewChild?.nativeElement && this.reorderIndicatorDownViewChild?.nativeElement) {
+                        this.reorderIndicatorUpViewChild.nativeElement.style.left = targetLeft + dropHeader.offsetWidth - Math.ceil(<number>this.reorderIconWidth / 2) + 'px';
+                        this.reorderIndicatorDownViewChild.nativeElement.style.left = targetLeft + dropHeader.offsetWidth - Math.ceil(<number>this.reorderIconWidth / 2) + 'px';
+                    }
                     this.dropPosition = 1;
                 } else {
-                    (<ElementRef>this.reorderIndicatorUpViewChild).nativeElement.style.left = targetLeft - Math.ceil(<number>this.reorderIconWidth / 2) + 'px';
-                    (<ElementRef>this.reorderIndicatorDownViewChild).nativeElement.style.left = targetLeft - Math.ceil(<number>this.reorderIconWidth / 2) + 'px';
+                    if (this.reorderIndicatorUpViewChild?.nativeElement && this.reorderIndicatorDownViewChild?.nativeElement) {
+                        this.reorderIndicatorUpViewChild.nativeElement.style.left = targetLeft - Math.ceil(<number>this.reorderIconWidth / 2) + 'px';
+                        this.reorderIndicatorDownViewChild.nativeElement.style.left = targetLeft - Math.ceil(<number>this.reorderIconWidth / 2) + 'px';
+                    }
                     this.dropPosition = -1;
                 }
-                (<ElementRef>this.reorderIndicatorUpViewChild).nativeElement.style.display = 'block';
-                (<ElementRef>this.reorderIndicatorDownViewChild).nativeElement.style.display = 'block';
-            } else {
+                if (this.reorderIndicatorUpViewChild?.nativeElement && this.reorderIndicatorDownViewChild?.nativeElement) {
+                    this.reorderIndicatorUpViewChild.nativeElement.style.display = 'block';
+                    this.reorderIndicatorDownViewChild.nativeElement.style.display = 'block';
+                }
+            } else if (event.dataTransfer) {
                 event.dataTransfer.dropEffect = 'none';
             }
         }
@@ -3025,12 +3076,26 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
         }
     }
 
+    onColumnDragEnd(event?: Event) {
+        if (this.reorderIndicatorUpViewChild?.nativeElement) {
+            this.reorderIndicatorUpViewChild.nativeElement.style.display = 'none';
+        }
+        if (this.reorderIndicatorDownViewChild?.nativeElement) {
+            this.reorderIndicatorDownViewChild.nativeElement.style.display = 'none';
+        }
+        if (this.draggedColumn) {
+            this.draggedColumn.draggable = false;
+        }
+        this.draggedColumn = null;
+        this.dropPosition = null;
+    }
+
     onColumnDrop(event: Event, dropColumn: any) {
         event.preventDefault();
         if (this.draggedColumn) {
-            let dragIndex = DomHandler.indexWithinGroup(this.draggedColumn, 'preorderablecolumn');
-            let dropIndex = DomHandler.indexWithinGroup(dropColumn, 'preorderablecolumn');
-            let allowDrop = dragIndex != dropIndex;
+            let dragIndex = this.getReorderableColumnIndex(this.draggedColumn);
+            let dropIndex = this.getReorderableColumnIndex(dropColumn);
+            let allowDrop = dragIndex !== -1 && dropIndex !== -1 && dragIndex != dropIndex;
             if (allowDrop && ((dropIndex - dragIndex == 1 && this.dropPosition === -1) || (dragIndex - dropIndex == 1 && this.dropPosition === 1))) {
                 allowDrop = false;
             }
@@ -3044,6 +3109,36 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
             }
 
             if (allowDrop) {
+                if (this.resizableColumns && isPlatformBrowser(this.platformId)) {
+                    const tableHead = DomHandler.findSingle(this.el.nativeElement, '[data-arkc-section="thead"]');
+                    const headers: HTMLElement[] = tableHead ? DomHandler.find(tableHead, 'tr > th') : [];
+                    const measuredWidths = headers.map((header) => DomHandler.getOuterWidth(header));
+                    const hasTrackedWidths = !!(this.styleElement && this._initialColWidths?.length === headers.length && this._initialColWidths.some((w) => w > 0));
+                    const baseWidths = hasTrackedWidths ? [...this._initialColWidths] : measuredWidths.some((w) => w > 0) ? measuredWidths : this._initialColWidths?.length === headers.length ? [...this._initialColWidths] : [];
+                    const reorderableDomIndices: number[] = [];
+
+                    headers.forEach((header, idx) => {
+                        if (header.hasAttribute('data-arkc-reorderable-column') || header.hasAttribute('arkreorderablecolumn')) {
+                            reorderableDomIndices.push(idx);
+                        }
+                    });
+
+                    if (baseWidths.length === headers.length && dragIndex < reorderableDomIndices.length && dropIndex < reorderableDomIndices.length) {
+                        const reorderedSlice = reorderableDomIndices.map((domIdx) => baseWidths[domIdx]);
+                        ObjectUtils.reorderArray(reorderedSlice, dragIndex, dropIndex);
+
+                        const nextWidths = [...baseWidths];
+                        reorderableDomIndices.forEach((domIdx, idx) => {
+                            nextWidths[domIdx] = reorderedSlice[idx];
+                        });
+
+                        this._initialColWidths = [...nextWidths];
+                        if (this.styleElement || this.columnResizeMode === 'expand') {
+                            this.applyColumnWidths(nextWidths);
+                        }
+                    }
+                }
+
                 ObjectUtils.reorderArray(<any[]>this.columns, dragIndex, dropIndex);
 
                 this.onColReorder.emit({
@@ -3051,6 +3146,11 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
                     dropIndex: dropIndex,
                     columns: this.columns
                 });
+
+                if (this.columns) {
+                    this.tableService.onColumnsChange(this.columns);
+                }
+                this.cd.markForCheck();
 
                 if (this.isStateful()) {
                     this.zone.runOutsideAngular(() => {
@@ -3061,17 +3161,7 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
                 }
             }
 
-            if (this.resizableColumns && this.resizeColumnElement) {
-                let width = this.columnResizeMode === 'expand' ? this._initialColWidths : this._totalTableWidth();
-                ObjectUtils.reorderArray(width, dragIndex + 1, dropIndex + 1);
-                this.updateStyleElement(width, dragIndex, 0, 0);
-            }
-
-            (<ElementRef>this.reorderIndicatorUpViewChild).nativeElement.style.display = 'none';
-            (<ElementRef>this.reorderIndicatorDownViewChild).nativeElement.style.display = 'none';
-            this.draggedColumn.draggable = false;
-            this.draggedColumn = null;
-            this.dropPosition = null;
+            this.onColumnDragEnd(event);
         }
     }
 
@@ -3084,21 +3174,17 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
         this.updateStyleElement(width, colIndex, newColumnWidth, nextColumnWidth);
     }
 
-    updateStyleElement(width: number[], colIndex: number, newColumnWidth: number, nextColumnWidth: number | null) {
-        if (!width || !width.length) {
+    private applyColumnWidths(widths: number[]) {
+        if (!widths || !widths.length || widths.every((w) => !w || w <= 0)) {
             return;
         }
 
-        const resolvedWidths = width.map((w, index) => (index === colIndex ? newColumnWidth : nextColumnWidth && index === colIndex + 1 ? nextColumnWidth : w));
-        if (resolvedWidths.every((w) => !w || w <= 0)) {
-            return;
-        }
-
+        this._initialColWidths = [...widths];
         this.destroyStyleElement();
         this.createStyleElement();
 
         let innerHTML = '';
-        resolvedWidths.forEach((colWidth, index) => {
+        widths.forEach((colWidth, index) => {
             if (colWidth > 0) {
                 let style = `width: ${colWidth}px !important; max-width: ${colWidth}px !important;`;
                 innerHTML += `
@@ -3111,6 +3197,23 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
             }
         });
         this.renderer.setProperty(this.styleElement, 'innerHTML', innerHTML);
+    }
+
+    updateStyleElement(width: number[], colIndex: number, newColumnWidth: number, nextColumnWidth: number | null) {
+        if (!width || !width.length) {
+            return;
+        }
+
+        const resolvedWidths = width.map((w, index) => (index === colIndex ? newColumnWidth : nextColumnWidth && index === colIndex + 1 ? nextColumnWidth : w));
+        if (resolvedWidths.every((w) => !w || w <= 0)) {
+            return;
+        }
+
+        if (this.columnResizeMode === 'expand') {
+            this._initialColWidths = [...resolvedWidths];
+        }
+
+        this.applyColumnWidths(resolvedWidths);
     }
 
     onRowDragStart(event: any, index: number) {
@@ -3365,25 +3468,8 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
             }
 
             if (ObjectUtils.isNotEmpty(widths)) {
-                this.destroyStyleElement();
-                this.createStyleElement();
-
-                let innerHTML = '';
-                widths.forEach((width, index) => {
-                    if (width > 0) {
-                        let style = `width: ${width}px !important; max-width: ${width}px !important`;
-
-                        innerHTML += `
-                            #${this.id}-table > .ark-datatable-thead > tr > th:nth-child(${index + 1}),
-                            #${this.id}-table > .ark-datatable-tbody > tr > td:nth-child(${index + 1}),
-                            #${this.id}-table > .ark-datatable-tfoot > tr > td:nth-child(${index + 1}) {
-                                ${style}
-                            }
-                        `;
-                    }
-                });
-
-                this.styleElement.innerHTML = innerHTML;
+                this._initialColWidths = [...widths];
+                this.applyColumnWidths(widths);
             }
         }
     }
@@ -3406,17 +3492,26 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
             let state: TableState = JSON.parse(stateString);
             let columnOrder = state.columnOrder;
 
-            if (columnOrder) {
+            if (columnOrder && this.columns) {
                 let reorderedColumns: any[] = [];
 
-                columnOrder.map((key) => {
+                columnOrder.forEach((key) => {
                     let col = this.findColumnByKey(key);
-                    if (col) {
+                    if (col && !reorderedColumns.includes(col)) {
                         reorderedColumns.push(col);
                     }
                 });
+
+                this.columns.forEach((col) => {
+                    if (!reorderedColumns.includes(col)) {
+                        reorderedColumns.push(col);
+                    }
+                });
+
                 this.columnOrderStateRestored = true;
-                this.columns = reorderedColumns;
+                if (reorderedColumns.length > 0) {
+                    this.columns = reorderedColumns;
+                }
             }
         }
     }
@@ -3891,11 +3986,20 @@ export class FrozenColumn extends BaseComponent {
 
     private resizeObserver?: ResizeObserver;
 
+    private columnsSubscription?: Subscription;
+
+    dataTable = inject(Table, { optional: true });
+
     _componentStyle = inject(TableStyle);
 
     onAfterViewInit() {
         this.bindResizeListener();
         this.observeChanges();
+        if (isPlatformBrowser(this.platformId) && this.dataTable) {
+            this.columnsSubscription = this.dataTable.tableService.columnsSource$.subscribe(() => {
+                Promise.resolve(null).then(() => this.updateStickyPosition());
+            });
+        }
     }
 
     bindResizeListener() {
@@ -3974,6 +4078,10 @@ export class FrozenColumn extends BaseComponent {
         if (this.resizeObserver) {
             this.resizeObserver.disconnect();
         }
+        if (this.columnsSubscription) {
+            this.columnsSubscription.unsubscribe();
+            this.columnsSubscription = undefined;
+        }
     }
 }
 @Directive({
@@ -4036,6 +4144,11 @@ export class SortableColumn extends BaseComponent {
 
     @HostListener('click', ['$event'])
     onClick(event: MouseEvent) {
+        const target = event.target as HTMLElement | null;
+        const isResizerClick = !!target?.closest?.('[data-arkc-column-resizer="true"], .ark-datatable-column-resizer');
+        if (this.dataTable.columnResizing || this.dataTable._justFinishedColumnResize || isResizerClick) {
+            return;
+        }
         if (this.isEnabled() && !this.isFilterElement(<HTMLElement>event.target)) {
             this.updateSortState();
             this.dataTable.sort({
@@ -4582,6 +4695,8 @@ export class ResizableColumn extends BaseComponent {
 
     resizerMouseDownListener: VoidListener;
 
+    resizerClickListener: VoidListener;
+
     resizerTouchStartListener: VoidListener;
 
     resizerTouchMoveListener: VoidListener;
@@ -4611,6 +4726,7 @@ export class ResizableColumn extends BaseComponent {
 
                 this.zone.runOutsideAngular(() => {
                     this.resizerMouseDownListener = this.renderer.listen(this.resizer, 'mousedown', this.onMouseDown.bind(this));
+                    this.resizerClickListener = this.renderer.listen(this.resizer, 'click', this.onResizerClick.bind(this));
                     this.resizerTouchStartListener = this.renderer.listen(this.resizer, 'touchstart', this.onTouchStart.bind(this));
                 });
             }
@@ -4648,11 +4764,20 @@ export class ResizableColumn extends BaseComponent {
     }
 
     onMouseDown(event: MouseEvent) {
+        this.el.nativeElement.draggable = false;
+        event.stopPropagation();
         this.dataTable.onColumnResizeBegin(event);
         this.bindDocumentEvents();
     }
 
+    onResizerClick(event: MouseEvent) {
+        event.stopPropagation();
+        event.preventDefault();
+    }
+
     onTouchStart(event: TouchEvent) {
+        this.el.nativeElement.draggable = false;
+        event.stopPropagation();
         this.dataTable.onColumnResizeBegin(event);
         this.bindDocumentEvents();
     }
@@ -4684,6 +4809,16 @@ export class ResizableColumn extends BaseComponent {
             this.resizerMouseDownListener = null;
         }
 
+        if (this.resizerClickListener) {
+            this.resizerClickListener();
+            this.resizerClickListener = null;
+        }
+
+        if (this.resizerTouchStartListener) {
+            this.resizerTouchStartListener();
+            this.resizerTouchStartListener = null;
+        }
+
         this.unbindDocumentEvents();
     }
 }
@@ -4692,7 +4827,8 @@ export class ResizableColumn extends BaseComponent {
     selector: '[arkReorderableColumn]',
     standalone: false,
     host: {
-        '[class]': "cx('reorderableColumn')"
+        '[class]': "cx('reorderableColumn')",
+        '[attr.data-arkc-reorderable-column]': '""'
     },
     providers: [TableStyle]
 })
@@ -4706,6 +4842,8 @@ export class ReorderableColumn extends BaseComponent {
     dragEnterListener: VoidListener;
 
     dragLeaveListener: VoidListener;
+
+    dragEndListener: VoidListener;
 
     mouseDownListener: VoidListener;
 
@@ -4737,6 +4875,8 @@ export class ReorderableColumn extends BaseComponent {
                 this.dragEnterListener = this.renderer.listen(this.el.nativeElement, 'dragenter', this.onDragEnter.bind(this));
 
                 this.dragLeaveListener = this.renderer.listen(this.el.nativeElement, 'dragleave', this.onDragLeave.bind(this));
+
+                this.dragEndListener = this.renderer.listen(this.el.nativeElement, 'dragend', this.onDragEnd.bind(this));
             });
         }
     }
@@ -4766,19 +4906,35 @@ export class ReorderableColumn extends BaseComponent {
             this.dragLeaveListener();
             this.dragLeaveListener = null;
         }
+
+        if (this.dragEndListener) {
+            this.dragEndListener();
+            this.dragEndListener = null;
+        }
     }
 
     onMouseDown(event: any) {
-        if (event.target.nodeName === 'INPUT' || event.target.nodeName === 'TEXTAREA' || findSingle(event.target, '[data-arkc-column-resizer="true"]')) this.el.nativeElement.draggable = false;
-        else this.el.nativeElement.draggable = true;
+        const target = event?.target as HTMLElement | null;
+        const isResizerOrInteractive = !!target?.closest?.('[data-arkc-column-resizer="true"], .ark-datatable-column-resizer, input, textarea, select, button, a, [contenteditable="true"]');
+        if (isResizerOrInteractive || this.dataTable.columnResizing || !this.isEnabled()) {
+            this.el.nativeElement.draggable = false;
+        } else {
+            this.el.nativeElement.draggable = true;
+        }
     }
 
     onDragStart(event: any) {
+        if (!this.isEnabled() || this.dataTable.columnResizing) {
+            event?.preventDefault?.();
+            this.el.nativeElement.draggable = false;
+            return;
+        }
         this.dataTable.onColumnDragStart(event, this.el.nativeElement);
     }
 
     onDragOver(event: any) {
         event.preventDefault();
+        this.dataTable.onColumnDragEnter(event, this.el.nativeElement);
     }
 
     onDragEnter(event: any) {
@@ -4787,6 +4943,10 @@ export class ReorderableColumn extends BaseComponent {
 
     onDragLeave(event: any) {
         this.dataTable.onColumnDragLeave(event);
+    }
+
+    onDragEnd(event: any) {
+        this.dataTable.onColumnDragEnd(event);
     }
 
     @HostListener('drop', ['$event'])

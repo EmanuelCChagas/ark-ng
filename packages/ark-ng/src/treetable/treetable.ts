@@ -884,6 +884,10 @@ export class TreeTable extends BaseComponent<TreeTablePassThrough> implements Bl
 
     lastResizerHelperX: Nullable<number>;
 
+    columnResizing: boolean = false;
+
+    _justFinishedColumnResize: boolean = false;
+
     reorderIconWidth: Nullable<number>;
 
     reorderIconHeight: Nullable<number>;
@@ -1440,6 +1444,7 @@ export class TreeTable extends BaseComponent<TreeTablePassThrough> implements Bl
 
     onColumnResizeBegin(event: MouseEvent) {
         let containerLeft = <any>getOffset(this.el?.nativeElement).left;
+        this.columnResizing = true;
         this.lastResizerHelperX = event.pageX - containerLeft + this.el?.nativeElement.scrollLeft;
         event.preventDefault();
     }
@@ -1464,7 +1469,7 @@ export class TreeTable extends BaseComponent<TreeTablePassThrough> implements Bl
         if (columnWidth + delta > parseInt(minWidth)) {
             if (this.columnResizeMode === 'fit') {
                 let nextColumn = column.nextElementSibling;
-                while (!nextColumn.offsetParent) {
+                while (nextColumn && !nextColumn.offsetParent) {
                     nextColumn = nextColumn.nextElementSibling;
                 }
 
@@ -1539,7 +1544,15 @@ export class TreeTable extends BaseComponent<TreeTablePassThrough> implements Bl
             });
         }
 
-        (this.resizeHelperViewChild as ElementRef).nativeElement.style.display = 'none';
+        this.columnResizing = false;
+        this._justFinishedColumnResize = true;
+        setTimeout(() => {
+            this._justFinishedColumnResize = false;
+        }, 0);
+
+        if (this.resizeHelperViewChild?.nativeElement) {
+            (this.resizeHelperViewChild as ElementRef).nativeElement.style.display = 'none';
+        }
 
         this.el.nativeElement.removeAttribute('data-ark-unselectable-text');
         !this.$unstyled() && (this.el.nativeElement.style['user-select'] = '');
@@ -1577,10 +1590,14 @@ export class TreeTable extends BaseComponent<TreeTablePassThrough> implements Bl
     }
 
     onColumnDragStart(event: DragEvent, columnElement: any) {
+        if (!this.reorderableColumns || this.columnResizing) {
+            event?.preventDefault?.();
+            return;
+        }
         this.reorderIconWidth = getHiddenElementOuterWidth(this.reorderIndicatorUpViewChild?.nativeElement);
         this.reorderIconHeight = getHiddenElementOuterHeight(this.reorderIndicatorDownViewChild?.nativeElement);
         this.draggedColumn = columnElement;
-        (<any>event).dataTransfer.setData('text', 'b'); // For firefox
+        (<any>event).dataTransfer?.setData?.('text', 'b'); // For firefox
     }
 
     onColumnDragEnter(event: DragEvent, dropHeader: any) {
@@ -1591,25 +1608,33 @@ export class TreeTable extends BaseComponent<TreeTablePassThrough> implements Bl
 
             if (this.draggedColumn != dropHeader) {
                 let targetLeft = dropHeaderOffset.left - containerOffset.left;
-                let targetTop = containerOffset.top - dropHeaderOffset.top;
                 let columnCenter = dropHeaderOffset.left + dropHeader.offsetWidth / 2;
+                const pageX = typeof event.pageX === 'number' && event.pageX !== 0 ? event.pageX : typeof event.clientX === 'number' ? event.clientX + (this.document.defaultView?.scrollX || 0) : 0;
 
-                (<ElementRef>this.reorderIndicatorUpViewChild).nativeElement.style.top = dropHeaderOffset.top - containerOffset.top - (<number>this.reorderIconHeight - 1) + 'px';
-                (<ElementRef>this.reorderIndicatorDownViewChild).nativeElement.style.top = dropHeaderOffset.top - containerOffset.top + dropHeader.offsetHeight + 'px';
+                if (this.reorderIndicatorUpViewChild?.nativeElement && this.reorderIndicatorDownViewChild?.nativeElement) {
+                    this.reorderIndicatorUpViewChild.nativeElement.style.top = dropHeaderOffset.top - containerOffset.top - (<number>this.reorderIconHeight - 1) + 'px';
+                    this.reorderIndicatorDownViewChild.nativeElement.style.top = dropHeaderOffset.top - containerOffset.top + dropHeader.offsetHeight + 'px';
+                }
 
-                if (event.pageX > columnCenter) {
-                    (<ElementRef>this.reorderIndicatorUpViewChild).nativeElement.style.left = targetLeft + dropHeader.offsetWidth - Math.ceil(<number>this.reorderIconWidth / 2) + 'px';
-                    (<ElementRef>this.reorderIndicatorDownViewChild).nativeElement.style.left = targetLeft + dropHeader.offsetWidth - Math.ceil(<number>this.reorderIconWidth / 2) + 'px';
+                if (pageX > columnCenter) {
+                    if (this.reorderIndicatorUpViewChild?.nativeElement && this.reorderIndicatorDownViewChild?.nativeElement) {
+                        this.reorderIndicatorUpViewChild.nativeElement.style.left = targetLeft + dropHeader.offsetWidth - Math.ceil(<number>this.reorderIconWidth / 2) + 'px';
+                        this.reorderIndicatorDownViewChild.nativeElement.style.left = targetLeft + dropHeader.offsetWidth - Math.ceil(<number>this.reorderIconWidth / 2) + 'px';
+                    }
                     this.dropPosition = 1;
                 } else {
-                    (<ElementRef>this.reorderIndicatorUpViewChild).nativeElement.style.left = targetLeft - Math.ceil(<number>this.reorderIconWidth / 2) + 'px';
-                    (<ElementRef>this.reorderIndicatorDownViewChild).nativeElement.style.left = targetLeft - Math.ceil(<number>this.reorderIconWidth / 2) + 'px';
+                    if (this.reorderIndicatorUpViewChild?.nativeElement && this.reorderIndicatorDownViewChild?.nativeElement) {
+                        this.reorderIndicatorUpViewChild.nativeElement.style.left = targetLeft - Math.ceil(<number>this.reorderIconWidth / 2) + 'px';
+                        this.reorderIndicatorDownViewChild.nativeElement.style.left = targetLeft - Math.ceil(<number>this.reorderIconWidth / 2) + 'px';
+                    }
                     this.dropPosition = -1;
                 }
 
-                (<ElementRef>this.reorderIndicatorUpViewChild).nativeElement.style.display = 'block';
-                (<ElementRef>this.reorderIndicatorDownViewChild).nativeElement.style.display = 'block';
-            } else {
+                if (this.reorderIndicatorUpViewChild?.nativeElement && this.reorderIndicatorDownViewChild?.nativeElement) {
+                    this.reorderIndicatorUpViewChild.nativeElement.style.display = 'block';
+                    this.reorderIndicatorDownViewChild.nativeElement.style.display = 'block';
+                }
+            } else if ((<any>event).dataTransfer) {
                 (<any>event).dataTransfer.dropEffect = 'none';
             }
         }
@@ -1618,9 +1643,27 @@ export class TreeTable extends BaseComponent<TreeTablePassThrough> implements Bl
     onColumnDragLeave(event: DragEvent) {
         if (this.reorderableColumns && this.draggedColumn) {
             event.preventDefault();
-            (<ElementRef>this.reorderIndicatorUpViewChild).nativeElement.style.display = 'none';
-            (<ElementRef>this.reorderIndicatorDownViewChild).nativeElement.style.display = 'none';
+            if (this.reorderIndicatorUpViewChild?.nativeElement) {
+                this.reorderIndicatorUpViewChild.nativeElement.style.display = 'none';
+            }
+            if (this.reorderIndicatorDownViewChild?.nativeElement) {
+                this.reorderIndicatorDownViewChild.nativeElement.style.display = 'none';
+            }
         }
+    }
+
+    onColumnDragEnd(event?: Event) {
+        if (this.reorderIndicatorUpViewChild?.nativeElement) {
+            this.reorderIndicatorUpViewChild.nativeElement.style.display = 'none';
+        }
+        if (this.reorderIndicatorDownViewChild?.nativeElement) {
+            this.reorderIndicatorDownViewChild.nativeElement.style.display = 'none';
+        }
+        if (this.draggedColumn) {
+            (this.draggedColumn as any).draggable = false;
+        }
+        this.draggedColumn = null;
+        this.dropPosition = null;
     }
 
     onColumnDrop(event: DragEvent, dropColumn: any) {
@@ -1628,7 +1671,7 @@ export class TreeTable extends BaseComponent<TreeTablePassThrough> implements Bl
         if (this.draggedColumn) {
             let dragIndex = DomHandler.indexWithinGroup(this.draggedColumn, 'ttreorderablecolumn');
             let dropIndex = DomHandler.indexWithinGroup(dropColumn, 'ttreorderablecolumn');
-            let allowDrop = dragIndex != dropIndex;
+            let allowDrop = dragIndex !== -1 && dropIndex !== -1 && dragIndex != dropIndex;
             if (allowDrop && ((dropIndex - dragIndex == 1 && this.dropPosition === -1) || (dragIndex - dropIndex == 1 && this.dropPosition === 1))) {
                 allowDrop = false;
             }
@@ -1642,6 +1685,52 @@ export class TreeTable extends BaseComponent<TreeTablePassThrough> implements Bl
             }
 
             if (allowDrop) {
+                let reorderedInlineWidths: { domIndices: number[]; widths: string[]; headerRow: HTMLElement } | null = null;
+
+                if (this.resizableColumns && isPlatformBrowser(this.platformId)) {
+                    const headerRow = (dropColumn as HTMLElement)?.parentElement;
+                    if (headerRow) {
+                        const headers = Array.from(headerRow.children) as HTMLElement[];
+                        const reorderableDomIndices: number[] = [];
+                        headers.forEach((h, idx) => {
+                            if (h.hasAttribute('ttreorderablecolumn')) {
+                                reorderableDomIndices.push(idx);
+                            }
+                        });
+
+                        if (dragIndex < reorderableDomIndices.length && dropIndex < reorderableDomIndices.length) {
+                            if (this.scrollable) {
+                                const scrollableView = this.findParentScrollableView(dropColumn);
+                                const tables = [
+                                    findSingle(scrollableView, '[data-arkc-section="scrollableheadertable"]'),
+                                    findSingle(scrollableView, '[data-arkc-section="scrollablebody"] table') || findSingle(scrollableView, '[data-arkc-name="virtualscroller"] table'),
+                                    findSingle(scrollableView, '[data-arkc-section="scrollablefootertable"]')
+                                ].filter(Boolean) as HTMLElement[];
+
+                                tables.forEach((tbl) => {
+                                    const colGroup = tbl.children[0]?.nodeName === 'COLGROUP' ? tbl.children[0] : null;
+                                    if (colGroup) {
+                                        const cols = Array.from(colGroup.children) as HTMLElement[];
+                                        const colWidths = reorderableDomIndices.map((domIdx) => cols[domIdx]?.style.width ?? '');
+                                        reorderArray(colWidths, dragIndex, dropIndex);
+                                        reorderableDomIndices.forEach((domIdx, i) => {
+                                            if (cols[domIdx]) {
+                                                cols[domIdx].style.width = colWidths[i];
+                                            }
+                                        });
+                                    }
+                                });
+                            } else {
+                                const widths = reorderableDomIndices.map((domIdx) => headers[domIdx]?.style.width ?? '');
+                                if (widths.some((w) => !!w)) {
+                                    reorderArray(widths, dragIndex, dropIndex);
+                                    reorderedInlineWidths = { domIndices: reorderableDomIndices, widths, headerRow };
+                                }
+                            }
+                        }
+                    }
+                }
+
                 reorderArray(<any[]>this.columns, dragIndex, dropIndex);
 
                 this.onColReorder.emit({
@@ -1649,13 +1738,23 @@ export class TreeTable extends BaseComponent<TreeTablePassThrough> implements Bl
                     dropIndex: dropIndex,
                     columns: this.columns
                 });
+
+                this.cd.markForCheck();
+
+                if (reorderedInlineWidths) {
+                    const { domIndices, widths, headerRow } = reorderedInlineWidths;
+                    Promise.resolve().then(() => {
+                        const updatedHeaders = Array.from(headerRow.children) as HTMLElement[];
+                        domIndices.forEach((domIdx, i) => {
+                            if (updatedHeaders[domIdx]) {
+                                updatedHeaders[domIdx].style.width = widths[i];
+                            }
+                        });
+                    });
+                }
             }
 
-            (<ElementRef>this.reorderIndicatorUpViewChild).nativeElement.style.display = 'none';
-            (<ElementRef>this.reorderIndicatorDownViewChild).nativeElement.style.display = 'none';
-            (this.draggedColumn as any).draggable = false;
-            this.draggedColumn = null;
-            this.dropPosition = null;
+            this.onColumnDragEnd(event);
         }
     }
 
@@ -2803,6 +2902,11 @@ export class TTSortableColumn extends BaseComponent {
 
     @HostListener('click', ['$event'])
     onClick(event: MouseEvent) {
+        const target = event.target as HTMLElement | null;
+        const isResizerClick = !!target?.closest?.('[data-arkc-section="columnresizer"], .ark-column-resizer');
+        if (this.tt.columnResizing || this.tt._justFinishedColumnResize || isResizerClick) {
+            return;
+        }
         if (this.isEnabled()) {
             this.updateSortState();
             this.tt.sort({
@@ -2936,6 +3040,8 @@ export class TTResizableColumn extends BaseComponent {
 
     resizerMouseDownListener: VoidListener;
 
+    resizerClickListener: VoidListener;
+
     documentMouseMoveListener: VoidListener;
 
     documentMouseUpListener: VoidListener;
@@ -2958,6 +3064,7 @@ export class TTResizableColumn extends BaseComponent {
 
                 this.zone.runOutsideAngular(() => {
                     this.resizerMouseDownListener = this.renderer.listen(this.resizer, 'mousedown', this.onMouseDown.bind(this));
+                    this.resizerClickListener = this.renderer.listen(this.resizer, 'click', this.onResizerClick.bind(this));
                 });
             }
         }
@@ -2983,8 +3090,15 @@ export class TTResizableColumn extends BaseComponent {
     }
 
     onMouseDown(event: MouseEvent) {
+        this.el.nativeElement.draggable = false;
+        event.stopPropagation();
         this.tt.onColumnResizeBegin(event);
         this.bindDocumentEvents();
+    }
+
+    onResizerClick(event: MouseEvent) {
+        event.stopPropagation();
+        event.preventDefault();
     }
 
     onDocumentMouseMove(event: MouseEvent) {
@@ -3004,6 +3118,11 @@ export class TTResizableColumn extends BaseComponent {
         if (this.resizerMouseDownListener) {
             this.resizerMouseDownListener();
             this.resizerMouseDownListener = null;
+        }
+
+        if (this.resizerClickListener) {
+            this.resizerClickListener();
+            this.resizerClickListener = null;
         }
 
         this.unbindDocumentEvents();
@@ -3026,6 +3145,8 @@ export class TTReorderableColumn extends BaseComponent {
     dragEnterListener: VoidListener;
 
     dragLeaveListener: VoidListener;
+
+    dragEndListener: VoidListener;
 
     mouseDownListener: VoidListener;
 
@@ -3050,6 +3171,7 @@ export class TTReorderableColumn extends BaseComponent {
                 this.dragOverListener = this.renderer.listen(this.el.nativeElement, 'dragover', this.onDragEnter.bind(this));
                 this.dragEnterListener = this.renderer.listen(this.el.nativeElement, 'dragenter', this.onDragEnter.bind(this));
                 this.dragLeaveListener = this.renderer.listen(this.el.nativeElement, 'dragleave', this.onDragLeave.bind(this));
+                this.dragEndListener = this.renderer.listen(this.el.nativeElement, 'dragend', this.onDragEnd.bind(this));
             });
         }
     }
@@ -3059,6 +3181,11 @@ export class TTReorderableColumn extends BaseComponent {
             if (this.mouseDownListener) {
                 this.mouseDownListener();
                 this.mouseDownListener = null;
+            }
+
+            if (this.dragStartListener) {
+                this.dragStartListener();
+                this.dragStartListener = null;
             }
 
             if (this.dragOverListener) {
@@ -3075,20 +3202,36 @@ export class TTReorderableColumn extends BaseComponent {
                 this.dragLeaveListener();
                 this.dragLeaveListener = null;
             }
+
+            if (this.dragEndListener) {
+                this.dragEndListener();
+                this.dragEndListener = null;
+            }
         }
     }
 
     onMouseDown(event: any) {
-        if (event.target.nodeName === 'INPUT' || event.target.nodeName === 'TEXTAREA' || findSingle(event.target, '[data-arkc-section="columnresizer"]')) this.el.nativeElement.draggable = false;
-        else this.el.nativeElement.draggable = true;
+        const target = event?.target as HTMLElement | null;
+        const isResizerOrInteractive = !!target?.closest?.('[data-arkc-section="columnresizer"], .ark-column-resizer, input, textarea, select, button, a, [contenteditable="true"]');
+        if (isResizerOrInteractive || this.tt.columnResizing || !this.isEnabled()) {
+            this.el.nativeElement.draggable = false;
+        } else {
+            this.el.nativeElement.draggable = true;
+        }
     }
 
     onDragStart(event: DragEvent) {
+        if (!this.isEnabled() || this.tt.columnResizing) {
+            event?.preventDefault?.();
+            this.el.nativeElement.draggable = false;
+            return;
+        }
         this.tt.onColumnDragStart(event, this.el.nativeElement);
     }
 
     onDragOver(event: DragEvent) {
         event.preventDefault();
+        this.tt.onColumnDragEnter(event, this.el.nativeElement);
     }
 
     onDragEnter(event: DragEvent) {
@@ -3097,6 +3240,10 @@ export class TTReorderableColumn extends BaseComponent {
 
     onDragLeave(event: DragEvent) {
         this.tt.onColumnDragLeave(event);
+    }
+
+    onDragEnd(event: DragEvent) {
+        this.tt.onColumnDragEnd(event);
     }
 
     @HostListener('drop', ['$event'])

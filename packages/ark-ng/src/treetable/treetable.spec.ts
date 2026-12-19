@@ -3846,3 +3846,86 @@ describe('TreeTable Inline PT', () => {
         expect(host?.classList.contains('INLINE_HOST_CLASS')).toBe(true);
     });
 });
+
+describe('ArkNG Core Bug Fixes', () => {
+    it('should isolate TreeTable resizer mousedown from column drag, clean up on dragend, and preserve inline column widths on reorder', async () => {
+        @Component({
+            standalone: true,
+            imports: [TreeTableModule],
+            template: `
+                <ark-treetable [value]="files" [columns]="cols" [resizableColumns]="true" [reorderableColumns]="true" [tableStyle]="{ width: '600px' }">
+                    <ng-template #header let-columns>
+                        <tr>
+                            @for (col of columns; track col.field) {
+                                <th ttResizableColumn ttReorderableColumn [style.width]="col.width">{{ col.header }}</th>
+                            }
+                        </tr>
+                    </ng-template>
+                    <ng-template #body let-rowNode let-rowData="rowData" let-columns="columns">
+                        <tr>
+                            @for (col of columns; track col.field) {
+                                <td>{{ rowData[col.field] }}</td>
+                            }
+                        </tr>
+                    </ng-template>
+                </ark-treetable>
+            `
+        })
+        class TreeTableResizeReorderTestComponent {
+            cols = [
+                { field: 'name', header: 'Name', width: '160px' },
+                { field: 'size', header: 'Size', width: '240px' },
+                { field: 'type', header: 'Type', width: '200px' }
+            ];
+            files = [{ data: { name: 'Docs', size: '10kb', type: 'Folder' } }];
+        }
+
+        await TestBed.configureTestingModule({
+            imports: [TreeTableResizeReorderTestComponent],
+            providers: [provideZonelessChangeDetection()]
+        }).compileComponents();
+
+        const fixture = TestBed.createComponent(TreeTableResizeReorderTestComponent);
+        fixture.detectChanges();
+        await fixture.whenStable();
+
+        const tt = fixture.debugElement.query(By.directive(TreeTable)).componentInstance as TreeTable;
+        const headers: HTMLElement[] = Array.from(fixture.nativeElement.querySelectorAll('thead tr > th'));
+        const resizer: HTMLElement = headers[0].querySelector('.ark-column-resizer')!;
+        expect(resizer).toBeTruthy();
+
+        // Grabbing the resizer directly must disable draggable and enter columnResizing
+        headers[0].dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
+        expect(headers[0].draggable).toBe(true);
+
+        resizer.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true, pageX: 160 } as any));
+        expect(headers[0].draggable).toBe(false);
+        expect(tt.columnResizing).toBe(true);
+
+        document.dispatchEvent(new MouseEvent('mouseup', { bubbles: true }));
+        expect(tt.columnResizing).toBe(false);
+
+        // Cancelled drag via dragend hides indicators and clears draggedColumn
+        const dragStartEvt = new Event('dragstart', { bubbles: true, cancelable: true }) as any;
+        dragStartEvt.dataTransfer = { setData: () => {} };
+        tt.onColumnDragStart(dragStartEvt, headers[0]);
+        const col2Rect = headers[2].getBoundingClientRect();
+        headers[2].dispatchEvent(new MouseEvent('dragover', { bubbles: true, cancelable: true, clientX: col2Rect.left + col2Rect.width - 2 }));
+        headers[0].dispatchEvent(new Event('dragend', { bubbles: true }));
+        expect(tt.draggedColumn).toBeNull();
+        expect(tt.reorderIndicatorUpViewChild?.nativeElement.style.display).toBe('none');
+
+        // Reorder col 0 (resized to 310px inline) past col 2
+        headers[0].style.width = '310px';
+        const updatedCol2Rect = headers[2].getBoundingClientRect();
+        tt.onColumnDragStart(dragStartEvt, headers[0]);
+        headers[2].dispatchEvent(new MouseEvent('dragover', { bubbles: true, cancelable: true, clientX: updatedCol2Rect.left + updatedCol2Rect.width - 2 }));
+        headers[2].dispatchEvent(new Event('drop', { bubbles: true, cancelable: true }));
+        fixture.detectChanges();
+        await Promise.resolve();
+
+        expect(tt.columns?.map((c) => c.field)).toEqual(['size', 'type', 'name']);
+        const updatedHeaders: HTMLElement[] = Array.from(fixture.nativeElement.querySelectorAll('thead tr > th'));
+        expect(updatedHeaders[2].style.width).toBe('310px');
+    });
+});
