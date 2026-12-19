@@ -1977,7 +1977,16 @@ class TestDynamicDataSourcesMultiSelectComponent {
             <form [formGroup]="reactiveForm" class="reactive-form">
                 <ark-multiselect #reactiveMultiSelect formControlName="cities" [options]="allCities" optionLabel="name" placeholder="Select cities (Reactive)" [showClear]="true" [filter]="true" class="reactive-multiselect"></ark-multiselect>
 
-                <ark-multiselect #validatedMultiSelect formControlName="validatedCities" [options]="allCities" optionLabel="name" placeholder="Required cities (Reactive)" [showClear]="true" [filter]="true" class="validated-multiselect"></ark-multiselect>
+                <ark-multiselect
+                    #validatedMultiSelect
+                    formControlName="validatedCities"
+                    [options]="allCities"
+                    optionLabel="name"
+                    placeholder="Required cities (Reactive)"
+                    [showClear]="true"
+                    [filter]="true"
+                    class="validated-multiselect"
+                ></ark-multiselect>
             </form>
 
             <!-- Template-driven form with NgModel -->
@@ -3785,5 +3794,220 @@ describe('MultiSelect overlay onHide wiring', () => {
         await fixture.whenStable();
 
         expect(multiselect.focusedOptionIndex()).toBe(-1);
+    });
+});
+
+describe('MultiSelect ArkNG Core Bug Fixes', () => {
+    @Component({
+        standalone: true,
+        imports: [CommonModule, MultiSelectModule, ReactiveFormsModule, FormsModule],
+        template: `
+            <label for="ms-req">Cities <span class="req">*</span></label>
+            <ark-multiselect
+                #msRef
+                inputId="ms-req"
+                [options]="options()"
+                optionLabel="name"
+                optionValue="code"
+                [filter]="true"
+                [formControl]="control"
+                [virtualScroll]="virtualScroll()"
+                [virtualScrollItemSize]="virtualScrollItemSize()"
+            ></ark-multiselect>
+        `
+    })
+    class TestMultiSelectCoreFixesComponent {
+        @ViewChild('msRef') ms!: MultiSelect;
+        options = signal<any[]>([
+            { name: 'Rome', code: 'RM' },
+            { name: 'London', code: 'LDN' },
+            { name: 'Lisbon', code: 'LIS' },
+            { name: 'Disabled City', code: 'DIS', disabled: true }
+        ]);
+        control = new FormControl<string[]>([], [Validators.required]);
+        virtualScroll = signal(false);
+        virtualScrollItemSize = signal<number | undefined>(undefined);
+    }
+
+    @Component({
+        standalone: true,
+        imports: [CommonModule, MultiSelectModule, FormsModule],
+        template: `
+            <label>
+                <span>Tags *</span>
+                <ark-multiselect #msRef inputId="enclosed-tags" [options]="options" [(ngModel)]="value"></ark-multiselect>
+            </label>
+        `
+    })
+    class TestEnclosingLabelMultiSelectComponent {
+        @ViewChild('msRef') ms!: MultiSelect;
+        options = ['Alpha', 'Beta'];
+        value: string[] = [];
+    }
+
+    @Component({
+        standalone: true,
+        imports: [CommonModule, MultiSelectModule, FormsModule],
+        template: `
+            <div class="float-wrapper">
+                <ark-multiselect inputId="trailing-ms" [options]="options" [(ngModel)]="value"></ark-multiselect>
+                <label for="trailing-ms">{{ dynamicText() }}</label>
+            </div>
+        `
+    })
+    class TestTrailingLabelMultiSelectComponent {
+        options = ['Alpha', 'Beta'];
+        value: string[] = [];
+        dynamicText = signal('Skills *');
+    }
+
+    beforeEach(async () => {
+        await TestBed.configureTestingModule({
+            imports: [TestMultiSelectCoreFixesComponent, TestEnclosingLabelMultiSelectComponent, TestTrailingLabelMultiSelectComponent],
+            providers: [provideNoopAnimations(), provideZonelessChangeDetection()]
+        }).compileComponents();
+    });
+
+    it('should preserve hidden selected items when unchecking and rechecking toggleAll during active filter', async () => {
+        const fixture = TestBed.createComponent(TestMultiSelectCoreFixesComponent);
+        fixture.detectChanges();
+        await fixture.whenStable();
+
+        const ms = fixture.componentInstance.ms;
+        fixture.componentInstance.control.setValue(['RM', 'LDN', 'DIS']);
+        fixture.detectChanges();
+
+        // Filter so only London ('LDN') is visible; Rome ('RM') and Disabled City ('DIS') are hidden
+        ms.onFilterInputChange({ target: { value: 'Lon' } } as any);
+        fixture.detectChanges();
+
+        expect(ms.visibleOptions().length).toBe(1);
+        expect(ms.allSelected()).toBe(true);
+
+        // Uncheck toggleAll while filtered -> should ONLY remove London, keeping Rome and Disabled City
+        ms.onToggleAll({ originalEvent: new Event('click') });
+        fixture.detectChanges();
+
+        expect(fixture.componentInstance.control.value).toEqual(jasmine.arrayWithExactContents(['RM', 'DIS']));
+        expect(ms.allSelected()).toBe(false);
+
+        // Check toggleAll again while filtered -> should add London back without losing Rome or Disabled City
+        ms.onToggleAll({ originalEvent: new Event('click') });
+        fixture.detectChanges();
+
+        expect(fixture.componentInstance.control.value).toEqual(jasmine.arrayWithExactContents(['RM', 'LDN', 'DIS']));
+        expect(ms.allSelected()).toBe(true);
+
+        // Clear filter and uncheck toggleAll -> should clear all valid options while keeping pre-selected disabled option
+        ms.onFilterInputChange({ target: { value: '' } } as any);
+        fixture.detectChanges();
+
+        ms.onToggleAll({ originalEvent: new Event('click') });
+        fixture.detectChanges();
+        expect(fixture.componentInstance.control.value).toEqual(jasmine.arrayWithExactContents(['RM', 'LDN', 'LIS', 'DIS']));
+
+        ms.onToggleAll({ originalEvent: new Event('click') });
+        fixture.detectChanges();
+        expect(fixture.componentInstance.control.value).toEqual(['DIS']);
+    });
+
+    it('should automatically expose ARIA required/invalid state and resolve label[for] stripping *', async () => {
+        const fixture = TestBed.createComponent(TestMultiSelectCoreFixesComponent);
+        fixture.detectChanges();
+        await fixture.whenStable();
+
+        const combobox: HTMLInputElement = fixture.nativeElement.querySelector('[role="combobox"]');
+        const root: HTMLElement = fixture.nativeElement.querySelector('ark-multiselect');
+
+        expect(combobox.getAttribute('aria-label')).toBe('Cities');
+        expect(combobox.hasAttribute('required')).toBe(true);
+        expect(combobox.getAttribute('aria-required')).toBe('true');
+        expect(combobox.getAttribute('aria-invalid')).toBeNull();
+        expect(root.classList.contains('ark-invalid')).toBe(false);
+
+        // Mark touched while empty -> invalid state should activate
+        fixture.componentInstance.control.markAsTouched();
+        fixture.detectChanges();
+
+        expect(combobox.getAttribute('aria-invalid')).toBe('true');
+        expect(root.classList.contains('ark-invalid')).toBe(true);
+
+        // Provide a valid value -> invalid state should clear
+        fixture.componentInstance.control.setValue(['RM']);
+        fixture.detectChanges();
+
+        expect(combobox.getAttribute('aria-invalid')).toBeNull();
+        expect(root.classList.contains('ark-invalid')).toBe(false);
+    });
+
+    it('should discover accessible label from enclosing <label> stripping * marker', async () => {
+        const fixture = TestBed.createComponent(TestEnclosingLabelMultiSelectComponent);
+        fixture.detectChanges();
+        await fixture.whenStable();
+
+        const combobox: HTMLInputElement = fixture.nativeElement.querySelector('[role="combobox"]');
+        expect(combobox.getAttribute('aria-label')).toBe('Tags');
+
+        // Repeated checks with enclosing label + inputId must hit cache without re-querying DOM
+        const querySpy = spyOn(document, 'querySelector').and.callThrough();
+        fixture.detectChanges();
+        fixture.detectChanges();
+        expect(querySpy).not.toHaveBeenCalled();
+    });
+
+    it('should discover label[for] placed AFTER <ark-multiselect> (e.g. floatlabel) without NG0100 and update on dynamic text changes', async () => {
+        const fixture = TestBed.createComponent(TestTrailingLabelMultiSelectComponent);
+        expect(() => fixture.detectChanges()).not.toThrow();
+        await fixture.whenStable();
+        expect(() => fixture.detectChanges()).not.toThrow();
+
+        const combobox: HTMLInputElement = fixture.nativeElement.querySelector('[role="combobox"]');
+        expect(combobox.getAttribute('aria-label')).toBe('Skills');
+
+        fixture.componentInstance.dynamicText.set('Roles *');
+        expect(() => fixture.detectChanges()).not.toThrow();
+        await fixture.whenStable();
+        expect(() => fixture.detectChanges()).not.toThrow();
+
+        expect(combobox.getAttribute('aria-label')).toBe('Roles');
+    });
+
+    it('should never emit undefinedpx inline styles and should apply gap 0 + reset scroll on filter in virtualScroll', async () => {
+        const fixture = TestBed.createComponent(TestMultiSelectCoreFixesComponent);
+        fixture.componentInstance.options.set([]);
+        fixture.detectChanges();
+        await fixture.whenStable();
+
+        const ms = fixture.componentInstance.ms;
+        ms.show();
+        fixture.detectChanges();
+        await fixture.whenStable();
+
+        const emptyLi: HTMLElement = fixture.nativeElement.querySelector('[role="option"]');
+        expect(emptyLi).toBeTruthy();
+        expect(emptyLi.getAttribute('style') || '').not.toContain('undefinedpx');
+        ms.hide();
+
+        // Enable virtualScroll and check gap: 0px + scrollToIndex(0) on filter
+        fixture.componentInstance.options.set(Array.from({ length: 50 }, (_, i) => ({ name: `Item ${i}`, code: `I${i}` })));
+        fixture.componentInstance.virtualScroll.set(true);
+        fixture.componentInstance.virtualScrollItemSize.set(36);
+        fixture.detectChanges();
+
+        ms.show();
+        fixture.detectChanges();
+        await fixture.whenStable();
+
+        const listEl: HTMLElement = fixture.nativeElement.querySelector('ul[role="listbox"]');
+        expect(listEl).toBeTruthy();
+        expect(listEl.style.gap).toBe('0px');
+
+        const scrollSpy = spyOn(ms.scroller!, 'scrollToIndex');
+        ms.onFilterInputChange({ target: { value: 'Item 1' } } as any);
+        expect(scrollSpy).toHaveBeenCalledWith(0);
+
+        scrollSpy.calls.reset();
+        ms.resetFilter();
+        expect(scrollSpy).toHaveBeenCalledWith(0);
     });
 });

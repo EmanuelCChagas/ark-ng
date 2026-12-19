@@ -6,9 +6,12 @@ export type MotionStage = 'Before' | 'Start' | 'After' | 'Cancelled';
  * It can be a single number representing the duration in milliseconds,
  * or an object specifying different durations for 'enter' and 'leave' phases.
  */
-export type MotionDuration = number | {
-    [P in MotionPhase]?: number;
-} | undefined;
+export type MotionDuration =
+    | number
+    | {
+          [P in MotionPhase]?: number;
+      }
+    | undefined;
 /**
  * Options for specifying class names during different phases of motion.
  * These class names are applied at the start, during, and at the end of the motion.

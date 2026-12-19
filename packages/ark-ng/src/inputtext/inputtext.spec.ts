@@ -1,6 +1,6 @@
 import { Component, DebugElement, provideZonelessChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { By } from '@angular/platform-browser';
 import { InputText } from './inputtext';
 
@@ -579,6 +579,47 @@ describe('InputText', () => {
                 expect(inputEl.getAttribute('aria-describedby')).toBe('help-text');
                 expect(inputEl.classList.contains('custom-input')).toBe(true);
             });
+        });
+    });
+
+    describe('ArkNG Core Bug Fixes', () => {
+        @Component({
+            standalone: true,
+            imports: [InputText, ReactiveFormsModule],
+            template: `<input type="text" arkInputText [formControl]="control" />`
+        })
+        class TestInputTextValidationSyncComponent {
+            control = new FormControl<string | null>('', Validators.required);
+        }
+
+        it('should sync required, aria-required, aria-invalid, and ark-invalid from FormControl Validators.required', async () => {
+            await TestBed.resetTestingModule();
+            await TestBed.configureTestingModule({
+                imports: [TestInputTextValidationSyncComponent],
+                providers: [provideZonelessChangeDetection()]
+            }).compileComponents();
+
+            const testFixture = TestBed.createComponent(TestInputTextValidationSyncComponent);
+            const host = testFixture.componentInstance;
+            testFixture.detectChanges();
+
+            const inputEl = testFixture.debugElement.query(By.css('input')).nativeElement as HTMLInputElement;
+            expect(inputEl.hasAttribute('required')).toBe(true);
+            expect(inputEl.getAttribute('aria-required')).toBe('true');
+            expect(inputEl.getAttribute('aria-invalid')).toBeNull();
+            expect(inputEl.classList.contains('ark-invalid')).toBe(false);
+
+            host.control.markAsTouched();
+            testFixture.detectChanges();
+            expect(inputEl.getAttribute('aria-invalid')).toBe('true');
+            expect(inputEl.classList.contains('ark-invalid')).toBe(true);
+
+            host.control.setValue('hello');
+            testFixture.detectChanges();
+            expect(inputEl.getAttribute('aria-invalid')).toBeNull();
+            expect(inputEl.classList.contains('ark-invalid')).toBe(false);
+
+            testFixture.destroy();
         });
     });
 });

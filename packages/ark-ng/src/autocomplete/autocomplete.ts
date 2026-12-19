@@ -84,7 +84,7 @@ export const AUTOCOMPLETE_VALUE_ACCESSOR: any = {
             [attr.type]="type"
             [attr.value]="inputValue()"
             [variant]="$variant()"
-            [invalid]="invalid()"
+            [invalid]="$invalid()"
             [attr.id]="inputId"
             [attr.autocomplete]="autocomplete"
             aria-autocomplete="list"
@@ -99,12 +99,13 @@ export const AUTOCOMPLETE_VALUE_ACCESSOR: any = {
             [attr.size]="inputSize()"
             [attr.maxlength]="maxlength()"
             [attr.tabindex]="!$disabled() ? tabindex : -1"
-            [attr.required]="required() ? '' : undefined"
+            [attr.required]="$required() ? '' : undefined"
             [attr.readonly]="readonly ? '' : undefined"
             [attr.disabled]="$disabled() ? '' : undefined"
             [attr.aria-label]="ariaLabel"
             [attr.aria-labelledby]="ariaLabelledBy"
-            [attr.aria-required]="required()"
+            [attr.aria-required]="$required() ? true : undefined"
+            [attr.aria-invalid]="$invalid() ? true : undefined"
             [attr.aria-expanded]="overlayVisible ?? false"
             [attr.aria-controls]="overlayVisible ? id + '_list' : null"
             [attr.aria-activedescendant]="focused ? focusedOptionId : undefined"
@@ -193,12 +194,13 @@ export const AUTOCOMPLETE_VALUE_ACCESSOR: any = {
                     [attr.placeholder]="!$filled() ? placeholder : null"
                     aria-autocomplete="list"
                     [attr.tabindex]="!$disabled() ? tabindex : -1"
-                    [attr.required]="required() ? '' : undefined"
+                    [attr.required]="$required() ? '' : undefined"
                     [attr.readonly]="readonly ? '' : undefined"
                     [attr.disabled]="$disabled() ? '' : undefined"
                     [attr.aria-label]="ariaLabel"
                     [attr.aria-labelledby]="ariaLabelledBy"
-                    [attr.aria-required]="required()"
+                    [attr.aria-required]="$required() ? true : undefined"
+                    [attr.aria-invalid]="$invalid() ? true : undefined"
                     [attr.aria-expanded]="overlayVisible ?? false"
                     [attr.aria-controls]="overlayVisible ? id + '_list' : null"
                     [attr.aria-activedescendant]="focused ? focusedOptionId : undefined"
@@ -1859,7 +1861,7 @@ export class AutoComplete extends BaseInput<AutoCompletePassThrough> {
 
     get inputMultipleDataP() {
         return this.cn({
-            invalid: this.invalid(),
+            invalid: this.$invalid(),
             disabled: this.$disabled(),
             focus: this.focused,
             fluid: this.hasFluid,

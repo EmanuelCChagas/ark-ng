@@ -24,7 +24,7 @@ const classes = {
             'ark-textarea-fluid': instance.hasFluid,
             'ark-inputfield-sm ark-textarea-sm': instance.arkSize === 'small',
             'ark-textarea-lg ark-inputfield-lg': instance.arkSize === 'large',
-            'ark-invalid': instance.invalid()
+            'ark-invalid': instance.$invalid()
         }
     ]
 };

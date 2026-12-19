@@ -9,7 +9,9 @@ import { Dock } from './dock';
 
 @Component({
     standalone: false,
-    template: ` <ark-dock [id]="id" [model]="model" [position]="position" [styleClass]="styleClass" [ariaLabel]="ariaLabel" [ariaLabelledBy]="ariaLabelledBy" [breakpoint]="breakpoint" (onFocus)="onFocus($event)" (onBlur)="onBlur($event)"> </ark-dock> `
+    template: `
+        <ark-dock [id]="id" [model]="model" [position]="position" [styleClass]="styleClass" [ariaLabel]="ariaLabel" [ariaLabelledBy]="ariaLabelledBy" [breakpoint]="breakpoint" (onFocus)="onFocus($event)" (onBlur)="onBlur($event)"> </ark-dock>
+    `
 })
 class TestBasicDockComponent {
     id: string | undefined;

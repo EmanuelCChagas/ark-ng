@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, provideZonelessChangeDetection } from '@angular/core';
+import { Component, provideZonelessChangeDetection, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormsModule } from '@angular/forms';
 import { By } from '@angular/platform-browser';
@@ -1456,5 +1456,245 @@ describe('Table', () => {
             // Verify the editing cell has the correct data attribute
             expect(editingCell.querySelector('[data-ark-cell-editing="true"]') || editingCell.getAttribute('data-ark-cell-editing')).toBeTruthy();
         });
+    });
+});
+
+describe('Table ArkNG Core Bug Fixes', () => {
+    interface ItemRow {
+        id: string;
+        name: string;
+        price: number;
+    }
+
+    @Component({
+        standalone: true,
+        imports: [CommonModule, TableModule, FormsModule],
+        template: `
+            <div [style.display]="hidden() ? 'none' : 'block'">
+                <ark-table
+                    [value]="items()"
+                    dataKey="id"
+                    [resizableColumns]="true"
+                    [selectionMode]="selectionMode()"
+                    [selection]="selection()"
+                    (selectionChange)="onSelectionChange($event)"
+                    [allowRadioUnselect]="allowRadioUnselect()"
+                    [removableSort]="removableSort()"
+                    [sortMode]="sortMode()"
+                    (onSort)="onSort($event)"
+                >
+                    <ng-template #header>
+                        <tr>
+                            <th arkSortableColumn="name">Name <ark-sortIcon field="name"></ark-sortIcon></th>
+                            <th arkSortableColumn="price">Price <ark-sortIcon field="price"></ark-sortIcon></th>
+                        </tr>
+                    </ng-template>
+                    <ng-template #body let-row>
+                        <tr>
+                            <td>{{ row.name }}</td>
+                            <td>{{ row.price }}</td>
+                        </tr>
+                    </ng-template>
+                </ark-table>
+            </div>
+        `
+    })
+    class TestTableCoreFixesComponent {
+        items = signal<ItemRow[]>([
+            { id: '1', name: 'Banana', price: 20 },
+            { id: '2', name: 'Apple', price: 30 },
+            { id: '3', name: 'Cherry', price: 10 }
+        ]);
+        hidden = signal(false);
+        selectionMode = signal<'single' | 'multiple' | null>('single');
+        selection = signal<any>(null);
+        allowRadioUnselect = signal(false);
+        removableSort = signal(true);
+        sortMode = signal<'single' | 'multiple'>('single');
+        rejectSelectionTo: any = undefined;
+        sortEvents: any[] = [];
+
+        onSelectionChange(next: any) {
+            if (this.rejectSelectionTo !== undefined) {
+                this.selection.set(this.rejectSelectionTo);
+            } else {
+                this.selection.set(next);
+            }
+        }
+
+        onSort(event: any) {
+            this.sortEvents.push(event);
+        }
+    }
+
+    beforeEach(async () => {
+        await TestBed.configureTestingModule({
+            imports: [TestTableCoreFixesComponent],
+            providers: [provideZonelessChangeDetection()]
+        }).compileComponents();
+    });
+
+    it('should never pin width: 0px !important on columns when table is hidden', async () => {
+        const fixture = TestBed.createComponent(TestTableCoreFixesComponent);
+        fixture.componentInstance.hidden.set(true);
+        fixture.detectChanges();
+        await fixture.whenStable();
+
+        const table = fixture.debugElement.query(By.directive(Table)).componentInstance as Table;
+
+        // Direct updateStyleElement with all-zero widths should not inject 0px rules
+        table.updateStyleElement([0, 0], 0, 0, 0);
+        expect(table.styleElement).toBeFalsy();
+
+        // restoreColumnWidths with all-zero stored state should not inject 0px rules
+        table.columnWidthsState = '0,0';
+        table.restoreColumnWidths();
+        expect(table.styleElement).toBeFalsy();
+
+        // saveColumnWidths while hidden should not persist '0,0'
+        const state: any = {};
+        table.saveColumnWidths(state);
+        expect(state.columnWidths).toBeUndefined();
+
+        // Positive widths still create style element cleanly
+        table.updateStyleElement([120, 200], 0, 150, 170);
+        expect(table.styleElement).toBeTruthy();
+        expect(table.styleElement.innerHTML).toContain('width: 150px !important');
+        expect(table.styleElement.innerHTML).toContain('width: 170px !important');
+        expect(table.styleElement.innerHTML).not.toContain('width: 0px');
+    });
+
+    it('should clear selectionKeys when selection becomes null and resync on same-pass host override/rollback', async () => {
+        const fixture = TestBed.createComponent(TestTableCoreFixesComponent);
+        const rows = fixture.componentInstance.items();
+        fixture.componentInstance.selection.set(rows[0]);
+        fixture.detectChanges();
+        await fixture.whenStable();
+
+        const table = fixture.debugElement.query(By.directive(Table)).componentInstance as Table;
+        expect(table.selectionKeys['1']).toBe(1);
+        expect(table.isSelected(rows[0])).toBe(true);
+
+        // Clearing selection to null must wipe selectionKeys
+        fixture.componentInstance.selection.set(null);
+        fixture.detectChanges();
+        expect(table.selectionKeys).toEqual({});
+        expect(table.isSelected(rows[0])).toBe(false);
+
+        // Same-pass host override/rollback when clicking row 2: host forces selection to row 3
+        fixture.componentInstance.selection.set(rows[0]);
+        fixture.detectChanges();
+        fixture.componentInstance.rejectSelectionTo = rows[2];
+
+        const clickEvent = { originalEvent: { target: document.createElement('td') }, rowData: rows[1], rowIndex: 1 };
+        table.handleRowClick(clickEvent);
+        fixture.detectChanges();
+
+        expect(table.selection).toBe(rows[2]);
+        expect(table.selectionKeys).toEqual({ '3': 1 });
+        expect(table.isSelected(rows[1])).toBe(false);
+        expect(table.isSelected(rows[2])).toBe(true);
+    });
+
+    it('should enforce WAI-ARIA radio semantics by default and clear selectionKeys when allowRadioUnselect is true', async () => {
+        const fixture = TestBed.createComponent(TestTableCoreFixesComponent);
+        fixture.detectChanges();
+        await fixture.whenStable();
+
+        const rows = fixture.componentInstance.items();
+        const table = fixture.debugElement.query(By.directive(Table)).componentInstance as Table;
+
+        // First radio click selects row 1
+        table.toggleRowWithRadio({ originalEvent: new Event('click'), rowIndex: 0 }, rows[0]);
+        fixture.detectChanges();
+        expect(table.selection).toBe(rows[0]);
+        expect(table.selectionKeys).toEqual({ '1': 1 });
+
+        // Clicking already-selected radio row keeps it selected by default (allowRadioUnselect = false)
+        table.toggleRowWithRadio({ originalEvent: new Event('click'), rowIndex: 0 }, rows[0]);
+        fixture.detectChanges();
+        expect(table.selection).toBe(rows[0]);
+        expect(table.selectionKeys).toEqual({ '1': 1 });
+
+        // Switching to row 2 updates selection & selectionKeys
+        table.toggleRowWithRadio({ originalEvent: new Event('click'), rowIndex: 1 }, rows[1]);
+        fixture.detectChanges();
+        expect(table.selection).toBe(rows[1]);
+        expect(table.selectionKeys).toEqual({ '2': 1 });
+
+        // With allowRadioUnselect = true, re-clicking row 2 unselects AND clears selectionKeys
+        fixture.componentInstance.allowRadioUnselect.set(true);
+        fixture.detectChanges();
+        table.toggleRowWithRadio({ originalEvent: new Event('click'), rowIndex: 1 }, rows[1]);
+        fixture.detectChanges();
+        expect(table.selection).toBeNull();
+        expect(table.selectionKeys).toEqual({});
+        expect(table.isSelected(rows[1])).toBe(false);
+    });
+
+    it('should support removableSort in single and multiple modes restoring unsorted order while preserving inline edits', async () => {
+        const fixture = TestBed.createComponent(TestTableCoreFixesComponent);
+        fixture.detectChanges();
+        await fixture.whenStable();
+
+        const table = fixture.debugElement.query(By.directive(Table)).componentInstance as Table;
+        const nameHeader: HTMLElement = fixture.nativeElement.querySelector('th[arkSortableColumn="name"]');
+
+        // Initial unsorted order: Banana (1), Apple (2), Cherry (3)
+        expect(table.value.map((r) => r.id)).toEqual(['1', '2', '3']);
+
+        // 1st click: ascending -> Apple (2), Banana (1), Cherry (3)
+        nameHeader.click();
+        fixture.detectChanges();
+        expect(table.sortField).toBe('name');
+        expect(table.sortOrder).toBe(1);
+        expect(table.value.map((r) => r.id)).toEqual(['2', '1', '3']);
+        expect(nameHeader.getAttribute('aria-sort')).toBe('ascending');
+
+        // Mutate a row property in-place while sorted
+        const appleRow = table.value.find((r) => r.id === '2')!;
+        appleRow.price = 999;
+
+        // 2nd click: descending -> Cherry (3), Banana (1), Apple (2)
+        nameHeader.click();
+        fixture.detectChanges();
+        expect(table.sortOrder).toBe(-1);
+        expect(table.value.map((r) => r.id)).toEqual(['3', '1', '2']);
+        expect(nameHeader.getAttribute('aria-sort')).toBe('descending');
+
+        // 3rd click: unsorted -> restores original [1, 2, 3] AND preserves inline edit price = 999
+        nameHeader.click();
+        fixture.detectChanges();
+        expect(table.sortField).toBeNull();
+        expect(table.value.map((r) => r.id)).toEqual(['1', '2', '3']);
+        expect(table.value.find((r) => r.id === '2')!.price).toBe(999);
+        expect(nameHeader.getAttribute('aria-sort')).toBe('none');
+        expect(fixture.componentInstance.sortEvents[fixture.componentInstance.sortEvents.length - 1]).toEqual({ field: null, order: 0 });
+
+        // Test clear() restores unsorted order as well
+        nameHeader.click();
+        fixture.detectChanges();
+        expect(table.value.map((r) => r.id)).toEqual(['2', '1', '3']);
+        table.clear();
+        fixture.detectChanges();
+        expect(table.sortField).toBeNull();
+        expect(table.value.map((r) => r.id)).toEqual(['1', '2', '3']);
+
+        // Test multiple sortMode with removableSort
+        fixture.componentInstance.sortMode.set('multiple');
+        fixture.detectChanges();
+
+        nameHeader.click(); // asc
+        fixture.detectChanges();
+        expect(table.value.map((r) => r.id)).toEqual(['2', '1', '3']);
+
+        nameHeader.click(); // desc
+        fixture.detectChanges();
+        expect(table.value.map((r) => r.id)).toEqual(['3', '1', '2']);
+
+        nameHeader.click(); // remove sort -> unsorted
+        fixture.detectChanges();
+        expect(table.multiSortMeta).toBeNull();
+        expect(table.value.map((r) => r.id)).toEqual(['1', '2', '3']);
     });
 });

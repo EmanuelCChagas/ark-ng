@@ -96,12 +96,15 @@ export interface PrimeMcpConfig {
 export interface CustomToolDefinition {
     name: string;
     description: string;
-    parameters: Record<string, {
-        type: string;
-        description: string;
-        required?: boolean;
-        default?: unknown;
-    }>;
+    parameters: Record<
+        string,
+        {
+            type: string;
+            description: string;
+            required?: boolean;
+            default?: unknown;
+        }
+    >;
     handler: (data: ComponentsData, args: Record<string, unknown>) => Promise<ToolResult>;
 }
 export interface ToolResult {

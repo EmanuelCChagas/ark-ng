@@ -26,7 +26,7 @@ const classes = {
             'ark-cascadeselect-clearable': instance.showClear && !instance.$disabled(),
             'ark-cascadeselect-mobile': instance.queryMatches(),
             'ark-disabled': instance.$disabled(),
-            'ark-invalid': instance.invalid(),
+            'ark-invalid': instance.$invalid(),
             'ark-focus': instance.focused,
             'ark-inputwrapper-filled': instance.modelValue(),
             'ark-variant-filled': instance.$variant() === 'filled',

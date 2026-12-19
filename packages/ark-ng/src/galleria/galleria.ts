@@ -540,7 +540,15 @@ export class Galleria extends BaseComponent<GalleriaPassThrough> {
                 <svg data-ark-icon="times" *ngIf="!galleria.closeIconTemplate && !galleria._closeIconTemplate" [arkBind]="getPTOptions('closeIcon')" [class]="cx('closeIcon')" />
                 <ng-template *ngTemplateOutlet="galleria.closeIconTemplate || galleria._closeIconTemplate"></ng-template>
             </button>
-            <div *ngIf="galleria.templates && (galleria.headerFacet || galleria.headerTemplate)" arkGalleriaItemSlot [unstyled]="unstyled()" type="header" [templates]="galleria.templates" [arkBind]="getPTOptions('header')" [class]="cx('header')"></div>
+            <div
+                *ngIf="galleria.templates && (galleria.headerFacet || galleria.headerTemplate)"
+                arkGalleriaItemSlot
+                [unstyled]="unstyled()"
+                type="header"
+                [templates]="galleria.templates"
+                [arkBind]="getPTOptions('header')"
+                [class]="cx('header')"
+            ></div>
             <div [arkBind]="getPTOptions('content')" [class]="cx('content')" [attr.aria-live]="galleria.autoPlay ? 'polite' : 'off'">
                 <div
                     arkGalleriaItem

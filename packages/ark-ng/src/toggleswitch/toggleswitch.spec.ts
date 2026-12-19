@@ -627,7 +627,8 @@ describe('ToggleSwitch', () => {
 @Component({
     standalone: false,
     template: `
-        <ark-toggleswitch [(ngModel)]="checked" [readonly]="readonly" [disabled]="disabled" [autofocus]="autofocus" [ariaLabel]="ariaLabel" [ariaLabelledBy]="ariaLabelledBy" [tabindex]="tabindex" (onChange)="onToggleChange($event)"> </ark-toggleswitch>
+        <ark-toggleswitch [(ngModel)]="checked" [readonly]="readonly" [disabled]="disabled" [autofocus]="autofocus" [ariaLabel]="ariaLabel" [ariaLabelledBy]="ariaLabelledBy" [tabindex]="tabindex" (onChange)="onToggleChange($event)">
+        </ark-toggleswitch>
     `
 })
 class TestBasicToggleSwitchComponent {
@@ -1343,6 +1344,49 @@ describe('PassThrough (PT) Tests', () => {
             await fixture.whenStable();
 
             expect(hookCalls).toContain('onDestroy');
+        });
+    });
+
+    describe('ArkNG Core Bug Fixes', () => {
+        @Component({
+            standalone: true,
+            imports: [ToggleSwitch, ReactiveFormsModule],
+            template: `<ark-toggleswitch [formControl]="control"></ark-toggleswitch>`
+        })
+        class TestToggleSwitchFixesComponent {
+            control = new FormControl<boolean | null>(null, Validators.required);
+        }
+
+        it('should normalize null/undefined writeControlValue to falseValue and propagate required/invalid ARIA attributes', async () => {
+            await TestBed.resetTestingModule();
+            await TestBed.configureTestingModule({
+                imports: [TestToggleSwitchFixesComponent],
+                providers: [provideZonelessChangeDetection()]
+            }).compileComponents();
+
+            const testFixture = TestBed.createComponent(TestToggleSwitchFixesComponent);
+            const host = testFixture.componentInstance;
+            testFixture.detectChanges();
+
+            const tsComp = testFixture.debugElement.query(By.directive(ToggleSwitch)).componentInstance as ToggleSwitch;
+            const inputEl = testFixture.debugElement.query(By.css('input')).nativeElement as HTMLInputElement;
+
+            expect(tsComp.modelValue()).toBe(false);
+            expect(tsComp.checked()).toBe(false);
+            expect(inputEl.hasAttribute('required')).toBe(true);
+            expect(inputEl.getAttribute('aria-required')).toBe('true');
+            expect(inputEl.getAttribute('aria-invalid')).toBeNull();
+
+            host.control.markAsTouched();
+            testFixture.detectChanges();
+            expect(inputEl.getAttribute('aria-invalid')).toBe('true');
+
+            host.control.setValue(true);
+            testFixture.detectChanges();
+            expect(tsComp.checked()).toBe(true);
+            expect(inputEl.getAttribute('aria-invalid')).toBeNull();
+
+            testFixture.destroy();
         });
     });
 });

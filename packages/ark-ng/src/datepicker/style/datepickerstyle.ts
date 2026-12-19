@@ -19,7 +19,7 @@ const classes = {
     root: ({ instance }) => [
         'ark-datepicker ark-component ark-inputwrapper',
         {
-            'ark-invalid': instance.invalid(),
+            'ark-invalid': instance.$invalid(),
             'ark-datepicker-fluid': instance.hasFluid,
             'ark-inputwrapper-filled': instance.$filled(),
             'ark-variant-filled': instance.$variant() === 'filled',

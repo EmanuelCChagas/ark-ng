@@ -2638,3 +2638,49 @@ describe('AutoComplete', () => {
         });
     });
 });
+
+describe('AutoComplete ArkNG Core Bug Fixes', () => {
+    @Component({
+        standalone: true,
+        imports: [AutoCompleteModule, ReactiveFormsModule],
+        template: `<ark-autocomplete [formControl]="control" [suggestions]="suggestions" [multiple]="multiple()"></ark-autocomplete>`
+    })
+    class TestAutoCompleteAriaComponent {
+        control = new FormControl<any>(null, [Validators.required]);
+        suggestions = ['Alpha', 'Beta'];
+        multiple = signal(false);
+    }
+
+    beforeEach(async () => {
+        await TestBed.configureTestingModule({
+            imports: [TestAutoCompleteAriaComponent],
+            providers: [provideZonelessChangeDetection()]
+        }).compileComponents();
+    });
+
+    it('should automatically expose ARIA required/invalid state from Validators.required and NgControl', async () => {
+        const fixture = TestBed.createComponent(TestAutoCompleteAriaComponent);
+        fixture.detectChanges();
+        await fixture.whenStable();
+
+        const root: HTMLElement = fixture.nativeElement.querySelector('ark-autocomplete');
+        const input: HTMLInputElement = fixture.nativeElement.querySelector('input[role="combobox"]');
+
+        expect(input.hasAttribute('required')).toBe(true);
+        expect(input.getAttribute('aria-required')).toBe('true');
+        expect(input.getAttribute('aria-invalid')).toBeNull();
+        expect(root.classList.contains('ark-invalid')).toBe(false);
+
+        fixture.componentInstance.control.markAsTouched();
+        fixture.detectChanges();
+
+        expect(input.getAttribute('aria-invalid')).toBe('true');
+        expect(root.classList.contains('ark-invalid')).toBe(true);
+
+        fixture.componentInstance.control.setValue('Alpha');
+        fixture.detectChanges();
+
+        expect(input.getAttribute('aria-invalid')).toBeNull();
+        expect(root.classList.contains('ark-invalid')).toBe(false);
+    });
+});

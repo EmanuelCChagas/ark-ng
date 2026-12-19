@@ -2384,4 +2384,76 @@ describe('Password PassThrough Tests', () => {
             expect(inputEl.nativeElement.getAttribute('data-input')).toBe('test-value');
         });
     });
+
+    describe('ArkNG Core Bug Fixes', () => {
+        @Component({
+            standalone: true,
+            imports: [Password, ReactiveFormsModule],
+            template: ` <ark-password [formControl]="control" [toggleMask]="true" [feedback]="false"></ark-password> `
+        })
+        class TestPasswordFixesComponent {
+            control = new FormControl<string | null>('', Validators.required);
+        }
+
+        it('should render an accessible button for toggleMask with aria-label, aria-pressed, and disabled state', async () => {
+            await TestBed.resetTestingModule();
+            await TestBed.configureTestingModule({
+                imports: [TestPasswordFixesComponent],
+                providers: [provideZonelessChangeDetection()]
+            }).compileComponents();
+
+            const testFixture = TestBed.createComponent(TestPasswordFixesComponent);
+            testFixture.detectChanges();
+
+            const inputEl = testFixture.debugElement.query(By.css('input')).nativeElement as HTMLInputElement;
+            const toggleBtn = testFixture.debugElement.query(By.css('button.ark-password-toggle-mask-icon')).nativeElement as HTMLButtonElement;
+
+            expect(toggleBtn.tagName).toBe('BUTTON');
+            expect(toggleBtn.type).toBe('button');
+            expect(toggleBtn.getAttribute('aria-label')).toBe('Show password');
+            expect(toggleBtn.getAttribute('aria-pressed')).toBe('false');
+            expect(inputEl.type).toBe('password');
+
+            toggleBtn.click();
+            testFixture.detectChanges();
+
+            expect(toggleBtn.getAttribute('aria-label')).toBe('Hide password');
+            expect(toggleBtn.getAttribute('aria-pressed')).toBe('true');
+            expect(inputEl.type).toBe('text');
+
+            // Disabling control disables toggle button too
+            testFixture.componentInstance.control.disable();
+            testFixture.detectChanges();
+            expect(toggleBtn.disabled).toBe(true);
+
+            testFixture.destroy();
+        });
+
+        it('should auto-propagate required, aria-required, and aria-invalid from FormControl Validators.required', async () => {
+            await TestBed.resetTestingModule();
+            await TestBed.configureTestingModule({
+                imports: [TestPasswordFixesComponent],
+                providers: [provideZonelessChangeDetection()]
+            }).compileComponents();
+
+            const testFixture = TestBed.createComponent(TestPasswordFixesComponent);
+            const host = testFixture.componentInstance;
+            testFixture.detectChanges();
+
+            const inputEl = testFixture.debugElement.query(By.css('input')).nativeElement as HTMLInputElement;
+            expect(inputEl.hasAttribute('required')).toBe(true);
+            expect(inputEl.getAttribute('aria-required')).toBe('true');
+            expect(inputEl.getAttribute('aria-invalid')).toBeNull();
+
+            host.control.markAsTouched();
+            testFixture.detectChanges();
+            expect(inputEl.getAttribute('aria-invalid')).toBe('true');
+
+            host.control.setValue('secret');
+            testFixture.detectChanges();
+            expect(inputEl.getAttribute('aria-invalid')).toBeNull();
+
+            testFixture.destroy();
+        });
+    });
 });

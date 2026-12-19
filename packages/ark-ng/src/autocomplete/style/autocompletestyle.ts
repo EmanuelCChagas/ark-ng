@@ -44,7 +44,7 @@ const classes = {
     root: ({ instance }) => [
         'ark-autocomplete ark-component ark-inputwrapper',
         {
-            'ark-invalid': instance.invalid(),
+            'ark-invalid': instance.$invalid(),
             'ark-focus': instance.focused,
             'ark-inputwrapper-filled': instance.$filled(),
             'ark-inputwrapper-focus': (instance.focused && !instance.$disabled()) || instance.autofocus || instance.overlayVisible,

@@ -315,7 +315,18 @@ export class FileContent extends BaseComponent {
                             </ng-container>
                         }
                     </ng-template>
-                    <input [attr.aria-label]="browseFilesLabel" #basicfileinput type="file" [accept]="accept" [multiple]="multiple" [disabled]="disabled" (change)="onFileSelect($event)" (focus)="onFocus()" (blur)="onBlur()" [arkBind]="ptm('input')" />
+                    <input
+                        [attr.aria-label]="browseFilesLabel"
+                        #basicfileinput
+                        type="file"
+                        [accept]="accept"
+                        [multiple]="multiple"
+                        [disabled]="disabled"
+                        (change)="onFileSelect($event)"
+                        (focus)="onFocus()"
+                        (blur)="onBlur()"
+                        [arkBind]="ptm('input')"
+                    />
                 </ark-button>
                 @if (!auto) {
                     @if (!fileLabelTemplate && !_fileLabelTemplate) {

@@ -59,7 +59,9 @@ export const CHECKBOX_VALUE_ACCESSOR: any = {
             [attr.name]="name()"
             [checked]="checked"
             [attr.tabindex]="tabindex"
-            [attr.required]="required() ? '' : undefined"
+            [attr.required]="$required() ? '' : undefined"
+            [attr.aria-required]="$required() ? true : undefined"
+            [attr.aria-invalid]="$invalid() ? true : undefined"
             [attr.readonly]="readonly ? '' : undefined"
             [attr.disabled]="$disabled() ? '' : undefined"
             [attr.aria-labelledby]="ariaLabelledBy"
@@ -329,7 +331,7 @@ export class Checkbox extends BaseEditableHolder<CheckboxPassThrough> {
 
     get dataP() {
         return this.cn({
-            invalid: this.invalid(),
+            invalid: this.$invalid(),
             checked: this.checked,
             disabled: this.$disabled(),
             filled: this.$variant() === 'filled',

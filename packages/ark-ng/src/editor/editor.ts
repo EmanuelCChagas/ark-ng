@@ -1,5 +1,22 @@
 import { CommonModule, isPlatformServer } from '@angular/common';
-import { afterNextRender, ChangeDetectionStrategy, Component, ContentChild, ContentChildren, EventEmitter, forwardRef, inject, InjectionToken, Input, NgModule, Output, QueryList, TemplateRef, ViewEncapsulation } from '@angular/core';
+import {
+    afterNextRender,
+    booleanAttribute,
+    ChangeDetectionStrategy,
+    Component,
+    ContentChild,
+    ContentChildren,
+    EventEmitter,
+    forwardRef,
+    inject,
+    InjectionToken,
+    Input,
+    NgModule,
+    Output,
+    QueryList,
+    TemplateRef,
+    ViewEncapsulation
+} from '@angular/core';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
 import { findSingle } from 'ark-ng/utils';
 import { Header, ArkTemplate, SharedModule } from 'ark-ng/api';
@@ -90,6 +107,7 @@ export class Editor extends BaseEditableHolder<EditorPassThrough> {
 
     onAfterViewChecked(): void {
         this.bindDirectiveInstance.setAttrs(this.ptms(['host', 'root']));
+        this.flushDelayedCommand();
     }
 
     /**
@@ -133,6 +151,12 @@ export class Editor extends BaseEditableHolder<EditorPassThrough> {
      * @group Props
      */
     @Input() debug: string | undefined;
+    /**
+     * When enabled, pressing Tab in plain text moves browser focus to the next focusable element instead of trapping focus inside Quill.
+     * @defaultValue true
+     * @group Props
+     */
+    @Input({ transform: booleanAttribute }) tabMovesFocus: boolean = true;
     /**
      * Whether to instantiate the editor to read-only mode.
      * @group Props
@@ -299,6 +323,35 @@ export class Editor extends BaseEditableHolder<EditorPassThrough> {
         }
     }
 
+    private flushDelayedCommand(): void {
+        if (this.quill && this.delayedCommand && this.isAttachedQuillEditorToDOM) {
+            const command = this.delayedCommand;
+            this.delayedCommand = null;
+            command();
+        }
+    }
+
+    private configureTabMovesFocus(): void {
+        const bindings = this.quill?.keyboard?.bindings;
+        if (!bindings) {
+            return;
+        }
+
+        for (const tabKey of ['Tab', 9, '9']) {
+            const keyBindings = bindings[tabKey];
+            if (Array.isArray(keyBindings)) {
+                bindings[tabKey] = keyBindings.filter((binding: any) => {
+                    if (!binding) {
+                        return false;
+                    }
+                    const hasContextualFormat = Array.isArray(binding.format) ? binding.format.length > 0 : typeof binding.format === 'object' && binding.format !== null ? Object.keys(binding.format).length > 0 : Boolean(binding.format);
+                    const requiresShift = binding.shiftKey === true;
+                    return hasContextualFormat || requiresShift;
+                });
+            }
+        }
+    }
+
     private createQuillEditor(): void {
         this.initQuillElements();
 
@@ -316,10 +369,20 @@ export class Editor extends BaseEditableHolder<EditorPassThrough> {
             scrollingContainer: this.scrollingContainer
         });
 
+        if (this.tabMovesFocus) {
+            this.configureTabMovesFocus();
+        }
+
         const isQuill2 = this.dynamicQuill.version.startsWith('2');
 
         if (this.value) {
-            this.quill.setContents(this.quill.clipboard.convert(isQuill2 ? { html: this.value } : this.value));
+            if (this.isAttachedQuillEditorToDOM) {
+                this.quill.setContents(this.quill.clipboard.convert(isQuill2 ? { html: this.value } : this.value));
+            } else {
+                this.delayedCommand = (): void => {
+                    this.quill.setContents(this.quill.clipboard.convert(isQuill2 ? { html: this.value } : this.value));
+                };
+            }
         }
 
         this.quill.on('text-change', (delta: any, oldContents: any, source: 'user' | 'api' | 'silent') => {
@@ -373,6 +436,8 @@ export class Editor extends BaseEditableHolder<EditorPassThrough> {
 
         editorEl.addEventListener('focus', this.focusListener);
         editorEl.addEventListener('blur', this.blurListener);
+
+        this.flushDelayedCommand();
 
         this.onEditorInit.emit({
             editor: this.quill

@@ -171,7 +171,8 @@ class TestIndeterminateCheckboxComponent {
 @Component({
     standalone: false,
     template: `
-        <ark-checkbox [(ngModel)]="value" [binary]="true" [variant]="variant" [size]="size" inputId="styled-checkbox" [styleClass]="styleClass" [inputStyle]="inputStyle" [inputClass]="inputClass" (onChange)="onSelectionChange($event)"> </ark-checkbox>
+        <ark-checkbox [(ngModel)]="value" [binary]="true" [variant]="variant" [size]="size" inputId="styled-checkbox" [styleClass]="styleClass" [inputStyle]="inputStyle" [inputClass]="inputClass" (onChange)="onSelectionChange($event)">
+        </ark-checkbox>
     `
 })
 class TestStyledCheckboxComponent {

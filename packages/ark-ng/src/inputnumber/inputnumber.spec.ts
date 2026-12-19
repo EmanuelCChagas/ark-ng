@@ -1500,4 +1500,47 @@ describe('InputNumber', () => {
             });
         });
     });
+
+    describe('ArkNG Core Bug Fixes', () => {
+        @Component({
+            standalone: true,
+            imports: [InputNumber, ReactiveFormsModule],
+            template: `<ark-inputnumber [formControl]="control"></ark-inputnumber>`
+        })
+        class TestInputNumberRequiredComponent {
+            control = new FormControl<number | null>(null, Validators.required);
+        }
+
+        it('should auto-propagate required, aria-required, aria-invalid, and ark-invalid from FormControl Validators.required', async () => {
+            await TestBed.resetTestingModule();
+            await TestBed.configureTestingModule({
+                imports: [TestInputNumberRequiredComponent],
+                providers: [provideZonelessChangeDetection()]
+            }).compileComponents();
+
+            const testFixture = TestBed.createComponent(TestInputNumberRequiredComponent);
+            const host = testFixture.componentInstance;
+            testFixture.detectChanges();
+
+            const rootEl = testFixture.debugElement.query(By.css('ark-inputnumber')).nativeElement as HTMLElement;
+            const inputEl = testFixture.debugElement.query(By.css('input')).nativeElement as HTMLInputElement;
+
+            expect(inputEl.hasAttribute('required')).toBe(true);
+            expect(inputEl.getAttribute('aria-required')).toBe('true');
+            expect(inputEl.getAttribute('aria-invalid')).toBeNull();
+            expect(rootEl.classList.contains('ark-invalid')).toBe(false);
+
+            host.control.markAsTouched();
+            testFixture.detectChanges();
+            expect(inputEl.getAttribute('aria-invalid')).toBe('true');
+            expect(rootEl.classList.contains('ark-invalid')).toBe(true);
+
+            host.control.setValue(42);
+            testFixture.detectChanges();
+            expect(inputEl.getAttribute('aria-invalid')).toBeNull();
+            expect(rootEl.classList.contains('ark-invalid')).toBe(false);
+
+            testFixture.destroy();
+        });
+    });
 });

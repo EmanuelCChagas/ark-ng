@@ -1,4 +1,4 @@
-import { Component, provideZonelessChangeDetection } from '@angular/core';
+import { Component, provideZonelessChangeDetection, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { By } from '@angular/platform-browser';
@@ -1824,6 +1824,98 @@ describe('DatePicker', () => {
             await ptFixture.whenStable();
 
             expect(ptFixture.componentInstance).toBeTruthy();
+        });
+    });
+
+    describe('ArkNG Core Bug Fixes', () => {
+        @Component({
+            standalone: true,
+            imports: [DatePicker, ReactiveFormsModule],
+            template: `
+                <button type="button" class="external-focus-target">External</button>
+                <ark-datepicker [formControl]="control" [inline]="inline" [ariaRequired]="ariaRequired()"></ark-datepicker>
+            `
+        })
+        class TestDatePickerFixesComponent {
+            control = new FormControl<Date | null>(null, Validators.required);
+            inline = true;
+            ariaRequired = signal<boolean | undefined>(undefined);
+        }
+
+        beforeEach(async () => {
+            await TestBed.resetTestingModule();
+            await TestBed.configureTestingModule({
+                imports: [TestDatePickerFixesComponent],
+                providers: [provideZonelessChangeDetection()]
+            }).compileComponents();
+        });
+
+        it('should set tabindex=0 on an inline calendar day cell without stealing focus', async () => {
+            const testFixture = TestBed.createComponent(TestDatePickerFixesComponent);
+            const host = testFixture.componentInstance;
+            document.body.appendChild(testFixture.nativeElement);
+            testFixture.detectChanges();
+
+            const externalBtn = testFixture.nativeElement.querySelector('.external-focus-target') as HTMLButtonElement;
+            externalBtn.focus();
+            expect(document.activeElement).toBe(externalBtn);
+
+            testFixture.detectChanges();
+            await testFixture.whenStable();
+            await new Promise((r) => setTimeout(r, 30));
+
+            const focusableCells = testFixture.nativeElement.querySelectorAll('.ark-datepicker-calendar td span[tabindex="0"]');
+            expect(focusableCells.length).toBe(1);
+            expect(document.activeElement).toBe(externalBtn);
+
+            // Updating value via writeValue keeps a tabindex=0 cell without stealing focus
+            host.control.setValue(new Date(2025, 5, 15));
+            testFixture.detectChanges();
+            await testFixture.whenStable();
+            await new Promise((r) => setTimeout(r, 30));
+
+            const updatedFocusable = testFixture.nativeElement.querySelectorAll('.ark-datepicker-calendar td span[tabindex="0"]');
+            expect(updatedFocusable.length).toBe(1);
+            expect(document.activeElement).toBe(externalBtn);
+
+            testFixture.destroy();
+        });
+
+        it('should auto-propagate required, aria-required, and aria-invalid from FormControl Validators.required', async () => {
+            const testFixture = TestBed.createComponent(TestDatePickerFixesComponent);
+            const host = testFixture.componentInstance;
+            host.inline = false;
+            testFixture.detectChanges();
+
+            const inputEl = testFixture.debugElement.query(By.css('input')).nativeElement as HTMLInputElement;
+            expect(inputEl.hasAttribute('required')).toBe(true);
+            expect(inputEl.getAttribute('aria-required')).toBe('true');
+            expect(inputEl.getAttribute('aria-invalid')).toBeNull();
+
+            host.control.markAsTouched();
+            testFixture.detectChanges();
+            expect(inputEl.getAttribute('aria-invalid')).toBe('true');
+
+            host.control.setValue(new Date(2025, 0, 1));
+            testFixture.detectChanges();
+            expect(inputEl.getAttribute('aria-invalid')).toBeNull();
+
+            // [ariaRequired]="undefined" must preserve undefined and fall back to $required()
+            host.ariaRequired.set(undefined);
+            testFixture.detectChanges();
+            expect(inputEl.getAttribute('aria-required')).toBe('true');
+
+            // Explicit false overrides derived required state
+            host.ariaRequired.set(false);
+            testFixture.detectChanges();
+            expect(inputEl.getAttribute('aria-required')).toBe('false');
+
+            // Resetting back to undefined restores fallback to $required()
+            host.ariaRequired.set(undefined);
+            testFixture.detectChanges();
+            expect(inputEl.getAttribute('aria-required')).toBe('true');
+
+            testFixture.destroy();
         });
     });
 });

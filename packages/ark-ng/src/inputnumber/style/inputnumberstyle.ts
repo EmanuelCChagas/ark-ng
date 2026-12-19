@@ -35,7 +35,7 @@ const classes = {
             'ark-inputnumber-horizontal': instance.showButtons && instance.buttonLayout === 'horizontal',
             'ark-inputnumber-vertical': instance.showButtons && instance.buttonLayout === 'vertical',
             'ark-inputnumber-fluid': instance.hasFluid,
-            'ark-invalid': instance.invalid()
+            'ark-invalid': instance.$invalid()
         }
     ],
     pcInputText: 'ark-inputnumber-input',

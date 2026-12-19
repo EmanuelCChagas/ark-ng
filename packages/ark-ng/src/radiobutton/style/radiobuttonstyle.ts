@@ -19,7 +19,7 @@ const classes = {
         {
             'ark-radiobutton-checked': instance.checked,
             'ark-disabled': instance.$disabled(),
-            'ark-invalid': instance.invalid(),
+            'ark-invalid': instance.$invalid(),
             'ark-variant-filled': instance.$variant() === 'filled',
             'ark-radiobutton-sm ark-inputfield-sm': instance.size() === 'small',
             'ark-radiobutton-lg ark-inputfield-lg': instance.size() === 'large'

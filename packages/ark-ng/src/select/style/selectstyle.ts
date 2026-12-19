@@ -27,7 +27,7 @@ const classes = {
             'ark-disabled': instance.$disabled(),
             'ark-variant-filled': instance.$variant() === 'filled',
             'ark-focus': instance.focused,
-            'ark-invalid': instance.invalid(),
+            'ark-invalid': instance.$invalid(),
             'ark-inputwrapper-filled': instance.$filled(),
             'ark-inputwrapper-focus': instance.focused || instance.overlayVisible,
             'ark-select-open': instance.overlayVisible,

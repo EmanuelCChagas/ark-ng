@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import {
     booleanAttribute,
     ChangeDetectionStrategy,
@@ -13,15 +13,17 @@ import {
     input,
     Input,
     NgModule,
+    NgZone,
     numberAttribute,
     Output,
     QueryList,
     TemplateRef,
     ViewChild,
-    ViewEncapsulation
+    ViewEncapsulation,
+    ViewRef
 } from '@angular/core';
 import { MotionEvent, MotionOptions } from 'ark-ng/motion';
-import { addClass, appendChild, removeClass, setAttribute } from 'ark-ng/utils';
+import { addClass, appendChild, removeClass, setAttribute, uuid } from 'ark-ng/utils';
 import { ArkTemplate, SharedModule } from 'ark-ng/api';
 import { BaseComponent, PARENT_INSTANCE } from 'ark-ng/basecomponent';
 import { Bind } from 'ark-ng/bind';
@@ -58,10 +60,14 @@ const DRAWER_INSTANCE = new InjectionToken<Drawer>('DRAWER_INSTANCE');
                 [arkMotionLeaveActiveClass]="$leaveAnimation()"
                 [arkMotionOptions]="computedMotionOptions()"
                 (arkMotionOnBeforeEnter)="onBeforeEnter($event)"
-                (arkMotionOnAfterLeave)="onAfterLeave($event)"
+                (arkMotionOnAfterEnter)="onAfterEnter()"
+                (arkMotionOnAfterLeave)="onAfterLeave()"
                 [class]="cn(cx('root'), styleClass)"
                 [style]="style"
-                role="complementary"
+                [attr.role]="role"
+                [attr.aria-modal]="modal ? 'true' : undefined"
+                [attr.aria-label]="ariaLabel"
+                [attr.aria-labelledby]="ariaLabelledBy"
                 (keydown)="onKeyDown($event)"
                 arkFocusTrap
                 [attr.data-ark]="dataP"
@@ -72,9 +78,10 @@ const DRAWER_INSTANCE = new InjectionToken<Drawer>('DRAWER_INSTANCE');
                 } @else {
                     <div [arkBind]="ptm('header')" [ngClass]="cx('header')" [attr.data-arkc-section]="'header'">
                         <ng-container *ngTemplateOutlet="headerTemplate || _headerTemplate"></ng-container>
-                        <div *ngIf="header" [arkBind]="ptm('title')" [class]="cx('title')">{{ header }}</div>
+                        <div *ngIf="header" [id]="headerTitleId" [arkBind]="ptm('title')" [class]="cx('title')">{{ header }}</div>
                         <ark-button
-                            *ngIf="showCloseIcon && closable"
+                            *ngIf="showCloseIcon"
+                            [disabled]="!closable"
                             [pt]="ptm('pcCloseButton')"
                             [ngClass]="cx('pcCloseButton')"
                             (onClick)="close($event)"
@@ -115,8 +122,23 @@ export class Drawer extends BaseComponent<DrawerPassThrough> {
 
     bindDirectiveInstance = inject(Bind, { self: true });
 
+    zone: NgZone = inject(NgZone);
+
     onAfterViewChecked(): void {
         this.bindDirectiveInstance.setAttrs(this.ptm('host'));
+
+        if (this.container && !this._ariaLabelledBySyncScheduled && this._ariaLabelledByInput === undefined && !this.ariaLabel && !this.hasBuiltInHeaderTitle()) {
+            const candidateId = this.resolveDiscoveredAriaLabelledBy();
+            if (candidateId !== this._discoveredAriaLabelledBy) {
+                this._ariaLabelledBySyncScheduled = true;
+                this.zone.runOutsideAngular(() => {
+                    Promise.resolve().then(() => {
+                        this._ariaLabelledBySyncScheduled = false;
+                        this.syncAriaLabelledBy();
+                    });
+                });
+            }
+        }
     }
     /**
      * Target element to attach the overlay, valid values are "body" or a local ng-template variable of another element (note: use binding with brackets for template variables, e.g. [appendTo]="mydiv" for a div element having #mydiv as variable name).
@@ -156,6 +178,37 @@ export class Drawer extends BaseComponent<DrawerPassThrough> {
      * @group Props
      */
     @Input() ariaCloseLabel: string | undefined;
+    /**
+     * Role attribute of the drawer container.
+     * @defaultValue 'dialog'
+     * @group Props
+     */
+    @Input() role: string = 'dialog';
+    /**
+     * Defines a string that labels the drawer for accessibility.
+     * @group Props
+     */
+    @Input() ariaLabel: string | undefined;
+    /**
+     * Identifies the element (or elements) that labels the drawer.
+     * @group Props
+     */
+    @Input()
+    get ariaLabelledBy(): string | null {
+        if (this._ariaLabelledByInput !== undefined) {
+            return this._ariaLabelledByInput || null;
+        }
+        if (this.ariaLabel) {
+            return null;
+        }
+        if (this.hasBuiltInHeaderTitle()) {
+            return this.headerTitleId;
+        }
+        return this._discoveredAriaLabelledBy;
+    }
+    set ariaLabelledBy(value: string | null | undefined) {
+        this._ariaLabelledByInput = value;
+    }
     /**
      * Whether to automatically manage layering.
      * @group Props
@@ -207,7 +260,12 @@ export class Drawer extends BaseComponent<DrawerPassThrough> {
         return this._visible ?? false;
     }
     set visible(value: boolean) {
+        const wasVisible = !!this._visible;
         this._visible = value;
+
+        if (this._visible && !wasVisible) {
+            this.capturePreviouslyFocusedElement();
+        }
 
         if (this._visible && !this.modalVisible) {
             this.modalVisible = true;
@@ -248,6 +306,11 @@ export class Drawer extends BaseComponent<DrawerPassThrough> {
      */
     @Input({ transform: booleanAttribute }) closable: boolean = true;
     /**
+     * Guard callback invoked before closing the drawer. Returning false prevents closing.
+     * @group Props
+     */
+    @Input() canClose: (() => boolean) | undefined;
+    /**
      * Callback to invoke when dialog is shown.
      * @group Emits
      */
@@ -287,6 +350,35 @@ export class Drawer extends BaseComponent<DrawerPassThrough> {
     documentEscapeListener: VoidListener;
 
     animationEndListener: VoidListener;
+
+    headerTitleId: string = uuid('ark_id_') + '_header';
+
+    _ariaLabelledByInput: string | null | undefined;
+
+    private _discoveredAriaLabelledBy: string | null = null;
+
+    private _ariaLabelledBySyncScheduled: boolean = false;
+
+    private _isOpen: boolean = false;
+
+    private _hideEmitted: boolean = false;
+
+    private previouslyFocusedElement: HTMLElement | null = null;
+
+    private static readonly OPEN_OVERLAY_SELECTOR = [
+        '.ark-select-overlay',
+        '.ark-multiselect-overlay',
+        '.ark-datepicker-panel:not(.ark-datepicker-panel-inline)',
+        '.ark-autocomplete-overlay',
+        '.ark-cascadeselect-overlay',
+        '.ark-treeselect-overlay',
+        '.ark-colorpicker-overlay',
+        '.ark-popover',
+        '.ark-menu-overlay',
+        '.ark-tieredmenu-overlay',
+        '.ark-contextmenu',
+        '.ql-tooltip:not(.ql-hidden)'
+    ].join(', ');
 
     _componentStyle = inject(DrawerStyle);
 
@@ -359,13 +451,152 @@ export class Drawer extends BaseComponent<DrawerPassThrough> {
         });
     }
 
+    private isHeadless(): boolean {
+        return Boolean(this.headlessTemplate || this._headlessTemplate);
+    }
+
+    private hasBuiltInHeaderTitle(): boolean {
+        return !this.isHeadless() && this.header !== null && this.header !== undefined && this.header !== '';
+    }
+
+    private resolveDiscoveredAriaLabelledBy(): string | null {
+        if (!isPlatformBrowser(this.platformId) || !this.container || this._ariaLabelledByInput !== undefined || this.ariaLabel || this.hasBuiltInHeaderTitle()) {
+            return null;
+        }
+
+        const heading = this.container.querySelector('h1, h2, h3, [data-ark-drawer-title]') as HTMLElement | null;
+        if (heading) {
+            if (!heading.id) {
+                heading.id = uuid('ark_id_') + '_title';
+            }
+            return heading.id;
+        }
+
+        return null;
+    }
+
+    private syncAriaLabelledBy(): void {
+        if (!isPlatformBrowser(this.platformId) || !this.container || this._ariaLabelledByInput !== undefined || this.ariaLabel || this.hasBuiltInHeaderTitle()) {
+            return;
+        }
+
+        const resolvedId = this.resolveDiscoveredAriaLabelledBy();
+
+        if (this._discoveredAriaLabelledBy !== resolvedId) {
+            this._discoveredAriaLabelledBy = resolvedId;
+            if (resolvedId) {
+                this.renderer.setAttribute(this.container, 'aria-labelledby', resolvedId);
+            } else {
+                this.renderer.removeAttribute(this.container, 'aria-labelledby');
+            }
+            if (!(this.cd as ViewRef).destroyed) {
+                this.cd.markForCheck();
+            }
+        }
+    }
+
+    private capturePreviouslyFocusedElement(): void {
+        if (!isPlatformBrowser(this.platformId)) {
+            return;
+        }
+
+        const activeEl = this.document?.activeElement;
+        if (activeEl instanceof HTMLElement && activeEl !== this.document.body && activeEl !== this.document.documentElement && !this.container?.contains(activeEl)) {
+            this.previouslyFocusedElement = activeEl;
+        }
+    }
+
+    private restoreFocus(leavingContainer: Nullable<HTMLElement>): void {
+        if (!isPlatformBrowser(this.platformId)) {
+            return;
+        }
+
+        const elementToFocus = this.previouslyFocusedElement;
+        this.previouslyFocusedElement = null;
+
+        if (!elementToFocus || !elementToFocus.isConnected) {
+            return;
+        }
+
+        const currentActive = this.document?.activeElement;
+        const shouldRestore = !currentActive || currentActive === this.document.body || currentActive === this.document.documentElement || (leavingContainer && leavingContainer.contains(currentActive));
+
+        if (shouldRestore) {
+            elementToFocus.focus();
+        }
+    }
+
+    private hasOpenOverlay(): boolean {
+        if (!isPlatformBrowser(this.platformId)) {
+            return false;
+        }
+
+        const container = this.container;
+        const doc = container?.ownerDocument || this.document;
+        if (!doc) {
+            return false;
+        }
+
+        const overlays = doc.querySelectorAll<HTMLElement>(Drawer.OPEN_OVERLAY_SELECTOR);
+        if (!overlays.length) {
+            return false;
+        }
+
+        const win = doc.defaultView;
+        const containerZIndex = container ? parseInt(container.style.zIndex || win?.getComputedStyle(container).zIndex || '', 10) : NaN;
+
+        for (let i = 0; i < overlays.length; i++) {
+            const overlay = overlays[i];
+            if (!overlay.isConnected || (container && (overlay === container || overlay.contains(container)))) {
+                continue;
+            }
+            if (overlay.hidden || overlay.getAttribute('aria-hidden') === 'true') {
+                continue;
+            }
+            const style = win?.getComputedStyle(overlay);
+            if (style && (style.display === 'none' || style.visibility === 'hidden')) {
+                continue;
+            }
+            if (container && container.contains(overlay)) {
+                return true;
+            }
+            const overlayZIndex = parseInt(overlay.style.zIndex || style?.zIndex || '', 10);
+            if (isNaN(overlayZIndex) || isNaN(containerZIndex) || overlayZIndex >= containerZIndex) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private isTopMostModal(): boolean {
+        if (!this.container) {
+            return false;
+        }
+        if (!this.autoZIndex) {
+            return true;
+        }
+        const containerZIndex = parseInt(this.container.style.zIndex, 10);
+        const currentZIndex = ZIndexUtils.getCurrent();
+        if (isNaN(containerZIndex)) {
+            return !currentZIndex;
+        }
+        return containerZIndex === ZIndexUtils.get(this.container) && (!currentZIndex || containerZIndex >= currentZIndex);
+    }
+
     onKeyDown(event: KeyboardEvent) {
-        if (event.code === 'Escape') {
-            this.hide(false);
+        if (event.key === 'Escape' || event.code === 'Escape') {
+            if (event.defaultPrevented || !this.closeOnEscape || !this.closable || this.hasOpenOverlay() || !this.isTopMostModal()) {
+                return;
+            }
+            event.stopPropagation();
+            this.close(event);
         }
     }
 
     show() {
+        this._isOpen = true;
+        this._hideEmitted = false;
         this.container?.setAttribute(this.$attrSelector, '');
 
         if (this.autoZIndex) {
@@ -381,7 +612,8 @@ export class Drawer extends BaseComponent<DrawerPassThrough> {
     }
 
     hide(emit: boolean = true) {
-        if (emit) {
+        if (emit && !this._hideEmitted) {
+            this._hideEmitted = true;
             this.onHide.emit({});
         }
 
@@ -391,6 +623,9 @@ export class Drawer extends BaseComponent<DrawerPassThrough> {
     }
 
     close(event: Event) {
+        if (!this.closable || this.canClose?.() === false) {
+            return;
+        }
         this.hide();
         this.visibleChange.emit(false);
         this.cd.markForCheck();
@@ -412,13 +647,11 @@ export class Drawer extends BaseComponent<DrawerPassThrough> {
                 addClass(this.mask, this.cx('mask'));
             }
 
-            if (this.dismissible) {
-                this.maskClickListener = this.renderer.listen(this.mask, 'click', (event: any) => {
-                    if (this.dismissible) {
-                        this.close(event);
-                    }
-                });
-            }
+            this.maskClickListener = this.renderer.listen(this.mask, 'click', (event: any) => {
+                if (this.dismissible && this.closable) {
+                    this.close(event);
+                }
+            });
 
             this.renderer.appendChild(this.document.body, this.mask);
             if (this.blockScroll) {
@@ -459,21 +692,35 @@ export class Drawer extends BaseComponent<DrawerPassThrough> {
     }
 
     onBeforeEnter(event: MotionEvent) {
+        if (!this.previouslyFocusedElement) {
+            this.capturePreviouslyFocusedElement();
+        }
+
         this.container = event.element as HTMLDivElement;
         this.appendContainer();
         this.show();
+        this.bindDocumentEscapeListener();
+    }
 
-        if (this.closeOnEscape) {
-            this.bindDocumentEscapeListener();
-        }
+    onAfterEnter() {
+        this.syncAriaLabelledBy();
     }
 
     onAfterLeave() {
-        this.hide(false);
+        const leavingContainer = this.container;
+        if (this._isOpen && !this._hideEmitted) {
+            this.hide(true);
+        } else {
+            this.hide(false);
+        }
+        this._isOpen = false;
+        this._discoveredAriaLabelledBy = null;
         ZIndexUtils.clear(this.container);
         this.unbindGlobalListeners();
         this.modalVisible = false;
         this.container = null;
+        this.restoreFocus(leavingContainer);
+        this.cd.markForCheck();
     }
 
     appendContainer() {
@@ -487,13 +734,18 @@ export class Drawer extends BaseComponent<DrawerPassThrough> {
     }
 
     bindDocumentEscapeListener() {
+        if (this.documentEscapeListener) {
+            return;
+        }
+
         const documentTarget: any = this.el ? this.el.nativeElement.ownerDocument : this.document;
 
-        this.documentEscapeListener = this.renderer.listen(documentTarget, 'keydown', (event) => {
-            if (event.which == 27) {
-                if (parseInt((this.container as HTMLDivElement)?.style.zIndex) === ZIndexUtils.get(this.container)) {
-                    this.close(event);
+        this.documentEscapeListener = this.renderer.listen(documentTarget, 'keydown', (event: KeyboardEvent) => {
+            if (event.key === 'Escape' || event.code === 'Escape' || event.which == 27) {
+                if (event.defaultPrevented || !this.closeOnEscape || !this.closable || this.hasOpenOverlay() || !this.isTopMostModal()) {
+                    return;
                 }
+                this.close(event);
             }
         });
     }

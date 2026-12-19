@@ -34,7 +34,7 @@ const classes = {
         {
             'ark-treeselect-display-chip': instance.display === 'chip',
             'ark-disabled': instance.$disabled(),
-            'ark-invalid': instance.invalid(),
+            'ark-invalid': instance.$invalid(),
             'ark-focus': instance.focused,
             'ark-variant-filled': instance.$variant() === 'filled',
             'ark-inputwrapper-filled': !instance.emptyValue,

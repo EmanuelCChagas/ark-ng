@@ -53,7 +53,9 @@ export const TOGGLESWITCH_VALUE_ACCESSOR: any = {
             role="switch"
             [class]="cx('input')"
             [checked]="checked()"
-            [attr.required]="required() ? '' : undefined"
+            [attr.required]="$required() ? '' : undefined"
+            [attr.aria-required]="$required() ? true : undefined"
+            [attr.aria-invalid]="$invalid() ? true : undefined"
             [attr.disabled]="$disabled() ? '' : undefined"
             [attr.aria-checked]="checked()"
             [attr.aria-labelledby]="ariaLabelledBy"
@@ -224,7 +226,7 @@ export class ToggleSwitch extends BaseEditableHolder<ToggleSwitchPassThrough> {
      * Writes the value to the control.
      */
     writeControlValue(value: any, setModelValue: (value: any) => void): void {
-        setModelValue(value);
+        setModelValue(value === null || value === undefined ? this.falseValue : value);
         this.cd.markForCheck();
     }
 
@@ -232,7 +234,7 @@ export class ToggleSwitch extends BaseEditableHolder<ToggleSwitchPassThrough> {
         return this.cn({
             checked: this.checked(),
             disabled: this.$disabled(),
-            invalid: this.invalid()
+            invalid: this.$invalid()
         });
     }
 }

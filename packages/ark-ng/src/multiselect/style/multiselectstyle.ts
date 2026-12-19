@@ -27,7 +27,7 @@ const classes = {
             'ark-multiselect ark-component ark-inputwrapper': true,
             'ark-multiselect-display-chip': instance.display === 'chip',
             'ark-disabled': instance.$disabled(),
-            'ark-invalid': instance.invalid(),
+            'ark-invalid': instance.$invalid(),
             'ark-variant-filled': instance.$variant() === 'filled',
             'ark-focus': instance.focused,
             'ark-inputwrapper-filled': instance.$filled(),

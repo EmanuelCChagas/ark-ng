@@ -59,7 +59,7 @@ export const INPUTNUMBER_VALUE_ACCESSOR: any = {
             [value]="formattedValue()"
             [ngStyle]="inputStyle"
             [variant]="$variant()"
-            [invalid]="invalid()"
+            [invalid]="$invalid()"
             [attr.aria-valuemin]="min()"
             [attr.aria-valuemax]="max()"
             [attr.aria-valuenow]="value"
@@ -75,11 +75,12 @@ export const INPUTNUMBER_VALUE_ACCESSOR: any = {
             [attr.maxlength]="maxlength()"
             [attr.minlength]="minlength()"
             [attr.tabindex]="tabindex"
-            [attr.aria-required]="ariaRequired"
+            [attr.aria-required]="ariaRequired ?? ($required() ? true : undefined)"
+            [attr.aria-invalid]="$invalid() ? true : undefined"
             [attr.min]="min()"
             [attr.max]="max()"
             [attr.step]="step() ?? 1"
-            [attr.required]="required() ? '' : undefined"
+            [attr.required]="$required() ? '' : undefined"
             [attr.readonly]="readonly ? '' : undefined"
             [attr.disabled]="$disabled() ? '' : undefined"
             inputmode="decimal"
@@ -1474,7 +1475,7 @@ export class InputNumber extends BaseInput<InputNumberPassThrough> {
 
     get dataP() {
         return this.cn({
-            invalid: this.invalid(),
+            invalid: this.$invalid(),
             disabled: this.$disabled(),
             focus: this.focused,
             fluid: this.hasFluid,

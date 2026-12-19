@@ -345,7 +345,16 @@ class TestDynamicSelectComponent {
             ></ark-select>
 
             <!-- Getter-based options -->
-            <ark-select #getterSelect class="getter-select" [options]="getterOptions" [(ngModel)]="selectedGetter" [optionLabel]="getterLabel" [optionValue]="getterValue" [placeholder]="getterPlaceholder" (onChange)="onGetterChange($event)"></ark-select>
+            <ark-select
+                #getterSelect
+                class="getter-select"
+                [options]="getterOptions"
+                [(ngModel)]="selectedGetter"
+                [optionLabel]="getterLabel"
+                [optionValue]="getterValue"
+                [placeholder]="getterPlaceholder"
+                (onChange)="onGetterChange($event)"
+            ></ark-select>
 
             <!-- Function-based options -->
             <ark-select
@@ -669,7 +678,17 @@ class TestComprehensiveFormComponent {
         <div class="viewchild-test-container">
             <ark-select #testSelect [options]="options" [(ngModel)]="selectedValue" optionLabel="name" optionValue="code" placeholder="ViewChild test select" [filter]="true" [showClear]="true" [virtualScroll]="false"></ark-select>
 
-            <ark-select #virtualSelect [options]="largeOptions" [(ngModel)]="selectedVirtual" optionLabel="name" optionValue="code" placeholder="Virtual scroll select" [virtualScroll]="true" [virtualScrollItemSize]="38" [scrollHeight]="200"></ark-select>
+            <ark-select
+                #virtualSelect
+                [options]="largeOptions"
+                [(ngModel)]="selectedVirtual"
+                optionLabel="name"
+                optionValue="code"
+                placeholder="Virtual scroll select"
+                [virtualScroll]="true"
+                [virtualScrollItemSize]="38"
+                [scrollHeight]="200"
+            ></ark-select>
         </div>
     `
 })
@@ -4444,5 +4463,207 @@ describe('Select PT (PassThrough)', () => {
                 expect(emptyMessage.nativeElement.getAttribute('data-empty')).toBe('true');
             }
         });
+    });
+});
+
+describe('Select ArkNG Core Bug Fixes', () => {
+    @Component({
+        standalone: true,
+        imports: [CommonModule, Select, ReactiveFormsModule, FormsModule],
+        template: `
+            <label for="sel-status">Status <span class="req">*</span></label>
+            <ark-select
+                #selRef
+                inputId="sel-status"
+                [options]="options()"
+                optionLabel="name"
+                optionValue="code"
+                [filter]="true"
+                [formControl]="control"
+                [ariaLabel]="ariaLabel()"
+                [ariaLabelledBy]="ariaLabelledBy()"
+                [ariaRequired]="ariaRequired()"
+                [virtualScroll]="virtualScroll()"
+                [virtualScrollItemSize]="virtualScrollItemSize()"
+            ></ark-select>
+        `
+    })
+    class TestSelectCoreFixesComponent {
+        options = signal<any[]>([
+            { name: 'Active', code: 'ACT' },
+            { name: 'Inactive', code: 'INA' }
+        ]);
+        control = new FormControl<string | null>(null, [Validators.required]);
+        ariaLabel = signal<string | undefined>(undefined);
+        ariaLabelledBy = signal<string | undefined>(undefined);
+        ariaRequired = signal<boolean | undefined>(undefined);
+        virtualScroll = signal(false);
+        virtualScrollItemSize = signal<number | undefined>(undefined);
+    }
+
+    @Component({
+        standalone: true,
+        imports: [CommonModule, Select, FormsModule],
+        template: `
+            <label>
+                <span>Category *</span>
+                <ark-select inputId="enclosed-cat" [options]="options" [(ngModel)]="value" placeholder="Pick one"></ark-select>
+            </label>
+        `
+    })
+    class TestEnclosingLabelSelectComponent {
+        options = ['Books', 'Games'];
+        value: string | null = null;
+    }
+
+    @Component({
+        standalone: true,
+        imports: [CommonModule, Select, FormsModule],
+        template: `
+            <div class="float-wrapper">
+                <ark-select inputId="trailing-select" [options]="options" [(ngModel)]="value"></ark-select>
+                <label for="trailing-select">{{ dynamicText() }}</label>
+            </div>
+        `
+    })
+    class TestTrailingLabelSelectComponent {
+        options = ['One', 'Two'];
+        value: string | null = null;
+        dynamicText = signal('Country *');
+    }
+
+    beforeEach(async () => {
+        await TestBed.configureTestingModule({
+            imports: [TestSelectCoreFixesComponent, TestEnclosingLabelSelectComponent, TestTrailingLabelSelectComponent],
+            providers: [provideZonelessChangeDetection()]
+        }).compileComponents();
+    });
+
+    it('should automatically expose ARIA required/invalid state from Validators.required and NgControl', async () => {
+        const fixture = TestBed.createComponent(TestSelectCoreFixesComponent);
+        fixture.detectChanges();
+        await fixture.whenStable();
+
+        const combobox: HTMLElement = fixture.nativeElement.querySelector('[role="combobox"]');
+        const root: HTMLElement = fixture.nativeElement.querySelector('ark-select');
+
+        expect(combobox.hasAttribute('required')).toBe(true);
+        expect(combobox.getAttribute('aria-required')).toBe('true');
+        expect(combobox.getAttribute('aria-invalid')).toBeNull();
+        expect(root.classList.contains('ark-invalid')).toBe(false);
+
+        fixture.componentInstance.control.markAsTouched();
+        fixture.detectChanges();
+
+        expect(combobox.getAttribute('aria-invalid')).toBe('true');
+        expect(root.classList.contains('ark-invalid')).toBe(true);
+
+        fixture.componentInstance.control.setValue('ACT');
+        fixture.detectChanges();
+
+        expect(combobox.getAttribute('aria-invalid')).toBeNull();
+        expect(root.classList.contains('ark-invalid')).toBe(false);
+
+        // Explicit ariaRequired overrides auto-derived value
+        fixture.componentInstance.ariaRequired.set(false);
+        fixture.detectChanges();
+        expect(combobox.getAttribute('aria-required')).toBe('false');
+    });
+
+    it('should automatically discover accessible label from label[for] and enclosing <label> stripping *', async () => {
+        const fixture = TestBed.createComponent(TestSelectCoreFixesComponent);
+        fixture.detectChanges();
+        await fixture.whenStable();
+
+        const combobox: HTMLElement = fixture.nativeElement.querySelector('[role="combobox"]');
+        expect(combobox.getAttribute('aria-label')).toBe('Status');
+
+        // Explicit ariaLabel takes precedence
+        fixture.componentInstance.ariaLabel.set('Custom Status');
+        fixture.detectChanges();
+        expect(combobox.getAttribute('aria-label')).toBe('Custom Status');
+
+        // Enclosing <label> discovery ignores <ark-select> placeholder text
+        const enclosingFixture = TestBed.createComponent(TestEnclosingLabelSelectComponent);
+        enclosingFixture.detectChanges();
+        await enclosingFixture.whenStable();
+
+        const enclosingCombobox: HTMLElement = enclosingFixture.nativeElement.querySelector('[role="combobox"]');
+        expect(enclosingCombobox.getAttribute('aria-label')).toBe('Category');
+
+        // Repeated checks with enclosing label + inputId must hit cache without re-querying DOM
+        const querySpy = spyOn(document, 'querySelector').and.callThrough();
+        enclosingFixture.detectChanges();
+        enclosingFixture.detectChanges();
+        expect(querySpy).not.toHaveBeenCalled();
+    });
+
+    it('should discover label[for] placed AFTER <ark-select> (e.g. floatlabel) without NG0100 and update on dynamic text changes', async () => {
+        const fixture = TestBed.createComponent(TestTrailingLabelSelectComponent);
+        expect(() => fixture.detectChanges()).not.toThrow();
+        await fixture.whenStable();
+        expect(() => fixture.detectChanges()).not.toThrow();
+
+        const combobox: HTMLElement = fixture.nativeElement.querySelector('[role="combobox"]');
+        expect(combobox.getAttribute('aria-label')).toBe('Country');
+
+        fixture.componentInstance.dynamicText.set('Region *');
+        expect(() => fixture.detectChanges()).not.toThrow();
+        await fixture.whenStable();
+        expect(() => fixture.detectChanges()).not.toThrow();
+
+        expect(combobox.getAttribute('aria-label')).toBe('Region');
+    });
+
+    it('should never emit undefinedpx inline styles and should set gap 0 + reset scroll on filter in virtualScroll', async () => {
+        const fixture = TestBed.createComponent(TestSelectCoreFixesComponent);
+        fixture.detectChanges();
+        await fixture.whenStable();
+
+        const selectInstance = fixture.debugElement.query(By.directive(Select)).componentInstance as Select;
+        selectInstance.show();
+        fixture.detectChanges();
+        await fixture.whenStable();
+
+        const items = Array.from(fixture.nativeElement.querySelectorAll('li[role="option"]')) as HTMLElement[];
+        expect(items.length).toBeGreaterThan(0);
+        for (const li of items) {
+            expect(li.getAttribute('style') || '').not.toContain('undefinedpx');
+        }
+        selectInstance.hide();
+
+        // Check empty message too
+        fixture.componentInstance.options.set([]);
+        fixture.detectChanges();
+        selectInstance.show();
+        fixture.detectChanges();
+        await fixture.whenStable();
+
+        const emptyLi: HTMLElement = fixture.nativeElement.querySelector('.ark-select-empty-message');
+        expect(emptyLi).toBeTruthy();
+        expect(emptyLi.getAttribute('style') || '').not.toContain('undefinedpx');
+        selectInstance.hide();
+
+        // Enable virtualScroll and check gap: 0px + scrollToIndex(0)
+        fixture.componentInstance.options.set(Array.from({ length: 50 }, (_, i) => ({ name: `Option ${i}`, code: `O${i}` })));
+        fixture.componentInstance.virtualScroll.set(true);
+        fixture.componentInstance.virtualScrollItemSize.set(36);
+        fixture.detectChanges();
+
+        selectInstance.show();
+        fixture.detectChanges();
+        await fixture.whenStable();
+
+        const listEl: HTMLElement = fixture.nativeElement.querySelector('ul[role="listbox"]');
+        expect(listEl).toBeTruthy();
+        expect(listEl.style.gap).toBe('0px');
+
+        const scrollSpy = spyOn(selectInstance.scroller!, 'scrollToIndex');
+        selectInstance.onFilterInputChange({ target: { value: 'Option 1' } });
+        expect(scrollSpy).toHaveBeenCalledWith(0);
+
+        scrollSpy.calls.reset();
+        selectInstance.resetFilter();
+        expect(scrollSpy).toHaveBeenCalledWith(0);
     });
 });

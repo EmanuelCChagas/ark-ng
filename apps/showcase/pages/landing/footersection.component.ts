@@ -99,9 +99,7 @@ import { RouterModule } from '@angular/router';
                             <span class="text-xl font-bold tracking-tight text-surface-900 dark:text-surface-0">Ark<span class="text-primary">NG</span></span>
                             <span class="px-2 py-0.5 text-xs font-semibold rounded-full bg-primary/10 text-primary border border-primary/20">v22 · MIT</span>
                         </div>
-                        <p class="m-0 text-sm text-surface-500 dark:text-surface-400">
-                            ArkNG — Independent MIT-licensed fork of PrimeNG v21.1.10, ported to Angular 22 with zero PrimeUIX dependencies.
-                        </p>
+                        <p class="m-0 text-sm text-surface-500 dark:text-surface-400">ArkNG — Independent MIT-licensed fork of PrimeNG v21.1.10, ported to Angular 22 with zero PrimeUIX dependencies.</p>
                     </div>
                     <div class="flex items-center gap-2">
                         <a href="https://github.com/EmanuelCChagas/ark-ng" target="_blank" rel="noopener noreferrer" class="linkbox linkbox-icon" aria-label="ArkNG on GitHub">

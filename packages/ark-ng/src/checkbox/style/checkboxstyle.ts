@@ -19,7 +19,7 @@ const classes = {
         {
             'ark-checkbox-checked ark-highlight': instance.checked,
             'ark-disabled': instance.$disabled(),
-            'ark-invalid': instance.invalid(),
+            'ark-invalid': instance.$invalid(),
             'ark-variant-filled': instance.$variant() === 'filled',
             'ark-checkbox-sm ark-inputfield-sm': instance.size() === 'small',
             'ark-checkbox-lg ark-inputfield-lg': instance.size() === 'large'

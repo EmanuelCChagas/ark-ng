@@ -9,14 +9,13 @@ import { Component } from '@angular/core';
     imports: [AppDocSectionText, AppCode],
     template: `
         <app-docsectiontext>
-            <p>
-                ArkNG ships with a built-in Tailwind CSS plugin at <code>ark-ng/tailwind</code> wired directly to <code>var(--ark-*)</code> design tokens, so no external Tailwind integration package is required.
-            </p>
+            <p>ArkNG ships with a built-in Tailwind CSS plugin at <code>ark-ng/tailwind</code> wired directly to <code>var(--ark-*)</code> design tokens, so no external Tailwind integration package is required.</p>
         </app-docsectiontext>
         <app-code [code]="tailwindCode" [hideToggleCode]="true" class="block mb-6"></app-code>
         <app-docsectiontext>
             <p>
-                Migrating an existing PrimeNG 21 application? Use the built-in <code>ark-ng-migrate</code> CLI to rewrite imports, <code>&lt;p-*&gt;</code> selectors, directives, CSS variables, and Tailwind config automatically without touching Tailwind padding utilities like <code>p-4</code>.
+                Migrating an existing PrimeNG 21 application? Use the built-in <code>ark-ng-migrate</code> CLI to rewrite imports, <code>&lt;p-*&gt;</code> selectors, directives, CSS variables, and Tailwind config automatically without touching
+                Tailwind padding utilities like <code>p-4</code>.
             </p>
         </app-docsectiontext>
         <app-code [code]="migrateCode" [hideToggleCode]="true"></app-code>

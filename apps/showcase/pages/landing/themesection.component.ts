@@ -22,7 +22,17 @@ import { Tag } from 'ark-ng/tag';
             <p class="section-detail">The most complete UI component library for Angular based on a design-agnostic infrastructure.</p>
             <div class="themes-main flex mt-16 justify-center px-8 lg:px-20">
                 <div class="box overflow-hidden z-10 p-8 table-container">
-                    <ark-table #dt [value]="customers" [(selection)]="selectedCustomers" dataKey="id" [rowHover]="true" [rows]="5" [loading]="loading" [paginator]="true" [globalFilterFields]="['name', 'country.name', 'representative.name', 'status']">
+                    <ark-table
+                        #dt
+                        [value]="customers"
+                        [(selection)]="selectedCustomers"
+                        dataKey="id"
+                        [rowHover]="true"
+                        [rows]="5"
+                        [loading]="loading"
+                        [paginator]="true"
+                        [globalFilterFields]="['name', 'country.name', 'representative.name', 'status']"
+                    >
                         <ng-template #caption>
                             <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center">
                                 <span class="text-xl font-bold">Customers</span>

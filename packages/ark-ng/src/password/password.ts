@@ -454,9 +454,11 @@ export const Password_VALUE_ACCESSOR: any = {
             [attr.name]="name()"
             [attr.maxlength]="maxlength() || maxLength"
             [attr.minlength]="minlength()"
-            [attr.required]="required() ? '' : undefined"
+            [attr.required]="$required() ? '' : undefined"
+            [attr.aria-required]="$required() ? true : undefined"
+            [attr.aria-invalid]="$invalid() ? true : undefined"
             [attr.disabled]="$disabled() ? '' : undefined"
-            [invalid]="invalid()"
+            [invalid]="$invalid()"
             (input)="onInput($event)"
             (focus)="onInputFocus($event)"
             (blur)="onInputBlur($event)"
@@ -473,18 +475,28 @@ export const Password_VALUE_ACCESSOR: any = {
         </ng-container>
 
         <ng-container *ngIf="toggleMask">
-            <ng-container *ngIf="unmasked">
-                <svg data-ark-icon="eyeslash" [class]="cx('maskIcon')" [arkBind]="ptm('maskIcon')" *ngIf="!hideIconTemplate && !_hideIconTemplate" (click)="onMaskToggle()" />
-                <span *ngIf="hideIconTemplate || _hideIconTemplate" (click)="onMaskToggle()" [arkBind]="ptm('maskIcon')">
-                    <ng-template *ngTemplateOutlet="hideIconTemplate || _hideIconTemplate; context: { class: cx('maskIcon') }"></ng-template>
-                </span>
-            </ng-container>
-            <ng-container *ngIf="!unmasked">
-                <svg data-ark-icon="eye" *ngIf="!showIconTemplate && !_showIconTemplate" [class]="cx('unmaskIcon')" [arkBind]="ptm('unmaskIcon')" (click)="onMaskToggle()" />
-                <span *ngIf="showIconTemplate || _showIconTemplate" (click)="onMaskToggle()" [arkBind]="ptm('unmaskIcon')">
-                    <ng-template *ngTemplateOutlet="showIconTemplate || _showIconTemplate; context: { class: cx('unmaskIcon') }"></ng-template>
-                </span>
-            </ng-container>
+            <button
+                type="button"
+                [class]="unmasked ? cx('maskIcon') : cx('unmaskIcon')"
+                [disabled]="$disabled()"
+                [attr.aria-label]="toggleMaskAriaLabel"
+                [attr.aria-pressed]="unmasked"
+                (click)="onMaskToggle()"
+                [arkBind]="unmasked ? ptm('maskIcon') : ptm('unmaskIcon')"
+            >
+                <ng-container *ngIf="unmasked">
+                    <svg data-ark-icon="eyeslash" *ngIf="!hideIconTemplate && !_hideIconTemplate" aria-hidden="true" />
+                    <ng-container *ngIf="hideIconTemplate || _hideIconTemplate">
+                        <ng-template *ngTemplateOutlet="hideIconTemplate || _hideIconTemplate; context: { class: cx('maskIcon') }"></ng-template>
+                    </ng-container>
+                </ng-container>
+                <ng-container *ngIf="!unmasked">
+                    <svg data-ark-icon="eye" *ngIf="!showIconTemplate && !_showIconTemplate" aria-hidden="true" />
+                    <ng-container *ngIf="showIconTemplate || _showIconTemplate">
+                        <ng-template *ngTemplateOutlet="showIconTemplate || _showIconTemplate; context: { class: cx('unmaskIcon') }"></ng-template>
+                    </ng-container>
+                </ng-container>
+            </button>
         </ng-container>
 
         <ark-overlay #overlay [hostAttrSelector]="$attrSelector" [(visible)]="overlayVisible" [options]="overlayOptions" [target]="'@parent'" [appendTo]="$appendTo()" [unstyled]="unstyled()" [pt]="ptm('pcOverlay')" [motionOptions]="motionOptions()">
@@ -890,8 +902,15 @@ export class Password extends BaseInput<PasswordPassThrough> {
         this.infoText = label;
     }
 
+    get toggleMaskAriaLabel(): string {
+        const aria = this.config?.translation?.aria as Record<string, any> | undefined;
+        return this.unmasked ? aria?.['hidePassword'] || 'Hide password' : aria?.['showPassword'] || 'Show password';
+    }
+
     onMaskToggle() {
-        this.unmasked = !this.unmasked;
+        if (!this.$disabled()) {
+            this.unmasked = !this.unmasked;
+        }
     }
 
     onOverlayClick(event: Event) {

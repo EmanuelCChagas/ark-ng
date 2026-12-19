@@ -471,10 +471,20 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
      */
     @Input() sortMode: 'single' | 'multiple' = 'single';
     /**
+     * When enabled, clicking a sorted column header a third time removes sorting and restores the original unsorted order.
+     * @group Props
+     */
+    @Input({ transform: booleanAttribute }) removableSort: boolean = false;
+    /**
      * When true, resets paginator to first page after sorting. Available only when sortMode is set to single.
      * @group Props
      */
     @Input({ transform: booleanAttribute }) resetPageOnSort: boolean = true;
+    /**
+     * When enabled, clicking an already selected radio button unselects the row. Disabled by default to preserve WAI-ARIA radio semantics.
+     * @group Props
+     */
+    @Input({ transform: booleanAttribute }) allowRadioUnselect: boolean = false;
     /**
      * Specifies the selection mode, valid values are "single" and "multiple".
      * @group Props
@@ -1140,6 +1150,20 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
 
     preventSelectionSetterPropagation: boolean | undefined;
 
+    private static readonly NO_EMITTED_SELECTION = Symbol('NO_EMITTED_SELECTION');
+
+    private _lastEmittedSelection: any = Table.NO_EMITTED_SELECTION;
+
+    private _unsortedOrderMap: WeakMap<object, number> | null = null;
+
+    private _unsortedKeyOrderMap: Map<string, number> | null = null;
+
+    private _unsortedPrimitiveOrder: Map<any, number[]> | null = null;
+
+    private _unsortedOrderNextIndex: number = 0;
+
+    private _hasClientSorted: boolean = false;
+
     _selection: any;
 
     _selectAll: boolean | null = null;
@@ -1369,6 +1393,13 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
             this._value = simpleChange.value.currentValue;
 
             if (!this.lazy) {
+                if (!this.isCurrentlySorted()) {
+                    this.captureUnsortedOrder(this._value);
+                    this._hasClientSorted = false;
+                } else {
+                    this.syncUnsortedOrderForSortedValue(this._value);
+                }
+
                 this.totalRecords = this._totalRecords === 0 && this._value ? this._value.length : (this._totalRecords ?? 0);
 
                 if (this.sortMode == 'single' && (this.sortField || this.groupRowsBy)) this.sortSingle();
@@ -1444,11 +1475,12 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
         if (simpleChange.selection) {
             this._selection = simpleChange.selection.currentValue;
 
-            if (!this.preventSelectionSetterPropagation) {
+            if (!this.preventSelectionSetterPropagation || simpleChange.selection.currentValue !== this._lastEmittedSelection) {
                 this.updateSelectionKeys();
                 this.tableService.onSelectionChange();
             }
             this.preventSelectionSetterPropagation = false;
+            this._lastEmittedSelection = Table.NO_EMITTED_SELECTION;
         }
 
         if (simpleChange.selectAll) {
@@ -1483,15 +1515,185 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
         return _data;
     }
 
-    updateSelectionKeys() {
-        if (this.dataKey && this._selection) {
-            this.selectionKeys = {};
-            if (Array.isArray(this._selection)) {
-                for (let data of this._selection) {
-                    this.selectionKeys[String(ObjectUtils.resolveFieldData(data, this.dataKey))] = 1;
+    private emitSelectionChange(value: any) {
+        this._lastEmittedSelection = value;
+        this.selectionChange.emit(value);
+    }
+
+    private isCurrentlySorted(): boolean {
+        if (this.sortMode === 'single') {
+            return !!(this.sortField || this.groupRowsBy);
+        }
+        if (this.sortMode === 'multiple') {
+            return !!((this.multiSortMeta && this.multiSortMeta.length > 0) || this.groupRowsBy);
+        }
+        return false;
+    }
+
+    private captureUnsortedOrder(rows: RowData[] | null | undefined) {
+        if (!Array.isArray(rows)) {
+            this._unsortedOrderMap = null;
+            this._unsortedKeyOrderMap = null;
+            this._unsortedPrimitiveOrder = null;
+            this._unsortedOrderNextIndex = 0;
+            return;
+        }
+
+        const refMap = new WeakMap<object, number>();
+        const keyMap = this.dataKey ? new Map<string, number>() : null;
+        let primMap: Map<any, number[]> | null = null;
+
+        for (let i = 0; i < rows.length; i++) {
+            const row = rows[i];
+            if (row !== null && typeof row === 'object') {
+                if (!refMap.has(row)) {
+                    refMap.set(row, i);
+                }
+                if (keyMap && this.dataKey) {
+                    const key = ObjectUtils.resolveFieldData(row, this.dataKey);
+                    if (key !== undefined && key !== null) {
+                        const keyStr = String(key);
+                        if (!keyMap.has(keyStr)) {
+                            keyMap.set(keyStr, i);
+                        }
+                    }
                 }
             } else {
-                this.selectionKeys[String(ObjectUtils.resolveFieldData(this._selection, this.dataKey))] = 1;
+                if (!primMap) {
+                    primMap = new Map<any, number[]>();
+                }
+                const list = primMap.get(row) || [];
+                list.push(i);
+                primMap.set(row, list);
+            }
+        }
+
+        this._unsortedOrderMap = refMap;
+        this._unsortedKeyOrderMap = keyMap;
+        this._unsortedPrimitiveOrder = primMap;
+        this._unsortedOrderNextIndex = rows.length;
+    }
+
+    private syncUnsortedOrderForSortedValue(rows: RowData[] | null | undefined) {
+        if (!Array.isArray(rows) || rows.length === 0) {
+            this.captureUnsortedOrder(rows);
+            return;
+        }
+
+        if (!this._unsortedOrderMap) {
+            this.captureUnsortedOrder(rows);
+            return;
+        }
+
+        const hasKnownRow = rows.some((row) => {
+            if (row !== null && typeof row === 'object') {
+                if (this._unsortedOrderMap!.has(row)) {
+                    return true;
+                }
+                if (this.dataKey && this._unsortedKeyOrderMap) {
+                    const key = ObjectUtils.resolveFieldData(row, this.dataKey);
+                    if (key !== undefined && key !== null && this._unsortedKeyOrderMap.has(String(key))) {
+                        return true;
+                    }
+                }
+            } else if (this._unsortedPrimitiveOrder?.has(row)) {
+                return true;
+            }
+            return false;
+        });
+
+        if (!hasKnownRow) {
+            this.captureUnsortedOrder(rows);
+            return;
+        }
+
+        for (let i = 0; i < rows.length; i++) {
+            const row = rows[i];
+            if (row !== null && typeof row === 'object') {
+                if (!this._unsortedOrderMap.has(row)) {
+                    let rank: number | undefined;
+                    if (this.dataKey && this._unsortedKeyOrderMap) {
+                        const key = ObjectUtils.resolveFieldData(row, this.dataKey);
+                        if (key !== undefined && key !== null) {
+                            rank = this._unsortedKeyOrderMap.get(String(key));
+                        }
+                    }
+                    if (rank === undefined) {
+                        rank = this._unsortedOrderNextIndex++;
+                        if (this.dataKey && this._unsortedKeyOrderMap) {
+                            const key = ObjectUtils.resolveFieldData(row, this.dataKey);
+                            if (key !== undefined && key !== null) {
+                                this._unsortedKeyOrderMap.set(String(key), rank);
+                            }
+                        }
+                    }
+                    this._unsortedOrderMap.set(row, rank);
+                }
+            } else {
+                if (!this._unsortedPrimitiveOrder) {
+                    this._unsortedPrimitiveOrder = new Map<any, number[]>();
+                }
+                if (!this._unsortedPrimitiveOrder.has(row)) {
+                    this._unsortedPrimitiveOrder.set(row, [this._unsortedOrderNextIndex++]);
+                }
+            }
+        }
+    }
+
+    private restoreUnsortedOrder() {
+        if (!Array.isArray(this.value) || !this.value.length || !this._unsortedOrderMap) {
+            this._hasClientSorted = false;
+            return;
+        }
+
+        const primitiveCursor = this._unsortedPrimitiveOrder ? new Map<any, number>() : null;
+        const getRank = (row: any, fallbackIndex: number): number => {
+            if (row !== null && typeof row === 'object') {
+                const byRef = this._unsortedOrderMap!.get(row);
+                if (byRef !== undefined) {
+                    return byRef;
+                }
+                if (this.dataKey && this._unsortedKeyOrderMap) {
+                    const key = ObjectUtils.resolveFieldData(row, this.dataKey);
+                    if (key !== undefined && key !== null) {
+                        const byKey = this._unsortedKeyOrderMap.get(String(key));
+                        if (byKey !== undefined) {
+                            return byKey;
+                        }
+                    }
+                }
+            } else if (this._unsortedPrimitiveOrder && primitiveCursor) {
+                const indices = this._unsortedPrimitiveOrder.get(row);
+                if (indices && indices.length > 0) {
+                    const cursor = primitiveCursor.get(row) ?? 0;
+                    primitiveCursor.set(row, cursor + 1);
+                    return indices[Math.min(cursor, indices.length - 1)];
+                }
+            }
+            return this._unsortedOrderNextIndex + fallbackIndex;
+        };
+
+        const decorated = this.value.map((row, idx) => ({ row, rank: getRank(row, idx), idx }));
+        decorated.sort((a, b) => a.rank - b.rank || a.idx - b.idx);
+
+        for (let i = 0; i < decorated.length; i++) {
+            this.value[i] = decorated[i].row;
+        }
+        this._value = [...this.value];
+        this._hasClientSorted = false;
+    }
+
+    updateSelectionKeys() {
+        if (this.dataKey) {
+            this.selectionKeys = {};
+            if (this._selection) {
+                if (Array.isArray(this._selection)) {
+                    for (let data of this._selection) {
+                        this.selectionKeys[String(ObjectUtils.resolveFieldData(data, this.dataKey))] = 1;
+                    }
+                } else {
+                    this.selectionKeys[String(ObjectUtils.resolveFieldData(this._selection, this.dataKey))] = 1;
+                }
             }
         }
     }
@@ -1528,26 +1730,72 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
         let originalEvent = event.originalEvent;
 
         if (this.sortMode === 'single') {
-            this._sortOrder = this.sortField === event.field ? this.sortOrder * -1 : this.defaultSortOrder;
-            this._sortField = event.field;
+            if (this.removableSort && this.sortField === event.field && this.sortOrder === this.defaultSortOrder * -1) {
+                this._sortField = null;
+                this._sortOrder = this.defaultSortOrder;
 
-            if (this.resetPageOnSort) {
-                this._first = 0;
-                this.firstChange.emit(this._first);
+                if (this.resetPageOnSort) {
+                    this._first = 0;
+                    this.firstChange.emit(this._first);
 
-                if (this.scrollable) {
-                    this.resetScrollTop();
+                    if (this.scrollable) {
+                        this.resetScrollTop();
+                    }
                 }
-            }
 
-            this.sortSingle();
+                if (this.groupRowsBy) {
+                    this.sortSingle();
+                } else {
+                    if (this.lazy) {
+                        this.onLazyLoad.emit(this.createLazyLoadMetadata());
+                    } else if (this.value) {
+                        this.restoreUnsortedOrder();
+                        if (this.hasFilter()) {
+                            this._filter();
+                        }
+                    }
+
+                    this.onSort.emit({ field: null as any, order: 0 });
+                    this.tableService.onSort(null);
+                    this.cd.markForCheck();
+                }
+            } else {
+                this._sortOrder = this.sortField === event.field ? this.sortOrder * -1 : this.defaultSortOrder;
+                this._sortField = event.field;
+
+                if (this.resetPageOnSort) {
+                    this._first = 0;
+                    this.firstChange.emit(this._first);
+
+                    if (this.scrollable) {
+                        this.resetScrollTop();
+                    }
+                }
+
+                this.sortSingle();
+            }
         }
         if (this.sortMode === 'multiple') {
             let metaKey = (<KeyboardEvent>originalEvent).metaKey || (<KeyboardEvent>originalEvent).ctrlKey;
             let sortMeta = this.getSortMeta(<string>event.field);
 
             if (sortMeta) {
-                if (!metaKey) {
+                if (this.removableSort && sortMeta.order === this.defaultSortOrder * -1) {
+                    if (!metaKey) {
+                        this._multiSortMeta = [];
+                    } else {
+                        this._multiSortMeta = (this._multiSortMeta || []).filter((meta) => meta.field !== event.field);
+                    }
+
+                    if (this.resetPageOnSort) {
+                        this._first = 0;
+                        this.firstChange.emit(this._first);
+
+                        if (this.scrollable) {
+                            this.resetScrollTop();
+                        }
+                    }
+                } else if (!metaKey) {
                     this._multiSortMeta = [
                         {
                             field: <string>event.field,
@@ -1581,7 +1829,24 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
                 });
             }
 
-            this.sortMultiple();
+            if (this.removableSort && (!this._multiSortMeta || this._multiSortMeta.length === 0) && !this.groupRowsBy) {
+                this._multiSortMeta = null;
+
+                if (this.lazy) {
+                    this.onLazyLoad.emit(this.createLazyLoadMetadata());
+                } else if (this.value) {
+                    this.restoreUnsortedOrder();
+                    if (this.hasFilter()) {
+                        this._filter();
+                    }
+                }
+
+                this.onSort.emit({ multisortmeta: [] });
+                this.tableService.onSort(null);
+                this.cd.markForCheck();
+            } else {
+                this.sortMultiple();
+            }
         }
 
         if (this.isStateful()) {
@@ -1616,6 +1881,9 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
                         order: order
                     });
                 } else {
+                    if (!this._unsortedOrderMap) {
+                        this.captureUnsortedOrder(this.value);
+                    }
                     this.value.sort((data1, data2) => {
                         let value1 = ObjectUtils.resolveFieldData(data1, field);
                         let value2 = ObjectUtils.resolveFieldData(data2, field);
@@ -1631,6 +1899,7 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
                     });
 
                     this._value = [...this.value];
+                    this._hasClientSorted = true;
                 }
 
                 if (this.hasFilter()) {
@@ -1665,11 +1934,15 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
                         multiSortMeta: this.multiSortMeta
                     });
                 } else {
+                    if (!this._unsortedOrderMap) {
+                        this.captureUnsortedOrder(this.value);
+                    }
                     this.value.sort((data1, data2) => {
                         return this.multisortField(data1, data2, <SortMeta[]>this.multiSortMeta, 0);
                     });
 
                     this._value = [...this.value];
+                    this._hasClientSorted = true;
                 }
 
                 if (this.hasFilter()) {
@@ -1766,14 +2039,14 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
                         if (this.isSingleSelectionMode()) {
                             this._selection = null;
                             this.selectionKeys = {};
-                            this.selectionChange.emit(null);
+                            this.emitSelectionChange(null);
                         } else {
                             let selectionIndex = this.findIndexInSelection(rowData);
                             this._selection = this.selection.filter((val: any, i: number) => i != selectionIndex);
-                            this.selectionChange.emit(this.selection);
                             if (dataKeyValue) {
                                 delete this.selectionKeys[dataKeyValue];
                             }
+                            this.emitSelectionChange(this.selection);
                         }
 
                         this.onRowUnselect.emit({
@@ -1784,11 +2057,11 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
                     } else {
                         if (this.isSingleSelectionMode()) {
                             this._selection = rowData;
-                            this.selectionChange.emit(rowData);
                             if (dataKeyValue) {
                                 this.selectionKeys = {};
                                 this.selectionKeys[dataKeyValue] = 1;
                             }
+                            this.emitSelectionChange(rowData);
                         } else if (this.isMultipleSelectionMode()) {
                             if (metaKey) {
                                 this._selection = this.selection || [];
@@ -1798,10 +2071,10 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
                             }
 
                             this._selection = [...this.selection, rowData];
-                            this.selectionChange.emit(this.selection);
                             if (dataKeyValue) {
                                 this.selectionKeys[dataKeyValue] = 1;
                             }
+                            this.emitSelectionChange(this.selection);
                         }
 
                         this.onRowSelect.emit({
@@ -1816,7 +2089,7 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
                         if (selected) {
                             this._selection = null;
                             this.selectionKeys = {};
-                            this.selectionChange.emit(this.selection);
+                            this.emitSelectionChange(this.selection);
                             this.onRowUnselect.emit({
                                 originalEvent: event.originalEvent,
                                 data: rowData,
@@ -1825,44 +2098,44 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
                             });
                         } else {
                             this._selection = rowData;
-                            this.selectionChange.emit(this.selection);
+                            if (dataKeyValue) {
+                                this.selectionKeys = {};
+                                this.selectionKeys[dataKeyValue] = 1;
+                            }
+                            this.emitSelectionChange(this.selection);
                             this.onRowSelect.emit({
                                 originalEvent: event.originalEvent,
                                 data: rowData,
                                 type: 'row',
                                 index: rowIndex
                             });
-                            if (dataKeyValue) {
-                                this.selectionKeys = {};
-                                this.selectionKeys[dataKeyValue] = 1;
-                            }
                         }
                     } else if (this.selectionMode === 'multiple') {
                         if (selected) {
                             let selectionIndex = this.findIndexInSelection(rowData);
                             this._selection = this.selection.filter((val: any, i: number) => i != selectionIndex);
-                            this.selectionChange.emit(this.selection);
+                            if (dataKeyValue) {
+                                delete this.selectionKeys[dataKeyValue];
+                            }
+                            this.emitSelectionChange(this.selection);
                             this.onRowUnselect.emit({
                                 originalEvent: event.originalEvent,
                                 data: rowData,
                                 type: 'row',
                                 index: rowIndex
                             });
-                            if (dataKeyValue) {
-                                delete this.selectionKeys[dataKeyValue];
-                            }
                         } else {
                             this._selection = this.selection ? [...this.selection, rowData] : [rowData];
-                            this.selectionChange.emit(this.selection);
+                            if (dataKeyValue) {
+                                this.selectionKeys[dataKeyValue] = 1;
+                            }
+                            this.emitSelectionChange(this.selection);
                             this.onRowSelect.emit({
                                 originalEvent: event.originalEvent,
                                 data: rowData,
                                 type: 'row',
                                 index: rowIndex
                             });
-                            if (dataKeyValue) {
-                                this.selectionKeys[dataKeyValue] = 1;
-                            }
                         }
                     }
                 }
@@ -1918,19 +2191,17 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
 
                     if (this.isSingleSelectionMode()) {
                         this.selection = rowData;
-                        this.selectionChange.emit(rowData);
-
                         if (dataKeyValue) {
                             this.selectionKeys = {};
                             this.selectionKeys[dataKeyValue] = 1;
                         }
+                        this.emitSelectionChange(rowData);
                     } else if (this.isMultipleSelectionMode()) {
                         this._selection = this.selection ? [...this.selection, rowData] : [rowData];
-                        this.selectionChange.emit(this.selection);
-
                         if (dataKeyValue) {
                             this.selectionKeys[dataKeyValue] = 1;
                         }
+                        this.emitSelectionChange(this.selection);
                     }
                 }
 
@@ -1985,7 +2256,7 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
                 }
             }
         }
-        this.selectionChange.emit(this.selection);
+        this.emitSelectionChange(this.selection);
         this.onRowSelect.emit({
             originalEvent: event,
             data: rangeRowsData,
@@ -2061,35 +2332,41 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
     }
 
     toggleRowWithRadio(event: any, rowData: any) {
-        this.preventSelectionSetterPropagation = true;
+        const selected = this.isSelected(rowData);
 
-        if (this.selection != rowData) {
+        if (!selected) {
             if (!this.isRowSelectable(rowData, event.rowIndex)) {
                 return;
             }
 
+            this.preventSelectionSetterPropagation = true;
             this._selection = rowData;
-            this.selectionChange.emit(this.selection);
+
+            if (this.dataKey) {
+                this.selectionKeys = {};
+                this.selectionKeys[String(ObjectUtils.resolveFieldData(rowData, this.dataKey))] = 1;
+            }
+
+            this.emitSelectionChange(this.selection);
             this.onRowSelect.emit({
                 originalEvent: event.originalEvent,
                 index: event.rowIndex,
                 data: rowData,
                 type: 'radiobutton'
             });
-
-            if (this.dataKey) {
-                this.selectionKeys = {};
-                this.selectionKeys[String(ObjectUtils.resolveFieldData(rowData, this.dataKey))] = 1;
-            }
-        } else {
+        } else if (this.allowRadioUnselect) {
+            this.preventSelectionSetterPropagation = true;
             this._selection = null;
-            this.selectionChange.emit(this.selection);
+            this.selectionKeys = {};
+            this.emitSelectionChange(this.selection);
             this.onRowUnselect.emit({
                 originalEvent: event.originalEvent,
                 index: event.rowIndex,
                 data: rowData,
                 type: 'radiobutton'
             });
+        } else {
+            return;
         }
 
         this.tableService.onSelectionChange();
@@ -2103,37 +2380,38 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
         this.selection = this.selection || [];
         let selected = this.isSelected(rowData);
         let dataKeyValue = this.dataKey ? String(ObjectUtils.resolveFieldData(rowData, this.dataKey)) : null;
-        this.preventSelectionSetterPropagation = true;
 
         if (selected) {
+            this.preventSelectionSetterPropagation = true;
             let selectionIndex = this.findIndexInSelection(rowData);
             this._selection = this.selection.filter((val: any, i: number) => i != selectionIndex);
-            this.selectionChange.emit(this.selection);
+            if (dataKeyValue) {
+                delete this.selectionKeys[dataKeyValue];
+            }
+            this.emitSelectionChange(this.selection);
             this.onRowUnselect.emit({
                 originalEvent: event.originalEvent,
                 index: event.rowIndex,
                 data: rowData,
                 type: 'checkbox'
             });
-            if (dataKeyValue) {
-                delete this.selectionKeys[dataKeyValue];
-            }
         } else {
             if (!this.isRowSelectable(rowData, event.rowIndex)) {
                 return;
             }
 
+            this.preventSelectionSetterPropagation = true;
             this._selection = this.selection ? [...this.selection, rowData] : [rowData];
-            this.selectionChange.emit(this.selection);
+            if (dataKeyValue) {
+                this.selectionKeys[dataKeyValue] = 1;
+            }
+            this.emitSelectionChange(this.selection);
             this.onRowSelect.emit({
                 originalEvent: event.originalEvent,
                 index: event.rowIndex,
                 data: rowData,
                 type: 'checkbox'
             });
-            if (dataKeyValue) {
-                this.selectionKeys[dataKeyValue] = 1;
-            }
         }
 
         this.tableService.onSelectionChange();
@@ -2158,7 +2436,7 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
             this._selection = selection;
             this.preventSelectionSetterPropagation = true;
             this.updateSelectionKeys();
-            this.selectionChange.emit(this._selection);
+            this.emitSelectionChange(this._selection);
             this.tableService.onSelectionChange();
             this.onHeaderCheckboxToggle.emit({
                 originalEvent: originalEvent!,
@@ -2366,6 +2644,9 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
         if (this.lazy) {
             this.onLazyLoad.emit(this.createLazyLoadMetadata());
         } else {
+            if (this._hasClientSorted) {
+                this.restoreUnsortedOrder();
+            }
             this.totalRecords = this._totalRecords === 0 && this._value ? this._value.length : (this._totalRecords ?? 0);
         }
     }
@@ -2660,10 +2941,18 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
                     this.resizeTableCells(newColumnWidth, nextColumnWidth);
                 }
             } else if (this.columnResizeMode === 'expand') {
-                this._initialColWidths = this._totalTableWidth();
+                const measuredWidths = this._totalTableWidth();
+                if (measuredWidths.every((w) => !w || w <= 0)) {
+                    (<ElementRef>this.resizeHelperViewChild).nativeElement.style.display = 'none';
+                    DomHandler.removeClass(this.el?.nativeElement, 'ark-unselectable-text');
+                    return;
+                }
+                this._initialColWidths = measuredWidths;
                 const tableWidth = this.tableViewChild?.nativeElement.offsetWidth + delta;
 
-                this.setResizeTableWidth(tableWidth + 'px');
+                if (tableWidth > 0) {
+                    this.setResizeTableWidth(tableWidth + 'px');
+                }
                 this.resizeTableCells(newColumnWidth, null);
             }
 
@@ -2789,24 +3078,37 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
     resizeTableCells(newColumnWidth: number, nextColumnWidth: number | null) {
         let colIndex = DomHandler.index(this.resizeColumnElement);
         let width = this.columnResizeMode === 'expand' ? this._initialColWidths : this._totalTableWidth();
+        if (!width || !width.length || width.every((w) => !w || w <= 0)) {
+            return;
+        }
         this.updateStyleElement(width, colIndex, newColumnWidth, nextColumnWidth);
     }
 
     updateStyleElement(width: number[], colIndex: number, newColumnWidth: number, nextColumnWidth: number | null) {
+        if (!width || !width.length) {
+            return;
+        }
+
+        const resolvedWidths = width.map((w, index) => (index === colIndex ? newColumnWidth : nextColumnWidth && index === colIndex + 1 ? nextColumnWidth : w));
+        if (resolvedWidths.every((w) => !w || w <= 0)) {
+            return;
+        }
+
         this.destroyStyleElement();
         this.createStyleElement();
 
         let innerHTML = '';
-        width.forEach((width, index) => {
-            let colWidth = index === colIndex ? newColumnWidth : nextColumnWidth && index === colIndex + 1 ? nextColumnWidth : width;
-            let style = `width: ${colWidth}px !important; max-width: ${colWidth}px !important;`;
-            innerHTML += `
-                #${this.id}-table > .ark-datatable-thead > tr > th:nth-child(${index + 1}),
-                #${this.id}-table > .ark-datatable-tbody > tr > td:nth-child(${index + 1}),
-                #${this.id}-table > .ark-datatable-tfoot > tr > td:nth-child(${index + 1}) {
-                    ${style}
-                }
-            `;
+        resolvedWidths.forEach((colWidth, index) => {
+            if (colWidth > 0) {
+                let style = `width: ${colWidth}px !important; max-width: ${colWidth}px !important;`;
+                innerHTML += `
+                    #${this.id}-table > .ark-datatable-thead > tr > th:nth-child(${index + 1}),
+                    #${this.id}-table > .ark-datatable-tbody > tr > td:nth-child(${index + 1}),
+                    #${this.id}-table > .ark-datatable-tfoot > tr > td:nth-child(${index + 1}) {
+                        ${style}
+                    }
+                `;
+            }
         });
         this.renderer.setProperty(this.styleElement, 'innerHTML', innerHTML);
     }
@@ -3033,10 +3335,15 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
         }
 
         headers.forEach((header) => (widths as any[]).push(DomHandler.getOuterWidth(header)));
-        state.columnWidths = widths.join(',');
+        if (widths.some((w) => w > 0)) {
+            state.columnWidths = widths.join(',');
+        }
 
         if (this.columnResizeMode === 'expand' && this.tableViewChild) {
-            state.tableWidth = DomHandler.getOuterWidth(this.tableViewChild.nativeElement);
+            const tableWidth = DomHandler.getOuterWidth(this.tableViewChild.nativeElement);
+            if (tableWidth > 0) {
+                state.tableWidth = tableWidth;
+            }
         }
     }
 
@@ -3047,26 +3354,33 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
 
     restoreColumnWidths() {
         if (this.columnWidthsState) {
-            let widths = this.columnWidthsState.split(',');
+            let widths = this.columnWidthsState.split(',').map((w) => parseFloat(w));
 
-            if (this.columnResizeMode === 'expand' && this.tableWidthState) {
+            if (widths.every((w) => !w || w <= 0)) {
+                return;
+            }
+
+            if (this.columnResizeMode === 'expand' && this.tableWidthState && parseFloat(this.tableWidthState) > 0) {
                 this.setResizeTableWidth(this.tableWidthState + 'px');
             }
 
             if (ObjectUtils.isNotEmpty(widths)) {
+                this.destroyStyleElement();
                 this.createStyleElement();
 
                 let innerHTML = '';
                 widths.forEach((width, index) => {
-                    let style = `width: ${width}px !important; max-width: ${width}px !important`;
+                    if (width > 0) {
+                        let style = `width: ${width}px !important; max-width: ${width}px !important`;
 
-                    innerHTML += `
-                        #${this.id}-table > .ark-datatable-thead > tr > th:nth-child(${index + 1}),
-                        #${this.id}-table > .ark-datatable-tbody > tr > td:nth-child(${index + 1}),
-                        #${this.id}-table > .ark-datatable-tfoot > tr > td:nth-child(${index + 1}) {
-                            ${style}
-                        }
-                    `;
+                        innerHTML += `
+                            #${this.id}-table > .ark-datatable-thead > tr > th:nth-child(${index + 1}),
+                            #${this.id}-table > .ark-datatable-tbody > tr > td:nth-child(${index + 1}),
+                            #${this.id}-table > .ark-datatable-tfoot > tr > td:nth-child(${index + 1}) {
+                                ${style}
+                            }
+                        `;
+                    }
                 });
 
                 this.styleElement.innerHTML = innerHTML;
@@ -5461,7 +5775,14 @@ export class ReorderableRow extends BaseComponent {
                     </ul>
                     <ng-template #menu>
                         <div [class]="cx('filterOperator')" [arkBind]="ptm('filterOperator')" *ngIf="isShowOperator">
-                            <ark-select [options]="operatorOptions" [pt]="ptm('pcFilterOperatorDropdown')" [ngModel]="operator" (ngModelChange)="onOperatorChange($event)" [styleClass]="cx('pcFilterOperatorDropdown')" [unstyled]="unstyled()"></ark-select>
+                            <ark-select
+                                [options]="operatorOptions"
+                                [pt]="ptm('pcFilterOperatorDropdown')"
+                                [ngModel]="operator"
+                                (ngModelChange)="onOperatorChange($event)"
+                                [styleClass]="cx('pcFilterOperatorDropdown')"
+                                [unstyled]="unstyled()"
+                            ></ark-select>
                         </div>
                         <div [class]="cx('filterRuleList')" [arkBind]="ptm('filterRuleList')">
                             <div *ngFor="let fieldConstraint of fieldConstraints; let i = index" [ngClass]="cx('filterRule')" [arkBind]="ptm('filterRule')">

@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import {
     AfterViewChecked,
     AfterViewInit,
@@ -25,7 +25,8 @@ import {
     signal,
     TemplateRef,
     ViewChild,
-    ViewEncapsulation
+    ViewEncapsulation,
+    ViewRef
 } from '@angular/core';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
 import { MotionOptions } from 'ark-ng/motion';
@@ -89,7 +90,7 @@ export const SELECT_VALUE_ACCESSOR: any = {
             [attr.data-ark-highlight]="selected"
             [attr.data-ark-selected]="selected"
             [attr.data-ark-disabled]="disabled"
-            [ngStyle]="{ height: scrollerOptions?.itemSize + 'px' }"
+            [ngStyle]="scrollerOptions?.itemSize ? { height: scrollerOptions.itemSize + 'px' } : null"
             [class]="cx('option')"
         >
             <ng-container *ngIf="checkmark">
@@ -189,7 +190,7 @@ export class SelectItem extends BaseComponent {
             [attr.aria-disabled]="$disabled()"
             [attr.id]="inputId"
             role="combobox"
-            [attr.aria-label]="ariaLabel || (label() === 'ark-emptylabel' ? undefined : label())"
+            [attr.aria-label]="ariaLabel || (ariaLabelledBy ? undefined : _discoveredAriaLabel() || (label() === 'ark-emptylabel' ? undefined : label()))"
             [attr.aria-labelledby]="ariaLabelledBy"
             [attr.aria-haspopup]="'listbox'"
             [attr.aria-expanded]="overlayVisible ?? false"
@@ -200,8 +201,9 @@ export class SelectItem extends BaseComponent {
             (focus)="onInputFocus($event)"
             (blur)="onInputBlur($event)"
             (keydown)="onKeyDown($event)"
-            [attr.aria-required]="required()"
-            [attr.required]="required() ? '' : undefined"
+            [attr.aria-required]="ariaRequired ?? ($required() ? true : undefined)"
+            [attr.aria-invalid]="$invalid() ? true : undefined"
+            [attr.required]="$required() ? '' : undefined"
             [attr.disabled]="$disabled() ? '' : undefined"
             [attr.data-ark]="labelDataP"
         >
@@ -220,7 +222,8 @@ export class SelectItem extends BaseComponent {
             [arkBind]="ptm('label')"
             [attr.aria-haspopup]="'listbox'"
             [attr.placeholder]="modelValue() === undefined || modelValue() === null ? placeholder() : undefined"
-            [attr.aria-label]="ariaLabel || (label() === 'ark-emptylabel' ? undefined : label())"
+            [attr.aria-label]="ariaLabel || (ariaLabelledBy ? undefined : _discoveredAriaLabel() || (label() === 'ark-emptylabel' ? undefined : label()))"
+            [attr.aria-labelledby]="ariaLabelledBy"
             (input)="onEditableInput($event)"
             (keydown)="onKeyDown($event)"
             [arkAutoFocus]="autofocus"
@@ -234,7 +237,9 @@ export class SelectItem extends BaseComponent {
             [attr.pattern]="pattern()"
             [attr.size]="inputSize()"
             [attr.maxlength]="maxlength()"
-            [attr.required]="required() ? '' : undefined"
+            [attr.aria-required]="ariaRequired ?? ($required() ? true : undefined)"
+            [attr.aria-invalid]="$invalid() ? true : undefined"
+            [attr.required]="$required() ? '' : undefined"
             [attr.readonly]="readonly ? '' : undefined"
             [attr.disabled]="$disabled() ? '' : undefined"
             [attr.data-ark]="labelDataP"
@@ -359,10 +364,25 @@ export class SelectItem extends BaseComponent {
                         </ng-container>
 
                         <ng-template #buildInItems let-items let-scrollerOptions="options">
-                            <ul #items [attr.id]="id + '_list'" [attr.aria-label]="listLabel" [class]="cn(cx('list'), scrollerOptions.contentStyleClass)" [style]="scrollerOptions.contentStyle" role="listbox" [arkBind]="ptm('list')">
+                            <ul
+                                #items
+                                [attr.id]="id + '_list'"
+                                [attr.aria-label]="listLabel"
+                                [class]="cn(cx('list'), scrollerOptions.contentStyleClass)"
+                                [style]="scrollerOptions.contentStyle"
+                                [style.gap]="virtualScroll ? '0px' : null"
+                                role="listbox"
+                                [arkBind]="ptm('list')"
+                            >
                                 <ng-template ngFor let-option [ngForOf]="items" let-i="index">
                                     <ng-container *ngIf="isOptionGroup(option)">
-                                        <li [class]="cx('optionGroup')" [attr.id]="id + '_' + getOptionIndex(i, scrollerOptions)" [ngStyle]="{ height: scrollerOptions.itemSize + 'px' }" role="option" [arkBind]="ptm('optionGroup')">
+                                        <li
+                                            [class]="cx('optionGroup')"
+                                            [attr.id]="id + '_' + getOptionIndex(i, scrollerOptions)"
+                                            [ngStyle]="scrollerOptions?.itemSize ? { height: scrollerOptions.itemSize + 'px' } : null"
+                                            role="option"
+                                            [arkBind]="ptm('optionGroup')"
+                                        >
                                             <span *ngIf="!groupTemplate && !_groupTemplate" [class]="cx('optionGroupLabel')" [arkBind]="ptm('optionGroupLabel')">{{ getOptionGroupLabel(option.optionGroup) }}</span>
                                             <ng-container *ngTemplateOutlet="groupTemplate || _groupTemplate; context: { $implicit: option.optionGroup }"></ng-container>
                                         </li>
@@ -387,14 +407,14 @@ export class SelectItem extends BaseComponent {
                                         ></ark-selectItem>
                                     </ng-container>
                                 </ng-template>
-                                <li *ngIf="filterValue && isEmpty()" [class]="cx('emptyMessage')" [ngStyle]="{ height: scrollerOptions.itemSize + 'px' }" role="option" [arkBind]="ptm('emptyMessage')">
+                                <li *ngIf="filterValue && isEmpty()" [class]="cx('emptyMessage')" [ngStyle]="scrollerOptions?.itemSize ? { height: scrollerOptions.itemSize + 'px' } : null" role="option" [arkBind]="ptm('emptyMessage')">
                                     @if (!emptyFilterTemplate && !_emptyFilterTemplate && !emptyTemplate) {
                                         {{ emptyFilterMessageLabel }}
                                     } @else {
                                         <ng-container #emptyFilter *ngTemplateOutlet="emptyFilterTemplate || _emptyFilterTemplate || emptyTemplate || _emptyTemplate"></ng-container>
                                     }
                                 </li>
-                                <li *ngIf="!filterValue && isEmpty()" [class]="cx('emptyMessage')" [ngStyle]="{ height: scrollerOptions.itemSize + 'px' }" role="option" [arkBind]="ptm('emptyMessage')">
+                                <li *ngIf="!filterValue && isEmpty()" [class]="cx('emptyMessage')" [ngStyle]="scrollerOptions?.itemSize ? { height: scrollerOptions.itemSize + 'px' } : null" role="option" [arkBind]="ptm('emptyMessage')">
                                     @if (!emptyTemplate && !_emptyTemplate) {
                                         {{ emptyMessageLabel || emptyFilterMessageLabel }}
                                     } @else {
@@ -636,6 +656,11 @@ export class Select extends BaseInput<SelectPassThrough> implements AfterViewIni
      */
     @Input() ariaLabelledBy: string | undefined;
     /**
+     * Used to indicate that user input is required on an element before a form can be submitted.
+     * @group Props
+     */
+    @Input({ transform: (value: unknown) => (value == null ? undefined : booleanAttribute(value)) }) ariaRequired: boolean | undefined;
+    /**
      * Defines how the items are filtered.
      * @group Props
      */
@@ -689,7 +714,10 @@ export class Select extends BaseInput<SelectPassThrough> implements AfterViewIni
     }
     set filterValue(val: string | undefined | null) {
         setTimeout(() => {
-            this._filterValue.set(val);
+            if (this._filterValue() !== val) {
+                this._filterValue.set(val);
+                !this.virtualScrollerDisabled && this.scroller?.scrollToIndex(0);
+            }
         });
     }
     /**
@@ -949,6 +977,148 @@ export class Select extends BaseInput<SelectPassThrough> implements AfterViewIni
 
     _filterValue = signal<any>(null);
 
+    _discoveredAriaLabel = signal<string | undefined>(undefined);
+
+    private _pendingDiscoveredAriaLabel: string | undefined;
+
+    private _associatedLabelSyncScheduled: boolean = false;
+
+    private _associatedLabelEl: HTMLElement | null = null;
+
+    private _lastLabelLookupInputId: string | undefined;
+
+    override onAfterContentChecked() {
+        this._scheduleAssociatedLabelSync();
+        super.onAfterContentChecked();
+    }
+
+    private _syncAssociatedLabelInitial() {
+        if (!isPlatformBrowser(this.platformId)) {
+            return;
+        }
+        const resolved = this.ariaLabel || this.ariaLabelledBy ? undefined : this._resolveAssociatedLabelText();
+        this._pendingDiscoveredAriaLabel = resolved;
+        if (this._discoveredAriaLabel() !== resolved) {
+            this._discoveredAriaLabel.set(resolved);
+        }
+    }
+
+    private _scheduleAssociatedLabelSync(forceCheck: boolean = false) {
+        if (!isPlatformBrowser(this.platformId)) {
+            return;
+        }
+
+        if (!forceCheck) {
+            const resolved = this.ariaLabel || this.ariaLabelledBy ? undefined : this._resolveAssociatedLabelText();
+            if (resolved === this._pendingDiscoveredAriaLabel) {
+                return;
+            }
+            this._pendingDiscoveredAriaLabel = resolved;
+        }
+
+        if (!this._associatedLabelSyncScheduled) {
+            this._associatedLabelSyncScheduled = true;
+            queueMicrotask(() => {
+                this._associatedLabelSyncScheduled = false;
+                if ((this.cd as ViewRef).destroyed) {
+                    return;
+                }
+                const resolved = this.ariaLabel || this.ariaLabelledBy ? undefined : this._resolveAssociatedLabelText();
+                this._pendingDiscoveredAriaLabel = resolved;
+                if (this._discoveredAriaLabel() !== resolved) {
+                    this._discoveredAriaLabel.set(resolved);
+                    this.cd.markForCheck();
+                }
+            });
+        }
+    }
+
+    private _resolveAssociatedLabelText(): string | undefined {
+        const labelEl = this._findAssociatedLabelElement();
+        return labelEl ? this._extractCleanLabelText(labelEl) : undefined;
+    }
+
+    private _findAssociatedLabelElement(): HTMLElement | null {
+        if (!this.document || !isPlatformBrowser(this.platformId)) {
+            return null;
+        }
+
+        const hostEl = this.el?.nativeElement as HTMLElement | null;
+
+        if (
+            this._associatedLabelEl &&
+            this._associatedLabelEl.isConnected &&
+            this._lastLabelLookupInputId === this.inputId &&
+            ((this.inputId && this._associatedLabelEl.getAttribute('for') === this.inputId) || (hostEl != null && this._associatedLabelEl.contains(hostEl)))
+        ) {
+            return this._associatedLabelEl;
+        }
+
+        this._lastLabelLookupInputId = this.inputId;
+        this._associatedLabelEl = null;
+
+        if (this.inputId) {
+            const escapedId = typeof CSS !== 'undefined' && typeof CSS.escape === 'function' ? CSS.escape(this.inputId) : this.inputId.replace(/["\\]/g, '\\$&');
+            const labelFor = this.document.querySelector(`label[for="${escapedId}"]`) as HTMLElement | null;
+            if (labelFor) {
+                this._associatedLabelEl = labelFor;
+                return labelFor;
+            }
+        }
+
+        if (hostEl?.closest) {
+            const enclosingLabel = hostEl.closest('label') as HTMLElement | null;
+            if (enclosingLabel) {
+                this._associatedLabelEl = enclosingLabel;
+                return enclosingLabel;
+            }
+        }
+
+        return null;
+    }
+
+    private _extractCleanLabelText(labelEl: HTMLElement): string | undefined {
+        const hostEl = this.el?.nativeElement as HTMLElement | null;
+        const parts: string[] = [];
+
+        const collectText = (node: Node) => {
+            if (hostEl && (node === hostEl || (node.nodeType === 1 && (node as HTMLElement).contains(hostEl)))) {
+                if (node === hostEl) {
+                    return;
+                }
+                node.childNodes.forEach((child) => collectText(child));
+                return;
+            }
+
+            if (node.nodeType === 3) {
+                const text = node.textContent?.trim();
+                if (text) {
+                    parts.push(text);
+                }
+                return;
+            }
+
+            if (node.nodeType === 1) {
+                const el = node as HTMLElement;
+                if (el.getAttribute('aria-hidden') === 'true') {
+                    return;
+                }
+                node.childNodes.forEach((child) => collectText(child));
+            }
+        };
+
+        labelEl.childNodes.forEach((child) => collectText(child));
+
+        const cleaned = parts
+            .filter((part) => part !== '*')
+            .join(' ')
+            .replace(/\s+/g, ' ')
+            .replace(/\s*\*\s*$/, '')
+            .trim();
+
+        return cleaned || undefined;
+    }
+
     searchValue: Nullable<string>;
 
     searchIndex: Nullable<number>;
@@ -1106,6 +1276,7 @@ export class Select extends BaseInput<SelectPassThrough> implements AfterViewIni
     }
 
     onAfterContentInit() {
+        this._syncAssociatedLabelInitial();
         (this.templates as QueryList<ArkTemplate>).forEach((item) => {
             switch (item.getType()) {
                 case 'item':
@@ -1270,6 +1441,9 @@ export class Select extends BaseInput<SelectPassThrough> implements AfterViewIni
             this.updateEditableLabel();
         }
         this.updatePlaceHolderForFloatingLabel();
+        if (this._discoveredAriaLabel() === undefined && !this.ariaLabel && !this.ariaLabelledBy) {
+            this._scheduleAssociatedLabelSync(true);
+        }
     }
 
     updatePlaceHolderForFloatingLabel(): void {
@@ -1360,6 +1534,8 @@ export class Select extends BaseInput<SelectPassThrough> implements AfterViewIni
         if (this.filterViewChild && this.filterViewChild.nativeElement) {
             this.filterViewChild.nativeElement.value = '';
         }
+
+        !this.virtualScrollerDisabled && this.scroller?.scrollToIndex(0);
     }
 
     onContainerClick(event: any) {
@@ -1976,7 +2152,7 @@ export class Select extends BaseInput<SelectPassThrough> implements AfterViewIni
 
     get containerDataP() {
         return this.cn({
-            invalid: this.invalid(),
+            invalid: this.$invalid(),
             disabled: this.$disabled(),
             focus: this.focused,
             fluid: this.hasFluid,

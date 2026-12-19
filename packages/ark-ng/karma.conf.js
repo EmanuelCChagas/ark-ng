@@ -14,14 +14,20 @@ module.exports = function (config) {
             }
         },
         coverageReporter: {
-            dir: require('path').join(__dirname, './coverage/primeng'),
+            dir: require('path').join(__dirname, './coverage/ark-ng'),
             subdir: '.',
             reporters: [{ type: 'html' }, { type: 'text-summary' }]
+        },
+        customLaunchers: {
+            ChromeHeadlessNoSandbox: {
+                base: 'ChromeHeadless',
+                flags: ['--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage']
+            }
         },
         reporters: ['progress', 'kjhtml'],
         port: 9876,
         colors: true,
         logLevel: config.LOG_INFO,
-        browsers: ['ChromeHeadless']
+        browsers: ['ChromeHeadlessNoSandbox']
     });
 };

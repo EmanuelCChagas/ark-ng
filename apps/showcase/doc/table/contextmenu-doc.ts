@@ -16,8 +16,8 @@ import { ToastModule } from 'ark-ng/toast';
     imports: [CommonModule, TableModule, ContextMenuModule, ToastModule, AppDocSectionText, AppCode, DeferredDemo],
     template: ` <app-docsectiontext>
             <p>
-                Table has exclusive integration with <i>contextmenu</i> component. In order to attach a menu to a table, add <i>arkContextMenuRow</i> directive to the rows that can be selected with context menu, define a local template variable for the
-                menu and bind it to the <i>contextMenu</i> property of the table. This enables displaying the menu whenever a row is right clicked. Optional <i>arkContextMenuRowIndex</i> property is available to access the row index. A separate
+                Table has exclusive integration with <i>contextmenu</i> component. In order to attach a menu to a table, add <i>arkContextMenuRow</i> directive to the rows that can be selected with context menu, define a local template variable for
+                the menu and bind it to the <i>contextMenu</i> property of the table. This enables displaying the menu whenever a row is right clicked. Optional <i>arkContextMenuRowIndex</i> property is available to access the row index. A separate
                 <i>contextMenuSelection</i> property is used to get a hold of the right clicked row. For dynamic columns, setting <i>arkContextMenuRowDisabled</i> property as true disables context menu for that particular row.
             </p>
         </app-docsectiontext>

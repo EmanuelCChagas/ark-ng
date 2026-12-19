@@ -52,37 +52,21 @@ function flattenMenu(items: any[], parentCategory = ''): SearchEntry[] {
                         <path d="M16 5.5L6.5 25.5H10.8L12.8 20.9H19.2L21.2 25.5H25.5L16 5.5ZM14.3 17.3L16 13.2L17.7 17.3H14.3Z" fill="var(--ark-primary-contrast-color)" />
                     </svg>
                 </a>
-                <a
-                    [routerLink]="['/installation']"
-                    class="hidden sm:inline-flex items-center px-2 py-0.5 text-xs font-semibold rounded-full bg-primary/10 text-primary border border-primary/20 no-underline hover:bg-primary/20 transition-colors"
-                >
+                <a [routerLink]="['/installation']" class="hidden sm:inline-flex items-center px-2 py-0.5 text-xs font-semibold rounded-full bg-primary/10 text-primary border border-primary/20 no-underline hover:bg-primary/20 transition-colors">
                     v22 · MIT
                 </a>
             </div>
 
             <ul class="topbar-items">
                 <li>
-                    <button
-                        type="button"
-                        class="topbar-item ark-search-trigger"
-                        (click)="openSearch()"
-                        aria-label="Search ArkNG components"
-                        title="Quick component search (Ctrl+K)"
-                    >
+                    <button type="button" class="topbar-item ark-search-trigger" (click)="openSearch()" aria-label="Search ArkNG components" title="Quick component search (Ctrl+K)">
                         <i class="pi pi-search"></i>
                         <span class="ark-search-placeholder hidden md:inline">Search components...</span>
                         <kbd class="ark-search-kbd hidden md:inline">⌘K</kbd>
                     </button>
                 </li>
                 <li>
-                    <a
-                        href="https://github.com/EmanuelCChagas/ark-ng"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="topbar-item"
-                        aria-label="ArkNG on GitHub"
-                        title="ArkNG on GitHub"
-                    >
+                    <a href="https://github.com/EmanuelCChagas/ark-ng" target="_blank" rel="noopener noreferrer" class="topbar-item" aria-label="ArkNG on GitHub" title="ArkNG on GitHub">
                         <i class="pi pi-github text-surface-700 dark:text-surface-100"></i>
                     </a>
                 </li>
@@ -137,13 +121,7 @@ function flattenMenu(items: any[], parentCategory = ''): SearchEntry[] {
                     <div class="ark-search-results">
                         @if (filteredEntries().length > 0) {
                             @for (entry of filteredEntries(); track entry.routerLink; let idx = $index) {
-                                <button
-                                    type="button"
-                                    class="ark-search-result"
-                                    [class.ark-search-result-active]="idx === activeSearchIndex()"
-                                    (mouseenter)="activeSearchIndex.set(idx)"
-                                    (click)="selectEntry(entry)"
-                                >
+                                <button type="button" class="ark-search-result" [class.ark-search-result-active]="idx === activeSearchIndex()" (mouseenter)="activeSearchIndex.set(idx)" (click)="selectEntry(entry)">
                                     <span class="font-medium">{{ entry.name }}</span>
                                     <span class="text-xs text-muted-color">{{ entry.category }}</span>
                                 </button>
@@ -179,9 +157,7 @@ export class AppTopBarComponent implements OnDestroy {
         if (!q) {
             return this.allEntries.slice(0, 12);
         }
-        return this.allEntries
-            .filter((entry) => entry.name.toLowerCase().includes(q) || entry.category.toLowerCase().includes(q) || entry.routerLink.toLowerCase().includes(q))
-            .slice(0, 15);
+        return this.allEntries.filter((entry) => entry.name.toLowerCase().includes(q) || entry.category.toLowerCase().includes(q) || entry.routerLink.toLowerCase().includes(q)).slice(0, 15);
     });
 
     private window: Window;

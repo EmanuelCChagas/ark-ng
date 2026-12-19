@@ -26,7 +26,17 @@ import { TagModule } from 'ark-ng/tag';
         </app-docsectiontext>
         <ark-deferred-demo (load)="loadDemoData()">
             <div class="card">
-                <ark-table #dt1 [value]="customers()" dataKey="id" [rows]="10" [rowsPerPageOptions]="[10, 25, 50]" [loading]="loading()" [paginator]="true" [globalFilterFields]="['name', 'country.name', 'representative.name', 'status']" showGridlines>
+                <ark-table
+                    #dt1
+                    [value]="customers()"
+                    dataKey="id"
+                    [rows]="10"
+                    [rowsPerPageOptions]="[10, 25, 50]"
+                    [loading]="loading()"
+                    [paginator]="true"
+                    [globalFilterFields]="['name', 'country.name', 'representative.name', 'status']"
+                    showGridlines
+                >
                     <ng-template #caption>
                         <div class="flex">
                             <ark-button label="Clear" [outlined]="true" icon="pi pi-filter-slash" (click)="clear(dt1)" />

@@ -137,7 +137,10 @@ import { StyleClassModule } from 'ark-ng/styleclass';
                                                     </ul>
                                                 </li>
                                                 <li>
-                                                    <a arkRipple class="flex items-center cursor-pointer p-4 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors ark-ripple">
+                                                    <a
+                                                        arkRipple
+                                                        class="flex items-center cursor-pointer p-4 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors ark-ripple"
+                                                    >
                                                         <i class="pi pi-chart-line mr-2"></i>
                                                         <span class="font-medium">Expenses</span>
                                                     </a>

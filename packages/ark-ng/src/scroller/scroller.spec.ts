@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, DebugElement, input, provideZonelessChangeDetection } from '@angular/core';
+import { Component, DebugElement, input, provideZonelessChangeDetection, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 
@@ -4319,5 +4319,135 @@ describe('Scroller', () => {
                 }
             });
         });
+    });
+});
+
+describe('Scroller ArkNG Core Bug Fixes', () => {
+    @Component({
+        standalone: true,
+        imports: [CommonModule, Scroller],
+        template: `
+            <ark-scroller [items]="items()" [itemSize]="38" scrollHeight="200px" [autoSize]="true">
+                <ng-template #item let-item>
+                    <div class="scroller-row" style="height: 38px">{{ item }}</div>
+                </ng-template>
+            </ark-scroller>
+        `
+    })
+    class TestAutoSizeShrinkScrollerComponent {
+        items = signal<string[]>(Array.from({ length: 500 }, (_, i) => `Item ${i}`));
+    }
+
+    beforeEach(async () => {
+        await TestBed.configureTestingModule({
+            imports: [TestAutoSizeShrinkScrollerComponent],
+            providers: [provideZonelessChangeDetection()]
+        }).compileComponents();
+    });
+
+    it('should reset scroll offset and never collapse height to 0px when items shrink while scrolled down', async () => {
+        const fixture = TestBed.createComponent(TestAutoSizeShrinkScrollerComponent);
+        fixture.detectChanges();
+        await new Promise((resolve) => setTimeout(resolve, 30));
+        fixture.detectChanges();
+
+        const scroller = fixture.debugElement.query(By.directive(Scroller)).componentInstance as Scroller;
+        const containerEl = scroller.elementViewChild!.nativeElement as HTMLElement;
+
+        // Simulate user scrolled deep into the 500-item list
+        scroller.first = 120;
+        scroller.last = 135;
+        scroller.lastScrollPos = 4560;
+        containerEl.scrollTop = 4560;
+        scroller.setContentPosition({ first: 120 });
+        fixture.detectChanges();
+
+        // Filter list down to 3 items while scrolled down
+        fixture.componentInstance.items.set(['Match 1', 'Match 2', 'Match 3']);
+        fixture.detectChanges();
+
+        // Immediately after items shrink, first/scrollTop should be reset and loadedItems should be non-empty
+        expect(scroller.first).toBe(0);
+        expect(containerEl.scrollTop).toBe(0);
+        expect(scroller.loadedItems.length).toBe(3);
+
+        // Wait for init() + calculateAutoSize() microtask
+        await new Promise((resolve) => setTimeout(resolve, 30));
+        fixture.detectChanges();
+        await Promise.resolve();
+
+        expect(containerEl.style.height).not.toBe('0px');
+        expect(parseFloat(containerEl.style.height)).toBeGreaterThan(0);
+    });
+
+    it('should fall back to estimated height instead of pinning 0px when calculateAutoSize measures 0 height for non-empty items', async () => {
+        const fixture = TestBed.createComponent(TestAutoSizeShrinkScrollerComponent);
+        fixture.componentInstance.items.set(['A', 'B', 'C']);
+        fixture.detectChanges();
+        await new Promise((resolve) => setTimeout(resolve, 30));
+
+        const scroller = fixture.debugElement.query(By.directive(Scroller)).componentInstance as Scroller;
+        const containerEl = scroller.elementViewChild!.nativeElement as HTMLElement;
+
+        // Simulate hidden / unpainted container where DOM height measures 0
+        scroller.defaultHeight = 200;
+        scroller.defaultContentHeight = 200;
+        containerEl.style.display = 'none';
+
+        scroller.calculateAutoSize();
+        await Promise.resolve();
+
+        expect(containerEl.style.height).toBe('114px'); // 3 * 38px
+    });
+
+    it('should preserve virtualization window when shrinking a scrolled 5,000-item list to 1,000 items', async () => {
+        const fixture = TestBed.createComponent(TestAutoSizeShrinkScrollerComponent);
+        fixture.componentInstance.items.set(Array.from({ length: 5000 }, (_, i) => `Item ${i}`));
+        fixture.detectChanges();
+        await new Promise((resolve) => setTimeout(resolve, 30));
+        fixture.detectChanges();
+
+        const scroller = fixture.debugElement.query(By.directive(Scroller)).componentInstance as Scroller;
+        const containerEl = scroller.elementViewChild!.nativeElement as HTMLElement;
+
+        // Simulate scrolled deep into the 5,000-item list with a 20-item virtualization window
+        scroller.first = 2500;
+        scroller.last = 2520;
+        scroller.lastScrollPos = 2500 * 38;
+        containerEl.scrollTop = 2500 * 38;
+        scroller.setContentPosition({ first: 2500 });
+        fixture.detectChanges();
+
+        // Shrink list to 1,000 items (2500 is now out of range)
+        fixture.componentInstance.items.set(Array.from({ length: 1000 }, (_, i) => `Filtered ${i}`));
+        fixture.detectChanges();
+
+        expect(scroller.first).toBe(0);
+        expect(scroller.last).toBeGreaterThan(0);
+        expect(scroller.last).toBeLessThan(1000);
+        expect(scroller.loadedItems.length).toBeLessThan(1000);
+        expect(containerEl.scrollTop).toBe(0);
+    });
+
+    it('should reset only the out-of-range axis in both orientation mode while preserving the in-range axis', async () => {
+        const fixture = TestBed.createComponent(TestAutoSizeShrinkScrollerComponent);
+        const scroller = fixture.debugElement.query(By.directive(Scroller)).componentInstance as Scroller;
+        scroller.orientation = 'both';
+        scroller.itemSize = [38, 100];
+        scroller.items = Array.from({ length: 200 }, (_, r) => Array.from({ length: 50 }, (_, c) => `R${r}C${c}`));
+        scroller.first = { rows: 150, cols: 10 };
+        scroller.last = { rows: 170, cols: 20 };
+        scroller.lastScrollPos = { top: 150 * 38, left: 10 * 100 };
+
+        // Shrink rows from 200 to 100 (rows out of range), keep 50 cols (cols still in range)
+        scroller.items = Array.from({ length: 100 }, (_, r) => Array.from({ length: 50 }, (_, c) => `R${r}C${c}`));
+        (scroller as any).resetOutOfRangeScroll();
+
+        expect(scroller.first.rows).toBe(0);
+        expect(scroller.last.rows).toBe(20);
+        expect(scroller.first.cols).toBe(10);
+        expect(scroller.last.cols).toBe(20);
+        expect(scroller.lastScrollPos.top).toBe(0);
+        expect(scroller.lastScrollPos.left).toBe(1000);
     });
 });

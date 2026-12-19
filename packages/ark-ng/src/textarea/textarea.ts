@@ -1,5 +1,5 @@
-import { booleanAttribute, computed, Directive, effect, EventEmitter, HostListener, inject, InjectionToken, input, Input, NgModule, Output } from '@angular/core';
-import { NgControl } from '@angular/forms';
+import { booleanAttribute, computed, Directive, effect, EventEmitter, HostListener, inject, InjectionToken, input, Input, NgModule, Output, signal } from '@angular/core';
+import { NgControl, Validators } from '@angular/forms';
 import { PARENT_INSTANCE } from 'ark-ng/basecomponent';
 import { BaseModelHolder } from 'ark-ng/basemodelholder';
 import { Bind } from 'ark-ng/bind';
@@ -18,7 +18,8 @@ const TEXTAREA_INSTANCE = new InjectionToken<Textarea>('TEXTAREA_INSTANCE');
     selector: '[arkTextarea], [arkInputTextarea]',
     standalone: true,
     host: {
-        '[class]': "cx('root')"
+        '[class]': "cx('root')",
+        '[attr.aria-invalid]': "$invalid() ? 'true' : null"
     },
     providers: [TextareaStyle, { provide: TEXTAREA_INSTANCE, useExisting: Textarea }, { provide: PARENT_INSTANCE, useExisting: Textarea }],
     hostDirectives: [Bind]
@@ -73,6 +74,18 @@ export class Textarea extends BaseModelHolder<TextareaPassThrough> {
     invalid = input(undefined, { transform: booleanAttribute });
 
     $variant = computed(() => this.variant() || this.config.inputVariant());
+
+    _controlRequired = signal<boolean>(false);
+
+    _controlInvalid = signal<boolean>(false);
+
+    $required = computed(() => this._controlRequired());
+
+    $invalid = computed(() => this.invalid() ?? this._controlInvalid());
+
+    private _appliedRequiredAttr = false;
+
+    private _appliedAriaRequiredAttr = false;
     /**
      * Callback to invoke on textarea resize.
      * @param {(Event | {})} event - Custom resize event.
@@ -112,7 +125,53 @@ export class Textarea extends BaseModelHolder<TextareaPassThrough> {
         }
     }
 
+    private _syncNgControlState() {
+        if (!this.ngControl) {
+            return;
+        }
+
+        const ctrl = this.ngControl.control;
+        const isReq = !!ctrl?.hasValidator?.(Validators.required);
+        const isInv = !!(this.ngControl.invalid && (this.ngControl.dirty || this.ngControl.touched));
+
+        if (this._controlRequired() !== isReq) {
+            this._controlRequired.set(isReq);
+        }
+
+        if (this._controlInvalid() !== isInv) {
+            this._controlInvalid.set(isInv);
+        }
+
+        const el = this.el?.nativeElement as HTMLElement | undefined;
+        if (el) {
+            if (isReq) {
+                if (!el.hasAttribute('required')) {
+                    this.renderer.setAttribute(el, 'required', '');
+                    this._appliedRequiredAttr = true;
+                }
+                if (!el.hasAttribute('aria-required')) {
+                    this.renderer.setAttribute(el, 'aria-required', 'true');
+                    this._appliedAriaRequiredAttr = true;
+                }
+            } else {
+                if (this._appliedRequiredAttr) {
+                    this.renderer.removeAttribute(el, 'required');
+                    this._appliedRequiredAttr = false;
+                }
+                if (this._appliedAriaRequiredAttr) {
+                    this.renderer.removeAttribute(el, 'aria-required');
+                    this._appliedAriaRequiredAttr = false;
+                }
+            }
+        }
+    }
+
+    onDoCheck() {
+        this._syncNgControlState();
+    }
+
     onAfterViewInit() {
+        this._syncNgControlState();
         if (this.autoResize) this.resize();
 
         this.cd.detectChanges();

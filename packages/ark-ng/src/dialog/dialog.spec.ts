@@ -1,9 +1,10 @@
-import { Component, provideZonelessChangeDetection } from '@angular/core';
+import { Component, provideZonelessChangeDetection, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 
 import { ButtonModule } from 'ark-ng/button';
 import { FocusTrap } from 'ark-ng/focustrap';
+import { ZIndexUtils } from 'ark-ng/utils';
 import { Dialog } from './dialog';
 
 // Basic Dialog Test Component
@@ -1713,6 +1714,296 @@ describe('Dialog', () => {
                 testFixture.destroy();
                 expect(component.onDestroyCalled).toBe(true);
             });
+        });
+    });
+
+    describe('ArkNG Core Bug Fixes', () => {
+        @Component({
+            standalone: true,
+            imports: [Dialog],
+            template: `
+                <button type="button" class="trigger-btn" (click)="visible.set(true)">Open</button>
+                <ark-dialog
+                    [visible]="visible()"
+                    (visibleChange)="visible.set($event)"
+                    [modal]="true"
+                    [header]="header()"
+                    [showHeader]="showHeader()"
+                    [closable]="closable()"
+                    [closeOnEscape]="closeOnEscape()"
+                    [dismissableMask]="dismissableMask()"
+                    [canClose]="canClose()"
+                    [ariaLabelledBy]="ariaLabelledBy()"
+                >
+                    @if (includeHeading()) {
+                        <h2>Discovered Heading</h2>
+                    }
+                    <button type="button" class="inner-btn">Inner</button>
+                </ark-dialog>
+            `
+        })
+        class TestDialogFixesComponent {
+            visible = signal(false);
+            header = signal<string | undefined>('Save Dialog');
+            showHeader = signal(true);
+            closable = signal(true);
+            closeOnEscape = signal(true);
+            dismissableMask = signal(true);
+            canClose = signal<(() => boolean) | undefined>(undefined);
+            ariaLabelledBy = signal<string | undefined>(undefined);
+            includeHeading = signal(false);
+        }
+
+        @Component({
+            standalone: true,
+            imports: [Dialog],
+            template: `
+                <ark-dialog [(visible)]="visible" [modal]="true">
+                    <ng-template #headless>
+                        <div data-ark-dialog-title>Headless Title</div>
+                    </ng-template>
+                </ark-dialog>
+            `
+        })
+        class TestHeadlessAriaDialogComponent {
+            visible = true;
+        }
+
+        beforeEach(async () => {
+            await TestBed.resetTestingModule();
+            await TestBed.configureTestingModule({
+                imports: [TestDialogFixesComponent, TestHeadlessAriaDialogComponent],
+                providers: [provideZonelessChangeDetection()]
+            }).compileComponents();
+        });
+
+        it('should respect dynamic closable, closeOnEscape, dismissableMask, and canClose while open', async () => {
+            const testFixture = TestBed.createComponent(TestDialogFixesComponent);
+            const host = testFixture.componentInstance;
+            host.visible.set(true);
+            testFixture.detectChanges();
+            await testFixture.whenStable();
+            await new Promise((r) => setTimeout(r, 50));
+
+            const dialogComp = testFixture.debugElement.query(By.directive(Dialog)).componentInstance as Dialog;
+            expect(dialogComp.id.startsWith('ark_id_')).toBe(true);
+            expect(dialogComp.visible).toBe(true);
+
+            // Dynamically disable closable while open -> Escape and mask click must NOT close
+            host.closable.set(false);
+            testFixture.detectChanges();
+
+            document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', cancelable: true }));
+            testFixture.detectChanges();
+            expect(host.visible()).toBe(true);
+
+            const mask = testFixture.debugElement.query(By.css('.ark-dialog-mask')).nativeElement as HTMLElement;
+            mask.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
+            testFixture.detectChanges();
+            expect(host.visible()).toBe(true);
+
+            // Re-enable closable, but set canClose guard returning false -> Escape must NOT close
+            host.closable.set(true);
+            let allowClose = false;
+            host.canClose.set(() => allowClose);
+            testFixture.detectChanges();
+
+            document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', cancelable: true }));
+            testFixture.detectChanges();
+            expect(host.visible()).toBe(true);
+
+            // Allow close -> Escape closes
+            allowClose = true;
+            document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', cancelable: true }));
+            testFixture.detectChanges();
+            expect(host.visible()).toBe(false);
+
+            testFixture.destroy();
+        });
+
+        it('should not close on Escape when a child overlay popup is open or event is defaultPrevented', async () => {
+            const testFixture = TestBed.createComponent(TestDialogFixesComponent);
+            const host = testFixture.componentInstance;
+            host.visible.set(true);
+            testFixture.detectChanges();
+            await testFixture.whenStable();
+            await new Promise((r) => setTimeout(r, 50));
+
+            // defaultPrevented Escape must not close
+            const preventedEvent = new KeyboardEvent('keydown', { key: 'Escape', cancelable: true });
+            preventedEvent.preventDefault();
+            document.dispatchEvent(preventedEvent);
+            testFixture.detectChanges();
+            expect(host.visible()).toBe(true);
+
+            // Open child overlay on document.body must block Escape
+            const overlay = document.createElement('div');
+            overlay.className = 'ark-select-overlay';
+            document.body.appendChild(overlay);
+            try {
+                document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', cancelable: true }));
+                testFixture.detectChanges();
+                expect(host.visible()).toBe(true);
+            } finally {
+                overlay.remove();
+            }
+
+            // Once popup is gone, Escape closes dialog
+            document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', cancelable: true }));
+            testFixture.detectChanges();
+            expect(host.visible()).toBe(false);
+
+            testFixture.destroy();
+        });
+
+        it('should discover heading when showHeader is false and never emit dangling aria-labelledby', async () => {
+            const testFixture = TestBed.createComponent(TestDialogFixesComponent);
+            const host = testFixture.componentInstance;
+            host.showHeader.set(false);
+            host.includeHeading.set(false);
+            host.visible.set(true);
+            testFixture.detectChanges();
+            await testFixture.whenStable();
+            await new Promise((r) => setTimeout(r, 50));
+            testFixture.detectChanges();
+
+            const dialogEl = testFixture.debugElement.query(By.css('[role="dialog"]')).nativeElement as HTMLElement;
+            expect(dialogEl.getAttribute('aria-labelledby')).toBeNull();
+
+            // Add heading dynamically -> discovered and assigned an id
+            host.includeHeading.set(true);
+            testFixture.detectChanges();
+            await Promise.resolve();
+            testFixture.detectChanges();
+
+            const h2 = dialogEl.querySelector('h2') as HTMLElement;
+            expect(h2.id).toContain('ark_id_');
+            expect(dialogEl.getAttribute('aria-labelledby')).toBe(h2.id);
+
+            testFixture.destroy();
+        });
+
+        it('should discover data-ark-dialog-title in headless template', async () => {
+            const testFixture = TestBed.createComponent(TestHeadlessAriaDialogComponent);
+            testFixture.detectChanges();
+            await testFixture.whenStable();
+            await new Promise((r) => setTimeout(r, 50));
+            testFixture.detectChanges();
+
+            const dialogEl = testFixture.debugElement.query(By.css('[role="dialog"]')).nativeElement as HTMLElement;
+            const titleEl = dialogEl.querySelector('[data-ark-dialog-title]') as HTMLElement;
+            expect(titleEl.id).toContain('ark_id_');
+            expect(dialogEl.getAttribute('aria-labelledby')).toBe(titleEl.id);
+
+            testFixture.destroy();
+        });
+
+        it('should restore focus to the trigger element when closed', async () => {
+            const testFixture = TestBed.createComponent(TestDialogFixesComponent);
+            const host = testFixture.componentInstance;
+            document.body.appendChild(testFixture.nativeElement);
+            testFixture.detectChanges();
+
+            const triggerBtn = testFixture.nativeElement.querySelector('.trigger-btn') as HTMLButtonElement;
+            triggerBtn.focus();
+            expect(document.activeElement).toBe(triggerBtn);
+
+            host.visible.set(true);
+            testFixture.detectChanges();
+            await testFixture.whenStable();
+            await new Promise((r) => setTimeout(r, 50));
+
+            const innerBtn = testFixture.nativeElement.querySelector('.inner-btn') as HTMLButtonElement;
+            innerBtn?.focus();
+
+            host.visible.set(false);
+            testFixture.detectChanges();
+            await testFixture.whenStable();
+            await new Promise((r) => setTimeout(r, 450));
+
+            expect(document.activeElement).toBe(triggerBtn);
+
+            testFixture.destroy();
+        });
+
+        it('should invoke canClose exactly once on Escape (both when blocked and allowed) and skip background stacked dialogs', async () => {
+            const testFixture = TestBed.createComponent(TestDialogFixesComponent);
+            const host = testFixture.componentInstance;
+            const canCloseSpy = jasmine.createSpy('canClose').and.returnValue(false);
+            host.canClose.set(canCloseSpy);
+            host.visible.set(true);
+            testFixture.detectChanges();
+            await testFixture.whenStable();
+            await new Promise((r) => setTimeout(r, 50));
+
+            // Escape when canClose returns false -> called exactly once
+            document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', cancelable: true }));
+            testFixture.detectChanges();
+            expect(canCloseSpy).toHaveBeenCalledTimes(1);
+            expect(host.visible()).toBe(true);
+
+            // Mask click when canClose returns false -> called exactly once more
+            const mask = testFixture.debugElement.query(By.css('.ark-dialog-mask')).nativeElement as HTMLElement;
+            mask.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
+            testFixture.detectChanges();
+            expect(canCloseSpy).toHaveBeenCalledTimes(2);
+            expect(host.visible()).toBe(true);
+
+            // Simulate a higher stacked modal above this dialog -> Escape must NOT call background dialog's canClose
+            const topOverlay = document.createElement('div');
+            document.body.appendChild(topOverlay);
+            ZIndexUtils.set('modal', topOverlay, 5000);
+            try {
+                canCloseSpy.calls.reset();
+                document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', cancelable: true }));
+                testFixture.detectChanges();
+                expect(canCloseSpy).not.toHaveBeenCalled();
+            } finally {
+                ZIndexUtils.clear(topOverlay);
+                topOverlay.remove();
+            }
+
+            // When top modal is gone and canClose returns true -> called exactly once and closes
+            canCloseSpy.and.returnValue(true);
+            document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', cancelable: true }));
+            testFixture.detectChanges();
+            expect(canCloseSpy).toHaveBeenCalledTimes(1);
+            expect(host.visible()).toBe(false);
+
+            testFixture.destroy();
+        });
+
+        it('should not schedule microtasks in onAfterViewChecked when discovered aria-labelledby is unchanged', async () => {
+            const testFixture = TestBed.createComponent(TestDialogFixesComponent);
+            const host = testFixture.componentInstance;
+            host.showHeader.set(false);
+            host.includeHeading.set(false);
+            host.visible.set(true);
+            testFixture.detectChanges();
+            await testFixture.whenStable();
+            await new Promise((r) => setTimeout(r, 50));
+            testFixture.detectChanges();
+
+            const dialogComp = testFixture.debugElement.query(By.directive(Dialog)).componentInstance as Dialog;
+            const runOutsideSpy = spyOn(dialogComp.zone, 'runOutsideAngular').and.callThrough();
+
+            // Repeated checks with no heading (null === null) must schedule zero microtasks
+            dialogComp.onAfterViewChecked();
+            dialogComp.onAfterViewChecked();
+            expect(runOutsideSpy).not.toHaveBeenCalled();
+
+            // Adding heading schedules exactly once, then subsequent checks schedule zero
+            host.includeHeading.set(true);
+            testFixture.detectChanges();
+            await Promise.resolve();
+            testFixture.detectChanges();
+
+            runOutsideSpy.calls.reset();
+            dialogComp.onAfterViewChecked();
+            dialogComp.onAfterViewChecked();
+            expect(runOutsideSpy).not.toHaveBeenCalled();
+
+            testFixture.destroy();
         });
     });
 });

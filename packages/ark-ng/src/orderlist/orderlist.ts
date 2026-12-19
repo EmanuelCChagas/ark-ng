@@ -48,7 +48,18 @@ const ORDERLIST_INSTANCE = new InjectionToken<OrderList>('ORDERLIST_INSTANCE');
                 <svg data-ark-icon="angle-up" *ngIf="!moveUpIconTemplate && !_moveUpIconTemplate" arkButtonIcon [pt]="ptm('pcMoveUpButton')['icon']" />
                 <ng-template *ngTemplateOutlet="moveUpIconTemplate || _moveUpIconTemplate"></ng-template>
             </button>
-            <button [pt]="ptm('pcMoveTopButton')" type="button" [disabled]="moveDisabled()" arkButton arkRipple (click)="moveTop()" [attr.aria-label]="moveTopAriaLabel" [buttonProps]="getButtonProps('top')" hostName="orderlist" [unstyled]="unstyled()">
+            <button
+                [pt]="ptm('pcMoveTopButton')"
+                type="button"
+                [disabled]="moveDisabled()"
+                arkButton
+                arkRipple
+                (click)="moveTop()"
+                [attr.aria-label]="moveTopAriaLabel"
+                [buttonProps]="getButtonProps('top')"
+                hostName="orderlist"
+                [unstyled]="unstyled()"
+            >
                 <svg data-ark-icon="angle-double-up" *ngIf="!moveTopIconTemplate && !_moveTopIconTemplate" arkButtonIcon [pt]="ptm('pcMoveTopButton')['icon']" />
                 <ng-template *ngTemplateOutlet="moveTopIconTemplate || _moveTopIconTemplate"></ng-template>
             </button>

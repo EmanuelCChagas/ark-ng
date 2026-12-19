@@ -389,4 +389,3 @@ export interface AuraBaseDesignTokens {
     primitive?: AuraBaseTokenSections.Primitive;
     semantic?: AuraBaseTokenSections.Semantic;
 }
-

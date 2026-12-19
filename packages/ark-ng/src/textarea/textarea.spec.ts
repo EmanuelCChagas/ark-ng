@@ -1,6 +1,6 @@
 import { Component, DebugElement, provideZonelessChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { By } from '@angular/platform-browser';
 
 import { provideArkNG } from 'ark-ng/config';
@@ -701,6 +701,47 @@ describe('Textarea', () => {
                 fixture.destroy();
                 expect(hookCalled).toBe(true);
             });
+        });
+    });
+
+    describe('ArkNG Core Bug Fixes', () => {
+        @Component({
+            standalone: true,
+            imports: [Textarea, ReactiveFormsModule],
+            template: `<textarea arkTextarea [formControl]="control"></textarea>`
+        })
+        class TestTextareaValidationSyncComponent {
+            control = new FormControl<string | null>('', Validators.required);
+        }
+
+        it('should sync required, aria-required, aria-invalid, and ark-invalid from FormControl Validators.required', async () => {
+            await TestBed.resetTestingModule();
+            await TestBed.configureTestingModule({
+                imports: [TestTextareaValidationSyncComponent],
+                providers: [provideZonelessChangeDetection()]
+            }).compileComponents();
+
+            const testFixture = TestBed.createComponent(TestTextareaValidationSyncComponent);
+            const host = testFixture.componentInstance;
+            testFixture.detectChanges();
+
+            const textareaEl = testFixture.debugElement.query(By.css('textarea')).nativeElement as HTMLTextAreaElement;
+            expect(textareaEl.hasAttribute('required')).toBe(true);
+            expect(textareaEl.getAttribute('aria-required')).toBe('true');
+            expect(textareaEl.getAttribute('aria-invalid')).toBeNull();
+            expect(textareaEl.classList.contains('ark-invalid')).toBe(false);
+
+            host.control.markAsTouched();
+            testFixture.detectChanges();
+            expect(textareaEl.getAttribute('aria-invalid')).toBe('true');
+            expect(textareaEl.classList.contains('ark-invalid')).toBe(true);
+
+            host.control.setValue('notes');
+            testFixture.detectChanges();
+            expect(textareaEl.getAttribute('aria-invalid')).toBeNull();
+            expect(textareaEl.classList.contains('ark-invalid')).toBe(false);
+
+            testFixture.destroy();
         });
     });
 });

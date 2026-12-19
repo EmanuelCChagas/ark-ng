@@ -1304,4 +1304,101 @@ describe('Editor', () => {
             });
         });
     });
+
+    describe('ArkNG Core Bug Fixes', () => {
+        it('should flush delayedCommand once editor element becomes connected to DOM', async () => {
+            const fixture = TestBed.createComponent(TestBasicEditorComponent);
+            fixture.detectChanges();
+            await fixture.whenStable();
+
+            const editorInstance = fixture.debugElement.query(By.directive(Editor)).componentInstance as Editor;
+            const setContentsSpy = jasmine.createSpy('setContents');
+            const setTextSpy = jasmine.createSpy('setText');
+            editorInstance.dynamicQuill = { version: '2.0.0' };
+            editorInstance.quill = {
+                clipboard: { convert: (v: any) => v },
+                setContents: setContentsSpy,
+                setText: setTextSpy
+            };
+
+            const detachedEl = document.createElement('div');
+            (editorInstance as any).quillElements = {
+                editorElement: detachedEl,
+                toolbarElement: document.createElement('div')
+            };
+
+            // While detached, command is queued instead of immediately executed
+            editorInstance.writeControlValue('<p>Queued content</p>');
+            expect(setContentsSpy).not.toHaveBeenCalled();
+            expect(editorInstance.delayedCommand).toBeTruthy();
+
+            // Attach element to DOM and run view check -> delayedCommand flushes once
+            document.body.appendChild(detachedEl);
+            try {
+                editorInstance.onAfterViewChecked();
+                expect(setContentsSpy).toHaveBeenCalledTimes(1);
+                expect(setContentsSpy).toHaveBeenCalledWith({ html: '<p>Queued content</p>' });
+                expect(editorInstance.delayedCommand).toBeNull();
+
+                // Subsequent checks must not replay the command
+                editorInstance.onAfterViewChecked();
+                expect(setContentsSpy).toHaveBeenCalledTimes(1);
+            } finally {
+                detachedEl.remove();
+            }
+
+            fixture.destroy();
+        });
+
+        it('should strip catch-all Tab keyboard bindings when tabMovesFocus is true while preserving contextual/shift bindings', async () => {
+            const fixture = TestBed.createComponent(TestBasicEditorComponent);
+            fixture.detectChanges();
+            await fixture.whenStable();
+
+            const editorInstance = fixture.debugElement.query(By.directive(Editor)).componentInstance as Editor;
+            expect(editorInstance.tabMovesFocus).toBe(true);
+
+            const makeMockQuill = () =>
+                class MockKeyboardQuill {
+                    static version = '2.0.0';
+                    root: HTMLElement;
+                    clipboard = { convert: (v: any) => v };
+                    keyboard: any = {
+                        bindings: {
+                            Tab: [
+                                { key: 'Tab', handler: () => false },
+                                { key: 'Tab', format: ['list', 'blockquote'], handler: () => false },
+                                { key: 'Tab', shiftKey: true, handler: () => false }
+                            ],
+                            9: [
+                                { key: 9, handler: () => false },
+                                { key: 9, format: ['code-block'], handler: () => false }
+                            ]
+                        }
+                    };
+                    constructor(el: HTMLElement) {
+                        this.root = el;
+                    }
+                    on() {}
+                    setContents() {}
+                    setText() {}
+                };
+
+            editorInstance.dynamicQuill = makeMockQuill();
+            (editorInstance as any).createQuillEditor();
+
+            expect(editorInstance.quill.keyboard.bindings.Tab.length).toBe(2);
+            expect(editorInstance.quill.keyboard.bindings.Tab.some((b: any) => !b.format && !b.shiftKey)).toBe(false);
+            expect(editorInstance.quill.keyboard.bindings[9].length).toBe(1);
+            expect(editorInstance.quill.keyboard.bindings[9][0].format).toEqual(['code-block']);
+
+            // When tabMovesFocus is false, catch-all binding is preserved
+            editorInstance.tabMovesFocus = false;
+            editorInstance.dynamicQuill = makeMockQuill();
+            (editorInstance as any).createQuillEditor();
+            expect(editorInstance.quill.keyboard.bindings.Tab.length).toBe(3);
+
+            fixture.destroy();
+        });
+    });
 });

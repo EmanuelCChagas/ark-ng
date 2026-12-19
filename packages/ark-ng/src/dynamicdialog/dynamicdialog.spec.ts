@@ -1009,4 +1009,86 @@ describe('DynamicDialog', () => {
             expect(component.styleElement.type).toBe('text/css');
         });
     });
+
+    describe('ArkNG Core Bug Fixes', () => {
+        it('should block Escape and hide() when canClose returns false and invoke canClose only once per attempt', () => {
+            mockConfig.closeOnEscape = true;
+            let allowClose = false;
+            const canCloseSpy = jasmine.createSpy('canClose').and.callFake(() => allowClose);
+            mockConfig.canClose = canCloseSpy;
+
+            const fixture = TestBed.createComponent(DynamicDialog);
+            const component = fixture.componentInstance;
+            component.childComponentType = TestDialogContentComponent;
+            component.container = document.createElement('div');
+            component.bindDocumentEscapeListener();
+
+            document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', cancelable: true }));
+            expect(canCloseSpy).toHaveBeenCalledTimes(1);
+            expect(mockDialogRef.close).not.toHaveBeenCalled();
+
+            canCloseSpy.calls.reset();
+            component.hide();
+            expect(canCloseSpy).toHaveBeenCalledTimes(1);
+            expect(mockDialogRef.close).not.toHaveBeenCalled();
+
+            allowClose = true;
+            canCloseSpy.calls.reset();
+            document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', cancelable: true }));
+            expect(canCloseSpy).toHaveBeenCalledTimes(1);
+            expect(mockDialogRef.close).toHaveBeenCalledTimes(1);
+
+            fixture.destroy();
+        });
+
+        it('should not close on Escape when an overlay popup is open or event is defaultPrevented', () => {
+            mockConfig.closeOnEscape = true;
+            const fixture = TestBed.createComponent(DynamicDialog);
+            const component = fixture.componentInstance;
+            component.childComponentType = TestDialogContentComponent;
+            component.container = document.createElement('div');
+            component.bindDocumentEscapeListener();
+
+            const preventedEvent = new KeyboardEvent('keydown', { key: 'Escape', cancelable: true });
+            preventedEvent.preventDefault();
+            document.dispatchEvent(preventedEvent);
+            expect(mockDialogRef.close).not.toHaveBeenCalled();
+
+            const popup = document.createElement('div');
+            popup.className = 'ark-select-overlay';
+            document.body.appendChild(popup);
+            try {
+                document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', cancelable: true }));
+                expect(mockDialogRef.close).not.toHaveBeenCalled();
+            } finally {
+                popup.remove();
+            }
+
+            document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', cancelable: true }));
+            expect(mockDialogRef.close).toHaveBeenCalledTimes(1);
+
+            fixture.destroy();
+        });
+
+        it('should auto-discover child heading on rendered dialog when showHeader is false', async () => {
+            mockConfig.showHeader = false;
+            mockConfig.header = undefined;
+
+            const fixture = TestBed.createComponent(DynamicDialog);
+            const component = fixture.componentInstance;
+            component.childComponentType = TestDialogContentComponent;
+            component.visible = true;
+            fixture.detectChanges();
+            await fixture.whenStable();
+            await new Promise((r) => setTimeout(r, 50));
+            fixture.detectChanges();
+
+            const dialogEl = fixture.debugElement.query(By.css('[role="dialog"]'))?.nativeElement as HTMLElement;
+            const heading = dialogEl?.querySelector('h3') as HTMLElement;
+            expect(heading?.id).toContain('ark_id_');
+            expect(dialogEl?.getAttribute('aria-labelledby')).toBe(heading.id);
+
+            fixture.destroy();
+        });
+    });
 });

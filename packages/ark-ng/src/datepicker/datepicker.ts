@@ -85,7 +85,8 @@ const DATEPICKER_INSTANCE = new InjectionToken<DatePicker>('DATEPICKER_INSTANCE'
                 role="combobox"
                 [attr.id]="inputId"
                 [attr.name]="name()"
-                [attr.aria-required]="required()"
+                [attr.aria-required]="ariaRequired ?? ($required() ? true : undefined)"
+                [attr.aria-invalid]="$invalid() ? true : undefined"
                 aria-autocomplete="none"
                 aria-haspopup="dialog"
                 [attr.aria-expanded]="overlayVisible ?? false"
@@ -97,7 +98,7 @@ const DATEPICKER_INSTANCE = new InjectionToken<DatePicker>('DATEPICKER_INSTANCE'
                 (keydown)="onInputKeydown($event)"
                 (click)="onInputClick()"
                 (blur)="onInputBlur($event)"
-                [attr.required]="required() ? '' : undefined"
+                [attr.required]="$required() ? '' : undefined"
                 [attr.readonly]="readonlyInput ? '' : undefined"
                 [attr.disabled]="$disabled() ? '' : undefined"
                 (input)="onUserInput($event)"
@@ -110,7 +111,7 @@ const DATEPICKER_INSTANCE = new InjectionToken<DatePicker>('DATEPICKER_INSTANCE'
                 [arkAutoFocus]="autofocus"
                 [variant]="$variant()"
                 [fluid]="hasFluid"
-                [invalid]="invalid()"
+                [invalid]="$invalid()"
                 [pt]="ptm('pcInputText')"
                 [unstyled]="unstyled()"
             />
@@ -581,6 +582,11 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
      * @group Props
      */
     @Input() ariaLabel: string | undefined;
+    /**
+     * Used to indicate that user input is required on an element before a form can be submitted.
+     * @group Props
+     */
+    @Input({ transform: (value: unknown) => (value == null ? undefined : booleanAttribute(value)) }) ariaRequired: boolean | undefined;
 
     /**
      * Defines a string that labels the icon button for accessibility.
@@ -1033,14 +1039,20 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
     @ViewChild('contentWrapper', { static: false }) set content(content: ElementRef) {
         this.contentViewChild = content;
 
-        if (this.contentViewChild && this.overlay) {
-            if (this.isMonthNavigate) {
-                Promise.resolve(null).then(() => this.updateFocus());
-                this.isMonthNavigate = false;
-            } else {
-                if (!this.focus && !this.inline) {
-                    this.initFocusableCell();
+        if (this.contentViewChild) {
+            if (this.overlay) {
+                if (this.isMonthNavigate) {
+                    Promise.resolve(null).then(() => this.updateFocus());
+                    this.isMonthNavigate = false;
+                } else {
+                    if (!this.focus && !this.inline) {
+                        this.initFocusableCell();
+                    }
                 }
+            }
+
+            if (this.inline && !this.focus) {
+                this.initFocusableCell(false);
             }
         }
     }
@@ -1324,6 +1336,9 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
     onAfterViewInit() {
         if (this.inline) {
             this.contentViewChild && this.contentViewChild.nativeElement.setAttribute(this.attributeSelector, '');
+            if (!this.$disabled()) {
+                this.initFocusableCell(false);
+            }
         } else {
             if (!this.$disabled() && this.overlay) {
                 this.initFocusableCell();
@@ -1338,6 +1353,19 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
 
     onAfterViewChecked() {
         this.bindDirectiveInstance.setAttrs(this.ptms(['host', 'root']));
+
+        if (this.inline && !this.$disabled() && this.contentViewChild?.nativeElement) {
+            const contentEl = this.contentViewChild.nativeElement;
+            const selector =
+                this.currentView === 'month'
+                    ? '.ark-datepicker-month-view .ark-datepicker-month[tabindex="0"]:not(.ark-disabled)'
+                    : this.currentView === 'year'
+                      ? '.ark-datepicker-year-view .ark-datepicker-year[tabindex="0"]:not(.ark-disabled)'
+                      : '.ark-datepicker-calendar td span[tabindex="0"]:not(.ark-disabled)';
+            if (!findSingle(contentEl, selector)) {
+                this.initFocusableCell(false);
+            }
+        }
     }
 
     @ContentChildren(ArkTemplate) templates!: QueryList<ArkTemplate>;
@@ -2203,7 +2231,7 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
                         return;
                     } else {
                         if (element == headerElements?.children[headerElements?.children?.length! - 1]) {
-                            this.initFocusableCell();
+                            this.initFocusableCell(false);
                         }
                     }
                 }
@@ -2656,13 +2684,16 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
         }
     }
 
-    initFocusableCell() {
+    initFocusableCell(shouldFocus: boolean = !this.inline) {
         const contentEl = this.contentViewChild?.nativeElement;
+        if (!contentEl) {
+            return;
+        }
         let cell!: any;
 
         if (this.currentView === 'month') {
             let cells = find(contentEl, '.ark-datepicker-month-view .ark-datepicker-month:not(.ark-disabled)');
-            let selectedCell = <any>findSingle(contentEl, '.ark-datepicker-month-view .ark-datepicker-month.ark-highlight');
+            let selectedCell = <any>findSingle(contentEl, '.ark-datepicker-month-view .ark-datepicker-month.ark-datepicker-month-selected, .ark-datepicker-month-view .ark-datepicker-month.ark-highlight');
             cells.forEach((cell: any) => (cell.tabIndex = -1));
             cell = selectedCell || cells[0];
 
@@ -2672,7 +2703,7 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
             }
         } else if (this.currentView === 'year') {
             let cells = find(contentEl, '.ark-datepicker-year-view .ark-datepicker-year:not(.ark-disabled)');
-            let selectedCell = findSingle(contentEl, '.ark-datepicker-year-view .ark-datepicker-year.ark-highlight');
+            let selectedCell = findSingle(contentEl, '.ark-datepicker-year-view .ark-datepicker-year.ark-datepicker-year-selected, .ark-datepicker-year-view .ark-datepicker-year.ark-highlight');
             cells.forEach((cell: any) => (cell.tabIndex = -1));
             cell = selectedCell || cells[0];
 
@@ -2681,7 +2712,10 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
                 disabledCells.forEach((cell: any) => (cell.tabIndex = -1));
             }
         } else {
-            cell = findSingle(contentEl, 'span.ark-highlight');
+            let existingFocusable = find(contentEl, '.ark-datepicker-calendar td span[tabindex="0"]');
+            existingFocusable.forEach((el: any) => (el.tabIndex = -1));
+
+            cell = findSingle(contentEl, 'span.ark-datepicker-day-selected:not(.ark-disabled), span.ark-highlight:not(.ark-disabled)');
             if (!cell) {
                 let todayCell = findSingle(contentEl, 'td.ark-datepicker-today span:not(.ark-disabled):not(.ark-ink)');
                 if (todayCell) cell = todayCell;
@@ -2692,7 +2726,7 @@ export class DatePicker extends BaseInput<DatePickerPassThrough> {
         if (cell) {
             cell.tabIndex = '0';
 
-            if (!this.preventFocus && (!this.navigationState || !this.navigationState.button)) {
+            if (shouldFocus && !this.preventFocus && (!this.navigationState || !this.navigationState.button)) {
                 setTimeout(() => {
                     if (!this.$disabled()) {
                         cell.focus();

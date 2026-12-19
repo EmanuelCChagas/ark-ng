@@ -397,26 +397,7 @@ export const PRIMENG_CLASS_PREFIXES = [
 /**
  * Legacy PrimeFlex utility prefixes that REQUIRE a trailing hyphen + value (so `p-px` alone is NEVER matched!).
  */
-const PRIMEFLEX_HYPHEN_PREFIXES = [
-    'p-d-',
-    'p-jc-',
-    'p-ai-',
-    'p-m-',
-    'p-mt-',
-    'p-mb-',
-    'p-ml-',
-    'p-mr-',
-    'p-mx-',
-    'p-my-',
-    'p-p-',
-    'p-pt-',
-    'p-pb-',
-    'p-pl-',
-    'p-pr-',
-    'p-px-',
-    'p-py-',
-    'p-text-'
-];
+const PRIMEFLEX_HYPHEN_PREFIXES = ['p-d-', 'p-jc-', 'p-ai-', 'p-m-', 'p-mt-', 'p-mb-', 'p-ml-', 'p-mr-', 'p-mx-', 'p-my-', 'p-p-', 'p-pt-', 'p-pb-', 'p-pl-', 'p-pr-', 'p-px-', 'p-py-', 'p-text-'];
 
 /**
  * Explicit Tailwind CSS padding utility guard:
@@ -529,16 +510,13 @@ export function migrateContent(content, filePath = '') {
 
         // @primeng/themes/aura or @primeuix/themes/aura default import -> ArkTheme from 'ark-ng/config'
         let migratedAuraPreset = false;
-        next = next.replace(
-            /import\s+([A-Za-z_$][A-Za-z0-9_$]*)\s+from\s+(['"])@(?:primeng|primeuix)\/themes\/aura\2\s*;?/g,
-            (_m, ident, quote) => {
-                if (ident === 'Aura') {
-                    migratedAuraPreset = true;
-                    return `import { ArkTheme } from ${quote}ark-ng/config${quote};`;
-                }
-                return `import { ArkTheme as ${ident} } from ${quote}ark-ng/config${quote};`;
+        next = next.replace(/import\s+([A-Za-z_$][A-Za-z0-9_$]*)\s+from\s+(['"])@(?:primeng|primeuix)\/themes\/aura\2\s*;?/g, (_m, ident, quote) => {
+            if (ident === 'Aura') {
+                migratedAuraPreset = true;
+                return `import { ArkTheme } from ${quote}ark-ng/config${quote};`;
             }
-        );
+            return `import { ArkTheme as ${ident} } from ${quote}ark-ng/config${quote};`;
+        });
 
         // Other @primeng/themes* or @primeuix/themes* imports -> 'ark-ng/config'
         next = next.replace(/(['"])@(?:primeng|primeuix)\/themes(?:\/[^'"]*)?\1/g, '$1ark-ng/config$1');
@@ -554,10 +532,7 @@ export function migrateContent(content, filePath = '') {
         next = next.replace(/\bPrimeTemplate\b/g, 'ArkTemplate');
 
         // PrimeNG service symbol (when imported from ark-ng/config or used in DI)
-        if (
-            /import\s*\{[^}]*\bPrimeNG\b[^}]*\}\s*from\s*['"]ark-ng\/config['"]/.test(next) ||
-            /\binject\s*\(\s*PrimeNG\s*\)/.test(next)
-        ) {
+        if (/import\s*\{[^}]*\bPrimeNG\b[^}]*\}\s*from\s*['"]ark-ng\/config['"]/.test(next) || /\binject\s*\(\s*PrimeNG\s*\)/.test(next)) {
             next = next.replace(/\bPrimeNG\b/g, 'ArkNG');
         }
 

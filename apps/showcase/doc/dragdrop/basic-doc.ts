@@ -12,8 +12,8 @@ import { DragDropModule } from 'ark-ng/dragdrop';
     template: `
         <app-docsectiontext>
             <p>
-                <i>arkDraggable</i> and <i>arkDroppable</i> are attached to a target element to add drag-drop behavior. The value of a Directive attribute is required and it defines the scope to match draggables with droppables. Droppable scope can also
-                be an array to accept multiple droppables.
+                <i>arkDraggable</i> and <i>arkDroppable</i> are attached to a target element to add drag-drop behavior. The value of a Directive attribute is required and it defines the scope to match draggables with droppables. Droppable scope can
+                also be an array to accept multiple droppables.
             </p>
         </app-docsectiontext>
         <div class="card flex flex-wrap gap-4">

@@ -21,7 +21,7 @@ const classes = {
             'ark-toggleswitch ark-component': true,
             'ark-toggleswitch-checked': instance.checked(),
             'ark-disabled': instance.$disabled(),
-            'ark-invalid': instance.invalid()
+            'ark-invalid': instance.$invalid()
         }
     ],
 

@@ -71,6 +71,9 @@ const TREESELECT_INSTANCE = new InjectionToken<TreeSelect>('TREESELECT_INSTANCE'
                 role="combobox"
                 [attr.id]="inputId"
                 readonly
+                [attr.required]="$required() ? '' : undefined"
+                [attr.aria-required]="$required() ? true : undefined"
+                [attr.aria-invalid]="$invalid() ? true : undefined"
                 [attr.disabled]="$disabled() ? '' : undefined"
                 (focus)="onInputFocus($event)"
                 (blur)="onInputBlur($event)"

@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import {
     booleanAttribute,
     ChangeDetectionStrategy,
@@ -23,7 +23,8 @@ import {
     signal,
     TemplateRef,
     ViewChild,
-    ViewEncapsulation
+    ViewEncapsulation,
+    ViewRef
 } from '@angular/core';
 import { FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { MotionOptions } from 'ark-ng/motion';
@@ -198,7 +199,7 @@ export class MultiSelectItem extends BaseComponent {
                 [attr.aria-disabled]="$disabled()"
                 [attr.id]="inputId"
                 role="combobox"
-                [attr.aria-label]="ariaLabel"
+                [attr.aria-label]="ariaLabel || (ariaLabelledBy ? undefined : _discoveredAriaLabel())"
                 [attr.aria-labelledby]="ariaLabelledBy"
                 [attr.aria-haspopup]="'listbox'"
                 [attr.aria-expanded]="overlayVisible ?? false"
@@ -211,7 +212,9 @@ export class MultiSelectItem extends BaseComponent {
                 [arkAutoFocus]="autofocus"
                 [attr.value]="modelValue()"
                 [attr.name]="name()"
-                [attr.required]="required() ? '' : undefined"
+                [attr.aria-required]="ariaRequired ?? ($required() ? true : undefined)"
+                [attr.aria-invalid]="$invalid() ? true : undefined"
+                [attr.required]="$required() ? '' : undefined"
                 [attr.disabled]="$disabled() ? '' : undefined"
                 [arkBind]="ptm('hiddenInput')"
             />
@@ -408,10 +411,25 @@ export class MultiSelectItem extends BaseComponent {
                         </ng-container>
 
                         <ng-template #buildInItems let-items let-scrollerOptions="options">
-                            <ul #items [arkBind]="ptm('list')" [class]="cn(cx('list'), scrollerOptions.contentStyleClass)" [style]="scrollerOptions.contentStyle" role="listbox" aria-multiselectable="true" [attr.aria-label]="listLabel">
+                            <ul
+                                #items
+                                [arkBind]="ptm('list')"
+                                [class]="cn(cx('list'), scrollerOptions.contentStyleClass)"
+                                [style]="scrollerOptions.contentStyle"
+                                [style.gap]="virtualScroll ? '0px' : null"
+                                role="listbox"
+                                aria-multiselectable="true"
+                                [attr.aria-label]="listLabel"
+                            >
                                 <ng-template ngFor let-option [ngForOf]="items" let-i="index">
                                     <ng-container *ngIf="isOptionGroup(option)">
-                                        <li [arkBind]="ptm('optionGroup')" [attr.id]="id + '_' + getOptionIndex(i, scrollerOptions)" [class]="cx('optionGroup')" [ngStyle]="{ height: scrollerOptions.itemSize + 'px' }" role="option">
+                                        <li
+                                            [arkBind]="ptm('optionGroup')"
+                                            [attr.id]="id + '_' + getOptionIndex(i, scrollerOptions)"
+                                            [class]="cx('optionGroup')"
+                                            [ngStyle]="scrollerOptions?.itemSize ? { height: scrollerOptions.itemSize + 'px' } : null"
+                                            role="option"
+                                        >
                                             <span *ngIf="!groupTemplate && option.optionGroup">{{ getOptionGroupLabel(option.optionGroup) }}</span>
                                             <ng-container *ngIf="option.optionGroup && groupTemplate" [ngTemplateOutlet]="groupTemplate" [ngTemplateOutletContext]="{ $implicit: option.optionGroup }"></ng-container>
                                         </li>
@@ -442,14 +460,14 @@ export class MultiSelectItem extends BaseComponent {
                                     </ng-container>
                                 </ng-template>
 
-                                <li *ngIf="hasFilter() && isEmpty()" [arkBind]="ptm('emptyMessage')" [class]="cx('emptyMessage')" [ngStyle]="{ height: scrollerOptions.itemSize + 'px' }" role="option">
+                                <li *ngIf="hasFilter() && isEmpty()" [arkBind]="ptm('emptyMessage')" [class]="cx('emptyMessage')" [ngStyle]="scrollerOptions?.itemSize ? { height: scrollerOptions.itemSize + 'px' } : null" role="option">
                                     @if (!emptyFilterTemplate && !_emptyFilterTemplate && !emptyTemplate && !_emptyTemplate) {
                                         {{ emptyFilterMessageLabel }}
                                     } @else {
                                         <ng-container *ngTemplateOutlet="emptyFilterTemplate || _emptyFilterTemplate || emptyTemplate || _emptyFilterTemplate"></ng-container>
                                     }
                                 </li>
-                                <li *ngIf="!hasFilter() && isEmpty()" [arkBind]="ptm('emptyMessage')" [class]="cx('emptyMessage')" [ngStyle]="{ height: scrollerOptions.itemSize + 'px' }" role="option">
+                                <li *ngIf="!hasFilter() && isEmpty()" [arkBind]="ptm('emptyMessage')" [class]="cx('emptyMessage')" [ngStyle]="scrollerOptions?.itemSize ? { height: scrollerOptions.itemSize + 'px' } : null" role="option">
                                     @if (!emptyTemplate && !_emptyTemplate) {
                                         {{ emptyMessageLabel }}
                                     } @else {
@@ -568,6 +586,11 @@ export class MultiSelect extends BaseEditableHolder<MultiSelectPassThrough> {
      * @group Props
      */
     @Input() ariaLabelledBy: string | undefined;
+    /**
+     * Used to indicate that user input is required on an element before a form can be submitted.
+     * @group Props
+     */
+    @Input({ transform: (value: unknown) => (value == null ? undefined : booleanAttribute(value)) }) ariaRequired: boolean | undefined;
     /**
      * Whether to show labels of selected item labels or use default label.
      * @group Props
@@ -790,7 +813,10 @@ export class MultiSelect extends BaseEditableHolder<MultiSelectPassThrough> {
         return this._filterValue();
     }
     set filterValue(val: string | undefined | null) {
-        this._filterValue.set(val);
+        if (this._filterValue() !== val) {
+            this._filterValue.set(val);
+            !this.virtualScrollerDisabled && this.scroller?.scrollToIndex(0);
+        }
     }
     /**
      * Whether all data is selected.
@@ -1115,6 +1141,7 @@ export class MultiSelect extends BaseEditableHolder<MultiSelectPassThrough> {
     }
 
     onAfterContentInit() {
+        this._syncAssociatedLabelInitial();
         (this.templates as QueryList<ArkTemplate>).forEach((item) => {
             switch (item.getType()) {
                 case 'item':
@@ -1210,6 +1237,148 @@ export class MultiSelect extends BaseEditableHolder<MultiSelectPassThrough> {
     modelValue = signal<any>(null);
 
     _filterValue = signal<any>(null);
+
+    _discoveredAriaLabel = signal<string | undefined>(undefined);
+
+    private _pendingDiscoveredAriaLabel: string | undefined;
+
+    private _associatedLabelSyncScheduled: boolean = false;
+
+    private _associatedLabelEl: HTMLElement | null = null;
+
+    private _lastLabelLookupInputId: string | undefined;
+
+    override onAfterContentChecked() {
+        this._scheduleAssociatedLabelSync();
+        super.onAfterContentChecked();
+    }
+
+    private _syncAssociatedLabelInitial() {
+        if (!isPlatformBrowser(this.platformId)) {
+            return;
+        }
+        const resolved = this.ariaLabel || this.ariaLabelledBy ? undefined : this._resolveAssociatedLabelText();
+        this._pendingDiscoveredAriaLabel = resolved;
+        if (this._discoveredAriaLabel() !== resolved) {
+            this._discoveredAriaLabel.set(resolved);
+        }
+    }
+
+    private _scheduleAssociatedLabelSync(forceCheck: boolean = false) {
+        if (!isPlatformBrowser(this.platformId)) {
+            return;
+        }
+
+        if (!forceCheck) {
+            const resolved = this.ariaLabel || this.ariaLabelledBy ? undefined : this._resolveAssociatedLabelText();
+            if (resolved === this._pendingDiscoveredAriaLabel) {
+                return;
+            }
+            this._pendingDiscoveredAriaLabel = resolved;
+        }
+
+        if (!this._associatedLabelSyncScheduled) {
+            this._associatedLabelSyncScheduled = true;
+            queueMicrotask(() => {
+                this._associatedLabelSyncScheduled = false;
+                if ((this.cd as ViewRef).destroyed) {
+                    return;
+                }
+                const resolved = this.ariaLabel || this.ariaLabelledBy ? undefined : this._resolveAssociatedLabelText();
+                this._pendingDiscoveredAriaLabel = resolved;
+                if (this._discoveredAriaLabel() !== resolved) {
+                    this._discoveredAriaLabel.set(resolved);
+                    this.cd.markForCheck();
+                }
+            });
+        }
+    }
+
+    private _resolveAssociatedLabelText(): string | undefined {
+        const labelEl = this._findAssociatedLabelElement();
+        return labelEl ? this._extractCleanLabelText(labelEl) : undefined;
+    }
+
+    private _findAssociatedLabelElement(): HTMLElement | null {
+        if (!this.document || !isPlatformBrowser(this.platformId)) {
+            return null;
+        }
+
+        const hostEl = this.el?.nativeElement as HTMLElement | null;
+
+        if (
+            this._associatedLabelEl &&
+            this._associatedLabelEl.isConnected &&
+            this._lastLabelLookupInputId === this.inputId &&
+            ((this.inputId && this._associatedLabelEl.getAttribute('for') === this.inputId) || (hostEl != null && this._associatedLabelEl.contains(hostEl)))
+        ) {
+            return this._associatedLabelEl;
+        }
+
+        this._lastLabelLookupInputId = this.inputId;
+        this._associatedLabelEl = null;
+
+        if (this.inputId) {
+            const escapedId = typeof CSS !== 'undefined' && typeof CSS.escape === 'function' ? CSS.escape(this.inputId) : this.inputId.replace(/["\\]/g, '\\$&');
+            const labelFor = this.document.querySelector(`label[for="${escapedId}"]`) as HTMLElement | null;
+            if (labelFor) {
+                this._associatedLabelEl = labelFor;
+                return labelFor;
+            }
+        }
+
+        if (hostEl?.closest) {
+            const enclosingLabel = hostEl.closest('label') as HTMLElement | null;
+            if (enclosingLabel) {
+                this._associatedLabelEl = enclosingLabel;
+                return enclosingLabel;
+            }
+        }
+
+        return null;
+    }
+
+    private _extractCleanLabelText(labelEl: HTMLElement): string | undefined {
+        const hostEl = this.el?.nativeElement as HTMLElement | null;
+        const parts: string[] = [];
+
+        const collectText = (node: Node) => {
+            if (hostEl && (node === hostEl || (node.nodeType === 1 && (node as HTMLElement).contains(hostEl)))) {
+                if (node === hostEl) {
+                    return;
+                }
+                node.childNodes.forEach((child) => collectText(child));
+                return;
+            }
+
+            if (node.nodeType === 3) {
+                const text = node.textContent?.trim();
+                if (text) {
+                    parts.push(text);
+                }
+                return;
+            }
+
+            if (node.nodeType === 1) {
+                const el = node as HTMLElement;
+                if (el.getAttribute('aria-hidden') === 'true') {
+                    return;
+                }
+                node.childNodes.forEach((child) => collectText(child));
+            }
+        };
+
+        labelEl.childNodes.forEach((child) => collectText(child));
+
+        const cleaned = parts
+            .filter((part) => part !== '*')
+            .join(' ')
+            .replace(/\s+/g, ' ')
+            .replace(/\s*\*\s*$/, '')
+            .trim();
+
+        return cleaned || undefined;
+    }
 
     _options = signal<any[]>([]);
 
@@ -1349,6 +1518,9 @@ export class MultiSelect extends BaseEditableHolder<MultiSelectPassThrough> {
     onAfterViewInit() {
         if (this.overlayVisible) {
             this.show();
+        }
+        if (this._discoveredAriaLabel() === undefined && !this.ariaLabel && !this.ariaLabelledBy) {
+            this._scheduleAssociatedLabelSync(true);
         }
     }
 
@@ -1935,16 +2107,33 @@ export class MultiSelect extends BaseEditableHolder<MultiSelectPassThrough> {
                 checked: !this.allSelected()
             });
         } else {
+            const allOptions = this.getAllVisibleAndNonVisibleOptions();
+            const currentVisibleOptions = this.visibleOptions();
+            const isAllSelected = this.allSelected();
+
             // pre-selected disabled options should always be selected.
-            const selectedDisabledOptions = this.getAllVisibleAndNonVisibleOptions().filter(
-                (option) => this.isSelected(option) && (this.optionDisabled ? resolveFieldData(option, this.optionDisabled) : option && option.disabled !== undefined ? option.disabled : false)
-            );
+            const selectedDisabledOptions = allOptions.filter((option) => this.isSelected(option) && (this.optionDisabled ? resolveFieldData(option, this.optionDisabled) : option && option.disabled !== undefined ? option.disabled : false));
 
-            const visibleOptions = this.allSelected()
-                ? this.visibleOptions().filter((option) => !this.isValidOption(option) && this.isSelected(option))
-                : this.visibleOptions().filter((option) => this.isSelected(option) || this.isValidOption(option));
+            const visibleOptions = isAllSelected ? currentVisibleOptions.filter((option) => !this.isValidOption(option) && this.isSelected(option)) : currentVisibleOptions.filter((option) => this.isSelected(option) || this.isValidOption(option));
 
-            const selectedOptionsBeforeSearch = this.filter && !this.allSelected() ? this.getAllVisibleAndNonVisibleOptions().filter((option) => this.isSelected(option) && this.isValidOption(option)) : [];
+            let selectedOptionsBeforeSearch: any[] = [];
+            if (this.hasFilter() || (this._filterValue() && currentVisibleOptions.length < allOptions.length)) {
+                const equalityKey = this.equalityKey();
+                const visibleValues = currentVisibleOptions.filter((option) => !this.isOptionGroup(option)).map((option) => this.getOptionValue(option));
+                const visibleValueSet = new Set(equalityKey ? visibleValues.map((val) => resolveFieldData(val, equalityKey)) : visibleValues);
+                const isOptionVisible = (option: any) => {
+                    const val = this.getOptionValue(option);
+                    if (equalityKey) {
+                        const keyVal = resolveFieldData(val, equalityKey);
+                        if (keyVal !== undefined) {
+                            return visibleValueSet.has(keyVal);
+                        }
+                    }
+                    return visibleValueSet.has(val) || visibleValues.some((v) => equals(v, val, equalityKey || ''));
+                };
+
+                selectedOptionsBeforeSearch = allOptions.filter((option) => this.isSelected(option) && this.isValidOption(option) && !isOptionVisible(option));
+            }
 
             const optionValues = [...selectedOptionsBeforeSearch, ...selectedDisabledOptions, ...visibleOptions].map((option) => this.getOptionValue(option));
             const value = [...new Set(optionValues)];
@@ -1952,7 +2141,7 @@ export class MultiSelect extends BaseEditableHolder<MultiSelectPassThrough> {
             this.updateModel(value, event);
 
             // because onToggleAll could have been called during filtering, this additional test needs to be performed before calling onSelectAllChange.emit
-            if (!value.length || value.length === this.getAllVisibleAndNonVisibleOptions().length) {
+            if (!value.length || value.length === allOptions.length) {
                 this.onSelectAllChange.emit({
                     originalEvent: event,
                     checked: !!value.length
@@ -1969,8 +2158,8 @@ export class MultiSelect extends BaseEditableHolder<MultiSelectPassThrough> {
         DomHandler.focus(this.headerCheckboxViewChild?.inputViewChild?.nativeElement);
         this.headerCheckboxFocus = true;
 
-        event.originalEvent.preventDefault();
-        event.originalEvent.stopPropagation();
+        event.originalEvent?.preventDefault();
+        event.originalEvent?.stopPropagation();
     }
 
     changeFocusedOptionIndex(event, index) {
@@ -2089,6 +2278,7 @@ export class MultiSelect extends BaseEditableHolder<MultiSelectPassThrough> {
 
         this._filterValue.set(null);
         this._filteredOptions = null;
+        !this.virtualScrollerDisabled && this.scroller?.scrollToIndex(0);
     }
 
     close(event: Event) {
@@ -2212,7 +2402,7 @@ export class MultiSelect extends BaseEditableHolder<MultiSelectPassThrough> {
 
     get containerDataP() {
         return this.cn({
-            invalid: this.invalid(),
+            invalid: this.$invalid(),
             disabled: this.$disabled(),
             focus: this.focused,
             fluid: this.hasFluid,

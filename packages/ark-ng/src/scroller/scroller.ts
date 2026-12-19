@@ -621,6 +621,10 @@ export class Scroller extends BaseComponent<VirtualScrollerPassThrough> {
             }
         }
 
+        if (simpleChanges.items && Array.isArray(this._items)) {
+            this.resetOutOfRangeScroll();
+        }
+
         if (this.initialized) {
             const isChanged = !isLoadingChanged && (simpleChanges.items?.previousValue?.length !== simpleChanges.items?.currentValue?.length || simpleChanges.itemSize || simpleChanges.scrollHeight || simpleChanges.scrollWidth);
 
@@ -695,15 +699,100 @@ export class Scroller extends BaseComponent<VirtualScrollerPassThrough> {
     init() {
         if (!this._disabled) {
             this.bindResizeListener();
+            this.resetOutOfRangeScroll();
 
             // wait for the next tick
             setTimeout(() => {
+                this.resetOutOfRangeScroll();
                 this.setSpacerSize();
                 this.setSize();
                 this.calculateOptions();
                 this.calculateAutoSize();
                 this.cd.detectChanges();
             }, 1);
+        }
+    }
+
+    private resetOutOfRangeScroll() {
+        if (!Array.isArray(this._items)) {
+            return;
+        }
+
+        const computeWindowLast = (count: number, prevFirst: number, prevLast: number, viewportItems: number, tolerated: number): number => {
+            if (count <= 0) {
+                return 0;
+            }
+            const prevWindow = prevLast - prevFirst;
+            const windowSize = prevWindow > 0 ? prevWindow : (viewportItems || 0) + 2 * (tolerated || 0);
+            return windowSize > 0 ? Math.min(count, windowSize) : count;
+        };
+
+        if (this.both) {
+            const rowCount = this._items.length;
+            const colSource = this._columns || (Array.isArray(this._items[0]) ? this._items[0] : null);
+            const colCount = Array.isArray(colSource) ? colSource.length : 0;
+            const prevFirstRows = this.first?.rows ?? 0;
+            const prevFirstCols = this.first?.cols ?? 0;
+            const prevLastRows = this.last?.rows ?? 0;
+            const prevLastCols = this.last?.cols ?? 0;
+            const rowsOutOfRange = rowCount === 0 ? prevFirstRows > 0 : prevFirstRows >= rowCount;
+            const colsOutOfRange = colCount === 0 ? prevFirstCols > 0 : prevFirstCols >= colCount;
+
+            if (rowsOutOfRange || colsOutOfRange) {
+                const rowTolerated = Array.isArray(this.d_numToleratedItems) ? this.d_numToleratedItems[0] : typeof this.d_numToleratedItems === 'number' ? this.d_numToleratedItems : 0;
+                const colTolerated = Array.isArray(this.d_numToleratedItems) ? this.d_numToleratedItems[1] : typeof this.d_numToleratedItems === 'number' ? this.d_numToleratedItems : 0;
+
+                this.first = {
+                    rows: rowsOutOfRange ? 0 : prevFirstRows,
+                    cols: colsOutOfRange ? 0 : prevFirstCols
+                };
+                this.last = {
+                    rows: rowsOutOfRange ? computeWindowLast(rowCount, prevFirstRows, prevLastRows, this.numItemsInViewport?.rows ?? 0, rowTolerated) : Math.min(rowCount, prevLastRows),
+                    cols: colsOutOfRange ? computeWindowLast(colCount, prevFirstCols, prevLastCols, this.numItemsInViewport?.cols ?? 0, colTolerated) : Math.min(colCount, prevLastCols)
+                };
+                this.lastScrollPos = {
+                    top: rowsOutOfRange ? 0 : (this.lastScrollPos?.top ?? 0),
+                    left: colsOutOfRange ? 0 : (this.lastScrollPos?.left ?? 0)
+                };
+                if (this.elementViewChild?.nativeElement) {
+                    if (rowsOutOfRange) {
+                        this.elementViewChild.nativeElement.scrollTop = 0;
+                    }
+                    if (colsOutOfRange) {
+                        this.elementViewChild.nativeElement.scrollLeft = 0;
+                    }
+                }
+                this.setContentPosition({ first: this.first });
+                if (this.contentEl && !this._appendOnly) {
+                    const tx = this.first.cols * ((<number[]>this._itemSize)[1] || 0);
+                    const ty = this.first.rows * ((<number[]>this._itemSize)[0] || 0);
+                    this.contentEl.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
+                }
+            }
+        } else {
+            const count = this.horizontal && Array.isArray(this._columns) ? this._columns.length : this._items.length;
+            const prevFirst = typeof this.first === 'number' ? this.first : 0;
+            const prevLast = typeof this.last === 'number' ? this.last : 0;
+            const isOutOfRange = count === 0 ? prevFirst > 0 : prevFirst >= count;
+
+            if (isOutOfRange) {
+                const viewportItems = typeof this.numItemsInViewport === 'number' ? this.numItemsInViewport : 0;
+                const tolerated = typeof this.d_numToleratedItems === 'number' ? this.d_numToleratedItems : 0;
+                this.first = 0;
+                this.last = computeWindowLast(count, prevFirst, prevLast, viewportItems, tolerated);
+                this.lastScrollPos = 0;
+                if (this.elementViewChild?.nativeElement) {
+                    if (this.horizontal) {
+                        this.elementViewChild.nativeElement.scrollLeft = 0;
+                    } else {
+                        this.elementViewChild.nativeElement.scrollTop = 0;
+                    }
+                }
+                this.setContentPosition({ first: 0 });
+                if (this.contentEl && !this._appendOnly) {
+                    this.contentEl.style.transform = 'translate3d(0px, 0px, 0)';
+                }
+            }
         }
     }
 
@@ -744,7 +833,7 @@ export class Scroller extends BaseComponent<VirtualScrollerPassThrough> {
 
         if (valid) {
             const first = this.first;
-            const { scrollTop = 0, scrollLeft = 0 } = this.elementViewChild?.nativeElement;
+            const { scrollTop = 0, scrollLeft = 0 } = this.elementViewChild?.nativeElement || {};
             const { numToleratedItems } = this.calculateNumItems();
             const contentPos = this.getContentPosition();
             const itemSize = this.itemSize;
@@ -771,7 +860,12 @@ export class Scroller extends BaseComponent<VirtualScrollerPassThrough> {
             }
 
             this.isRangeChanged = isRangeChanged;
-            isScrollChanged && (this.first = newFirst);
+            if (isScrollChanged || isRangeChanged) {
+                this.first = newFirst;
+                if (isRangeChanged) {
+                    this.setContentPosition({ first: newFirst });
+                }
+            }
         }
     }
 
@@ -901,22 +995,45 @@ export class Scroller extends BaseComponent<VirtualScrollerPassThrough> {
     calculateAutoSize() {
         if (this._autoSize && !this.d_loading) {
             Promise.resolve().then(() => {
-                if (this.contentEl) {
+                if (this.contentEl && this.elementViewChild?.nativeElement) {
+                    const el = this.elementViewChild.nativeElement;
                     this.contentEl.style.minHeight = this.contentEl.style.minWidth = 'auto';
                     this.contentEl.style.position = 'relative';
-                    (<ElementRef>this.elementViewChild).nativeElement.style.contain = 'none';
+                    el.style.contain = 'none';
 
                     const [contentWidth, contentHeight] = [getWidth(this.contentEl), getHeight(this.contentEl)];
-                    contentWidth !== this.defaultContentWidth && ((<ElementRef>this.elementViewChild).nativeElement.style.width = '');
-                    contentHeight !== this.defaultContentHeight && ((<ElementRef>this.elementViewChild).nativeElement.style.height = '');
+                    contentWidth !== this.defaultContentWidth && (el.style.width = '');
+                    contentHeight !== this.defaultContentHeight && (el.style.height = '');
 
-                    const [width, height] = [getWidth((<ElementRef>this.elementViewChild).nativeElement), getHeight((<ElementRef>this.elementViewChild).nativeElement)];
-                    (this.both || this.horizontal) && ((<ElementRef>this.elementViewChild).nativeElement.style.width = width < <number>this.defaultWidth ? width + 'px' : this._scrollWidth || this.defaultWidth + 'px');
-                    (this.both || this.vertical) && ((<ElementRef>this.elementViewChild).nativeElement.style.height = height < <number>this.defaultHeight ? height + 'px' : this._scrollHeight || this.defaultHeight + 'px');
+                    const [width, height] = [getWidth(el), getHeight(el)];
+                    if (this.both || this.horizontal) {
+                        const colCount = (this._columns || (this.both && Array.isArray(this._items?.[0]) ? this._items[0] : this._items))?.length ?? 0;
+                        const itemWidth = Array.isArray(this._itemSize) ? this._itemSize[1] : this._itemSize;
+                        const parsedScrollWidth = typeof this._scrollWidth === 'string' && this._scrollWidth.endsWith('px') ? parseFloat(this._scrollWidth) : 0;
+                        const maxWidth = this.defaultWidth || parsedScrollWidth || Infinity;
+                        if (width === 0 && colCount > 0) {
+                            const estimated = itemWidth > 0 ? Math.min(colCount * itemWidth, maxWidth) : 0;
+                            el.style.width = estimated > 0 ? estimated + 'px' : this._scrollWidth || (this.defaultWidth ? this.defaultWidth + 'px' : '');
+                        } else {
+                            el.style.width = width < <number>this.defaultWidth ? width + 'px' : this._scrollWidth || this.defaultWidth + 'px';
+                        }
+                    }
+                    if (this.both || this.vertical) {
+                        const rowCount = this._items?.length ?? 0;
+                        const itemHeight = Array.isArray(this._itemSize) ? this._itemSize[0] : this._itemSize;
+                        const parsedScrollHeight = typeof this._scrollHeight === 'string' && this._scrollHeight.endsWith('px') ? parseFloat(this._scrollHeight) : 0;
+                        const maxHeight = this.defaultHeight || parsedScrollHeight || Infinity;
+                        if (height === 0 && rowCount > 0) {
+                            const estimated = itemHeight > 0 ? Math.min(rowCount * itemHeight, maxHeight) : 0;
+                            el.style.height = estimated > 0 ? estimated + 'px' : this._scrollHeight || (this.defaultHeight ? this.defaultHeight + 'px' : '');
+                        } else {
+                            el.style.height = height < <number>this.defaultHeight ? height + 'px' : this._scrollHeight || this.defaultHeight + 'px';
+                        }
+                    }
 
                     this.contentEl.style.minHeight = this.contentEl.style.minWidth = '';
                     this.contentEl.style.position = '';
-                    (<ElementRef>this.elementViewChild).nativeElement.style.contain = '';
+                    el.style.contain = '';
                 }
             });
         }

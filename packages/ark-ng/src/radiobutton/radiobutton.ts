@@ -87,7 +87,9 @@ export class RadioControlRegistry {
             type="radio"
             [class]="cx('input')"
             [attr.name]="name()"
-            [attr.required]="required() ? '' : undefined"
+            [attr.required]="$required() ? '' : undefined"
+            [attr.aria-required]="$required() ? true : undefined"
+            [attr.aria-invalid]="$invalid() ? true : undefined"
             [attr.disabled]="$disabled() ? '' : undefined"
             [checked]="checked"
             [attr.value]="modelValue()"
@@ -272,7 +274,7 @@ export class RadioButton extends BaseEditableHolder<RadioButtonPassThrough> {
 
     get dataP() {
         return this.cn({
-            invalid: this.invalid(),
+            invalid: this.$invalid(),
             checked: this.checked,
             disabled: this.$disabled(),
             filled: this.$variant() === 'filled',

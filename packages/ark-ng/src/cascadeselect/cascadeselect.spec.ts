@@ -2087,3 +2087,48 @@ describe('CascadeSelect', () => {
         });
     });
 });
+
+describe('CascadeSelect ArkNG Core Bug Fixes', () => {
+    @Component({
+        standalone: true,
+        imports: [CascadeSelectModule, ReactiveFormsModule],
+        template: `<ark-cascadeselect [formControl]="control" [options]="options" optionLabel="cname" optionGroupLabel="name" [optionGroupChildren]="['cities']"></ark-cascadeselect>`
+    })
+    class TestCascadeSelectAriaComponent {
+        control = new FormControl<any>(null, [Validators.required]);
+        options = [{ name: 'USA', cities: [{ cname: 'Austin' }] }];
+    }
+
+    beforeEach(async () => {
+        await TestBed.configureTestingModule({
+            imports: [TestCascadeSelectAriaComponent],
+            providers: [provideZonelessChangeDetection()]
+        }).compileComponents();
+    });
+
+    it('should automatically expose ARIA required/invalid state from Validators.required and NgControl', async () => {
+        const fixture = TestBed.createComponent(TestCascadeSelectAriaComponent);
+        fixture.detectChanges();
+        await fixture.whenStable();
+
+        const root: HTMLElement = fixture.nativeElement.querySelector('ark-cascadeselect');
+        const input: HTMLInputElement = fixture.nativeElement.querySelector('input[role="combobox"]');
+
+        expect(input.hasAttribute('required')).toBe(true);
+        expect(input.getAttribute('aria-required')).toBe('true');
+        expect(input.getAttribute('aria-invalid')).toBeNull();
+        expect(root.classList.contains('ark-invalid')).toBe(false);
+
+        fixture.componentInstance.control.markAsTouched();
+        fixture.detectChanges();
+
+        expect(input.getAttribute('aria-invalid')).toBe('true');
+        expect(root.classList.contains('ark-invalid')).toBe(true);
+
+        fixture.componentInstance.control.setValue({ cname: 'Austin' });
+        fixture.detectChanges();
+
+        expect(input.getAttribute('aria-invalid')).toBeNull();
+        expect(root.classList.contains('ark-invalid')).toBe(false);
+    });
+});

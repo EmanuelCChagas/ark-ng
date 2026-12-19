@@ -117,7 +117,9 @@ export class SafeHtmlPipe implements PipeTransform {
         <ng-template #itemContent>
             <span [class]="cn(cx('itemIcon', { item }), item.iconClass)" [arkBind]="getPTOptions('itemIcon')" *ngIf="item.icon" [ngStyle]="item.iconStyle" [attr.data-arkc-section]="'itemicon'"></span>
             <span [class]="cn(cx('itemLabel'), item.labelClass)" [ngStyle]="item.labelStyle" [arkBind]="getPTOptions('itemLabel')" [attr.data-arkc-section]="'itemlabel'" *ngIf="item.escape !== false; else htmlLabel">{{ item.label }}</span>
-            <ng-template #htmlLabel><span [class]="cn(cx('itemLabel'), item.labelClass)" [ngStyle]="item.labelStyle" [attr.data-arkc-section]="'itemlabel'" [innerHTML]="item.label | safeHtml" [arkBind]="getPTOptions('itemLabel')"></span></ng-template>
+            <ng-template #htmlLabel
+                ><span [class]="cn(cx('itemLabel'), item.labelClass)" [ngStyle]="item.labelStyle" [attr.data-arkc-section]="'itemlabel'" [innerHTML]="item.label | safeHtml" [arkBind]="getPTOptions('itemLabel')"></span
+            ></ng-template>
             <ark-badge *ngIf="item.badge" [styleClass]="item.badgeStyleClass" [value]="item.badge" [pt]="getPTOptions('pcBadge')" [unstyled]="unstyled()" />
         </ng-template>
     </div>`,

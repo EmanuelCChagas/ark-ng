@@ -22,7 +22,8 @@ import { ToastModule } from 'ark-ng/toast';
     template: ` <app-docsectiontext>
             <p>
                 Row editing toggles the visibility of all the editors in the row at once and provides additional options to save and cancel editing. Row editing functionality is enabled by setting the <i>editMode</i> to "row" on table, defining a
-                dataKey to uniquely identify a row, adding <i>arkEditableRow</i> directive to the editable rows and defining the UI Controls with <i>arkInitEditableRow</i>, <i>arkSaveEditableRow</i> and <i>arkCancelEditableRow</i> directives respectively.
+                dataKey to uniquely identify a row, adding <i>arkEditableRow</i> directive to the editable rows and defining the UI Controls with <i>arkInitEditableRow</i>, <i>arkSaveEditableRow</i> and <i>arkCancelEditableRow</i> directives
+                respectively.
             </p>
             <p>
                 Save and Cancel functionality implementation is left to the page author to provide more control over the editing business logic. Example below utilizes a simple implementation where a row is cloned when editing is initialized and is
@@ -30,8 +31,8 @@ import { ToastModule } from 'ark-ng/toast';
                 adding validations and styling. Note that <i>arkSaveEditableRow</i> only switches the row to back view mode when there are no validation errors.
             </p>
             <p>
-                Moreover, you may use setting <i>arkEditableRowDisabled</i> property as true to disable editing for that particular row and in case you need to display rows in edit mode by default, use the <i>editingRowKeys</i> property which is a map
-                whose key is the dataKey of the record where the value is any arbitrary number greater than zero.
+                Moreover, you may use setting <i>arkEditableRowDisabled</i> property as true to disable editing for that particular row and in case you need to display rows in edit mode by default, use the <i>editingRowKeys</i> property which is a
+                map whose key is the dataKey of the record where the value is any arbitrary number greater than zero.
             </p>
         </app-docsectiontext>
         <ark-deferred-demo (load)="loadDemoData()">

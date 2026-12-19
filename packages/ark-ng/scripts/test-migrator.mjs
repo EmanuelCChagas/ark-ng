@@ -122,20 +122,7 @@ test('isPrimeNGClassToken strictly protects Tailwind padding classes', () => {
     }
 
     // Real PrimeNG classes MUST return true
-    for (const p of [
-        'p-button',
-        'p-button-sm',
-        'p-datatable',
-        'p-datatable-sm',
-        'p-datatable-striped',
-        'p-component',
-        'p-disabled',
-        'p-hidden-accessible',
-        'p-anchored-overlay',
-        'p-dark',
-        'p-px-2',
-        'p-text-center'
-    ]) {
+    for (const p of ['p-button', 'p-button-sm', 'p-datatable', 'p-datatable-sm', 'p-datatable-striped', 'p-component', 'p-disabled', 'p-hidden-accessible', 'p-anchored-overlay', 'p-dark', 'p-px-2', 'p-text-center']) {
         assert.equal(isPrimeNGClassToken(p), true, `Expected PrimeNG class "${p}" to be matched`);
     }
 });

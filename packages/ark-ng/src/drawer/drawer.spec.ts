@@ -1,8 +1,9 @@
-import { Component, provideZonelessChangeDetection } from '@angular/core';
+import { Component, provideZonelessChangeDetection, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 
 import { ArkTemplate } from 'ark-ng/api';
+import { ZIndexUtils } from 'ark-ng/utils';
 import { Drawer } from './drawer';
 
 @Component({
@@ -269,7 +270,7 @@ describe('Drawer', () => {
         });
 
         it('should not be visible initially', () => {
-            const drawerContainer = testFixture.debugElement.query(By.css('[role="complementary"]'));
+            const drawerContainer = testFixture.debugElement.query(By.css('[role="dialog"]'));
             expect(drawerContainer).toBeFalsy();
         });
 
@@ -279,7 +280,7 @@ describe('Drawer', () => {
             await testFixture.whenStable();
             await new Promise((resolve) => setTimeout(resolve, 100));
 
-            const drawerContainer = testFixture.debugElement.query(By.css('[role="complementary"]'));
+            const drawerContainer = testFixture.debugElement.query(By.css('[role="dialog"]'));
             expect(drawerContainer).toBeTruthy();
         });
     });
@@ -544,7 +545,7 @@ describe('Drawer', () => {
             await testFixture.whenStable();
             await new Promise((resolve) => setTimeout(resolve, 100));
 
-            const drawerContainer = testFixture.debugElement.query(By.css('[role="complementary"]'));
+            const drawerContainer = testFixture.debugElement.query(By.css('[role="dialog"]'));
             // Call onKeyDown method directly
             const escapeEvent = new KeyboardEvent('keydown', { code: 'Escape' });
             drawerComponent.onKeyDown(escapeEvent);
@@ -829,8 +830,9 @@ describe('Drawer', () => {
             await testFixture.whenStable();
             await new Promise((resolve) => setTimeout(resolve, 100));
 
-            const drawerContainer = testFixture.debugElement.query(By.css('[role="complementary"]'));
+            const drawerContainer = testFixture.debugElement.query(By.css('[role="dialog"]'));
             expect(drawerContainer).toBeTruthy();
+            expect(drawerContainer.nativeElement.getAttribute('aria-modal')).toBe('true');
         });
 
         it('should have correct data attributes', async () => {
@@ -875,7 +877,7 @@ describe('Drawer', () => {
             expect(closeButton).toBeTruthy();
         });
 
-        it('should hide close button when closable is false', async () => {
+        it('should disable close button when closable is false', async () => {
             testComponent.visible = true;
             testComponent.closable = false;
             testFixture.changeDetectorRef.markForCheck();
@@ -883,7 +885,10 @@ describe('Drawer', () => {
             await new Promise((resolve) => setTimeout(resolve, 100));
 
             const closeButton = testFixture.debugElement.query(By.css('ark-button'));
-            expect(closeButton).toBeFalsy();
+            expect(closeButton).toBeTruthy();
+            expect(closeButton.componentInstance.disabled).toBe(true);
+            const nativeButton = closeButton.query(By.css('button'))?.nativeElement as HTMLButtonElement;
+            expect(nativeButton?.disabled).toBe(true);
         });
 
         it('should handle focus management correctly', async () => {
@@ -892,7 +897,7 @@ describe('Drawer', () => {
             await testFixture.whenStable();
             await new Promise((resolve) => setTimeout(resolve, 100));
 
-            const drawerContainer = testFixture.debugElement.query(By.css('[role="complementary"]'));
+            const drawerContainer = testFixture.debugElement.query(By.css('[role="dialog"]'));
             expect(drawerContainer).toBeTruthy();
             expect(drawerContainer.nativeElement.tabIndex).toBeDefined();
         });
@@ -1470,6 +1475,267 @@ describe('Drawer', () => {
                 testFixture.destroy();
                 expect(component.onDestroyCalled).toBe(true);
             });
+        });
+    });
+
+    describe('ArkNG Core Bug Fixes', () => {
+        @Component({
+            standalone: true,
+            imports: [Drawer],
+            template: `
+                <button type="button" class="drawer-trigger" (click)="visible.set(true)">Open Drawer</button>
+                <ark-drawer
+                    [visible]="visible()"
+                    (visibleChange)="visible.set($event)"
+                    [header]="header()"
+                    [role]="role()"
+                    [modal]="modal()"
+                    [closable]="closable()"
+                    [showCloseIcon]="showCloseIcon()"
+                    [closeOnEscape]="closeOnEscape()"
+                    [dismissible]="dismissible()"
+                    [canClose]="canClose()"
+                    (onHide)="hideCount = hideCount + 1"
+                >
+                    @if (includeHeading()) {
+                        <h2>Drawer Heading</h2>
+                    }
+                    <button type="button" class="drawer-inner-btn">Action</button>
+                </ark-drawer>
+            `
+        })
+        class TestDrawerFixesComponent {
+            visible = signal(false);
+            header = signal<string | undefined>('Drawer Title');
+            role = signal('dialog');
+            modal = signal(true);
+            closable = signal(true);
+            showCloseIcon = signal(true);
+            closeOnEscape = signal(true);
+            dismissible = signal(true);
+            canClose = signal<(() => boolean) | undefined>(undefined);
+            includeHeading = signal(false);
+            hideCount = 0;
+        }
+
+        beforeEach(async () => {
+            await TestBed.resetTestingModule();
+            await TestBed.configureTestingModule({
+                imports: [TestDrawerFixesComponent],
+                providers: [provideZonelessChangeDetection()]
+            }).compileComponents();
+        });
+
+        it('should default to role=dialog with aria-modal and aria-labelledby pointing to header title', async () => {
+            const testFixture = TestBed.createComponent(TestDrawerFixesComponent);
+            const host = testFixture.componentInstance;
+            host.visible.set(true);
+            testFixture.detectChanges();
+            await testFixture.whenStable();
+            await new Promise((r) => setTimeout(r, 50));
+
+            const container = testFixture.debugElement.query(By.css('[role="dialog"]')).nativeElement as HTMLElement;
+            const titleEl = container.querySelector('.ark-drawer-title') as HTMLElement;
+            expect(container.getAttribute('aria-modal')).toBe('true');
+            expect(titleEl.id).toContain('ark_id_');
+            expect(container.getAttribute('aria-labelledby')).toBe(titleEl.id);
+
+            testFixture.destroy();
+        });
+
+        it('should auto-discover heading without dangling aria-labelledby when header is absent', async () => {
+            const testFixture = TestBed.createComponent(TestDrawerFixesComponent);
+            const host = testFixture.componentInstance;
+            host.header.set(undefined);
+            host.includeHeading.set(false);
+            host.visible.set(true);
+            testFixture.detectChanges();
+            await testFixture.whenStable();
+            await new Promise((r) => setTimeout(r, 50));
+            testFixture.detectChanges();
+
+            const container = testFixture.debugElement.query(By.css('[role="dialog"]')).nativeElement as HTMLElement;
+            expect(container.getAttribute('aria-labelledby')).toBeNull();
+
+            host.includeHeading.set(true);
+            testFixture.detectChanges();
+            await Promise.resolve();
+            testFixture.detectChanges();
+
+            const h2 = container.querySelector('h2') as HTMLElement;
+            expect(h2.id).toContain('ark_id_');
+            expect(container.getAttribute('aria-labelledby')).toBe(h2.id);
+
+            testFixture.destroy();
+        });
+
+        it('should disable close button and block Escape/mask click when closable is false or popup is open', async () => {
+            const testFixture = TestBed.createComponent(TestDrawerFixesComponent);
+            const host = testFixture.componentInstance;
+            host.visible.set(true);
+            testFixture.detectChanges();
+            await testFixture.whenStable();
+            await new Promise((r) => setTimeout(r, 50));
+
+            // Disable closable dynamically -> close button remains rendered but disabled
+            host.closable.set(false);
+            testFixture.detectChanges();
+
+            const closeBtn = testFixture.debugElement.query(By.css('ark-button button')).nativeElement as HTMLButtonElement;
+            expect(closeBtn.disabled).toBe(true);
+
+            document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', cancelable: true }));
+            testFixture.detectChanges();
+            expect(host.visible()).toBe(true);
+
+            // Re-enable closable, open inner overlay -> Escape must NOT close drawer
+            host.closable.set(true);
+            testFixture.detectChanges();
+
+            const popup = document.createElement('div');
+            popup.className = 'ark-select-overlay';
+            document.body.appendChild(popup);
+            try {
+                document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', cancelable: true }));
+                testFixture.detectChanges();
+                expect(host.visible()).toBe(true);
+            } finally {
+                popup.remove();
+            }
+
+            // canClose returning false blocks Escape
+            let allow = false;
+            host.canClose.set(() => allow);
+            testFixture.detectChanges();
+            document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', cancelable: true }));
+            testFixture.detectChanges();
+            expect(host.visible()).toBe(true);
+
+            allow = true;
+            document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', cancelable: true }));
+            testFixture.detectChanges();
+            expect(host.visible()).toBe(false);
+            expect(host.hideCount).toBe(1);
+
+            testFixture.destroy();
+        });
+
+        it('should emit onHide once on programmatic close and restore focus to trigger element', async () => {
+            const testFixture = TestBed.createComponent(TestDrawerFixesComponent);
+            const host = testFixture.componentInstance;
+            document.body.appendChild(testFixture.nativeElement);
+            testFixture.detectChanges();
+
+            const triggerBtn = testFixture.nativeElement.querySelector('.drawer-trigger') as HTMLButtonElement;
+            triggerBtn.focus();
+            expect(document.activeElement).toBe(triggerBtn);
+
+            host.visible.set(true);
+            testFixture.detectChanges();
+            await testFixture.whenStable();
+            await new Promise((r) => setTimeout(r, 50));
+
+            const innerBtn = testFixture.nativeElement.querySelector('.drawer-inner-btn') as HTMLButtonElement;
+            innerBtn?.focus();
+
+            // Programmatic close
+            host.visible.set(false);
+            testFixture.detectChanges();
+            await testFixture.whenStable();
+            await new Promise((r) => setTimeout(r, 650));
+
+            expect(host.hideCount).toBe(1);
+            expect(document.activeElement).toBe(triggerBtn);
+
+            testFixture.destroy();
+        });
+
+        it('should invoke canClose exactly once on Escape (including inside focused drawer) and skip background stacked drawers', async () => {
+            const testFixture = TestBed.createComponent(TestDrawerFixesComponent);
+            const host = testFixture.componentInstance;
+            const canCloseSpy = jasmine.createSpy('canClose').and.returnValue(false);
+            host.canClose.set(canCloseSpy);
+            host.visible.set(true);
+            testFixture.detectChanges();
+            await testFixture.whenStable();
+            await new Promise((r) => setTimeout(r, 50));
+
+            // Escape dispatched inside focused drawer bubbles to document; must invoke canClose ONCE
+            const innerBtn = testFixture.nativeElement.querySelector('.drawer-inner-btn') as HTMLButtonElement;
+            innerBtn.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', bubbles: true, cancelable: true }));
+            testFixture.detectChanges();
+            expect(canCloseSpy).toHaveBeenCalledTimes(1);
+            expect(host.visible()).toBe(true);
+
+            // Escape dispatched on document -> also called once
+            canCloseSpy.calls.reset();
+            document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', cancelable: true }));
+            testFixture.detectChanges();
+            expect(canCloseSpy).toHaveBeenCalledTimes(1);
+            expect(host.visible()).toBe(true);
+
+            // Mask click when canClose returns false -> called once
+            const drawerComp = testFixture.debugElement.query(By.directive(Drawer)).componentInstance as Drawer;
+            canCloseSpy.calls.reset();
+            drawerComp.mask?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+            testFixture.detectChanges();
+            expect(canCloseSpy).toHaveBeenCalledTimes(1);
+            expect(host.visible()).toBe(true);
+
+            // When a higher modal is stacked on top -> background drawer must NOT invoke canClose
+            const topModal = document.createElement('div');
+            document.body.appendChild(topModal);
+            ZIndexUtils.set('modal', topModal, 5000);
+            try {
+                canCloseSpy.calls.reset();
+                innerBtn.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', bubbles: true, cancelable: true }));
+                testFixture.detectChanges();
+                expect(canCloseSpy).not.toHaveBeenCalled();
+            } finally {
+                ZIndexUtils.clear(topModal);
+                topModal.remove();
+            }
+
+            // Allowing close via Escape invokes canClose once and closes
+            canCloseSpy.calls.reset();
+            canCloseSpy.and.returnValue(true);
+            innerBtn.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', bubbles: true, cancelable: true }));
+            testFixture.detectChanges();
+            expect(canCloseSpy).toHaveBeenCalledTimes(1);
+            expect(host.visible()).toBe(false);
+
+            testFixture.destroy();
+        });
+
+        it('should not schedule microtasks in onAfterViewChecked when discovered aria-labelledby is unchanged', async () => {
+            const testFixture = TestBed.createComponent(TestDrawerFixesComponent);
+            const host = testFixture.componentInstance;
+            host.header.set(undefined);
+            host.includeHeading.set(false);
+            host.visible.set(true);
+            testFixture.detectChanges();
+            await testFixture.whenStable();
+            await new Promise((r) => setTimeout(r, 50));
+            testFixture.detectChanges();
+
+            const drawerComp = testFixture.debugElement.query(By.directive(Drawer)).componentInstance as Drawer;
+            const runOutsideSpy = spyOn(drawerComp.zone, 'runOutsideAngular').and.callThrough();
+
+            drawerComp.onAfterViewChecked();
+            drawerComp.onAfterViewChecked();
+            expect(runOutsideSpy).not.toHaveBeenCalled();
+
+            host.includeHeading.set(true);
+            testFixture.detectChanges();
+            await Promise.resolve();
+            testFixture.detectChanges();
+
+            runOutsideSpy.calls.reset();
+            drawerComp.onAfterViewChecked();
+            drawerComp.onAfterViewChecked();
+            expect(runOutsideSpy).not.toHaveBeenCalled();
+
+            testFixture.destroy();
         });
     });
 });

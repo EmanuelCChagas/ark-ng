@@ -22,7 +22,7 @@ const classes = {
             'ark-filled': instance.$filled(),
             'ark-inputtext-sm': instance.arkSize === 'small',
             'ark-inputtext-lg': instance.arkSize === 'large',
-            'ark-invalid': instance.invalid(),
+            'ark-invalid': instance.$invalid(),
             'ark-variant-filled': instance.$variant() === 'filled',
             'ark-inputtext-fluid': instance.hasFluid
         }

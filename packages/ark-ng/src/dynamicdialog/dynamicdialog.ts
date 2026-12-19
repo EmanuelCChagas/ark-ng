@@ -1,6 +1,6 @@
-import { CommonModule } from '@angular/common';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { ChangeDetectionStrategy, Component, ComponentRef, inject, InjectionToken, NgModule, Type, ViewChild, ViewEncapsulation } from '@angular/core';
-import { uuid } from 'ark-ng/utils';
+import { uuid, ZIndexUtils } from 'ark-ng/utils';
 import { SharedModule, TranslationKeys } from 'ark-ng/api';
 import { BaseComponent, PARENT_INSTANCE } from 'ark-ng/basecomponent';
 import { Bind, BindModule } from 'ark-ng/bind';
@@ -29,6 +29,8 @@ const DYNAMIC_DIALOG_INSTANCE = new InjectionToken<DynamicDialog>('DYNAMIC_DIALO
             [dismissableMask]="ddconfig?.dismissableMask"
             [rtl]="ddconfig?.rtl"
             [closable]="closable"
+            [canClose]="ddconfig?.canClose"
+            [ariaLabelledBy]="ddconfig?.ariaLabelledBy"
             [breakpoints]="breakpoints"
             [styleClass]="ddconfig?.styleClass"
             [maskStyleClass]="ddconfig?.maskStyleClass"
@@ -105,7 +107,22 @@ export class DynamicDialog extends BaseComponent<DialogPassThrough> {
 
     componentRef: Nullable<ComponentRef<any>>;
 
-    id: string = uuid('pn_id_');
+    id: string = uuid('ark_id_');
+
+    private static readonly OPEN_OVERLAY_SELECTOR = [
+        '.ark-select-overlay',
+        '.ark-multiselect-overlay',
+        '.ark-datepicker-panel:not(.ark-datepicker-panel-inline)',
+        '.ark-autocomplete-overlay',
+        '.ark-cascadeselect-overlay',
+        '.ark-treeselect-overlay',
+        '.ark-colorpicker-overlay',
+        '.ark-popover',
+        '.ark-menu-overlay',
+        '.ark-tieredmenu-overlay',
+        '.ark-contextmenu',
+        '.ql-tooltip:not(.ql-hidden)'
+    ].join(', ');
 
     @ViewChild(DynamicDialogContent) insertionPoint: Nullable<DynamicDialogContent>;
 
@@ -259,12 +276,17 @@ export class DynamicDialog extends BaseComponent<DialogPassThrough> {
     }
 
     getAriaLabelledBy() {
-        const { header, showHeader } = this.ddconfig;
+        const { header, showHeader, ariaLabelledBy } = this.ddconfig;
+
+        if (ariaLabelledBy) {
+            return ariaLabelledBy;
+        }
 
         if (header === null || showHeader === false) {
             return null;
         }
-        return uuid('pn_id_') + '_header';
+
+        return uuid('ark_id_') + '_header';
     }
 
     loadChildComponent(componentType: Type<any>) {
@@ -312,6 +334,9 @@ export class DynamicDialog extends BaseComponent<DialogPassThrough> {
     }
 
     hide() {
+        if (this.ddconfig.canClose?.() === false) {
+            return;
+        }
         if (this.dialogRef) {
             this.dialogRef.close();
         }
@@ -402,7 +427,7 @@ export class DynamicDialog extends BaseComponent<DialogPassThrough> {
 
     initDrag(event: MouseEvent) {
         // Don't initialize drag when clicking on header icons
-        if (event.target instanceof HTMLElement) {
+        if (isPlatformBrowser(this.platformId) && event.target instanceof HTMLElement) {
             const target = event.target;
             if (target.closest('.ark-dialog-header-icon') || target.closest('.ark-dialog-header-icons')) {
                 return;
@@ -497,9 +522,9 @@ export class DynamicDialog extends BaseComponent<DialogPassThrough> {
     }
 
     enableModality() {
-        if (this.ddconfig.dismissableMask && this.wrapper) {
+        if (!this.maskClickListener && this.wrapper) {
             this.maskClickListener = this.renderer.listen(this.wrapper, 'mousedown', (event: any) => {
-                if (this.wrapper && this.wrapper.isSameNode(event.target)) {
+                if (this.ddconfig.dismissableMask && this.wrapper && this.wrapper.isSameNode(event.target)) {
                     this.hide();
                 }
             });
@@ -518,14 +543,69 @@ export class DynamicDialog extends BaseComponent<DialogPassThrough> {
         }
     }
 
-    bindDocumentEscapeListener() {
-        if (this.ddconfig.closeOnEscape) {
-            this.documentEscapeListener = this.renderer.listen(this.document, 'keydown', (event: KeyboardEvent) => {
-                if (event.key === 'Escape' && this.container) {
-                    this.hide();
-                }
-            });
+    private hasOpenOverlay(container: HTMLElement): boolean {
+        if (!isPlatformBrowser(this.platformId)) {
+            return false;
         }
+
+        const doc = container.ownerDocument || this.document;
+        if (!doc) {
+            return false;
+        }
+
+        const overlays = doc.querySelectorAll<HTMLElement>(DynamicDialog.OPEN_OVERLAY_SELECTOR);
+        if (!overlays.length) {
+            return false;
+        }
+
+        const win = doc.defaultView;
+        const containerZIndex = parseInt(container.style.zIndex || win?.getComputedStyle(container).zIndex || '', 10);
+
+        for (let i = 0; i < overlays.length; i++) {
+            const overlay = overlays[i];
+            if (!overlay.isConnected || overlay === container || overlay.contains(container)) {
+                continue;
+            }
+            if (overlay.hidden || overlay.getAttribute('aria-hidden') === 'true') {
+                continue;
+            }
+            const style = win?.getComputedStyle(overlay);
+            if (style && (style.display === 'none' || style.visibility === 'hidden')) {
+                continue;
+            }
+            if (container.contains(overlay)) {
+                return true;
+            }
+            const overlayZIndex = parseInt(overlay.style.zIndex || style?.zIndex || '', 10);
+            if (isNaN(overlayZIndex) || isNaN(containerZIndex) || overlayZIndex >= containerZIndex) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    bindDocumentEscapeListener() {
+        if (this.documentEscapeListener) {
+            return;
+        }
+
+        this.documentEscapeListener = this.renderer.listen(this.document, 'keydown', (event: KeyboardEvent) => {
+            if (event.key === 'Escape' && this.container) {
+                if (event.defaultPrevented || !this.ddconfig.closeOnEscape) {
+                    return;
+                }
+                if (this.hasOpenOverlay(this.container)) {
+                    return;
+                }
+                const currentZIndex = ZIndexUtils.getCurrent();
+                const containerZIndex = parseInt(this.container.style.zIndex, 10);
+                if (currentZIndex && !isNaN(containerZIndex) && containerZIndex < currentZIndex) {
+                    return;
+                }
+                this.hide();
+            }
+        });
     }
 
     unbindDocumentEscapeListener() {

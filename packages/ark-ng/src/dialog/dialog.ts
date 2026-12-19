@@ -85,6 +85,7 @@ const DIALOG_INSTANCE = new InjectionToken<Dialog>('DIALOG_INSTANCE');
                         (arkMotionOnBeforeLeave)="onBeforeLeave($event)"
                         (arkMotionOnAfterLeave)="onAfterLeave($event)"
                         [attr.role]="role"
+                        [attr.aria-label]="ariaLabel"
                         [attr.aria-labelledby]="ariaLabelledBy"
                         [attr.aria-modal]="true"
                         [attr.data-ark]="dataP"
@@ -96,8 +97,8 @@ const DIALOG_INSTANCE = new InjectionToken<Dialog>('DIALOG_INSTANCE');
                         <ng-template #notHeadless>
                             <div *ngIf="resizable" [class]="cx('resizeHandle')" [arkBind]="ptm('resizeHandle')" [style.z-index]="90" (mousedown)="initResize($event)"></div>
                             <div #titlebar [class]="cx('header')" [arkBind]="ptm('header')" (mousedown)="initDrag($event)" *ngIf="showHeader">
-                                <span [id]="ariaLabelledBy" [class]="cx('title')" [arkBind]="ptm('title')" *ngIf="!_headerTemplate && !headerTemplate && !headerT">{{ header }}</span>
-                                <ng-container *ngTemplateOutlet="_headerTemplate || headerTemplate || headerT; context: { ariaLabelledBy: ariaLabelledBy }"></ng-container>
+                                <span [id]="hasBuiltInHeaderTitle() ? headerTitleId : null" [class]="cx('title')" [arkBind]="ptm('title')" *ngIf="!_headerTemplate && !headerTemplate && !headerT">{{ header }}</span>
+                                <ng-container *ngTemplateOutlet="_headerTemplate || headerTemplate || headerT; context: { ariaLabelledBy: _ariaLabelledByInput || headerTitleId }"></ng-container>
                                 <div [class]="cx('headerActions')" [arkBind]="ptm('headerActions')">
                                     <ark-button
                                         [pt]="ptm('pcMaximizeButton')"
@@ -179,6 +180,20 @@ export class Dialog extends BaseComponent<DialogPassThrough> implements OnInit, 
 
     onAfterViewChecked(): void {
         this.bindDirectiveInstance.setAttrs(this.ptm('host'));
+
+        const container = this.container();
+        if (container && !this._ariaLabelledBySyncScheduled && this._ariaLabelledByInput === undefined && !this.ariaLabel && !this.hasBuiltInHeaderTitle()) {
+            const candidateId = this.resolveDiscoveredAriaLabelledBy(container);
+            if (candidateId !== this._discoveredAriaLabelledBy) {
+                this._ariaLabelledBySyncScheduled = true;
+                this.zone.runOutsideAngular(() => {
+                    Promise.resolve().then(() => {
+                        this._ariaLabelledBySyncScheduled = false;
+                        this.syncAriaLabelledBy();
+                    });
+                });
+            }
+        }
     }
 
     /**
@@ -231,6 +246,36 @@ export class Dialog extends BaseComponent<DialogPassThrough> implements OnInit, 
      * @group Props
      */
     @Input({ transform: booleanAttribute }) closable: boolean = true;
+    /**
+     * Guard callback invoked before closing the dialog. Returning false prevents closing.
+     * @group Props
+     */
+    @Input() canClose: (() => boolean) | undefined;
+    /**
+     * Defines a string that labels the dialog for accessibility.
+     * @group Props
+     */
+    @Input() ariaLabel: string | undefined;
+    /**
+     * Identifies the element (or elements) that labels the dialog.
+     * @group Props
+     */
+    @Input()
+    get ariaLabelledBy(): string | null {
+        if (this._ariaLabelledByInput !== undefined) {
+            return this._ariaLabelledByInput || null;
+        }
+        if (this.ariaLabel) {
+            return null;
+        }
+        if (this.hasBuiltInHeaderTitle()) {
+            return this.headerTitleId;
+        }
+        return this._discoveredAriaLabelledBy;
+    }
+    set ariaLabelledBy(value: string | null | undefined) {
+        this._ariaLabelledByInput = value;
+    }
     /**
      * Object literal to define widths per screen size.
      * @group Props
@@ -382,7 +427,12 @@ export class Dialog extends BaseComponent<DialogPassThrough> implements OnInit, 
         return this._visible;
     }
     set visible(value: boolean) {
+        const wasVisible = this._visible;
         this._visible = value;
+
+        if (this._visible && !wasVisible) {
+            this.capturePreviouslyFocusedElement();
+        }
 
         if (this._visible && !this.maskVisible) {
             this.maskVisible = true;
@@ -558,7 +608,28 @@ export class Dialog extends BaseComponent<DialogPassThrough> implements OnInit, 
 
     dragging: boolean | undefined;
 
-    ariaLabelledBy: string | null = this.getAriaLabelledBy();
+    _ariaLabelledByInput: string | null | undefined;
+
+    private _discoveredAriaLabelledBy: string | null = null;
+
+    private _ariaLabelledBySyncScheduled: boolean = false;
+
+    private previouslyFocusedElement: HTMLElement | null = null;
+
+    private static readonly OPEN_OVERLAY_SELECTOR = [
+        '.ark-select-overlay',
+        '.ark-multiselect-overlay',
+        '.ark-datepicker-panel:not(.ark-datepicker-panel-inline)',
+        '.ark-autocomplete-overlay',
+        '.ark-cascadeselect-overlay',
+        '.ark-treeselect-overlay',
+        '.ark-colorpicker-overlay',
+        '.ark-popover',
+        '.ark-menu-overlay',
+        '.ark-tieredmenu-overlay',
+        '.ark-contextmenu',
+        '.ql-tooltip:not(.ql-hidden)'
+    ].join(', ');
 
     documentDragListener: VoidListener;
 
@@ -592,7 +663,9 @@ export class Dialog extends BaseComponent<DialogPassThrough> implements OnInit, 
 
     preMaximizePageY: number | undefined;
 
-    id: string = uuid('pn_id_');
+    id: string = uuid('ark_id_');
+
+    headerTitleId: string = this.id + '_header';
 
     _style: any = {};
 
@@ -690,8 +763,135 @@ export class Dialog extends BaseComponent<DialogPassThrough> implements OnInit, 
         });
     }
 
-    getAriaLabelledBy() {
-        return this.header !== null ? uuid('pn_id_') + '_header' : null;
+    isHeadless(): boolean {
+        return Boolean(this._headlessTemplate || this.headlessTemplate || this.headlessT);
+    }
+
+    hasHeaderTemplate(): boolean {
+        return Boolean(this._headerTemplate || this.headerTemplate || this.headerT);
+    }
+
+    hasBuiltInHeaderTitle(): boolean {
+        return this.showHeader && !this.isHeadless() && !this.hasHeaderTemplate() && this.header !== null && this.header !== undefined && this.header !== '';
+    }
+
+    getAriaLabelledBy(): string | null {
+        return this.ariaLabelledBy;
+    }
+
+    private resolveDiscoveredAriaLabelledBy(container: Nullable<HTMLElement> = this.container()): string | null {
+        if (!isPlatformBrowser(this.platformId) || !container || this._ariaLabelledByInput !== undefined || this.ariaLabel || this.hasBuiltInHeaderTitle()) {
+            return null;
+        }
+
+        if (this.showHeader && !this.isHeadless() && this.hasHeaderTemplate()) {
+            if (container.querySelector(`[id="${this.headerTitleId}"]`)) {
+                return this.headerTitleId;
+            }
+        }
+
+        const heading = container.querySelector('h1, h2, h3, [data-ark-dialog-title]') as HTMLElement | null;
+        if (heading) {
+            if (!heading.id) {
+                heading.id = uuid('ark_id_') + '_title';
+            }
+            return heading.id;
+        }
+
+        return null;
+    }
+
+    private syncAriaLabelledBy(container: Nullable<HTMLElement> = this.container()): void {
+        if (!isPlatformBrowser(this.platformId) || !container || this._ariaLabelledByInput !== undefined || this.ariaLabel || this.hasBuiltInHeaderTitle()) {
+            return;
+        }
+
+        const resolvedId = this.resolveDiscoveredAriaLabelledBy(container);
+
+        if (this._discoveredAriaLabelledBy !== resolvedId) {
+            this._discoveredAriaLabelledBy = resolvedId;
+            if (resolvedId) {
+                this.renderer.setAttribute(container, 'aria-labelledby', resolvedId);
+            } else {
+                this.renderer.removeAttribute(container, 'aria-labelledby');
+            }
+            if (!(this.cd as ViewRef).destroyed) {
+                this.cd.markForCheck();
+            }
+        }
+    }
+
+    private capturePreviouslyFocusedElement(): void {
+        if (!isPlatformBrowser(this.platformId)) {
+            return;
+        }
+
+        const activeEl = this.document?.activeElement;
+        if (activeEl instanceof HTMLElement && activeEl !== this.document.body && activeEl !== this.document.documentElement && !this.container()?.contains(activeEl)) {
+            this.previouslyFocusedElement = activeEl;
+        }
+    }
+
+    private restoreFocus(leavingContainer: Nullable<HTMLElement>): void {
+        if (!isPlatformBrowser(this.platformId)) {
+            return;
+        }
+
+        const elementToFocus = this.previouslyFocusedElement;
+        this.previouslyFocusedElement = null;
+
+        if (!elementToFocus || !elementToFocus.isConnected) {
+            return;
+        }
+
+        const currentActive = this.document?.activeElement;
+        const shouldRestore = !currentActive || currentActive === this.document.body || currentActive === this.document.documentElement || (leavingContainer && leavingContainer.contains(currentActive));
+
+        if (shouldRestore) {
+            elementToFocus.focus();
+        }
+    }
+
+    private hasOpenOverlay(container: HTMLElement): boolean {
+        if (!isPlatformBrowser(this.platformId)) {
+            return false;
+        }
+
+        const doc = container.ownerDocument || this.document;
+        if (!doc) {
+            return false;
+        }
+
+        const overlays = doc.querySelectorAll<HTMLElement>(Dialog.OPEN_OVERLAY_SELECTOR);
+        if (!overlays.length) {
+            return false;
+        }
+
+        const win = doc.defaultView;
+        const containerZIndex = parseInt(container.style.zIndex || win?.getComputedStyle(container).zIndex || '', 10);
+
+        for (let i = 0; i < overlays.length; i++) {
+            const overlay = overlays[i];
+            if (!overlay.isConnected || overlay === container || overlay.contains(container)) {
+                continue;
+            }
+            if (overlay.hidden || overlay.getAttribute('aria-hidden') === 'true') {
+                continue;
+            }
+            const style = win?.getComputedStyle(overlay);
+            if (style && (style.display === 'none' || style.visibility === 'hidden')) {
+                continue;
+            }
+            if (container.contains(overlay)) {
+                return true;
+            }
+            const overlayZIndex = parseInt(overlay.style.zIndex || style?.zIndex || '', 10);
+            if (isNaN(overlayZIndex) || isNaN(containerZIndex) || overlayZIndex >= containerZIndex) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     parseDurationToMilliseconds(durationString: string): number | undefined {
@@ -743,15 +943,18 @@ export class Dialog extends BaseComponent<DialogPassThrough> implements OnInit, 
     }
 
     close(event: Event) {
+        if (!this.closable || this.canClose?.() === false) {
+            return;
+        }
         this.visible = false;
         this.visibleChange.emit(this.visible);
         event.preventDefault();
     }
 
     enableModality() {
-        if (this.closable && this.dismissableMask) {
+        if (!this.maskClickListener && this.wrapper) {
             this.maskClickListener = this.renderer.listen(this.wrapper, 'mousedown', (event: any) => {
-                if (this.wrapper && this.wrapper.isSameNode(event.target)) {
+                if (this.dismissableMask && this.closable && this.wrapper && this.wrapper.isSameNode(event.target)) {
                     this.close(event);
                 }
             });
@@ -764,9 +967,7 @@ export class Dialog extends BaseComponent<DialogPassThrough> implements OnInit, 
 
     disableModality() {
         if (this.wrapper) {
-            if (this.dismissableMask) {
-                this.unbindMaskClickListener();
-            }
+            this.unbindMaskClickListener();
 
             // for nested dialogs w/modal
             const scrollBlockers = document.querySelectorAll('[data-ark-scrollblocker-active="true"]');
@@ -988,9 +1189,7 @@ export class Dialog extends BaseComponent<DialogPassThrough> implements OnInit, 
             this.bindDocumentResizeListeners();
         }
 
-        if (this.closeOnEscape && this.closable) {
-            this.bindDocumentEscapeListener();
-        }
+        this.bindDocumentEscapeListener();
     }
 
     unbindGlobalListeners() {
@@ -1049,12 +1248,22 @@ export class Dialog extends BaseComponent<DialogPassThrough> implements OnInit, 
     }
 
     bindDocumentEscapeListener() {
+        if (this.documentEscapeListener) {
+            return;
+        }
+
         const documentTarget: any = this.el ? this.el.nativeElement.ownerDocument : 'document';
 
-        this.documentEscapeListener = this.renderer.listen(documentTarget, 'keydown', (event) => {
+        this.documentEscapeListener = this.renderer.listen(documentTarget, 'keydown', (event: KeyboardEvent) => {
             if (event.key == 'Escape') {
+                if (event.defaultPrevented || !this.closeOnEscape || !this.closable) {
+                    return;
+                }
                 const container = this.container();
                 if (!container) {
+                    return;
+                }
+                if (this.hasOpenOverlay(container)) {
                     return;
                 }
                 const currentZIndex = ZIndexUtils.getCurrent();
@@ -1085,6 +1294,10 @@ export class Dialog extends BaseComponent<DialogPassThrough> implements OnInit, 
     }
 
     onBeforeEnter(event: MotionEvent) {
+        if (!this.previouslyFocusedElement) {
+            this.capturePreviouslyFocusedElement();
+        }
+
         this.container.set(event.element as HTMLDivElement);
         this.wrapper = this.container()?.parentElement;
         this.$attrSelector && this.container()?.setAttribute(this.$attrSelector, '');
@@ -1093,12 +1306,14 @@ export class Dialog extends BaseComponent<DialogPassThrough> implements OnInit, 
         this.bindGlobalListeners();
         this.container()?.setAttribute(this.id, '');
 
-        if (this.modal) {
+        if (this.modal || this.dismissableMask) {
             this.enableModality();
         }
     }
 
     onAfterEnter() {
+        this.syncAriaLabelledBy();
+
         if (this.focusOnShow) {
             this.focus();
         }
@@ -1113,6 +1328,7 @@ export class Dialog extends BaseComponent<DialogPassThrough> implements OnInit, 
     }
 
     onAfterLeave() {
+        const leavingContainer = this.container();
         this.onContainerDestroy();
         this.renderDialog.set(false);
 
@@ -1122,6 +1338,7 @@ export class Dialog extends BaseComponent<DialogPassThrough> implements OnInit, 
             this.maskVisible = false;
         }
 
+        this.restoreFocus(leavingContainer);
         this.onHide.emit({});
         this.cd.markForCheck();
     }
@@ -1134,7 +1351,9 @@ export class Dialog extends BaseComponent<DialogPassThrough> implements OnInit, 
 
     onContainerDestroy() {
         this.unbindGlobalListeners();
+        this.unbindMaskClickListener();
         this.dragging = false;
+        this._discoveredAriaLabelledBy = null;
 
         if (this.maximized) {
             removeClass(this.document.body, 'ark-overflow-hidden');

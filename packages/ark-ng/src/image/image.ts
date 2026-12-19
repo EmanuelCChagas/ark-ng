@@ -113,7 +113,15 @@ const IMAGE_INSTANCE = new InjectionToken<Image>('IMAGE_INSTANCE');
                     </button>
                 </div>
                 @if (renderPreview()) {
-                    <ark-motion [visible]="previewVisible" name="ark-image-original" [appear]="true" [options]="computedMotionOptions()" (onBeforeEnter)="onAnimationStart($event)" (onBeforeLeave)="onBeforeLeave()" (onAfterLeave)="onAnimationEnd($event)">
+                    <ark-motion
+                        [visible]="previewVisible"
+                        name="ark-image-original"
+                        [appear]="true"
+                        [options]="computedMotionOptions()"
+                        (onBeforeEnter)="onAnimationStart($event)"
+                        (onBeforeLeave)="onBeforeLeave()"
+                        (onAfterLeave)="onAnimationEnd($event)"
+                    >
                         <ng-container *ngIf="!previewTemplate && !_previewTemplate">
                             <img
                                 [attr.src]="previewImageSrc ? previewImageSrc : src"

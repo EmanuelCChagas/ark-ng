@@ -102,6 +102,11 @@ export class DynamicDialogConfig<DataType = any, InputValuesType extends Record<
      */
     closable?: boolean = false;
     /**
+     * Guard callback invoked before closing the dialog. Returning false prevents closing.
+     * @group Props
+     */
+    canClose?: () => boolean;
+    /**
      * Whether to show the header or not.
      * @group Props
      */

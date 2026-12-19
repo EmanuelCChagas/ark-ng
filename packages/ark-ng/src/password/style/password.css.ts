@@ -66,9 +66,28 @@ export const style = /*css*/ `
         color: dt('password.icon.color');
         position: absolute;
         top: 50%;
+        margin: 0;
         margin-top: calc(-1 * calc(dt('icon.size') / 2));
         width: dt('icon.size');
         height: dt('icon.size');
+        background: transparent;
+        border: 0;
+        padding: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+    }
+
+    button.ark-password-toggle-mask-icon:disabled {
+        cursor: default;
+        opacity: dt('disabled.opacity');
+    }
+
+    button.ark-password-toggle-mask-icon > * {
+        position: static;
+        margin: 0;
+        inset: auto;
     }
 
     .ark-password-clear-icon {
