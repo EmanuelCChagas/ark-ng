@@ -1,0 +1,33 @@
+:root {
+    --primary-text-color:var(--ark-primary-600);
+    --primary-color: var(--ark-primary-color);
+    --primary-contrast-color:var(--ark-primary-contrast-color);
+    --primary-hover-color: var(--ark-primary-hover-color);
+    --text-color: var(--ark-surface-700);
+    --text-secondary-color: var(--ark-surface-500);
+    --glow-image: url(https://www.primefaces.org/cdn/primevue/images/layout/pattern.png);
+    --glow-blend: hard-light, multiply;
+    --topbar-sticky-background:rgba(255,255,255,.7);
+    --mobile-menu-background: #ffffff;
+    --card-border: 1px solid var(--ark-surface-200);
+    --card-background: #ffffff;
+    --border-color: var(--ark-surface-200);
+    --ground-background: var(--ark-surface-50);
+    --overlay-background: #ffffff;
+    --hover-background: var(--ark-surface-100);
+    --code-background: var(--ark-surface-950);
+    --high-contrast-text-color: var(--ark-surface-900);
+    --hover-border-color: var(--ark-surface-400);
+    --mark-background: var(--ark-surface-200);
+    --mark-text-color: var(--ark-surface-700);
+    --selection-background: var(--ark-surface-200);
+    --selection-text-color: var(--ark-surface-950);
+    --code-button-text-color: var(--ark-surface-300);
+    --docsearch-mask-background: var(--ark-mask-background);
+    --logo-color: var(--text-secondary-color);
+    --designer-primary-color: #09090b;
+    --designer-primary-emphasis-color: #27272a;
+    --designer-primary-contrast-color: #ffffff;
+    --designer-focus-outline-color: #09090b;
+    --designer-divider-color: #e2e8f0;
+}
