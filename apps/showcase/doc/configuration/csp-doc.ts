@@ -16,7 +16,8 @@ import { AppCode } from '@/components/doc/app.code';
 })
 export class CspDoc {
     code: Code = {
-        typescript: `provideArkNG({ 
+        typescript: `provideArkNG({
+    theme: 'default',
     csp: {
         nonce: '...'
     }

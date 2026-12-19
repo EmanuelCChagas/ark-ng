@@ -1352,6 +1352,7 @@ describe('TieredMenu', () => {
                     providers: [
                         provideZonelessChangeDetection(),
                         provideArkNG({
+                            theme: 'default',
                             pt: {
                                 tieredMenu: {
                                     root: { 'aria-label': 'TEST_GLOBAL_ARIA_LABEL', class: 'GLOBAL_ROOT_CLASS' },

@@ -21,7 +21,7 @@ Large Angular applications need a UI component library that stays **predictable 
 
 ArkNG started from the MIT-licensed PrimeNG `21.1.10` baseline and intentionally broke away from the multi-theme, upstream-tracking model:
 
-- **One Fixed, Cohesive Visual System (No Switchable Themes)** — Switchable theme packs (`Lara`, `Material`, `Nora`, external `@primeuix/themes` presets) multiply CSS specificity conflicts and visual regressions across versions. ArkNG ships **one opinionated built-in visual design system** (`ark-ng/config`) that you customize cleanly through `--ark-*` CSS custom properties and inline design-token overrides (`semantic`, `primitive`, `components`, `options`) directly in `app.config.ts`.
+- **One Fixed, Cohesive Visual System (No Switchable Themes)** — Switchable theme packs (`Lara`, `Material`, `Nora`, external `@primeuix/themes` presets) multiply CSS specificity conflicts and visual regressions across versions. ArkNG ships **one opinionated built-in visual design system** (`ark-ng/config`) configured cleanly in a dedicated `theme.ts` file (or via `theme: 'default'`) with compile-time safety — never cluttered inline `theme: { ... }` blocks inside `app.config.ts`.
 - **Hardened Core Stability (Fixes at the Root, Not Wrappers)** — Long-standing edge-case bugs in modals, drawers, forms, virtual scroll, and data tables are fixed directly inside the core components:
   - **Table & TreeTable:** `[resizableColumns]="true"` + `[reorderableColumns]="true"` work together without zeroing column widths or misaligning indices; `[removableSort]="true"` restores original row order non-destructively (preserving inline edits); `selectionKeys` resyncs automatically on host rollback or `null`; radio selection follows WAI-ARIA by default; and hidden tables never pin `width: 0px !important`.
   - **Overlays (`Dialog`, `DynamicDialog`, `Drawer`):** dynamic `closable` / `closeOnEscape` / `dismissableMask` and `[canClose]` guard evaluated at the top z-index layer; popup-safe `Escape` (never closes a modal while an inner select/datepicker/menu/tooltip is open); automatic heading discovery for `aria-labelledby` (zero dangling IDs); reliable `onHide` on programmatic close; SSR-safe focus restoration.
@@ -43,7 +43,7 @@ ArkNG started from the MIT-licensed PrimeNG `21.1.10` baseline and intentionally
 
 ---
 
-## Installation & Zero-Config Setup
+## Installation & Setup
 
 Install `ark-ng` (and optionally `primeicons` for icons) — no separate themes or Tailwind plugin packages needed:
 
@@ -53,18 +53,97 @@ pnpm add ark-ng primeicons
 npm install ark-ng primeicons
 ```
 
-Register `provideArkNG()` in your `app.config.ts` — ArkNG's built-in visual style (`ArkTheme`) and `--ark-*` CSS custom properties are applied automatically with zero configuration:
+ArkNG enforces a **compile-time theme contract**: every project must either create a dedicated **`src/theme.ts`** file, pass a custom theme module created with `defineArkTheme(...)`, or explicitly opt into ArkNG's built-in style with `theme: 'default'`. Calling `provideArkNG()` or `provideArkNG({ ripple: true })` without a registered `theme.ts` file and without `theme: 'default'` **fails TypeScript compilation**.
+
+### Option A — Dedicated `src/theme.ts` File (Recommended)
+
+Define your design tokens in `src/theme.ts` via `registerArkTheme` from `'ark-ng/theme'`, then import `src/theme.ts` once before calling `provideArkNG()` — `provideArkNG` picks it up automatically with zero `theme:` boilerplate in `app.config.ts`:
 
 ```ts
+// src/theme.ts
+import { palette, registerArkTheme } from 'ark-ng/theme';
+
+export default registerArkTheme({
+    semantic: {
+        primary: palette('#2563eb')
+    },
+    options: {
+        prefix: 'ark',
+        darkModeSelector: '.ark-dark'
+    }
+});
+```
+
+```ts
+// src/app/app.config.ts
+import '../theme';
 import { ApplicationConfig } from '@angular/core';
 import { provideArkNG } from 'ark-ng/config';
 
 export const appConfig: ApplicationConfig = {
     providers: [
-        provideArkNG()
+        provideArkNG({
+            ripple: true
+        })
     ]
 };
 ```
+
+### Option B — Custom Theme File Location via `theme` Argument
+
+Store your theme in any file using `defineArkTheme` from `'ark-ng/config'` and pass it explicitly to `provideArkNG`:
+
+```ts
+// src/styles/company.theme.ts
+import { defineArkTheme, palette } from 'ark-ng/config';
+
+export const companyTheme = defineArkTheme({
+    semantic: {
+        primary: palette('#0f766e')
+    },
+    options: {
+        darkModeSelector: '.ark-dark'
+    }
+});
+```
+
+```ts
+// src/app/app.config.ts
+import { ApplicationConfig } from '@angular/core';
+import { provideArkNG } from 'ark-ng/config';
+import { companyTheme } from '../styles/company.theme';
+
+export const appConfig: ApplicationConfig = {
+    providers: [
+        provideArkNG({
+            ripple: true,
+            theme: companyTheme
+        })
+    ]
+};
+```
+
+### Option C — Built-In Default Theme (`theme: 'default'`, No `theme.ts` Required)
+
+Use ArkNG's default visual style (`ArkTheme` with `--ark-*` CSS custom properties) without creating a `theme.ts` file:
+
+```ts
+// src/app/app.config.ts
+import { ApplicationConfig } from '@angular/core';
+import { provideArkNG } from 'ark-ng/config';
+
+export const appConfig: ApplicationConfig = {
+    providers: [
+        provideArkNG({
+            ripple: true,
+            theme: 'default'
+        })
+    ]
+};
+```
+
+> [!NOTE]
+> Calling `provideArkNG()`, `provideArkNG({ ripple: true })` (without `src/theme.ts` and without `theme: 'default'`), or passing a raw inline object literal `provideArkNG({ theme: { semantic: ... } })` **intentionally breaks compilation** (`tsc` / `ng build`). For unstyled mode, pass `provideArkNG({ theme: 'none', unstyled: true })`.
 
 Use any component or directive in your standalone Angular components:
 
@@ -125,81 +204,74 @@ export default {
 
 ---
 
-## Customizing Colors, CSS Variables & Design Tokens in `app.config.ts`
+## Customizing Colors, CSS Variables & Design Tokens in `theme.ts`
 
-Everything you need to customize colors, surfaces, component tokens, CSS variable prefixes, and dark mode is built directly into `ark-ng/config`.
+Everything you need to customize colors, surfaces, component tokens, CSS variable prefixes, and dark mode is built directly into `ark-ng/theme` and `ark-ng/config`.
 
-### 1. Declarative Overrides in `provideArkNG`
+### 1. Declarative Overrides in `src/theme.ts`
 
-Pass `semantic`, `primitive`, `components`, `extend`, and `options` directly under `theme` in `app.config.ts` — ArkNG merges them onto its built-in `ArkTheme` automatically with `options.prefix` defaulting to `'ark'` (`--ark-primary-500`, `--ark-surface-0`, etc.):
+Keep all `semantic`, `primitive`, `components`, `extend`, and `options` overrides cleanly isolated in `src/theme.ts` — ArkNG merges them onto its built-in `ArkTheme` automatically with `options.prefix` defaulting to `'ark'` (`--ark-primary-500`, `--ark-surface-0`, etc.):
 
 ```ts
-import { ApplicationConfig } from '@angular/core';
-import { palette, provideArkNG } from 'ark-ng/config';
+// src/theme.ts
+import { palette, registerArkTheme } from 'ark-ng/theme';
 
-export const appConfig: ApplicationConfig = {
-    providers: [
-        provideArkNG({
-            ripple: true,
-            theme: {
-                semantic: {
-                    // Generate a full 50–950 scale from any brand hex color (or reference '{indigo.50}'..'{indigo.950}')
-                    primary: palette('#2563eb'),
-                    colorScheme: {
-                        light: {
-                            surface: {
-                                0: '#ffffff',
-                                50: '{slate.50}',
-                                100: '{slate.100}',
-                                200: '{slate.200}',
-                                300: '{slate.300}',
-                                400: '{slate.400}',
-                                500: '{slate.500}',
-                                600: '{slate.600}',
-                                700: '{slate.700}',
-                                800: '{slate.800}',
-                                900: '{slate.900}',
-                                950: '{slate.950}'
-                            }
-                        },
-                        dark: {
-                            surface: {
-                                0: '#ffffff',
-                                50: '{zinc.50}',
-                                100: '{zinc.100}',
-                                200: '{zinc.200}',
-                                300: '{zinc.300}',
-                                400: '{zinc.400}',
-                                500: '{zinc.500}',
-                                600: '{zinc.600}',
-                                700: '{zinc.700}',
-                                800: '{zinc.800}',
-                                900: '{zinc.900}',
-                                950: '{zinc.950}'
-                            }
-                        }
-                    }
-                },
-                components: {
-                    button: {
-                        root: {
-                            borderRadius: '0.75rem'
-                        }
-                    }
-                },
-                options: {
-                    prefix: 'ark',              // default CSS custom property prefix (e.g. --ark-primary-500)
-                    darkModeSelector: '.ark-dark', // or 'system' / false
-                    cssLayer: false             // or { name: 'arkng', order: 'theme, base, arkng' }
+export default registerArkTheme({
+    semantic: {
+        // Generate a full 50–950 scale from any brand hex color (or reference '{indigo.50}'..'{indigo.950}')
+        primary: palette('#2563eb'),
+        colorScheme: {
+            light: {
+                surface: {
+                    0: '#ffffff',
+                    50: '{slate.50}',
+                    100: '{slate.100}',
+                    200: '{slate.200}',
+                    300: '{slate.300}',
+                    400: '{slate.400}',
+                    500: '{slate.500}',
+                    600: '{slate.600}',
+                    700: '{slate.700}',
+                    800: '{slate.800}',
+                    900: '{slate.900}',
+                    950: '{slate.950}'
+                }
+            },
+            dark: {
+                surface: {
+                    0: '#ffffff',
+                    50: '{zinc.50}',
+                    100: '{zinc.100}',
+                    200: '{zinc.200}',
+                    300: '{zinc.300}',
+                    400: '{zinc.400}',
+                    500: '{zinc.500}',
+                    600: '{zinc.600}',
+                    700: '{zinc.700}',
+                    800: '{zinc.800}',
+                    900: '{zinc.900}',
+                    950: '{zinc.950}'
                 }
             }
-        })
-    ]
-};
+        }
+    },
+    components: {
+        button: {
+            root: {
+                borderRadius: '0.75rem'
+            }
+        }
+    },
+    options: {
+        prefix: 'ark',                 // default CSS custom property prefix (e.g. --ark-primary-500)
+        darkModeSelector: '.ark-dark', // or 'system' / false
+        cssLayer: false                // or { name: 'arkng', order: 'theme, base, arkng' }
+    }
+});
 ```
 
 > [!TIP]
-> To disable built-in styling completely (unstyled mode), pass `provideArkNG({ theme: 'none' })` or `provideArkNG({ theme: false })`.
+> To disable built-in styling completely (unstyled mode), pass `provideArkNG({ theme: 'none', unstyled: true })`.
 
 ### 2. Runtime Dynamic Theme Updates
 

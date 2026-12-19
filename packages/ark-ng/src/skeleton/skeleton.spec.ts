@@ -1287,6 +1287,7 @@ describe('Skeleton', () => {
                 providers: [
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             skeleton: {
                                 host: 'GLOBAL_HOST_CLASS',
@@ -1326,6 +1327,7 @@ describe('Skeleton', () => {
                 providers: [
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             skeleton: {
                                 host: 'GLOBAL_HOST_CLASS'

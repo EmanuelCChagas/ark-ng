@@ -1248,6 +1248,7 @@ describe('ScrollTop', () => {
                     provideZonelessChangeDetection(),
                     { provide: PLATFORM_ID, useValue: 'browser' },
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             scrolltop: {
                                 host: 'GLOBAL_HOST_CLASS',
@@ -1288,6 +1289,7 @@ describe('ScrollTop', () => {
                     provideZonelessChangeDetection(),
                     { provide: PLATFORM_ID, useValue: 'browser' },
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             scrolltop: {
                                 host: 'GLOBAL_HOST_CLASS'

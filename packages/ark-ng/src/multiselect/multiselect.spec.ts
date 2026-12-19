@@ -3334,6 +3334,7 @@ describe('MultiSelect Complex Edge Cases', () => {
                     provideNoopAnimations(),
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             multiselect: {
                                 root: 'custom-root-class',
@@ -3366,6 +3367,7 @@ describe('MultiSelect Complex Edge Cases', () => {
                     provideNoopAnimations(),
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             multiselect: {
                                 root: {
@@ -3406,6 +3408,7 @@ describe('MultiSelect Complex Edge Cases', () => {
                     provideNoopAnimations(),
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             multiselect: {
                                 root: 'string-root',
@@ -3437,6 +3440,7 @@ describe('MultiSelect Complex Edge Cases', () => {
                     provideNoopAnimations(),
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             multiselect: {
                                 root: ({ instance }: any) => ({
@@ -3471,6 +3475,7 @@ describe('MultiSelect Complex Edge Cases', () => {
                     provideNoopAnimations(),
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             multiselect: {
                                 root: {
@@ -3524,6 +3529,7 @@ describe('MultiSelect Complex Edge Cases', () => {
                     provideNoopAnimations(),
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             multiselect: {
                                 root: 'global-root',
@@ -3561,6 +3567,7 @@ describe('MultiSelect Complex Edge Cases', () => {
                     provideNoopAnimations(),
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             multiselect: {
                                 root: 'MY-MultiSelect',
@@ -3591,6 +3598,7 @@ describe('MultiSelect Complex Edge Cases', () => {
                     provideNoopAnimations(),
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             multiselect: {
                                 pcHeaderCheckbox: ({ context }: any) => ({
@@ -3624,6 +3632,7 @@ describe('MultiSelect Complex Edge Cases', () => {
                     provideNoopAnimations(),
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             multiselect: {
                                 option: ({ context }: any) => ({
@@ -3664,6 +3673,7 @@ describe('MultiSelect Complex Edge Cases', () => {
                     provideNoopAnimations(),
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             multiselect: {
                                 root: 'pt-root',
@@ -3700,6 +3710,7 @@ describe('MultiSelect Complex Edge Cases', () => {
                     provideNoopAnimations(),
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             multiselect: {
                                 pcChip: {

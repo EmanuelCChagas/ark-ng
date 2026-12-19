@@ -14,7 +14,7 @@
 - **Pure MIT License** — Forked strictly from Community `21.1.10` with zero commercial or `-lts` code.
 - **Zero `@primeuix/*` External Dependencies** — Depends **only on `tslib` + Angular `peerDependencies`**. All styling, design-token, utility, and motion engines are internalized in pure TypeScript under MIT.
 - **100% `ark-*` Namespace** — Clean `<ark-*>` element selectors, `[ark*]` directives/inputs, `ArkTemplate`, `.ark-*` CSS classes, `data-ark-*` attributes, and `--ark-*` CSS custom properties.
-- **Built-In Token-Customizable Design System** — Ships with `ArkTheme` (Aura-based design tokens) and full token customization primitives (`palette`, `definePreset`, `updatePreset`, `updatePrimaryPalette`, `updateSurfacePalette`, `$dt`, `$t`) embedded directly inside `ark-ng/config` — no separate themes package required.
+- **Built-In Token-Customizable Design System (`ark-ng/theme`)** — Ships with `ArkTheme` (Aura-based design tokens) and compile-time-checked `theme.ts` registration (`registerArkTheme`, `defineArkTheme`, `palette`, `updatePreset`, `updatePrimaryPalette`, `updateSurfacePalette`, `$dt`, `$t`) — no separate themes package required.
 - **Built-In Tailwind CSS Plugin (`ark-ng/tailwind`)** — Wires Tailwind utilities and colors (`primary`, `surface-*`, `border-surface`, `text-muted-color`, enter/leave animations) directly to `var(--ark-*)`.
 - **Automated Migration CLI (`npx ark-ng-migrate`)** — Safely migrates PrimeNG 21 projects to ArkNG 22 with strict protection for Tailwind `p-4` padding classes and HTML `<p>` tags.
 - **80+ Standalone UI Components** — Full suite of tables, forms, overlays, menus, panels, trees, charts, and accessibility-ready primitives across **264** secondary entrypoints.
@@ -28,16 +28,35 @@ npm install ark-ng primeicons
 pnpm add ark-ng primeicons
 ```
 
-Zero-config setup in `app.config.ts` (automatically applies ArkNG's built-in visual style and `--ark-*` tokens):
+Register your project's `src/theme.ts` file (or opt into the built-in style with `theme: 'default'`). Omitting both fails TypeScript compilation:
 
 ```ts
+// src/theme.ts
+import { palette, registerArkTheme } from 'ark-ng/theme';
+
+export default registerArkTheme({
+    semantic: {
+        primary: palette('#2563eb')
+    },
+    options: {
+        prefix: 'ark',
+        darkModeSelector: '.ark-dark'
+    }
+});
+```
+
+```ts
+// src/app/app.config.ts
+import '../theme';
 import { ApplicationConfig } from '@angular/core';
 import { provideArkNG } from 'ark-ng/config';
 
 export const appConfig: ApplicationConfig = {
-    providers: [provideArkNG()]
+    providers: [provideArkNG({ ripple: true })]
 };
 ```
+
+Or use ArkNG's built-in default style without a `theme.ts` file (`provideArkNG({ theme: 'default' })`), or pass a custom theme from any path using `defineArkTheme(...)` from `'ark-ng/config'`.
 
 Use components and directives in your templates:
 
@@ -58,31 +77,38 @@ export default {
 };
 ```
 
-## Customizing Colors, CSS Variables & Design Tokens in `app.config.ts`
+## Customizing Colors, CSS Variables & Design Tokens (`theme.ts` or Custom Path)
 
-Override primary brand colors, light/dark surface palettes, component tokens, CSS variable prefix, and dark mode directly inside `provideArkNG`:
+Override primary brand colors, light/dark surface palettes, component tokens, CSS variable prefix, and dark mode inside `src/theme.ts` (picked up automatically by `provideArkNG()`) or export a theme from a custom file via `defineArkTheme` and pass `provideArkNG({ theme: customTheme })`:
 
 ```ts
+// src/styles/company.theme.ts
+import { defineArkTheme, palette } from 'ark-ng/config';
+
+export const companyTheme = defineArkTheme({
+    semantic: {
+        primary: palette('#2563eb')
+    },
+    components: {
+        button: {
+            root: { borderRadius: '0.75rem' }
+        }
+    },
+    options: {
+        prefix: 'ark',
+        darkModeSelector: '.ark-dark'
+    }
+});
+
+// src/app/app.config.ts
 import { ApplicationConfig } from '@angular/core';
-import { palette, provideArkNG } from 'ark-ng/config';
+import { provideArkNG } from 'ark-ng/config';
+import { companyTheme } from '../styles/company.theme';
 
 export const appConfig: ApplicationConfig = {
     providers: [
         provideArkNG({
-            theme: {
-                semantic: {
-                    primary: palette('#2563eb')
-                },
-                components: {
-                    button: {
-                        root: { borderRadius: '0.75rem' }
-                    }
-                },
-                options: {
-                    prefix: 'ark',
-                    darkModeSelector: '.ark-dark'
-                }
-            }
+            theme: companyTheme
         })
     ]
 };

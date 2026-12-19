@@ -1354,6 +1354,7 @@ describe('Rating', () => {
                     providers: [
                         provideZonelessChangeDetection(),
                         provideArkNG({
+                            theme: 'default',
                             pt: {
                                 rating: {
                                     host: 'GLOBAL_HOST_CLASS',

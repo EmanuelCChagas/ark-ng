@@ -221,6 +221,7 @@ describe('IftaLabel PassThrough Tests', () => {
                 providers: [
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             iftaLabel: {
                                 host: { 'aria-label': 'GLOBAL_LABEL' },
@@ -249,6 +250,7 @@ describe('IftaLabel PassThrough Tests', () => {
                 providers: [
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             iftaLabel: {
                                 hooks: {

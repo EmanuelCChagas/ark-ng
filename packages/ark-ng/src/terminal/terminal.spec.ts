@@ -1217,6 +1217,7 @@ describe('Terminal', () => {
                         TerminalService,
                         provideZonelessChangeDetection(),
                         provideArkNG({
+                            theme: 'default',
                             pt: {
                                 terminal: {
                                     host: { 'aria-label': 'TEST_GLOBAL_ARIA_LABEL' },

@@ -431,66 +431,152 @@ export function isPrimeNGClassToken(token) {
     return false;
 }
 
+function findBalancedClose(content, openIndex, openChar, closeChar) {
+    let idx = openIndex + 1;
+    let depth = 1;
+    let inSingle = false;
+    let inDouble = false;
+    let inTemplate = false;
+    let escaped = false;
+
+    while (idx < content.length && depth > 0) {
+        const ch = content[idx];
+        if (escaped) {
+            escaped = false;
+        } else if (ch === '\\') {
+            escaped = true;
+        } else if (inSingle) {
+            if (ch === "'") inSingle = false;
+        } else if (inDouble) {
+            if (ch === '"') inDouble = false;
+        } else if (inTemplate) {
+            if (ch === '`') inTemplate = false;
+        } else if (ch === "'") {
+            inSingle = true;
+        } else if (ch === '"') {
+            inDouble = true;
+        } else if (ch === '`') {
+            inTemplate = true;
+        } else if (ch === openChar) {
+            depth++;
+        } else if (ch === closeChar) {
+            depth--;
+            if (depth === 0) return idx;
+        }
+        idx++;
+    }
+
+    return -1;
+}
+
+function stripRedundantArkThemePreset(objectLiteral) {
+    const inner = objectLiteral.slice(1, -1);
+    const cleaned = inner
+        .replace(/(^|[,{\s])preset\s*:\s*ArkTheme\s*,?/g, '$1')
+        .replace(/,\s*$/, '')
+        .trim();
+    if (!cleaned) {
+        return null;
+    }
+    return `{\n    ${cleaned.replace(/\n/g, '\n')}\n}`;
+}
+
+function ensureConfigImport(content, symbolName) {
+    const configImportRe = /(import\s*\{)([^}]*)(\}\s*from\s*['"]ark-ng\/config['"]\s*;?)/;
+    const existing = content.match(configImportRe);
+    if (existing) {
+        if (new RegExp(`\\b${symbolName}\\b`).test(existing[2])) {
+            return content;
+        }
+        const trimmed = existing[2].trim();
+        const nextList = trimmed ? ` ${trimmed}, ${symbolName} ` : ` ${symbolName} `;
+        return content.replace(configImportRe, `$1${nextList}$3`);
+    }
+    return `import { ${symbolName} } from 'ark-ng/config';\n${content}`;
+}
+
 /**
- * Replaces `inputStyle:` -> `inputVariant:` ONLY inside `provideArkNG({ ... })` / `providePrimeNG({ ... })`
- * config object literals so component-level `[inputStyle]` bindings remain untouched.
+ * Replaces `inputStyle:` -> `inputVariant:` and migrates raw inline `theme: { ... }`
+ * objects inside `provideArkNG({ ... })` calls so migrated code conforms to ArkNG's
+ * compile-time theme contract (`theme.ts`, `defineArkTheme(...)`, or `theme: 'default'`).
  */
-function migrateProvideConfigInputStyle(content) {
+function migrateProvideConfigCalls(content, { extractInlineTheme = false } = {}) {
     const callRe = /\bprovideArkNG\s*\(/g;
     let result = '';
     let lastIndex = 0;
     let match;
+    let needsDefineArkTheme = false;
+    let extractedThemeObject = null;
 
     while ((match = callRe.exec(content)) !== null) {
         const start = match.index;
-        let idx = callRe.lastIndex;
-        let depth = 1;
-        let inSingle = false;
-        let inDouble = false;
-        let inTemplate = false;
-        let escaped = false;
+        const openParen = callRe.lastIndex - 1;
+        const closeParen = findBalancedClose(content, openParen, '(', ')');
+        if (closeParen === -1) break;
+        const end = closeParen + 1;
 
-        while (idx < content.length && depth > 0) {
-            const ch = content[idx];
-            if (escaped) {
-                escaped = false;
-            } else if (ch === '\\') {
-                escaped = true;
-            } else if (inSingle) {
-                if (ch === "'") inSingle = false;
-            } else if (inDouble) {
-                if (ch === '"') inDouble = false;
-            } else if (inTemplate) {
-                if (ch === '`') inTemplate = false;
-            } else if (ch === "'") {
-                inSingle = true;
-            } else if (ch === '"') {
-                inDouble = true;
-            } else if (ch === '`') {
-                inTemplate = true;
-            } else if (ch === '(') {
-                depth++;
-            } else if (ch === ')') {
-                depth--;
+        let segment = content.slice(start, end).replace(/\binputStyle(\s*:)/g, 'inputVariant$1');
+
+        const themePropMatch = /\btheme\s*:\s*\{/.exec(segment);
+        if (themePropMatch) {
+            const propStart = themePropMatch.index;
+            const braceStart = propStart + themePropMatch[0].length - 1;
+            const braceEnd = findBalancedClose(segment, braceStart, '{', '}');
+
+            if (braceEnd !== -1) {
+                const rawThemeObj = segment.slice(braceStart, braceEnd + 1);
+                const innerOnly = rawThemeObj
+                    .slice(1, -1)
+                    .replace(/(^|[,{\s])preset\s*:\s*ArkTheme\s*,?/g, '$1')
+                    .trim();
+
+                if (!innerOnly) {
+                    segment = `${segment.slice(0, propStart)}theme: 'default'${segment.slice(braceEnd + 1)}`;
+                } else if (extractInlineTheme && !extractedThemeObject) {
+                    extractedThemeObject = stripRedundantArkThemePreset(rawThemeObj);
+                    // Remove the `theme: { ... }` property and any trailing/leading comma cleanly
+                    let removeStart = propStart;
+                    let removeEnd = braceEnd + 1;
+                    while (removeEnd < segment.length && /[ \t]/.test(segment[removeEnd])) removeEnd++;
+                    if (segment[removeEnd] === ',') {
+                        removeEnd++;
+                    } else {
+                        // Trim preceding comma if this was the last property
+                        let prev = removeStart - 1;
+                        while (prev >= 0 && /\s/.test(segment[prev])) prev--;
+                        if (prev >= 0 && segment[prev] === ',') {
+                            removeStart = prev;
+                        }
+                    }
+                    // Trim line whitespace left behind by removed property
+                    const beforeProp = segment.slice(0, removeStart).replace(/[ \t]*$/, '');
+                    const afterProp = segment.slice(removeEnd).replace(/^[ \t]*\r?\n/, '');
+                    segment = `${beforeProp}${afterProp}`;
+                } else {
+                    needsDefineArkTheme = true;
+                    segment = `${segment.slice(0, braceStart)}defineArkTheme(${rawThemeObj})${segment.slice(braceEnd + 1)}`;
+                }
             }
-            idx++;
         }
 
-        const segment = content.slice(start, idx).replace(/\binputStyle(\s*:)/g, 'inputVariant$1');
         result += content.slice(lastIndex, start) + segment;
-        lastIndex = idx;
-        callRe.lastIndex = idx;
+        lastIndex = end;
+        callRe.lastIndex = end;
     }
 
     result += content.slice(lastIndex);
-    return result;
+    if (needsDefineArkTheme) {
+        result = ensureConfigImport(result, 'defineArkTheme');
+    }
+
+    return { content: result, extractedThemeObject };
 }
 
 /**
  * Migrates the contents of a single file (`.html`, `.ts`, `.scss`, `.css`, `tailwind.config.*`, etc.)
  * from PrimeNG 21 to ArkNG 22 (`ark-*`, `[ark*]`, `.ark-*`, `--ark-*`, `ArkTemplate`, `ark-ng/*`, `ark-ng/tailwind`).
  */
-export function migrateContent(content, filePath = '') {
+export function migrateContent(content, filePath = '', options = {}) {
     const baseName = path.basename(filePath);
     const ext = path.extname(filePath).toLowerCase();
     const isTailwindConfig = TAILWIND_CONFIG_RE.test(baseName);
@@ -499,6 +585,7 @@ export function migrateContent(content, filePath = '') {
     const isStyle = ext === '.css' || ext === '.scss' || ext === '.sass' || ext === '.less';
 
     let next = content;
+    let extractedThemeObject = null;
 
     // 1. TypeScript & Tailwind config imports/symbols
     if (isTs || isTailwindConfig || !filePath) {
@@ -536,8 +623,10 @@ export function migrateContent(content, filePath = '') {
             next = next.replace(/\bPrimeNG\b/g, 'ArkNG');
         }
 
-        // provideArkNG({ inputStyle: ... }) -> provideArkNG({ inputVariant: ... })
-        next = migrateProvideConfigInputStyle(next);
+        // provideArkNG({ inputStyle: ..., theme: { ... } })
+        const migratedConfig = migrateProvideConfigCalls(next, { extractInlineTheme: Boolean(options.extractInlineTheme) });
+        next = migratedConfig.content;
+        extractedThemeObject = migratedConfig.extractedThemeObject;
     }
 
     // 2. HTML element tags (<p-button>, </p-button>, <p-autoComplete>, etc.)
@@ -570,6 +659,10 @@ export function migrateContent(content, filePath = '') {
             }
             return match;
         });
+    }
+
+    if (options.returnMetadata) {
+        return { content: next, extractedThemeObject };
     }
 
     return next;
@@ -609,10 +702,40 @@ export function migrateDirectory(targetDir, { dryRun = false, quiet = false } = 
 
     const files = collectFiles(resolvedTarget);
     const changedFiles = [];
+    const createdFiles = [];
 
     for (const file of files) {
         const before = fs.readFileSync(file, 'utf8');
-        const after = migrateContent(before, file);
+        const base = path.basename(file);
+        const isAppConfig = base === 'app.config.ts' || base === 'main.ts';
+        const fileDir = path.dirname(file);
+        const themeTargetDir = path.basename(fileDir) === 'app' ? path.dirname(fileDir) : fileDir;
+        const themeFilePath = path.join(themeTargetDir, 'theme.ts');
+        const shouldExtractTheme = isAppConfig && !fs.existsSync(themeFilePath) && !createdFiles.includes(themeFilePath);
+
+        const migrated = migrateContent(before, file, {
+            extractInlineTheme: shouldExtractTheme,
+            returnMetadata: true
+        });
+        let after = migrated.content;
+
+        if (migrated.extractedThemeObject) {
+            const importPath = themeTargetDir === fileDir ? './theme' : '../theme';
+            if (!new RegExp(`import\\s+['"]${importPath.replace('.', '\\.')}['"]`).test(after)) {
+                after = `import '${importPath}';\n${after}`;
+            }
+
+            const rawThemeSource = `import { registerArkTheme } from 'ark-ng/theme';\n\nexport default registerArkTheme(${migrated.extractedThemeObject});\n`;
+            const themeSource = migrateContent(rawThemeSource, themeFilePath);
+            if (!dryRun) {
+                fs.writeFileSync(themeFilePath, themeSource, 'utf8');
+            }
+            createdFiles.push(themeFilePath);
+            if (!quiet) {
+                const relTheme = path.relative(process.cwd(), themeFilePath) || themeFilePath;
+                console.log(`${dryRun ? '[dry-run] ' : ''}created: ${relTheme}`);
+            }
+        }
 
         if (after !== before) {
             if (!dryRun) {
@@ -629,7 +752,8 @@ export function migrateDirectory(targetDir, { dryRun = false, quiet = false } = 
     return {
         scanned: files.length,
         changed: changedFiles.length,
-        changedFiles
+        changedFiles,
+        createdFiles
     };
 }
 

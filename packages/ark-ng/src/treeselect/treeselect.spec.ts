@@ -1407,6 +1407,7 @@ describe('TreeSelect', () => {
                 providers: [
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             treeSelect: {
                                 root: 'custom-root-class',
@@ -1434,6 +1435,7 @@ describe('TreeSelect', () => {
                 providers: [
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             treeSelect: {
                                 root: { class: 'pt-root-test' },
@@ -1459,6 +1461,7 @@ describe('TreeSelect', () => {
                 providers: [
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             treeSelect: {
                                 root: 'string-root',
@@ -1488,6 +1491,7 @@ describe('TreeSelect', () => {
                 providers: [
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             treeSelect: {
                                 root: {
@@ -1517,6 +1521,7 @@ describe('TreeSelect', () => {
                 providers: [
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             treeSelect: {
                                 root: 'global-root',

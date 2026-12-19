@@ -1337,6 +1337,7 @@ describe('PickList', () => {
                     providers: [
                         provideZonelessChangeDetection(),
                         provideArkNG({
+                            theme: 'default',
                             pt: {
                                 picklist: {
                                     host: { 'aria-label': 'TEST_GLOBAL_ARIA_LABEL' }
@@ -1364,6 +1365,7 @@ describe('PickList', () => {
                     providers: [
                         provideZonelessChangeDetection(),
                         provideArkNG({
+                            theme: 'default',
                             pt: {
                                 picklist: {
                                     host: { class: 'GLOBAL_CLASS' },

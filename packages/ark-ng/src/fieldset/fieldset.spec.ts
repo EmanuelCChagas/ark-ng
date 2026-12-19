@@ -1090,6 +1090,7 @@ describe('Fieldset', () => {
                     providers: [
                         provideZonelessChangeDetection(),
                         provideArkNG({
+                            theme: 'default',
                             pt: {
                                 fieldset: {
                                     root: { 'aria-label': 'TEST_GLOBAL_ARIA_LABEL' },

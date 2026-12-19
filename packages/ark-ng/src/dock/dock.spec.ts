@@ -1303,6 +1303,7 @@ describe('Dock', () => {
                     providers: [
                         provideZonelessChangeDetection(),
                         provideArkNG({
+                            theme: 'default',
                             pt: {
                                 dock: {
                                     root: { 'aria-label': 'TEST_GLOBAL_ARIA_LABEL' },
@@ -1357,6 +1358,7 @@ describe('Dock', () => {
                     providers: [
                         provideZonelessChangeDetection(),
                         provideArkNG({
+                            theme: 'default',
                             pt: {
                                 dock: {
                                     root: { 'aria-label': 'GLOBAL_LABEL' }

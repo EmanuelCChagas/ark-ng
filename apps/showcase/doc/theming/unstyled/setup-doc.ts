@@ -24,12 +24,12 @@ import { ButtonModule } from 'ark-ng/button';
 export class SetupDoc {
     code1: Code = {
         typescript: `import { ApplicationConfig } from '@angular/core';
-
 import { provideArkNG } from 'ark-ng/config';
 
 export const appConfig: ApplicationConfig = {
     providers: [
         provideArkNG({
+            theme: 'none',
             unstyled: true
         })
     ]

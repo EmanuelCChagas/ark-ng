@@ -1259,6 +1259,7 @@ describe('PassThrough (PT) Tests', () => {
                 providers: [
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             toggleSwitch: {
                                 root: { 'data-test': 'global-toggleswitch' },

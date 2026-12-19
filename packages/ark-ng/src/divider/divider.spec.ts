@@ -1135,6 +1135,7 @@ describe('Divider', () => {
                     providers: [
                         provideZonelessChangeDetection(),
                         provideArkNG({
+                            theme: 'default',
                             pt: {
                                 divider: {
                                     root: { 'aria-label': 'TEST_GLOBAL_ARIA_LABEL' },

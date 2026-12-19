@@ -1653,6 +1653,7 @@ describe('PasswordDirective', () => {
                     providers: [
                         provideZonelessChangeDetection(),
                         provideArkNG({
+                            theme: 'default',
                             pt: {
                                 password: {
                                     host: { 'aria-label': 'DIRECTIVE_GLOBAL_ARIA_LABEL', class: 'DIRECTIVE_GLOBAL_CLASS' },
@@ -1681,6 +1682,7 @@ describe('PasswordDirective', () => {
                     providers: [
                         provideZonelessChangeDetection(),
                         provideArkNG({
+                            theme: 'default',
                             pt: {
                                 password: {
                                     host: { 'data-global-directive': 'shared', class: 'GLOBAL_SHARED_CLASS' }
@@ -2214,6 +2216,7 @@ describe('Password PassThrough Tests', () => {
                 providers: [
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             password: {
                                 host: { 'aria-label': 'GLOBAL_ARIA_LABEL' },
@@ -2241,6 +2244,7 @@ describe('Password PassThrough Tests', () => {
                 providers: [
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             password: {
                                 root: { class: 'GLOBAL_CSS_CLASS' },
@@ -2269,6 +2273,7 @@ describe('Password PassThrough Tests', () => {
                 providers: [
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             password: {
                                 root: { 'data-global': 'shared' }

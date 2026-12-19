@@ -401,6 +401,7 @@ describe('InputGroup PassThrough Tests', () => {
                 providers: [
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             inputGroup: {
                                 host: { 'aria-label': 'GLOBAL_LABEL' },
@@ -429,6 +430,7 @@ describe('InputGroup PassThrough Tests', () => {
                 providers: [
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             inputGroup: {
                                 hooks: {

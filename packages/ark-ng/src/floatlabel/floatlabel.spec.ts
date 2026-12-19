@@ -373,6 +373,7 @@ describe('FloatLabel PassThrough Tests', () => {
                 imports: [FloatLabel, FormsModule],
                 providers: [
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             floatLabel: {
                                 host: { 'aria-label': 'GLOBAL_ARIA_LABEL' },
@@ -398,6 +399,7 @@ describe('FloatLabel PassThrough Tests', () => {
                 imports: [FloatLabel, FormsModule, TestMultipleInstancesComponent],
                 providers: [
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             floatLabel: {
                                 root: {
@@ -432,6 +434,7 @@ describe('FloatLabel PassThrough Tests', () => {
                 imports: [FloatLabel, FormsModule],
                 providers: [
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             floatLabel: {
                                 hooks: {
@@ -459,6 +462,7 @@ describe('FloatLabel PassThrough Tests', () => {
                 imports: [FloatLabel, FormsModule],
                 providers: [
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             floatLabel: {
                                 hooks: {
@@ -486,6 +490,7 @@ describe('FloatLabel PassThrough Tests', () => {
                 imports: [FloatLabel, FormsModule],
                 providers: [
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             floatLabel: {
                                 hooks: {
@@ -515,6 +520,7 @@ describe('FloatLabel PassThrough Tests', () => {
                 imports: [FloatLabel, FormsModule],
                 providers: [
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             floatLabel: {
                                 hooks: {
@@ -544,6 +550,7 @@ describe('FloatLabel PassThrough Tests', () => {
                 imports: [FloatLabel, FormsModule],
                 providers: [
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             floatLabel: {
                                 hooks: {

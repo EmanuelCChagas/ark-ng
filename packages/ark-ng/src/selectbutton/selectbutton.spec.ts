@@ -899,6 +899,7 @@ describe('SelectButton PassThrough Tests', () => {
                 providers: [
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             selectButton: {
                                 host: { 'aria-label': 'GLOBAL_ARIA_LABEL' },
@@ -928,6 +929,7 @@ describe('SelectButton PassThrough Tests', () => {
                 providers: [
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             selectButton: {
                                 root: {
@@ -962,6 +964,7 @@ describe('SelectButton PassThrough Tests', () => {
                 providers: [
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             selectButton: {
                                 hooks: {
@@ -993,6 +996,7 @@ describe('SelectButton PassThrough Tests', () => {
                 providers: [
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             selectButton: {
                                 hooks: {
@@ -1024,6 +1028,7 @@ describe('SelectButton PassThrough Tests', () => {
                 providers: [
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             selectButton: {
                                 hooks: {
@@ -1057,6 +1062,7 @@ describe('SelectButton PassThrough Tests', () => {
                 providers: [
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             selectButton: {
                                 hooks: {
@@ -1090,6 +1096,7 @@ describe('SelectButton PassThrough Tests', () => {
                 providers: [
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             selectButton: {
                                 hooks: {

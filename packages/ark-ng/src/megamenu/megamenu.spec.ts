@@ -1547,6 +1547,7 @@ describe('MegaMenu', () => {
                     providers: [
                         provideZonelessChangeDetection(),
                         provideArkNG({
+                            theme: 'default',
                             pt: {
                                 megamenu: {
                                     root: { 'aria-label': 'TEST_GLOBAL_ARIA_LABEL', class: 'GLOBAL_MEGAMENU_CLASS' }
@@ -1574,6 +1575,7 @@ describe('MegaMenu', () => {
                     providers: [
                         provideZonelessChangeDetection(),
                         provideArkNG({
+                            theme: 'default',
                             pt: {
                                 megamenu: {
                                     root: { class: 'GLOBAL_CSS_CLASS' },
@@ -1605,6 +1607,7 @@ describe('MegaMenu', () => {
                     providers: [
                         provideZonelessChangeDetection(),
                         provideArkNG({
+                            theme: 'default',
                             pt: {
                                 megamenu: {
                                     root: { class: 'GLOBAL_CLASS' }

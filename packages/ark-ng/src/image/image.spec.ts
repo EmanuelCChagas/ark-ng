@@ -985,6 +985,7 @@ describe('Image', () => {
                     providers: [
                         provideZonelessChangeDetection(),
                         provideArkNG({
+                            theme: 'default',
                             pt: {
                                 image: {
                                     root: {

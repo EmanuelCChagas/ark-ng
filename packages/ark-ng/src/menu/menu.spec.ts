@@ -1726,6 +1726,7 @@ describe('Menu', () => {
                     providers: [
                         provideZonelessChangeDetection(),
                         provideArkNG({
+                            theme: 'default',
                             pt: {
                                 menu: {
                                     root: { 'aria-label': 'TEST_GLOBAL_ARIA_LABEL' },

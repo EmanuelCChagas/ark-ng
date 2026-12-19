@@ -3744,6 +3744,7 @@ describe('TreeTable Global PT', () => {
             providers: [
                 provideZonelessChangeDetection(),
                 provideArkNG({
+                    theme: 'default',
                     pt: {
                         treeTable: {
                             host: { 'aria-label': 'GLOBAL_ARIA_LABEL' },

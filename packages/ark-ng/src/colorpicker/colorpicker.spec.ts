@@ -811,6 +811,7 @@ describe('ColorPicker', () => {
                 providers: [
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             colorPicker: {
                                 root: 'PT_ROOT_CLASS',
@@ -864,6 +865,7 @@ describe('ColorPicker', () => {
                 providers: [
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             colorPicker: {
                                 root: 'PT_ROOT_OVERLAY',
@@ -893,6 +895,7 @@ describe('ColorPicker', () => {
                 providers: [
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             colorPicker: {
                                 root: {
@@ -963,6 +966,7 @@ describe('ColorPicker', () => {
                 providers: [
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             colorPicker: {
                                 root: {
@@ -1029,6 +1033,7 @@ describe('ColorPicker', () => {
                 providers: [
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             colorPicker: {
                                 root: ({ instance }: any) => ({
@@ -1074,6 +1079,7 @@ describe('ColorPicker', () => {
                 providers: [
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             colorPicker: {
                                 root: ({ instance }: any) => ({
@@ -1122,6 +1128,7 @@ describe('ColorPicker', () => {
                 providers: [
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             colorPicker: {
                                 root: ({ instance }: any) => ({
@@ -1174,6 +1181,7 @@ describe('ColorPicker', () => {
                 providers: [
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             colorPicker: {
                                 root: {
@@ -1238,6 +1246,7 @@ describe('ColorPicker', () => {
                 providers: [
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             colorPicker: {
                                 colorHandle: ({ instance }: any) => ({
@@ -1281,6 +1290,7 @@ describe('ColorPicker', () => {
                 providers: [
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             colorPicker: {
                                 root: ({ instance }: any) => {
@@ -1399,6 +1409,7 @@ describe('ColorPicker', () => {
                 providers: [
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             colorPicker: {
                                 root: {
@@ -1447,6 +1458,7 @@ describe('ColorPicker', () => {
                 providers: [
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             colorPicker: {
                                 root: {
@@ -1485,6 +1497,7 @@ describe('ColorPicker', () => {
                 providers: [
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             colorPicker: {
                                 root: {
@@ -1547,6 +1560,7 @@ describe('ColorPicker', () => {
                 providers: [
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             colorPicker: {
                                 root: 'GLOBAL_MULTI_ROOT',
@@ -1583,6 +1597,7 @@ describe('ColorPicker', () => {
                 providers: [
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             colorPicker: {
                                 root: 'HOOKS_ROOT_CLASS',
@@ -1619,6 +1634,7 @@ describe('ColorPicker', () => {
                 providers: [
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             colorPicker: {
                                 hooks: {
@@ -1656,6 +1672,7 @@ describe('ColorPicker', () => {
                 providers: [
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             colorPicker: {
                                 hooks: {
@@ -1699,6 +1716,7 @@ describe('ColorPicker', () => {
                 providers: [
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             colorPicker: {
                                 root: ({ instance }: any) => ({

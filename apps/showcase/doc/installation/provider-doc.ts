@@ -9,7 +9,10 @@ import { AppCode } from '@/components/doc/app.code';
     imports: [AppDocSectionText, AppCode],
     template: `
         <app-docsectiontext>
-            <p>Add <i>provideArkNG</i> to the list of providers in your <i>app.config.ts</i>. ArkNG applies its built-in visual style automatically and lets you override colors, design tokens, or CSS options directly under <i>theme</i>.</p>
+            <p>
+                Add <i>provideArkNG</i> to the list of providers in your <i>app.config.ts</i>. Every ArkNG project must either register a dedicated <i>src/theme.ts</i> file, pass a custom theme created with <i>defineArkTheme(...)</i>, or explicitly
+                pass <i>theme: 'default'</i> — omitting both fails compilation.
+            </p>
             <app-code [code]="code" [hideToggleCode]="true"></app-code>
         </app-docsectiontext>
     `
@@ -21,7 +24,9 @@ import { provideArkNG } from 'ark-ng/config';
 
 export const appConfig: ApplicationConfig = {
     providers: [
-        provideArkNG()
+        provideArkNG({
+            theme: 'default'
+        })
     ]
 };`
     };

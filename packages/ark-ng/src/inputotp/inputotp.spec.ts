@@ -857,6 +857,7 @@ describe('InputOtp PassThrough Tests', () => {
                 providers: [
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             inputOtp: {
                                 host: { 'aria-label': 'GLOBAL_LABEL' },
@@ -885,6 +886,7 @@ describe('InputOtp PassThrough Tests', () => {
                 providers: [
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             inputOtp: {
                                 hooks: {

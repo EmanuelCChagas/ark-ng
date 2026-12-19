@@ -123,18 +123,25 @@ function generateStackBlitzProject(demo, selector) {
         }
     };
 
-    const mainTs = `import { bootstrapApplication } from '@angular/platform-browser';
+    const themeTs = `import { registerArkTheme } from 'ark-ng/theme';
+
+export default registerArkTheme({
+    options: {
+        darkModeSelector: '.ark-dark'
+    }
+});`;
+
+    const mainTs = `import './theme';
+import { bootstrapApplication } from '@angular/platform-browser';
 import { ${componentName} } from './app/${selector}';
 import { provideHttpClient, withFetch } from '@angular/common/http';
 import { ApplicationConfig } from '@angular/core';
-import { ArkTheme, provideArkNG } from 'ark-ng/config';
+import { provideArkNG } from 'ark-ng/config';
 
 export const appConfig: ApplicationConfig = {
     providers: [
         provideHttpClient(withFetch()),
-        provideArkNG({
-            theme: { preset: ArkTheme, options: { darkModeSelector: '.p-dark' } },
-        }),
+        provideArkNG(),
     ],
 };
 
@@ -158,6 +165,7 @@ bootstrapApplication(${componentName}, appConfig).catch((err) =>
 
     return {
         files: {
+            'src/theme.ts': themeTs,
             'package.json': JSON.stringify(packageJson, null, 2),
             'src/main.ts': mainTs,
             'src/index.html': indexHtml,

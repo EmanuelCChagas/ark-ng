@@ -39,7 +39,7 @@ const migrationGuides = {
         deprecations: ['Separate @primeng/themes package no longer needed; built-in ArkTheme and token helpers are exported directly from ark-ng/config'],
         whatsnew: [
             '100% MIT-licensed independent fork of PrimeNG 21.1.10 ported to Angular 22 & TypeScript 6.0',
-            'Built-in ArkTheme design system with --ark-* CSS variables and zero-config provideArkNG()',
+            'Built-in ArkTheme design system with --ark-* CSS variables and compile-time-enforced theme.ts (ark-ng/theme) or explicit theme: "default"',
             'Built-in ark-ng/tailwind plugin for Tailwind CSS v3 & v4',
             'Automated npx ark-ng-migrate CLI with strict Tailwind p-4 and HTML <p> protection'
         ]

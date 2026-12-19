@@ -588,6 +588,7 @@ describe('Textarea', () => {
                     providers: [
                         provideZonelessChangeDetection(),
                         provideArkNG({
+                            theme: 'default',
                             pt: {
                                 textarea: {
                                     host: { 'aria-label': 'GLOBAL_ARIA_LABEL' }
@@ -615,6 +616,7 @@ describe('Textarea', () => {
                     providers: [
                         provideZonelessChangeDetection(),
                         provideArkNG({
+                            theme: 'default',
                             pt: {
                                 textarea: {
                                     root: 'GLOBAL_CLASS',

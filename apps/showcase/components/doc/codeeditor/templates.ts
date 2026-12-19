@@ -919,18 +919,25 @@ const getAngularApp = (props: Props = {}) => {
     </body>
 </html>`;
 
-    const main_ts = `import { bootstrapApplication } from '@angular/platform-browser';
+    const theme_ts = `import { registerArkTheme } from 'ark-ng/theme';
+
+export default registerArkTheme({
+    options: {
+        darkModeSelector: '.ark-dark'
+    }
+});`;
+
+    const main_ts = `import './theme';
+import { bootstrapApplication } from '@angular/platform-browser';
 import { ${componentName} } from './app/${selector}';
 import { provideHttpClient, withFetch } from '@angular/common/http';
 import { ApplicationConfig } from '@angular/core';
-import { ArkTheme, provideArkNG } from 'ark-ng/config';
+import { provideArkNG } from 'ark-ng/config';
 
   export const appConfig: ApplicationConfig = {
       providers: [
       provideHttpClient(withFetch()),
-      provideArkNG({
-          theme: { preset: ArkTheme, options: { darkModeSelector: '.ark-dark' } },
-      }),
+      provideArkNG(),
     ],
   };
 
@@ -939,6 +946,7 @@ import { ArkTheme, provideArkNG } from 'ark-ng/config';
 );`;
 
     const defaultFiles = {
+        'src/theme.ts': { content: theme_ts },
         'src/main.ts': { content: main_ts },
         'src/test.ts': { content: test_ts },
         'tsconfig.json': { content: tsconfig_json },

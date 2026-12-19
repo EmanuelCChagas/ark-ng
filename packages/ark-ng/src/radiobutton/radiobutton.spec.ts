@@ -1017,6 +1017,7 @@ describe('RadioButton', () => {
                     providers: [
                         provideZonelessChangeDetection(),
                         provideArkNG({
+                            theme: 'default',
                             pt: {
                                 radioButton: {
                                     root: 'GLOBAL_ROOT_CLASS',

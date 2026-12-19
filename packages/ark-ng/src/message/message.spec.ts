@@ -1498,6 +1498,7 @@ describe('Message', () => {
                 providers: [
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             message: {
                                 host: { 'aria-label': 'TEST_GLOBAL_ARIA_LABEL' },
@@ -1532,6 +1533,7 @@ describe('Message', () => {
                 providers: [
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             message: {
                                 root: {
@@ -1566,6 +1568,7 @@ describe('Message', () => {
                 providers: [
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             message: {
                                 root: 'GLOBAL_ROOT_CLASS',
@@ -1599,6 +1602,7 @@ describe('Message', () => {
                 providers: [
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             message: {
                                 root: {

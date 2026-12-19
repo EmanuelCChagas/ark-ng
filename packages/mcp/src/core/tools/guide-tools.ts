@@ -212,7 +212,7 @@ For detailed accessibility docs, visit: ${config.baseUrl}/accessibility`
                 if (config.slotKey === 'slots') {
                     info += `\`\`\`javascript\napp.use(ArkNG, { unstyled: true })\n\`\`\`\n`;
                 } else {
-                    info += `\`\`\`typescript\nprovideArkNG({ unstyled: true })\n\`\`\`\n`;
+                    info += `\`\`\`typescript\nprovideArkNG({ theme: 'none', unstyled: true })\n\`\`\`\n`;
                 }
             } else if (modeStr === 'passthrough') {
                 info += `## Pass Through (PT)\n\nPT allows fine-grained control over DOM elements.\n\n`;
@@ -228,7 +228,7 @@ For detailed accessibility docs, visit: ${config.baseUrl}/accessibility`
                 if (config.slotKey === 'slots') {
                     info += `\`\`\`javascript\nimport { ArkTheme } from 'ark-ng/config'\napp.use(ArkNG, { theme: { preset: ArkTheme } })\n\`\`\`\n`;
                 } else {
-                    info += `\`\`\`typescript\nimport { provideArkNG, ArkTheme } from 'ark-ng/config';\nprovideArkNG({ theme: { preset: ArkTheme } })\n\`\`\`\n`;
+                    info += `\`\`\`typescript\n// src/theme.ts\nimport { registerArkTheme } from 'ark-ng/theme';\nexport default registerArkTheme({ options: { darkModeSelector: '.ark-dark' } });\n\n// src/app/app.config.ts\nimport '../theme';\nimport { provideArkNG } from 'ark-ng/config';\nprovideArkNG({ ripple: true }); // or provideArkNG({ theme: 'default' }) without theme.ts\n\`\`\`\n`;
                 }
             }
 
@@ -360,20 +360,31 @@ pnpm add ark-ng
 
 ## Setup (Angular)
 
+### src/theme.ts
+\`\`\`typescript
+import { registerArkTheme } from 'ark-ng/theme';
+
+export default registerArkTheme({
+  options: {
+    darkModeSelector: '.ark-dark'
+  }
+});
+\`\`\`
+
 ### app.config.ts
 \`\`\`typescript
+import '../theme';
 import { ApplicationConfig } from '@angular/core';
-import { provideArkNG, ArkTheme } from 'ark-ng/config';
+import { provideArkNG } from 'ark-ng/config';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideArkNG({
-      theme: {
-        preset: ArkTheme
-      }
+      ripple: true
     })
   ]
 };
+// Without src/theme.ts, pass provideArkNG({ theme: 'default' }) or a custom defineArkTheme(...) file.
 \`\`\`
 
 ### Using a Component

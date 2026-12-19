@@ -16,13 +16,12 @@ import { AppCode } from '@/components/doc/app.code';
 })
 export class ProviderDoc {
     code: Code = {
-        typescript: `import { ApplicationConfig } from '@angular/core';
-import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
+        typescript: `import '../theme';
+import { ApplicationConfig } from '@angular/core';
 import { provideArkNG } from 'ark-ng/config';
 
 export const appConfig: ApplicationConfig = {
     providers: [
-        provideAnimationsAsync(),
         provideArkNG({ /* options */ })
     ]
 };`

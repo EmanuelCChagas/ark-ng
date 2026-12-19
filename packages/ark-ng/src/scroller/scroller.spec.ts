@@ -4189,6 +4189,7 @@ describe('Scroller', () => {
                     providers: [
                         provideZonelessChangeDetection(),
                         provideArkNG({
+                            theme: 'default',
                             pt: {
                                 virtualScroller: {
                                     root: { 'aria-label': 'GLOBAL_SCROLLER_LABEL', class: 'GLOBAL_CLASS' }
@@ -4217,6 +4218,7 @@ describe('Scroller', () => {
                     providers: [
                         provideZonelessChangeDetection(),
                         provideArkNG({
+                            theme: 'default',
                             pt: {
                                 virtualScroller: {
                                     root: { class: 'GLOBAL_ROOT' },

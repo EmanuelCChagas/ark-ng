@@ -204,10 +204,10 @@ test('ark-ng-migrate CLI migrates multi-file fixture with 100% conversion and Ta
         assert.match(ts, /import \{ ArkTemplate \} from 'ark-ng\/api';/);
         assert.match(ts, /import \{ ButtonModule \} from 'ark-ng\/button';/);
         assert.match(ts, /import \{ TableModule \} from 'ark-ng\/table';/);
-        assert.match(ts, /import \{ ArkNG, provideArkNG, ARK_NG_CONFIG, ArkNGConfigType \} from 'ark-ng\/config';/);
+        assert.match(ts, /import \{ ArkNG, provideArkNG, ARK_NG_CONFIG, ArkNGConfigType, defineArkTheme \} from 'ark-ng\/config';/);
         assert.match(ts, /import \{ ArkTheme \} from 'ark-ng\/config';/);
         assert.match(ts, /import \{ definePreset \} from 'ark-ng\/config';/);
-        assert.match(ts, /provideArkNG\(\{\s*ripple: true,\s*inputVariant: 'filled',\s*theme: \{\s*preset: ArkTheme,/s);
+        assert.match(ts, /provideArkNG\(\{\s*ripple: true,\s*inputVariant: 'filled',\s*theme: defineArkTheme\(\{\s*preset: ArkTheme,/s);
         assert.match(ts, /darkModeSelector: '\.ark-dark'/);
         assert.match(ts, /definePreset\(ArkTheme, \{\}\)/);
         assert.match(ts, /private config = inject\(ArkNG\);/);
@@ -220,6 +220,78 @@ test('ark-ng-migrate CLI migrates multi-file fixture with 100% conversion and Ta
         assert.match(tw, /require\('ark-ng\/tailwind'\)/);
         assert.match(tw, /\[class="ark-dark"\]/);
         assert.doesNotMatch(tw, /tailwindcss-primeui|p-dark/);
+    } finally {
+        fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+});
+
+test('migrateContent converts preset-only Aura theme to theme: "default"', () => {
+    const input = `import { providePrimeNG } from 'primeng/config';
+import Aura from '@primeng/themes/aura';
+
+export const appConfig = {
+    providers: [
+        providePrimeNG({
+            ripple: true,
+            theme: {
+                preset: Aura
+            }
+        })
+    ]
+};
+`;
+    const migrated = migrateContent(input, 'app.config.ts');
+    assert.match(migrated, /theme: 'default'/);
+    assert.equal(migrateContent(migrated, 'app.config.ts'), migrated);
+});
+
+test('ark-ng-migrate CLI extracts inline theme from src/app/app.config.ts into src/theme.ts idempotently', () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ark-ng-migrate-theme-'));
+    try {
+        const appConfigPath = path.join(tmpDir, 'src', 'app', 'app.config.ts');
+        fs.mkdirSync(path.dirname(appConfigPath), { recursive: true });
+        fs.writeFileSync(
+            appConfigPath,
+            `import { ApplicationConfig } from '@angular/core';
+import { providePrimeNG } from 'primeng/config';
+import Aura from '@primeng/themes/aura';
+
+export const appConfig: ApplicationConfig = {
+    providers: [
+        providePrimeNG({
+            ripple: true,
+            theme: {
+                preset: Aura,
+                options: {
+                    darkModeSelector: '.p-dark'
+                }
+            }
+        })
+    ]
+};
+`,
+            'utf8'
+        );
+
+        const output = execFileSync(process.execPath, [CLI_PATH, tmpDir], { encoding: 'utf8' });
+        assert.match(output, /created:.*src\/theme\.ts/);
+
+        const themePath = path.join(tmpDir, 'src', 'theme.ts');
+        assert.ok(fs.existsSync(themePath), 'src/theme.ts should be created');
+
+        const themeContent = fs.readFileSync(themePath, 'utf8');
+        const configContent = fs.readFileSync(appConfigPath, 'utf8');
+
+        assert.match(themeContent, /import \{ registerArkTheme \} from 'ark-ng\/theme';/);
+        assert.match(themeContent, /export default registerArkTheme\(/);
+        assert.match(themeContent, /darkModeSelector: '\.ark-dark'/);
+        assert.match(configContent, /^import '\.\.\/theme';/);
+        assert.match(configContent, /provideArkNG\(\{\s*ripple: true\s*\}\)/s);
+        assert.doesNotMatch(configContent, /theme\s*:\s*\{/);
+
+        // Second run must be 100% idempotent
+        const secondOutput = execFileSync(process.execPath, [CLI_PATH, tmpDir], { encoding: 'utf8' });
+        assert.match(secondOutput, /0 of 2 files updated/);
     } finally {
         fs.rmSync(tmpDir, { recursive: true, force: true });
     }

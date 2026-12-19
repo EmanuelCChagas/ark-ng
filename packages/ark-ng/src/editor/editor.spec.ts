@@ -1117,6 +1117,7 @@ describe('Editor', () => {
                     providers: [
                         provideZonelessChangeDetection(),
                         provideArkNG({
+                            theme: 'default',
                             pt: {
                                 editor: {
                                     root: { 'aria-label': 'TEST_GLOBAL_ARIA_LABEL' },
@@ -1174,6 +1175,7 @@ describe('Editor', () => {
                     providers: [
                         provideZonelessChangeDetection(),
                         provideArkNG({
+                            theme: 'default',
                             pt: {
                                 editor: {
                                     root: 'GLOBAL_CSS_CLASS'

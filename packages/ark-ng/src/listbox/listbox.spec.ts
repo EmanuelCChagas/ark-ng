@@ -2396,6 +2396,7 @@ describe('Listbox ViewChild and Advanced Scenarios', () => {
                         provideZonelessChangeDetection(),
                         provideNoopAnimations(),
                         provideArkNG({
+                            theme: 'default',
                             pt: {
                                 listbox: {
                                     host: { 'aria-label': 'TEST_GLOBAL_ARIA_LABEL' }
@@ -2424,6 +2425,7 @@ describe('Listbox ViewChild and Advanced Scenarios', () => {
                         provideZonelessChangeDetection(),
                         provideNoopAnimations(),
                         provideArkNG({
+                            theme: 'default',
                             pt: {
                                 listbox: {
                                     host: { class: 'GLOBAL_CLASS' },

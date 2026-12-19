@@ -298,6 +298,7 @@ describe('IconField PassThrough Tests', () => {
                 providers: [
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             iconField: {
                                 host: { 'aria-label': 'GLOBAL_LABEL' },
@@ -326,6 +327,7 @@ describe('IconField PassThrough Tests', () => {
                 providers: [
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             iconField: {
                                 hooks: {

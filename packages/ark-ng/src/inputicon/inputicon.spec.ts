@@ -194,6 +194,7 @@ describe('InputIcon PassThrough Tests', () => {
                 providers: [
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             inputIcon: {
                                 host: { 'aria-label': 'GLOBAL_LABEL' },
@@ -222,6 +223,7 @@ describe('InputIcon PassThrough Tests', () => {
                 providers: [
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             inputIcon: {
                                 hooks: {

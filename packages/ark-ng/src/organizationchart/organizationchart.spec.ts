@@ -968,6 +968,7 @@ describe('OrganizationChart', () => {
                     providers: [
                         provideZonelessChangeDetection(),
                         provideArkNG({
+                            theme: 'default',
                             pt: {
                                 organizationChart: {
                                     root: 'GLOBAL_ROOT_CLASS',
@@ -996,6 +997,7 @@ describe('OrganizationChart', () => {
                     providers: [
                         provideZonelessChangeDetection(),
                         provideArkNG({
+                            theme: 'default',
                             pt: {
                                 organizationChart: {
                                     root: 'GLOBAL_CLASS'

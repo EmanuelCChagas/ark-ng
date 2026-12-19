@@ -249,6 +249,7 @@ describe('InputGroupAddon PassThrough Tests', () => {
                 providers: [
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             inputGroupAddon: {
                                 host: { 'aria-label': 'GLOBAL_LABEL' },
@@ -277,6 +278,7 @@ describe('InputGroupAddon PassThrough Tests', () => {
                 providers: [
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             inputGroupAddon: {
                                 hooks: {

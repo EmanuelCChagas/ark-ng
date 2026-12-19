@@ -126,7 +126,7 @@ Example `package.json` diff:
 | `PrimeNG` service (`'primeng/config'`) | `ArkNG` service (`'ark-ng/config'`) | Injectable root configuration service (`inject(ArkNG)`). |
 | `PRIME_NG_CONFIG` (`'primeng/config'`) | `ARK_NG_CONFIG` (`'ark-ng/config'`) | Angular `InjectionToken<ArkNGConfigType>`. |
 | `PrimeNGConfigType` (`'primeng/config'`) | `ArkNGConfigType` (`'ark-ng/config'`) | Configuration object type accepted by `provideArkNG()`. |
-| `Aura` from `'@primeng/themes/aura'` or `'@primeuix/themes/aura'` | Built-in `ArkTheme` (`'ark-ng/config'`) | Applied automatically by default when calling `provideArkNG()`. |
+| `Aura` from `'@primeng/themes/aura'` or `'@primeuix/themes/aura'` | `src/theme.ts` (`registerArkTheme` from `'ark-ng/theme'`) or `theme: 'default'` | Inline raw `theme: { ... }` objects in `provideArkNG` are disallowed at compile time; define overrides in `theme.ts` or pass `theme: 'default'` / `defineArkTheme(...)`. |
 | `definePreset`, `updatePreset`, `updatePrimaryPalette`, `updateSurfacePalette`, `usePreset`, `palette`, `$dt`, `$t` | Import directly from `'ark-ng/config'` | Re-exported from `'ark-ng/config'` — no separate theme package needed. |
 | Global `providePrimeNG({ inputStyle: 'filled' })` | `provideArkNG({ inputVariant: 'filled' })` | Component-level `[inputStyle]` CSS object inputs are unaffected. |
 | `@primeng/mcp` (`primeng-mcp`) | `@ark-ng/mcp` (`ark-ng-mcp`) | Update MCP client/editor configuration if using the AI docs MCP server. |
@@ -170,27 +170,38 @@ export const appConfig: ApplicationConfig = {
 **After (ArkNG 22):**
 
 ```ts
+// src/theme.ts
+import { palette, registerArkTheme } from 'ark-ng/theme';
+
+export default registerArkTheme({
+    semantic: {
+        primary: palette('#2563eb')
+    },
+    options: {
+        prefix: 'ark',
+        darkModeSelector: '.ark-dark'
+    }
+});
+```
+
+```ts
+// src/app/app.config.ts
+import '../theme';
 import { ApplicationConfig } from '@angular/core';
-import { palette, provideArkNG } from 'ark-ng/config';
+import { provideArkNG } from 'ark-ng/config';
 
 export const appConfig: ApplicationConfig = {
     providers: [
         provideArkNG({
             ripple: true,
-            inputVariant: 'filled',
-            theme: {
-                semantic: {
-                    primary: palette('#2563eb')
-                },
-                options: {
-                    prefix: 'ark',
-                    darkModeSelector: '.ark-dark'
-                }
-            }
+            inputVariant: 'filled'
         })
     ]
 };
 ```
+
+> [!NOTE]
+> Projects without a `theme.ts` file can opt into the built-in style with `provideArkNG({ ripple: true, theme: 'default' })`, or pass a custom theme file created with `defineArkTheme(...)` via `provideArkNG({ theme: customTheme })`. Omitting both fails compilation.
 
 ### 3.2 Component Template & Styles
 

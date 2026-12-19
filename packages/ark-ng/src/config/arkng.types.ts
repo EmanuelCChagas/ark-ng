@@ -1,5 +1,6 @@
 import type { ElementRef, TemplateRef } from '@angular/core';
 import type { OverlayOptions, PassThroughOptions, Translation } from 'ark-ng/api';
+import type { ARK_THEME_BRAND } from './theme';
 import type { AccordionPassThrough } from 'ark-ng/types/accordion';
 import type { AutoCompletePassThrough } from 'ark-ng/types/autocomplete';
 import type { AvatarPassThrough } from 'ark-ng/types/avatar';
@@ -87,7 +88,7 @@ export type ZIndex = {
     tooltip: number;
 };
 
-/** Built-in theme configuration with inline design-token overrides */
+/** Built-in theme configuration with design-token overrides for a dedicated `theme.ts` file */
 export type ArkThemeConfig = {
     preset?: any;
     primitive?: Record<string, any>;
@@ -101,8 +102,23 @@ export type ArkThemeConfig = {
     } & Record<string, any>;
 };
 
-/** Theme configuration */
-export type ThemeType = ArkThemeConfig | 'none' | boolean | undefined;
+/** Branded theme definition returned by `defineArkTheme(...)` or `registerArkTheme(...)` */
+export interface ArkThemeDefinition {
+    readonly [ARK_THEME_BRAND]: true;
+    readonly config: ArkThemeConfig;
+}
+
+/**
+ * Module augmentation target populated automatically when the consuming project
+ * imports `ark-ng/theme` (e.g. via `src/theme.ts`).
+ */
+export interface ArkThemeRegister {}
+
+/** Evaluates to `true` when a project `theme.ts` file has registered via `ark-ng/theme`. */
+export type ArkThemeRegistered = ArkThemeRegister extends { registered: true } ? true : false;
+
+/** Theme configuration accepted by `provideArkNG` */
+export type ThemeType = 'default' | 'none' | ArkThemeDefinition;
 
 export type ThemeConfigType = {
     theme?: ThemeType;
@@ -201,7 +217,7 @@ export interface GlobalPassThrough {
     [key: string]: any;
 }
 
-export type ArkNGConfigType = {
+export type ArkNGBaseConfig = {
     ripple?: boolean;
     overlayAppendTo?: HTMLElement | ElementRef | TemplateRef<any> | string | null | undefined | any;
     inputVariant?: 'outlined' | 'filled';
@@ -216,4 +232,17 @@ export type ArkNGConfigType = {
     pt?: GlobalPassThrough | null | undefined;
     ptOptions?: PassThroughOptions | null | undefined;
     filterMatchModeOptions?: any;
-} & ThemeConfigType;
+    csp?: {
+        nonce: string | undefined;
+    };
+};
+
+export type ArkNGConfigType = ArkNGBaseConfig & {
+    theme?: ThemeType;
+};
+
+export type ArkNGExplicitThemeConfig = ArkNGBaseConfig & {
+    theme: ThemeType;
+};
+
+export type ProvideArkNGArgs = ArkThemeRegistered extends true ? [config?: ArkNGConfigType, ...extra: ArkNGConfigType[]] : [config: ArkNGExplicitThemeConfig, ...extra: ArkNGConfigType[]];

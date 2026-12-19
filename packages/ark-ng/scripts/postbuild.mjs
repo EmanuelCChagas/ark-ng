@@ -43,3 +43,25 @@ if (fs.existsSync(tailwindDtsPath)) {
         fs.writeFileSync(tailwindDtsPath, `${dts.trimEnd()}\nexport default arkTailwindPlugin;\n`, 'utf8');
     }
 }
+
+// Preserve default export and `declare module 'ark-ng/config'` augmentation on `ark-ng/theme`.
+const themeMjsPath = path.resolve(OUTPUT_DIR, 'fesm2022/ark-ng-theme.mjs');
+if (fs.existsSync(themeMjsPath)) {
+    const mjs = fs.readFileSync(themeMjsPath, 'utf8');
+    if (!/\bas default\b|\bexport default\b/.test(mjs)) {
+        const patched = mjs.replace(/export\s*\{([^}]+)\};/, 'export {$1, registerArkTheme as default };');
+        fs.writeFileSync(themeMjsPath, patched, 'utf8');
+    }
+}
+
+const themeDtsPath = path.resolve(OUTPUT_DIR, 'types/ark-ng-theme.d.ts');
+if (fs.existsSync(themeDtsPath)) {
+    let dts = fs.readFileSync(themeDtsPath, 'utf8');
+    if (!/\bexport default\b/.test(dts)) {
+        dts = `${dts.trimEnd()}\nexport default registerArkTheme;\n`;
+    }
+    if (!/declare\s+module\s+['"]ark-ng\/config['"]/.test(dts)) {
+        dts = `${dts.trimEnd()}\n\ndeclare module 'ark-ng/config' {\n    interface ArkThemeRegister {\n        registered: true;\n    }\n}\n`;
+    }
+    fs.writeFileSync(themeDtsPath, dts, 'utf8');
+}

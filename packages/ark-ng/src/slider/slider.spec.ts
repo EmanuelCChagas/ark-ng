@@ -1445,6 +1445,7 @@ describe('Slider', () => {
                     providers: [
                         provideZonelessChangeDetection(),
                         provideArkNG({
+                            theme: 'default',
                             pt: {
                                 slider: {
                                     root: { 'data-test': 'global-slider' },

@@ -1105,6 +1105,7 @@ describe('Knob', () => {
                     providers: [
                         provideZonelessChangeDetection(),
                         provideArkNG({
+                            theme: 'default',
                             pt: {
                                 knob: {
                                     host: 'GLOBAL_HOST_CLASS',

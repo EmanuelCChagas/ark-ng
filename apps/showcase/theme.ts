@@ -1,6 +1,6 @@
-import { ArkTheme, definePreset } from 'ark-ng/config';
+import { registerArkTheme } from 'ark-ng/theme';
 
-const Noir = definePreset(ArkTheme, {
+export default registerArkTheme({
     semantic: {
         primary: {
             50: '{surface.50}',
@@ -45,12 +45,8 @@ const Noir = definePreset(ArkTheme, {
                 }
             }
         }
-    }
-});
-
-export default {
-    preset: Noir,
+    },
     options: {
         darkModeSelector: '.ark-dark'
     }
-};
+});

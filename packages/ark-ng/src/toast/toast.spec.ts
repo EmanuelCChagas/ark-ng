@@ -1192,6 +1192,7 @@ describe('Toast', () => {
                     MessageService,
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             toast: {
                                 host: 'GLOBAL_HOST_CLASS',
@@ -1229,6 +1230,7 @@ describe('Toast', () => {
                     MessageService,
                     provideZonelessChangeDetection(),
                     provideArkNG({
+                        theme: 'default',
                         pt: {
                             toast: {
                                 host: 'GLOBAL_HOST_CLASS'

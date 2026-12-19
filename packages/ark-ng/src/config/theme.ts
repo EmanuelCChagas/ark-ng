@@ -1,6 +1,14 @@
 import { $dt, $t, definePreset as styledDefinePreset, palette, Theme, updatePreset as styledUpdatePreset, updatePrimaryPalette, updateSurfacePalette, usePreset as styledUsePreset } from 'ark-ng/styled';
 import AuraPreset from './aura-preset';
-import type { ArkThemeConfig, ThemeType } from './arkng.types';
+import type { ArkThemeConfig, ArkThemeDefinition, ThemeType } from './arkng.types';
+
+/**
+ * Unique brand symbol identifying valid theme definitions created via
+ * `defineArkTheme(...)` or `registerArkTheme(...)`.
+ */
+export const ARK_THEME_BRAND: unique symbol = Symbol.for('ark-ng.theme');
+
+const ARK_REGISTERED_THEME_KEY = Symbol.for('ark-ng.registered-theme');
 
 /**
  * Default `ark-ng/styled` theme options for ArkNG (`--ark-*` CSS custom properties).
@@ -18,9 +26,48 @@ if (Theme?.defaults?.variable) {
 
 /**
  * Built-in ArkNG visual design system (Aura-based design tokens).
- * Applied automatically by default with zero configuration.
  */
 export const ArkTheme = AuraPreset;
+
+/**
+ * Creates a branded ArkNG theme definition to be exported from a theme file
+ * and passed explicitly to `provideArkNG({ theme })`.
+ */
+export function defineArkTheme(config: ArkThemeConfig = {}): ArkThemeDefinition {
+    return Object.freeze({
+        [ARK_THEME_BRAND]: true as const,
+        config
+    });
+}
+
+/**
+ * Runtime type guard for branded `ArkThemeDefinition` instances created by
+ * `defineArkTheme(...)` or `registerArkTheme(...)`.
+ */
+export function isArkThemeDefinition(value: unknown): value is ArkThemeDefinition {
+    return typeof value === 'object' && value !== null && (value as any)[ARK_THEME_BRAND] === true;
+}
+
+/**
+ * Stores the application-wide theme definition registered by the project's `theme.ts` file.
+ */
+export function setRegisteredArkTheme(theme: ArkThemeDefinition | undefined): void {
+    (globalThis as any)[ARK_REGISTERED_THEME_KEY] = theme;
+}
+
+/**
+ * Returns the application-wide theme definition registered by `registerArkTheme(...)`, if any.
+ */
+export function getRegisteredArkTheme(): ArkThemeDefinition | undefined {
+    return (globalThis as any)[ARK_REGISTERED_THEME_KEY];
+}
+
+/**
+ * Clears the globally registered theme definition (primarily for unit tests).
+ */
+export function clearRegisteredArkTheme(): void {
+    delete (globalThis as any)[ARK_REGISTERED_THEME_KEY];
+}
 
 /**
  * Merges a base preset (such as `ArkTheme`) with one or more partial design-token override objects.
@@ -39,23 +86,23 @@ export const usePreset: <T extends Record<string, any> = Record<string, any>>(..
 
 /**
  * Resolves a consumer's `theme` configuration into the internal `ark-ng/styled` theme shape,
- * defaulting to `ArkTheme` with `options.prefix = 'ark'` and merging inline `primitive`, `semantic`,
+ * defaulting to `ArkTheme` with `options.prefix = 'ark'` and merging `primitive`, `semantic`,
  * `components`, and `extend` token overrides onto the base preset via `definePreset`.
  */
-export function resolveArkTheme(themeInput: ThemeType): any {
-    if (themeInput === 'none' || themeInput === false) {
+export function resolveArkTheme(themeInput: ThemeType | undefined): any {
+    if (themeInput === 'none') {
         return 'none';
     }
 
-    if (themeInput === undefined || themeInput === true) {
+    if (themeInput === 'default' || themeInput === undefined) {
         return {
             preset: ArkTheme,
             options: { ...DEFAULT_ARK_THEME_OPTIONS }
         };
     }
 
-    if (typeof themeInput === 'object' && themeInput !== null) {
-        const { preset, primitive, semantic, components, extend, options, ...rest } = themeInput as ArkThemeConfig & Record<string, any>;
+    if (isArkThemeDefinition(themeInput)) {
+        const { preset, primitive, semantic, components, extend, options, ...rest } = (themeInput.config || {}) as ArkThemeConfig & Record<string, any>;
         const basePreset = preset ?? ArkTheme;
 
         const overrides: Record<string, any> = {};
@@ -77,7 +124,9 @@ export function resolveArkTheme(themeInput: ThemeType): any {
         };
     }
 
-    return themeInput;
+    throw new Error(
+        "[ArkNG] Invalid 'theme' passed to provideArkNG(): raw inline theme objects are not allowed. Define your theme in a theme.ts file using registerArkTheme(...) from 'ark-ng/theme' or defineArkTheme(...) from 'ark-ng/config', or pass theme: 'default'."
+    );
 }
 
 export { $dt, $t, palette, updatePrimaryPalette, updateSurfacePalette };

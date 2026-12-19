@@ -1295,6 +1295,7 @@ describe('ToggleButton', () => {
                     providers: [
                         provideZonelessChangeDetection(),
                         provideArkNG({
+                            theme: 'default',
                             pt: {
                                 toggleButton: {
                                     root: { 'data-test': 'global-togglebutton' },
