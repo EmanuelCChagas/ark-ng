@@ -54,13 +54,16 @@ import { OverviewApp } from './samples/overviewapp.component';
                 <div class="inline-flex items-center gap-2 px-3 py-1 mb-6 text-xs font-semibold rounded-full bg-primary/10 text-primary border border-primary/20">
                     <span>ArkNG v22</span>
                     <span>·</span>
-                    <span>MIT Licensed</span>
+                    <span>Stability-First</span>
                     <span>·</span>
-                    <span>Zero &#64;primeuix Dependencies</span>
+                    <span>MIT</span>
+                    <span>·</span>
+                    <span>Zero &#64;primeuix Deps</span>
                 </div>
-                <h1 class="text-5xl font-bold text-center xl:text-left leading-tight">The MIT UI Suite for <span class="font-bold text-primary">Angular 22</span></h1>
+                <h1 class="text-5xl font-bold text-center xl:text-left leading-tight">Stability-First UI Library for <span class="font-bold text-primary">Angular 22</span></h1>
                 <p class="text-center mt-0 mb-8 text-surface-500 dark:text-surface-400 font-medium text-xl leading-relaxed lg:px-40">
-                    ArkNG is an independent MIT-licensed fork of PrimeNG v21.1.10, ported to Angular 22 with zero &#64;primeuix dependencies, built-in design tokens, Tailwind CSS support, and 80+ accessible components.
+                    ArkNG is an opinionated, stability-hardened UI suite for Angular 22 with one fixed visual system customizable via --ark-* design tokens, zero &#64;primeuix dependencies, and 80+ accessible components (originally forked under MIT
+                    from PrimeNG 21.1.10).
                 </p>
                 <div class="flex flex-wrap items-center justify-center gap-4">
                     <a [routerLink]="'installation'" class="linkbox linkbox-primary">

@@ -1,7 +1,9 @@
 # ArkNG (`ark-ng`)
 
 > [!IMPORTANT]
-> **ArkNG (`ark-ng`) is an independent, 100% MIT-licensed fork of [PrimeNG](https://github.com/primefaces/primeng) `v21.1.10` (commit [`e35af53`](https://github.com/primefaces/primeng/commit/e35af53afc675c9565b4aba07e6ec9f39bff7c5e), the final MIT-licensed Community release by PrimeTek Informatics before PrimeNG v22 transitioned to the commercial PrimeUI license), ported and maintained for Angular 22 (`22.3+` & TypeScript `6.0`).**
+> **ArkNG (`ark-ng`) is a stability-first, opinionated UI component library for Angular 22 (`21 | 22` & TypeScript `6.0`), released under the MIT license.**
+>
+> Originally forked from [PrimeNG](https://github.com/primefaces/primeng) `v21.1.10` (commit [`e35af53`](https://github.com/primefaces/primeng/commit/e35af53afc675c9565b4aba07e6ec9f39bff7c5e), MIT) as its initial baseline, ArkNG **is not a continuation of PrimeNG** — it deliberately diverged into an independent library focused on predictable production stability, zero external `@primeuix/*` dependencies, and a single fixed visual design system customizable via `--ark-*` design tokens.
 
 [![Live Showcase & Docs](https://img.shields.io/badge/Live%20Showcase%20%26%20Docs-emanuelcchagas.github.io%2Fark--ng-0ea5e9.svg)](https://emanuelcchagas.github.io/ark-ng/)
 [![Zero @primeuix Dependencies](https://img.shields.io/badge/Dependencies-Zero%20%40primeuix%2F*-10b981.svg)](#packages)
@@ -15,16 +17,20 @@
 
 ## Why ArkNG Exists
 
-Starting with v22, upstream PrimeNG moved away from the MIT license to the commercial PrimeUI license. Organizations and open-source teams upgrading Angular applications to **Angular 22** and **TypeScript 6.0** need a clean, permissive, independent continuation of the last MIT-licensed Community release (`21.1.10`) without commercial licensing constraints.
+Large Angular applications need a UI component library that stays **predictable and rock-solid** across upgrades instead of forcing teams to write wrappers, directives, and CSS workarounds around shifting theme layers and broken edge cases.
 
-**ArkNG delivers a clean, self-contained identity and developer experience:**
-- **Pure MIT Licensing** — Strictly forked from Community tag `21.1.10` (zero `-lts` or post-relicense upstream code).
+ArkNG started from the MIT-licensed PrimeNG `21.1.10` baseline and intentionally broke away from the multi-theme, upstream-tracking model:
+
+- **One Fixed, Cohesive Visual System (No Switchable Themes)** — Switchable theme packs (`Lara`, `Material`, `Nora`, external `@primeuix/themes` presets) multiply CSS specificity conflicts and visual regressions across versions. ArkNG ships **one opinionated built-in visual design system** (`ark-ng/config`) that you customize cleanly through `--ark-*` CSS custom properties and inline design-token overrides (`semantic`, `primitive`, `components`, `options`) directly in `app.config.ts`.
+- **Hardened Core Stability (Fixes at the Root, Not Wrappers)** — Long-standing edge-case bugs in modals, drawers, forms, virtual scroll, and data tables are fixed directly inside the core components:
+  - **Table & TreeTable:** `[resizableColumns]="true"` + `[reorderableColumns]="true"` work together without zeroing column widths or misaligning indices; `[removableSort]="true"` restores original row order non-destructively (preserving inline edits); `selectionKeys` resyncs automatically on host rollback or `null`; radio selection follows WAI-ARIA by default; and hidden tables never pin `width: 0px !important`.
+  - **Overlays (`Dialog`, `DynamicDialog`, `Drawer`):** dynamic `closable` / `closeOnEscape` / `dismissableMask` and `[canClose]` guard evaluated at the top z-index layer; popup-safe `Escape` (never closes a modal while an inner select/datepicker/menu/tooltip is open); automatic heading discovery for `aria-labelledby` (zero dangling IDs); reliable `onHide` on programmatic close; SSR-safe focus restoration.
+  - **Form Controls & Accessibility:** automatic `NgControl` sync (`$required()`, `$invalid()`) across 15 controls without `NG0200`; automatic `<label>` discovery in `Select` / `MultiSelect` (zero `NG0100` in `FloatLabel`); `MultiSelect` `onToggleAll` preserving hidden filtered selections; `Editor` flushing detached `delayedCommand` and releasing `Tab` (`tabMovesFocus`); `DatePicker` `[inline]="true"` keyboard tab-stops; accessible `<button>` `toggleMask` in `Password`; and `Scroller` out-of-range shrink protection with zero-drift virtual lists.
 - **Zero `@primeuix/*` External Dependencies** — `ark-ng` depends **only on `tslib` + Angular `peerDependencies`** (`@ark-ng/mcp` also has zero `@primeuix/*` dependencies). All styling, design-token, utility, and motion engines are internalized in pure TypeScript under MIT.
 - **100% `ark-*` Namespace** — Every HTML element selector (`<ark-button>`, `<ark-table>`, `<ark-dialog>`), directive/input (`[arkButton]`, `[arkTooltip]`, `[arkTemplate]`, `ArkTemplate`), emitted CSS class (`.ark-button`, `.ark-datatable`), data attribute (`data-ark-*`, `data-arkc-*`), and CSS custom property (`--ark-primary-500`) uses the clean `ark-` prefix.
-- **Single Built-In Design System (`ArkTheme`)** — Ships with a cohesive Aura-based visual design system and full design-token engine embedded directly inside `ark-ng/config`, emitting `--ark-*` CSS variables out of the box with zero extra theme packages.
 - **Built-In Tailwind CSS Plugin (`ark-ng/tailwind`)** — Official Tailwind CSS v3 & v4 plugin wired directly to `var(--ark-*)` tokens, replacing `tailwindcss-primeui`.
-- **One-Command Migration CLI (`npx ark-ng-migrate`)** — Automated codemod that migrates PrimeNG 21 apps (`<p-*>`, `[p*]`, `PrimeTemplate`, `.p-*`, `--p-*`, `primeng/*`, `tailwindcss-primeui`) with strict protection for Tailwind padding utilities (`p-4`, `px-6`, `md:p-8`) and HTML `<p>` tags.
-- **Angular 21 & 22 Support** — Built with Angular `22.3+`, `ng-packagr 22.3+`, and TypeScript `6.0`, with `"^21.0.0 || ^22.0.0"` peer dependencies for smooth incremental upgrades.
+- **One-Command Migration CLI (`npx ark-ng-migrate`)** — Optional codemod for teams moving existing PrimeNG 21 apps (`<p-*>`, `[p*]`, `PrimeTemplate`, `.p-*`, `--p-*`, `primeng/*`, `tailwindcss-primeui`) onto ArkNG while strictly protecting Tailwind padding utilities (`p-4`, `px-6`, `md:p-8`) and HTML `<p>` tags.
+- **Angular 21 & 22 Ready** — Built with Angular `22.3+`, `ng-packagr 22.3+`, and TypeScript `6.0`, with `"^21.0.0 || ^22.0.0"` peer dependencies.
 
 ---
 
@@ -268,6 +274,6 @@ node packages/ark-ng/scripts/test-migrator.mjs
 ArkNG is released under the **[MIT License](./LICENSE)**.
 
 - **Copyright (c) 2016–2026 PrimeTek Informatics** — Original PrimeNG Community (`v21.1.10`, commit `e35af53`) authors and copyright holders.
-- **Copyright (c) 2026 Emanuel Chagas** — ArkNG independent fork, `ark-*` namespace rebranding, built-in design system, Tailwind plugin, migration CLI, and Angular 22 / TypeScript 6.0 port.
+- **Copyright (c) 2026 Emanuel Chagas** — ArkNG stability-first Angular 22 architecture, core bug fixes, `ark-*` namespace, fixed built-in design system, Tailwind plugin, migration CLI, and Angular 22 / TypeScript 6.0 engineering.
 
-ArkNG is an independent community project and is not affiliated with, endorsed by, or sponsored by PrimeTek Informatics. All upstream PrimeTek copyright notices are preserved verbatim in [`LICENSE`](./LICENSE) and [`LICENSE.md`](./LICENSE.md).
+ArkNG is an independent project—not a continuation of PrimeNG, and not affiliated with, endorsed by, or sponsored by PrimeTek Informatics. All upstream PrimeTek copyright notices are preserved verbatim in [`LICENSE`](./LICENSE) and [`LICENSE.md`](./LICENSE.md).

@@ -9,7 +9,10 @@ import { Component } from '@angular/core';
     imports: [AppCode, AppDocSectionText],
     template: `
         <app-docsectiontext>
-            <p>The <i>theme</i> property is used to customize the initial theme.</p>
+            <p>
+                ArkNG applies its built-in visual system automatically when you register <code>provideArkNG()</code>. Pass <i>semantic</i>, <i>primitive</i>, <i>components</i>, or <i>options</i> under <i>theme</i> to override brand colors, surfaces,
+                dark mode, or component tokens directly in <code>app.config.ts</code>.
+            </p>
         </app-docsectiontext>
         <app-code [code]="code" [hideToggleCode]="true"></app-code>
     `
@@ -17,13 +20,18 @@ import { Component } from '@angular/core';
 export class ThemeDoc {
     code: Code = {
         typescript: `import { ApplicationConfig } from '@angular/core';
-import { ArkTheme, provideArkNG } from 'ark-ng/config';
+import { palette, provideArkNG } from 'ark-ng/config';
 
 export const appConfig: ApplicationConfig = {
     providers: [
         provideArkNG({
             theme: {
-                preset: ArkTheme
+                semantic: {
+                    primary: palette('#2563eb')
+                },
+                options: {
+                    darkModeSelector: '.ark-dark'
+                }
             }
         })
     ]

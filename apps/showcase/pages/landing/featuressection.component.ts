@@ -10,26 +10,26 @@ import { AnimateOnScrollModule } from 'ark-ng/animateonscroll';
     template: `
         <section class="landing-features py-20">
             <div class="section-header">Why ArkNG</div>
-            <p class="section-detail">An independent MIT-licensed fork of PrimeNG v21.1.10, built for Angular 22 with zero external PrimeUIX dependencies.</p>
+            <p class="section-detail">Built to be more stable and predictable than PrimeNG—one fixed design system customizable via tokens, hardened core behavior, and zero external PrimeUIX dependencies.</p>
             <div class="mt-16 px-8 lg:px-20">
                 <div class="features-container">
                     <div class="grid grid-cols-12 gap-4">
                         <div class="col-span-12 md:col-span-6 xl:col-span-3 flex justify-center">
                             <div class="box p-6 w-full animate-duration-500" arkAnimateOnScroll enterClass="animate-fadein">
                                 <div class="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-4">
-                                    <i class="pi pi-objects-column text-2xl"></i>
+                                    <i class="pi pi-verified text-2xl"></i>
                                 </div>
-                                <div class="font-semibold mb-3 text-lg">80+ UI Components</div>
-                                <p class="m-0 text-surface-500 dark:text-surface-400 font-medium">Full suite of standalone Angular components across 264 secondary entrypoints with clean ark-* selectors.</p>
+                                <div class="font-semibold mb-3 text-lg">Hardened Core Stability</div>
+                                <p class="m-0 text-surface-500 dark:text-surface-400 font-medium">Root-cause fixes baked into modals, drawers, forms, virtual scroller, and resizable+reorderable tables.</p>
                             </div>
                         </div>
                         <div class="col-span-12 md:col-span-6 xl:col-span-3 flex justify-center">
                             <div class="box p-6 w-full animate-duration-500" arkAnimateOnScroll enterClass="animate-fadein">
                                 <div class="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-4">
-                                    <i class="pi pi-shield text-2xl"></i>
+                                    <i class="pi pi-palette text-2xl"></i>
                                 </div>
-                                <div class="font-semibold mb-3 text-lg">100% MIT Licensed</div>
-                                <p class="m-0 text-surface-500 dark:text-surface-400 font-medium">Forked cleanly from the final MIT Community release (v21.1.10) with zero commercial licensing restrictions.</p>
+                                <div class="font-semibold mb-3 text-lg">Single Fixed Design System</div>
+                                <p class="m-0 text-surface-500 dark:text-surface-400 font-medium">No multi-theme churn—one predictable visual language customized cleanly via --ark-* design tokens and ark-ng/tailwind.</p>
                             </div>
                         </div>
                         <div class="col-span-12 md:col-span-6 xl:col-span-3 flex justify-center">
@@ -44,10 +44,10 @@ import { AnimateOnScrollModule } from 'ark-ng/animateonscroll';
                         <div class="col-span-12 md:col-span-6 xl:col-span-3 flex justify-center">
                             <div class="box p-6 w-full animate-duration-500" arkAnimateOnScroll enterClass="animate-fadein">
                                 <div class="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-4">
-                                    <i class="pi pi-palette text-2xl"></i>
+                                    <i class="pi pi-objects-column text-2xl"></i>
                                 </div>
-                                <div class="font-semibold mb-3 text-lg">Built-In Design System</div>
-                                <p class="m-0 text-surface-500 dark:text-surface-400 font-medium">Cohesive ArkTheme design tokens emitting --ark-* CSS variables plus a built-in ark-ng/tailwind plugin.</p>
+                                <div class="font-semibold mb-3 text-lg">80+ UI Components</div>
+                                <p class="m-0 text-surface-500 dark:text-surface-400 font-medium">Full suite of standalone Angular components across 264 secondary entrypoints with clean ark-* selectors.</p>
                             </div>
                         </div>
                         <div class="col-span-12 md:col-span-6 xl:col-span-3 flex justify-center">

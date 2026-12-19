@@ -19,7 +19,7 @@ import { Tag } from 'ark-ng/tag';
     template: `
         <section class="landing-themes py-20">
             <div class="section-header">Components</div>
-            <p class="section-detail">The most complete UI component library for Angular based on a design-agnostic infrastructure.</p>
+            <p class="section-detail">Predictable, cohesive visual geometry out of the box—customizable through --ark-* design tokens without multi-theme complexity.</p>
             <div class="themes-main flex mt-16 justify-center px-8 lg:px-20">
                 <div class="box overflow-hidden z-10 p-8 table-container">
                     <ark-table

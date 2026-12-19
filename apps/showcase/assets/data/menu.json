@@ -19,11 +19,11 @@
             ]
         },
         {
-            "name": "Theming",
+            "name": "Styling & Tokens",
             "icon": "pi pi-palette",
             "children": [
                 {
-                    "name": "Styled Mode",
+                    "name": "Design Tokens",
                     "routerLink": "/theming/styled"
                 },
                 {

@@ -2,7 +2,7 @@
     "name": "ark-ng",
     "version": "22.0.0",
     "author": "Emanuel Chagas (forked from PrimeNG 21.1.10 by PrimeTek Informatics)",
-    "description": "ArkNG is a 100% MIT-licensed community fork of PrimeNG 21.1.10 ported to Angular 22, featuring 80+ standalone UI components, ark-* selectors and design tokens, a built-in Tailwind plugin, and an automated migration CLI.",
+    "description": "Stability-first, opinionated UI component library for Angular 22 with a single token-customizable design system, zero @primeuix dependencies, 80+ standalone ark-* components, Tailwind plugin, and migration CLI (MIT, originally forked from PrimeNG 21.1.10).",
     "homepage": "https://github.com/EmanuelCChagas/ark-ng",
     "license": "MIT",
     "bin": {
