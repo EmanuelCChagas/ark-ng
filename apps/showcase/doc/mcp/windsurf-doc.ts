@@ -19,9 +19,9 @@ export class WindsurfDoc {
     code: Code = {
         typescript: `{
     "mcpServers": {
-        "primeng": {
+        "ark-ng": {
             "command": "npx",
-            "args": ["-y", "@primeng/mcp"]
+            "args": ["-y", "@ark-ng/mcp"]
         }
     }
 }`

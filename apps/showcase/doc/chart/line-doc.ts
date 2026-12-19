@@ -4,7 +4,7 @@ import { isPlatformBrowser } from '@angular/common';
 import { ChangeDetectorRef, Component, effect, inject, OnInit, PLATFORM_ID } from '@angular/core';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
-import { ChartModule } from 'primeng/chart';
+import { ChartModule } from 'ark-ng/chart';
 
 @Component({
     selector: 'line-doc',
@@ -15,7 +15,7 @@ import { ChartModule } from 'primeng/chart';
             <p>A line chart or line graph is a type of chart which displays information as a series of data points called 'markers' connected by straight line segments.</p>
         </app-docsectiontext>
         <div class="card">
-            <p-chart type="line" [data]="data" [options]="options" class="h-[30rem]" />
+            <ark-chart type="line" [data]="data" [options]="options" class="h-[30rem]" />
         </div>
         <app-code></app-code>
     `
@@ -48,9 +48,9 @@ export class LineDoc implements OnInit {
     initChart() {
         if (isPlatformBrowser(this.platformId)) {
             const documentStyle = getComputedStyle(document.documentElement);
-            const textColor = documentStyle.getPropertyValue('--p-text-color');
-            const textColorSecondary = documentStyle.getPropertyValue('--p-text-muted-color');
-            const surfaceBorder = documentStyle.getPropertyValue('--p-content-border-color');
+            const textColor = documentStyle.getPropertyValue('--ark-text-color');
+            const textColorSecondary = documentStyle.getPropertyValue('--ark-text-muted-color');
+            const surfaceBorder = documentStyle.getPropertyValue('--ark-content-border-color');
 
             this.data = {
                 labels: ['January', 'February', 'March', 'April', 'May', 'June', 'July'],
@@ -59,14 +59,14 @@ export class LineDoc implements OnInit {
                         label: 'First Dataset',
                         data: [65, 59, 80, 81, 56, 55, 40],
                         fill: false,
-                        borderColor: documentStyle.getPropertyValue('--p-cyan-500'),
+                        borderColor: documentStyle.getPropertyValue('--ark-cyan-500'),
                         tension: 0.4
                     },
                     {
                         label: 'Second Dataset',
                         data: [28, 48, 40, 19, 86, 27, 90],
                         fill: false,
-                        borderColor: documentStyle.getPropertyValue('--p-gray-500'),
+                        borderColor: documentStyle.getPropertyValue('--ark-gray-500'),
                         tension: 0.4
                     }
                 ]

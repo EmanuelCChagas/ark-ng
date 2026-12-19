@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
-import { MenuItem, MessageService } from 'primeng/api';
+import { MenuItem, MessageService } from 'ark-ng/api';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
-import { SplitButtonModule } from 'primeng/splitbutton';
-import { ToastModule } from 'primeng/toast';
+import { SplitButtonModule } from 'ark-ng/splitbutton';
+import { ToastModule } from 'ark-ng/toast';
 import { RouterModule } from '@angular/router';
 
 @Component({
@@ -15,15 +15,15 @@ import { RouterModule } from '@angular/router';
             <p>SplitButton has a default action button and a collection of additional options defined by the <i>model</i> property based on MenuModel API.</p>
         </app-docsectiontext>
         <div class="card flex justify-center">
-            <p-toast />
-            <p-splitbutton label="Save" (onClick)="save()" severity="contrast" [model]="items">
+            <ark-toast />
+            <ark-splitbutton label="Save" (onClick)="save()" severity="contrast" [model]="items">
                 <ng-template #content>
                     <span class="flex items-center font-bold">
                         <img alt="logo" src="https://primefaces.org/cdn/primeng/images/logo.svg" style="height: 1rem; margin-right: 0.5rem" />
                         <span>PrimeNG</span>
                     </span>
                 </ng-template>
-            </p-splitbutton>
+            </ark-splitbutton>
         </div>
         <app-code></app-code>
     `,

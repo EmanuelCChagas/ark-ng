@@ -2,8 +2,8 @@ import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { NodeService } from '@/service/nodeservice';
 import { Component, OnInit, signal } from '@angular/core';
-import { TreeNode } from 'primeng/api';
-import { TreeModule } from 'primeng/tree';
+import { TreeNode } from 'ark-ng/api';
+import { TreeModule } from 'ark-ng/tree';
 
 @Component({
     selector: 'basic-doc',
@@ -14,7 +14,7 @@ import { TreeModule } from 'primeng/tree';
             <p>Tree component requires an array of <i>TreeNode</i> objects as its <i>value</i>.</p>
         </app-docsectiontext>
         <div class="card">
-            <p-tree [value]="files()" class="w-full md:w-[30rem]" />
+            <ark-tree [value]="files()" class="w-full md:w-[30rem]" />
         </div>
         <app-code></app-code>
     `

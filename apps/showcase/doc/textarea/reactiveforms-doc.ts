@@ -1,12 +1,12 @@
 import { Component, inject } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { MessageService } from 'primeng/api';
+import { MessageService } from 'ark-ng/api';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
-import { ButtonModule } from 'primeng/button';
-import { MessageModule } from 'primeng/message';
-import { TextareaModule } from 'primeng/textarea';
-import { ToastModule } from 'primeng/toast';
+import { ButtonModule } from 'ark-ng/button';
+import { MessageModule } from 'ark-ng/message';
+import { TextareaModule } from 'ark-ng/textarea';
+import { ToastModule } from 'ark-ng/toast';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -17,16 +17,16 @@ import { CommonModule } from '@angular/common';
         <app-docsectiontext>
             <p>Textarea can also be used with reactive forms. In this case, the <i>formControlName</i> property is used to bind the component to a form control.</p>
         </app-docsectiontext>
-        <p-toast />
+        <ark-toast />
         <div class="card flex justify-center">
             <form [formGroup]="exampleForm" (ngSubmit)="onSubmit()" class="flex flex-col gap-4">
                 <div class="flex flex-col gap-1">
-                    <textarea rows="5" cols="30" pTextarea formControlName="address" [invalid]="isInvalid('address')"></textarea>
+                    <textarea rows="5" cols="30" arkTextarea formControlName="address" [invalid]="isInvalid('address')"></textarea>
                     @if (isInvalid('address')) {
-                        <p-message severity="error" size="small" variant="simple">Address is required..</p-message>
+                        <ark-message severity="error" size="small" variant="simple">Address is required..</ark-message>
                     }
                 </div>
-                <button pButton severity="secondary" type="submit"><span pButtonLabel>Submit</span></button>
+                <button arkButton severity="secondary" type="submit"><span arkButtonLabel>Submit</span></button>
             </form>
         </div>
         <app-code></app-code>

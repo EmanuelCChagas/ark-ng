@@ -3,9 +3,9 @@ import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { NodeService } from '@/service/nodeservice';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component } from '@angular/core';
-import { TreeNode } from 'primeng/api';
-import { ButtonModule } from 'primeng/button';
-import { TreeTableModule } from 'primeng/treetable';
+import { TreeNode } from 'ark-ng/api';
+import { ButtonModule } from 'ark-ng/button';
+import { TreeTableModule } from 'ark-ng/treetable';
 
 @Component({
     selector: 'controlled-doc',
@@ -15,9 +15,9 @@ import { TreeTableModule } from 'primeng/treetable';
             <p>Expansion state is controlled with <i>expandedKeys</i> property.</p>
         </app-docsectiontext>
         <div class="card">
-            <p-button (click)="toggleApplications()" label="Toggle Applications" class="block mb-4" />
-            <p-deferred-demo (load)="loadDemoData()">
-                <p-treetable [value]="files" [scrollable]="true" [tableStyle]="{ 'min-width': '50rem' }">
+            <ark-button (click)="toggleApplications()" label="Toggle Applications" class="block mb-4" />
+            <ark-deferred-demo (load)="loadDemoData()">
+                <ark-treetable [value]="files" [scrollable]="true" [tableStyle]="{ 'min-width': '50rem' }">
                     <ng-template #header>
                         <tr>
                             <th>Name</th>
@@ -29,7 +29,7 @@ import { TreeTableModule } from 'primeng/treetable';
                         <tr [ttRow]="rowNode">
                             <td>
                                 <div class="flex items-center gap-2">
-                                    <p-treetable-toggler [rowNode]="rowNode" />
+                                    <ark-treetable-toggler [rowNode]="rowNode" />
                                     <span>{{ rowData.name }}</span>
                                 </div>
                             </td>
@@ -37,8 +37,8 @@ import { TreeTableModule } from 'primeng/treetable';
                             <td>{{ rowData.type }}</td>
                         </tr>
                     </ng-template>
-                </p-treetable>
-            </p-deferred-demo>
+                </ark-treetable>
+            </ark-deferred-demo>
         </div>
         <app-code></app-code>`,
     changeDetection: ChangeDetectionStrategy.OnPush

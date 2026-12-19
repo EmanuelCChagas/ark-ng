@@ -5,10 +5,10 @@ import { Product } from '@/domain/product';
 import { ProductService } from '@/service/productservice';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component } from '@angular/core';
-import { MessageService } from 'primeng/api';
-import { ButtonModule } from 'primeng/button';
-import { TableModule } from 'primeng/table';
-import { ToastModule } from 'primeng/toast';
+import { MessageService } from 'ark-ng/api';
+import { ButtonModule } from 'ark-ng/button';
+import { TableModule } from 'ark-ng/table';
+import { ToastModule } from 'ark-ng/toast';
 
 @Component({
     selector: 'columnselection-doc',
@@ -17,10 +17,10 @@ import { ToastModule } from 'primeng/toast';
     template: ` <app-docsectiontext>
             <p>Row selection with an element inside a column is implemented with templating.</p>
         </app-docsectiontext>
-        <p-deferred-demo (load)="loadDemoData()">
+        <ark-deferred-demo (load)="loadDemoData()">
             <div class="card">
-                <p-toast />
-                <p-table [value]="products" [tableStyle]="{ 'min-width': '50rem' }">
+                <ark-toast />
+                <ark-table [value]="products" [tableStyle]="{ 'min-width': '50rem' }">
                     <ng-template #header>
                         <tr>
                             <th>Code</th>
@@ -37,13 +37,13 @@ import { ToastModule } from 'primeng/toast';
                             <td>{{ product.category }}</td>
                             <td>{{ product.quantity }}</td>
                             <td>
-                                <p-button icon="pi pi-search" (click)="selectProduct(product)" severity="secondary" rounded />
+                                <ark-button icon="pi pi-search" (click)="selectProduct(product)" severity="secondary" rounded />
                             </td>
                         </tr>
                     </ng-template>
-                </p-table>
+                </ark-table>
             </div>
-        </p-deferred-demo>
+        </ark-deferred-demo>
         <app-code [extFiles]="['Product']"></app-code>`,
     changeDetection: ChangeDetectionStrategy.OnPush,
     providers: [MessageService]

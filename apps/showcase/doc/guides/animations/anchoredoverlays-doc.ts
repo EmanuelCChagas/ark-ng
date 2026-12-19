@@ -2,7 +2,7 @@ import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { SelectModule } from 'primeng/select';
+import { SelectModule } from 'ark-ng/select';
 
 interface City {
     name: string;
@@ -16,13 +16,13 @@ interface City {
     template: `
         <app-docsectiontext>
             <p>
-                Anchored overlays are the components that have a floating ui positioned relatively to another element such as Select, Popover. The enter and leave animations are defined with the <i>.p-anchored-overlay-enter-active</i> and
-                <i>.p-anchored-overlay-leave-active</i>
+                Anchored overlays are the components that have a floating ui positioned relatively to another element such as Select, Popover. The enter and leave animations are defined with the <i>.ark-anchored-overlay-enter-active</i> and
+                <i>.ark-anchored-overlay-leave-active</i>
                 classes.
             </p>
         </app-docsectiontext>
         <div class="card flex justify-center">
-            <p-select [options]="cities" [(ngModel)]="selectedCity" optionLabel="name" placeholder="Select a City" class="w-full md:w-56" />
+            <ark-select [options]="cities" [(ngModel)]="selectedCity" optionLabel="name" placeholder="Select a City" class="w-full md:w-56" />
         </div>
 
         <app-code [code]="code" hideToggleCode hideStackBlitz></app-code>
@@ -30,11 +30,11 @@ interface City {
     styles: [
         `
             :host::ng-deep {
-                .p-anchored-overlay-enter-active {
+                .ark-anchored-overlay-enter-active {
                     animation: demo-overlay-in 300ms ease-out;
                 }
 
-                .p-anchored-overlay-leave-active {
+                .ark-anchored-overlay-leave-active {
                     animation: demo-overlay-out 250ms ease-in;
                 }
             }
@@ -71,11 +71,11 @@ export class AnchoredOverlaysDoc {
     }
 
     code = {
-        typescript: `.p-anchored-overlay-enter-active {
+        typescript: `.ark-anchored-overlay-enter-active {
     animation: demo-overlay-in 300ms ease-out;
 }
 
-.p-anchored-overlay-leave-active {
+.ark-anchored-overlay-leave-active {
     animation: demo-overlay-out 250ms ease-in;
 }
 

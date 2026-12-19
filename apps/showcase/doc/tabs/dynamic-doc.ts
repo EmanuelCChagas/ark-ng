@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { AppCode } from '@/components/doc/app.code';
-import { TabsModule } from 'primeng/tabs';
+import { TabsModule } from 'ark-ng/tabs';
 
 @Component({
     selector: 'dynamic-doc',
@@ -13,20 +13,20 @@ import { TabsModule } from 'primeng/tabs';
             <p>Tabs can be generated dynamically using the standard <i>&#64;for</i> block.</p>
         </app-docsectiontext>
         <div class="card">
-            <p-tabs value="0">
-                <p-tablist>
+            <ark-tabs value="0">
+                <ark-tablist>
                     @for (tab of tabs; track tab.value) {
-                        <p-tab [value]="tab.value">{{ tab.title }}</p-tab>
+                        <ark-tab [value]="tab.value">{{ tab.title }}</ark-tab>
                     }
-                </p-tablist>
-                <p-tabpanels>
+                </ark-tablist>
+                <ark-tabpanels>
                     @for (tab of tabs; track tab.value) {
-                        <p-tabpanel [value]="tab.value">
+                        <ark-tabpanel [value]="tab.value">
                             <p class="m-0">{{ tab.content }}</p>
-                        </p-tabpanel>
+                        </ark-tabpanel>
                     }
-                </p-tabpanels>
-            </p-tabs>
+                </ark-tabpanels>
+            </ark-tabs>
         </div>
         <app-code></app-code>
     `

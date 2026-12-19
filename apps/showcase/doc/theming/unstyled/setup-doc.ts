@@ -2,7 +2,7 @@ import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { Code } from '@/domain/code';
 import { Component } from '@angular/core';
-import { ButtonModule } from 'primeng/button';
+import { ButtonModule } from 'ark-ng/button';
 
 @Component({
     selector: 'setup-doc',
@@ -14,8 +14,8 @@ import { ButtonModule } from 'primeng/button';
             <app-code [code]="code1" hideToggleCode importCode hideStackBlitz />
             <p class="mt-4">Alternatively even in the default styled mode, a particular component can still be used as unstyled by adding the <i>unstyled</i> prop of the component.</p>
             <div class="card flex justify-center items-center gap-4">
-                <p-button label="Styled" icon="pi pi-check" />
-                <p-button label="Unstyled" icon="pi pi-check" [unstyled]="true" />
+                <ark-button label="Styled" icon="pi pi-check" />
+                <ark-button label="Unstyled" icon="pi pi-check" [unstyled]="true" />
             </div>
             <app-code [code]="code2" hideToggleCode hideStackBlitz />
         </app-docsectiontext>
@@ -25,9 +25,11 @@ export class SetupDoc {
     code1: Code = {
         typescript: `import { ApplicationConfig } from '@angular/core';
 
+import { provideArkNG } from 'ark-ng/config';
+
 export const appConfig: ApplicationConfig = {
     providers: [
-        providePrimeNG({
+        provideArkNG({
             unstyled: true
         })
     ]
@@ -36,8 +38,8 @@ export const appConfig: ApplicationConfig = {
 
     code2: Code = {
         html: `<div class="card flex justify-center items-center gap-2">
-    <p-button label="Styled" icon="pi pi-check" />
-    <p-button label="Unstyled" icon="pi pi-check" [unstyled]="true" />
+    <ark-button label="Styled" icon="pi pi-check" />
+    <ark-button label="Unstyled" icon="pi pi-check" [unstyled]="true" />
 </div>`
     };
 }

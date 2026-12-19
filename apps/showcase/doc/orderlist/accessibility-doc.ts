@@ -113,8 +113,8 @@ import { RouterModule } from '@angular/router';
 export class AccessibilityDoc {
     code: Code = {
         html: `<span id="lb">Options</span>
-<p-orderlist ariaLabelledBy="lb" />
+<ark-orderlist ariaLabelledBy="lb" />
 
-<p-orderlist ariaLabel="City" />`
+<ark-orderlist ariaLabel="City" />`
     };
 }

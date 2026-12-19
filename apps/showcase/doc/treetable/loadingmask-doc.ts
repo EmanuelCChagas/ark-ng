@@ -3,8 +3,8 @@ import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { NodeService } from '@/service/nodeservice';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component } from '@angular/core';
-import { TreeNode } from 'primeng/api';
-import { TreeTableModule } from 'primeng/treetable';
+import { TreeNode } from 'ark-ng/api';
+import { TreeTableModule } from 'ark-ng/treetable';
 
 @Component({
     selector: 'loadingmask-doc',
@@ -13,9 +13,9 @@ import { TreeTableModule } from 'primeng/treetable';
     template: ` <app-docsectiontext>
             <p>The <i>loading</i> property displays a mask layer to indicate busy state. Use the paginator to display the mask.</p>
         </app-docsectiontext>
-        <p-deferred-demo (load)="loadDemoData()">
+        <ark-deferred-demo (load)="loadDemoData()">
             <div class="card">
-                <p-treetable [value]="files" [scrollable]="true" [tableStyle]="{ 'min-width': '50rem' }" [loading]="true">
+                <ark-treetable [value]="files" [scrollable]="true" [tableStyle]="{ 'min-width': '50rem' }" [loading]="true">
                     <ng-template #header>
                         <tr>
                             <th>Name</th>
@@ -27,7 +27,7 @@ import { TreeTableModule } from 'primeng/treetable';
                         <tr [ttRow]="rowNode">
                             <td>
                                 <div class="flex items-center gap-2">
-                                    <p-treetable-toggler [rowNode]="rowNode" />
+                                    <ark-treetable-toggler [rowNode]="rowNode" />
                                     <span>{{ rowData.name }}</span>
                                 </div>
                             </td>
@@ -35,9 +35,9 @@ import { TreeTableModule } from 'primeng/treetable';
                             <td>{{ rowData.type }}</td>
                         </tr>
                     </ng-template>
-                </p-treetable>
+                </ark-treetable>
             </div>
-        </p-deferred-demo>
+        </ark-deferred-demo>
         <app-code></app-code>`,
     changeDetection: ChangeDetectionStrategy.OnPush
 })

@@ -2,10 +2,10 @@ import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { ConfirmationService, MessageService } from 'primeng/api';
-import { ButtonModule } from 'primeng/button';
-import { ConfirmDialogModule } from 'primeng/confirmdialog';
-import { ToastModule } from 'primeng/toast';
+import { ConfirmationService, MessageService } from 'ark-ng/api';
+import { ButtonModule } from 'ark-ng/button';
+import { ConfirmDialogModule } from 'ark-ng/confirmdialog';
+import { ToastModule } from 'ark-ng/toast';
 
 @Component({
     selector: 'template-doc',
@@ -14,7 +14,7 @@ import { ToastModule } from 'primeng/toast';
     template: `
         <app-docsectiontext>
             <p>
-                Properties of the dialog are defined in two ways, <i>message</i>, <i>icon</i>, <i>header</i> properties can either be defined using confirm method or declaratively on p-confirmDialog ng-template by <i>header</i>, <i>message</i>,
+                Properties of the dialog are defined in two ways, <i>message</i>, <i>icon</i>, <i>header</i> properties can either be defined using confirm method or declaratively on ark-confirmDialog ng-template by <i>header</i>, <i>message</i>,
                 <i>icon</i> and <i>footer</i> templates. If these values are unlikely to change then declarative approach would be useful, still properties defined in a ng-template can be overridden with confirm method call.
             </p>
             <p>
@@ -23,8 +23,8 @@ import { ToastModule } from 'primeng/toast';
             </p>
         </app-docsectiontext>
         <div class="card flex justify-center">
-            <p-toast />
-            <p-confirmdialog>
+            <ark-toast />
+            <ark-confirmdialog>
                 <ng-template #message let-message>
                     @if (message) {
                         <div class="flex flex-col items-center w-full gap-4 border-b border-surface-200 dark:border-surface-700">
@@ -33,8 +33,8 @@ import { ToastModule } from 'primeng/toast';
                         </div>
                     }
                 </ng-template>
-            </p-confirmdialog>
-            <p-button (click)="confirm()" label="Save" />
+            </ark-confirmdialog>
+            <ark-button (click)="confirm()" label="Save" />
         </div>
         <app-code></app-code>
     `,

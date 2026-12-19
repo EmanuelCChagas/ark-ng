@@ -7,7 +7,7 @@
         border: 1px solid transparent;
         transition: border-color .2s;
     
-        &.p-draggable-enter {
+        &.ark-draggable-enter {
             border-color: var(--primary-color); 
         }
     }

@@ -1,16 +1,16 @@
 :host ::ng-deep {
-    .p-scroller-viewport {
+    .ark-scroller-viewport {
         flex: none;
     }
 
-    .p-horizontal-scroll {
-        .p-scroller-content {
+    .ark-horizontal-scroll {
+        .ark-scroller-content {
             display: flex;
             flex-direction: row;
         }
     }
 
-    p-skeleton {
+    ark-skeleton {
         width: 100%;
     }
 }

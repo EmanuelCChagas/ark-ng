@@ -2,9 +2,9 @@ import { AppDocPtViewer, getPTOptions } from '@/components/doc/app.docptviewer';
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { InputGroupModule } from 'primeng/inputgroup';
-import { InputGroupAddonModule } from 'primeng/inputgroupaddon';
-import { InputTextModule } from 'primeng/inputtext';
+import { InputGroupModule } from 'ark-ng/inputgroup';
+import { InputGroupAddonModule } from 'ark-ng/inputgroupaddon';
+import { InputTextModule } from 'ark-ng/inputtext';
 
 @Component({
     selector: 'inputgroup-pt-viewer',
@@ -12,12 +12,12 @@ import { InputTextModule } from 'primeng/inputtext';
     imports: [CommonModule, AppDocPtViewer, InputGroupModule, InputGroupAddonModule, InputTextModule, FormsModule],
     template: `
         <app-docptviewer [docs]="docs">
-            <p-inputgroup>
-                <p-inputgroup-addon>
+            <ark-inputgroup>
+                <ark-inputgroup-addon>
                     <i class="pi pi-user"></i>
-                </p-inputgroup-addon>
-                <input pInputText [(ngModel)]="value" placeholder="Username" />
-            </p-inputgroup>
+                </ark-inputgroup-addon>
+                <input arkInputText [(ngModel)]="value" placeholder="Username" />
+            </ark-inputgroup>
         </app-docptviewer>
     `
 })

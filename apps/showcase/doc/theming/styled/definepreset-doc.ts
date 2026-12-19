@@ -18,24 +18,23 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 export class DefinePresetDoc {
     code1: Code = {
         typescript: `//mypreset.ts
-import { definePreset } from '@primeuix/themes';
-import Aura from '@primeuix/themes/aura';
+import { ArkTheme, definePreset } from 'ark-ng/config';
 
-const MyPreset = definePreset(Aura, {
+const MyPreset = definePreset(ArkTheme, {
     //Your customizations, see the following sections for examples
 });
 
-export MyPreset;`
+export default MyPreset;`
     };
 
     code2: Code = {
         typescript: `import { ApplicationConfig } from '@angular/core';
-import { providePrimeNG } from 'primeng/config';
+import { provideArkNG } from 'ark-ng/config';
 import MyPreset from './mypreset';
 
 export const appConfig: ApplicationConfig = {
     providers: [
-        providePrimeNG({
+        provideArkNG({
             theme: {
                 preset: MyPreset
             }

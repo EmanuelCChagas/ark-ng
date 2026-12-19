@@ -4,7 +4,7 @@ import { isPlatformBrowser } from '@angular/common';
 import { ChangeDetectorRef, Component, effect, inject, OnInit, PLATFORM_ID } from '@angular/core';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
-import { ChartModule } from 'primeng/chart';
+import { ChartModule } from 'ark-ng/chart';
 
 @Component({
     selector: 'horizontalbar-doc',
@@ -15,7 +15,7 @@ import { ChartModule } from 'primeng/chart';
             <p>A bar chart is rendered horizontally when <i>indexAxis</i> option is set as <i>y</i>.</p>
         </app-docsectiontext>
         <div class="card">
-            <p-chart type="bar" [data]="data" [options]="options" class="h-[30rem]" />
+            <ark-chart type="bar" [data]="data" [options]="options" class="h-[30rem]" />
         </div>
         <app-code></app-code>
     `
@@ -48,23 +48,23 @@ export class HorizontalBarDoc implements OnInit {
     initChart() {
         if (isPlatformBrowser(this.platformId)) {
             const documentStyle = getComputedStyle(document.documentElement);
-            const textColor = documentStyle.getPropertyValue('--p-text-color');
-            const textColorSecondary = documentStyle.getPropertyValue('--p-text-muted-color');
-            const surfaceBorder = documentStyle.getPropertyValue('--p-content-border-color');
+            const textColor = documentStyle.getPropertyValue('--ark-text-color');
+            const textColorSecondary = documentStyle.getPropertyValue('--ark-text-muted-color');
+            const surfaceBorder = documentStyle.getPropertyValue('--ark-content-border-color');
 
             this.data = {
                 labels: ['January', 'February', 'March', 'April', 'May', 'June', 'July'],
                 datasets: [
                     {
                         label: 'My First dataset',
-                        backgroundColor: documentStyle.getPropertyValue('--p-cyan-500'),
-                        borderColor: documentStyle.getPropertyValue('--p-cyan-500'),
+                        backgroundColor: documentStyle.getPropertyValue('--ark-cyan-500'),
+                        borderColor: documentStyle.getPropertyValue('--ark-cyan-500'),
                         data: [65, 59, 80, 81, 56, 55, 40]
                     },
                     {
                         label: 'My Second dataset',
-                        backgroundColor: documentStyle.getPropertyValue('--p-gray-500'),
-                        borderColor: documentStyle.getPropertyValue('--p-gray-500'),
+                        backgroundColor: documentStyle.getPropertyValue('--ark-gray-500'),
+                        borderColor: documentStyle.getPropertyValue('--ark-gray-500'),
                         data: [28, 48, 40, 19, 86, 27, 90]
                     }
                 ]

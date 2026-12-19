@@ -59,6 +59,13 @@
                         ]
                     },
                     "configurations": {
+                        "gh-pages": {
+                            "outputHashing": "all",
+                            "baseHref": "/ark-ng/",
+                            "optimization": true,
+                            "extractLicenses": false,
+                            "sourceMap": false
+                        },
                         "production": {
                             "outputHashing": "all",
                             "server": "server/main.server.ts",
@@ -109,6 +116,9 @@
                     "builder": "@angular-devkit/build-angular:dev-server",
                     "options": {},
                     "configurations": {
+                        "gh-pages": {
+                            "buildTarget": "showcase:build:gh-pages"
+                        },
                         "production": {
                             "buildTarget": "showcase:build:production"
                         },

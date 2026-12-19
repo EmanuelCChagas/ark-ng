@@ -1,11 +1,11 @@
 import { AppDocPtViewer, getPTOptions } from '@/components/doc/app.docptviewer';
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { ButtonModule } from 'primeng/button';
-import { IconFieldModule } from 'primeng/iconfield';
-import { InputIconModule } from 'primeng/inputicon';
-import { InputTextModule } from 'primeng/inputtext';
-import { ToolbarModule } from 'primeng/toolbar';
+import { ButtonModule } from 'ark-ng/button';
+import { IconFieldModule } from 'ark-ng/iconfield';
+import { InputIconModule } from 'ark-ng/inputicon';
+import { InputTextModule } from 'ark-ng/inputtext';
+import { ToolbarModule } from 'ark-ng/toolbar';
 
 @Component({
     selector: 'toolbar-pt-viewer',
@@ -13,22 +13,22 @@ import { ToolbarModule } from 'primeng/toolbar';
     imports: [CommonModule, AppDocPtViewer, ToolbarModule, ButtonModule, InputTextModule, IconFieldModule, InputIconModule],
     template: `
         <app-docptviewer [docs]="docs">
-            <p-toolbar class="w-full">
+            <ark-toolbar class="w-full">
                 <ng-template #start>
-                    <p-button icon="pi pi-plus" class="mr-2" text severity="secondary" />
-                    <p-button icon="pi pi-print" class="mr-2" text severity="secondary" />
-                    <p-button icon="pi pi-upload" text severity="secondary" />
+                    <ark-button icon="pi pi-plus" class="mr-2" text severity="secondary" />
+                    <ark-button icon="pi pi-print" class="mr-2" text severity="secondary" />
+                    <ark-button icon="pi pi-upload" text severity="secondary" />
                 </ng-template>
                 <ng-template #center>
-                    <p-iconfield iconPosition="left">
-                        <p-inputicon class="pi pi-search" />
-                        <input type="text" pInputText placeholder="Search" />
-                    </p-iconfield>
+                    <ark-iconfield iconPosition="left">
+                        <ark-inputicon class="pi pi-search" />
+                        <input type="text" arkInputText placeholder="Search" />
+                    </ark-iconfield>
                 </ng-template>
                 <ng-template #end>
-                    <p-button label="Save" />
+                    <ark-button label="Save" />
                 </ng-template>
-            </p-toolbar>
+            </ark-toolbar>
         </app-docptviewer>
     `
 })

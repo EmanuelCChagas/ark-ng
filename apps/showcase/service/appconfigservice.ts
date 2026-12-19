@@ -43,9 +43,9 @@ export class AppConfigService {
 
     private toggleDarkMode(darkMode: boolean): void {
         if (darkMode) {
-            this.document.documentElement.classList.add('p-dark');
+            this.document.documentElement.classList.add('ark-dark');
         } else {
-            this.document.documentElement.classList.remove('p-dark');
+            this.document.documentElement.classList.remove('ark-dark');
         }
     }
 

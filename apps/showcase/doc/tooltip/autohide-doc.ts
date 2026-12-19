@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
-import { InputTextModule } from 'primeng/inputtext';
-import { TooltipModule } from 'primeng/tooltip';
+import { InputTextModule } from 'ark-ng/inputtext';
+import { TooltipModule } from 'ark-ng/tooltip';
 
 @Component({
     selector: 'autohide-doc',
@@ -16,8 +16,8 @@ import { TooltipModule } from 'primeng/tooltip';
             </p>
         </app-docsectiontext>
         <div class="card flex flex-wrap justify-center gap-2">
-            <input type="text" pInputText pTooltip="Enter your username" [autoHide]="false" placeholder="autoHide: false" />
-            <input type="text" pInputText pTooltip="Enter your username" placeholder="autoHide: true" />
+            <input type="text" arkInputText arkTooltip="Enter your username" [autoHide]="false" placeholder="autoHide: false" />
+            <input type="text" arkInputText arkTooltip="Enter your username" placeholder="autoHide: true" />
         </div>
         <app-code></app-code>
     `

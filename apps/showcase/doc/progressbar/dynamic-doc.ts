@@ -1,7 +1,7 @@
 import { ChangeDetectorRef, Component, NgZone, OnDestroy, OnInit } from '@angular/core';
-import { MessageService } from 'primeng/api';
-import { ProgressBarModule } from 'primeng/progressbar';
-import { ToastModule } from 'primeng/toast';
+import { MessageService } from 'ark-ng/api';
+import { ProgressBarModule } from 'ark-ng/progressbar';
+import { ToastModule } from 'ark-ng/toast';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 
@@ -15,8 +15,8 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             <p>Value is reactive so updating it dynamically changes the bar as well.</p>
         </app-docsectiontext>
         <div class="card">
-            <p-toast />
-            <p-progressbar [value]="value" />
+            <ark-toast />
+            <ark-progressbar [value]="value" />
         </div>
         <app-code></app-code>
     `

@@ -16,8 +16,8 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                     <div
                         class="color-box"
                         [ngStyle]="{
-                            backgroundColor: 'var(--p-surface-' + shade + ')',
-                            color: shade < 600 ? 'var(--p-surface-900)' : 'var(--p-surface-0)'
+                            backgroundColor: 'var(--ark-surface-' + shade + ')',
+                            color: shade < 600 ? 'var(--ark-surface-900)' : 'var(--ark-surface-0)'
                         }"
                     >
                         surface-{{ shade }}

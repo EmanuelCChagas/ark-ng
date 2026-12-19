@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
-import { MessageService } from 'primeng/api';
+import { MessageService } from 'ark-ng/api';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { AppCode } from '@/components/doc/app.code';
-import { ToastModule } from 'primeng/toast';
-import { ButtonModule } from 'primeng/button';
+import { ToastModule } from 'ark-ng/toast';
+import { ButtonModule } from 'ark-ng/button';
 
 @Component({
     selector: 'target-doc',
@@ -17,10 +17,10 @@ import { ButtonModule } from 'primeng/button';
             </p>
         </app-docsectiontext>
         <div class="card flex justify-center gap-2">
-            <p-toast key="toast1" />
-            <p-toast key="toast2" />
-            <p-button (click)="showToast1()" label="Show Success" />
-            <p-button (click)="showToast2()" label="Show Warning" severity="warn" />
+            <ark-toast key="toast1" />
+            <ark-toast key="toast2" />
+            <ark-button (click)="showToast1()" label="Show Success" />
+            <ark-button (click)="showToast2()" label="Show Warning" severity="warn" />
         </div>
         <app-code></app-code>
     `,

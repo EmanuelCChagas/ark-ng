@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { AccordionModule } from 'primeng/accordion';
+import { AccordionModule } from 'ark-ng/accordion';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 
@@ -12,16 +12,16 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             <p>AccordionPanel can be generated dynamically using the standard <i>&#64;for</i> block.</p>
         </app-docsectiontext>
         <div class="card">
-            <p-accordion [value]="['0']">
+            <ark-accordion [value]="['0']">
                 @for (tab of tabs; track tab.title) {
-                    <p-accordion-panel [value]="tab.value">
-                        <p-accordion-header>{{ tab.title }}</p-accordion-header>
-                        <p-accordion-content>
+                    <ark-accordion-panel [value]="tab.value">
+                        <ark-accordion-header>{{ tab.title }}</ark-accordion-header>
+                        <ark-accordion-content>
                             <p class="m-0">{{ tab.content }}</p>
-                        </p-accordion-content>
-                    </p-accordion-panel>
+                        </ark-accordion-content>
+                    </ark-accordion-panel>
                 }
-            </p-accordion>
+            </ark-accordion>
         </div>
         <app-code></app-code>
     `

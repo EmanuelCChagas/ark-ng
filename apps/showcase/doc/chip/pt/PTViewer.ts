@@ -1,7 +1,7 @@
 import { AppDocPtViewer, getPTOptions } from '@/components/doc/app.docptviewer';
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { ChipModule } from 'primeng/chip';
+import { ChipModule } from 'ark-ng/chip';
 
 @Component({
     selector: 'chip-pt-viewer',
@@ -10,10 +10,10 @@ import { ChipModule } from 'primeng/chip';
     template: `
         <app-docptviewer [docs]="docs">
             <div class="flex flex-wrap gap-4">
-                <p-chip label="Action"></p-chip>
-                <p-chip label="Comedy"></p-chip>
-                <p-chip label="Mystery"></p-chip>
-                <p-chip label="Thriller" [removable]="true"></p-chip>
+                <ark-chip label="Action"></ark-chip>
+                <ark-chip label="Comedy"></ark-chip>
+                <ark-chip label="Mystery"></ark-chip>
+                <ark-chip label="Thriller" [removable]="true"></ark-chip>
             </div>
         </app-docptviewer>
     `

@@ -2,8 +2,8 @@ import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ScrollerModule } from 'primeng/scroller';
-import { SkeletonModule } from 'primeng/skeleton';
+import { ScrollerModule } from 'ark-ng/scroller';
+import { SkeletonModule } from 'ark-ng/skeleton';
 
 @Component({
     selector: 'template-doc',
@@ -14,7 +14,7 @@ import { SkeletonModule } from 'primeng/skeleton';
             <p>Scroller content is customizable by using <i>ng-template</i>. Valid values are <i>content</i>, <i>item</i>, <i>loader</i> and <i>loadericon</i></p>
         </app-docsectiontext>
         <div class="card flex justify-center">
-            <p-virtualscroller [items]="items" [itemSize]="25 * 7" [showLoader]="true" [delay]="250" [numToleratedItems]="20" styleClass="border border-surface" [style]="{ width: '200px', height: '200px' }">
+            <ark-virtualscroller [items]="items" [itemSize]="25 * 7" [showLoader]="true" [delay]="250" [numToleratedItems]="20" styleClass="border border-surface" [style]="{ width: '200px', height: '200px' }">
                 <ng-template #item let-item let-options="options">
                     <div class="flex flex-col align-items-strech" [ngClass]="{ 'bg-surface-100 dark:bg-surface-700': options.odd }">
                         <div class="flex items-center px-2" style="height: 25px">Item: {{ item }}</div>
@@ -28,16 +28,16 @@ import { SkeletonModule } from 'primeng/skeleton';
                 </ng-template>
                 <ng-template #loader let-options="options">
                     <div class="flex flex-col items-stretch" [ngClass]="{ 'bg-surface-100 dark:bg-surface-700': options.odd }">
-                        <div class="flex items-center px-2" style="height: 25px"><p-skeleton width="60%" height="1.2rem"></p-skeleton></div>
-                        <div class="flex items-center px-2" style="height: 25px"><p-skeleton width="50%" height="1.2rem"></p-skeleton></div>
-                        <div class="flex items-center px-2" style="height: 25px"><p-skeleton width="60%" height="1.2rem"></p-skeleton></div>
-                        <div class="flex items-center px-2" style="height: 25px"><p-skeleton width="50%" height="1.2rem"></p-skeleton></div>
-                        <div class="flex items-center px-2" style="height: 25px"><p-skeleton width="60%" height="1.2rem"></p-skeleton></div>
-                        <div class="flex items-center px-2" style="height: 25px"><p-skeleton width="50%" height="1.2rem"></p-skeleton></div>
-                        <div class="flex items-center px-2" style="height: 25px"><p-skeleton width="60%" height="1.2rem"></p-skeleton></div>
+                        <div class="flex items-center px-2" style="height: 25px"><ark-skeleton width="60%" height="1.2rem"></ark-skeleton></div>
+                        <div class="flex items-center px-2" style="height: 25px"><ark-skeleton width="50%" height="1.2rem"></ark-skeleton></div>
+                        <div class="flex items-center px-2" style="height: 25px"><ark-skeleton width="60%" height="1.2rem"></ark-skeleton></div>
+                        <div class="flex items-center px-2" style="height: 25px"><ark-skeleton width="50%" height="1.2rem"></ark-skeleton></div>
+                        <div class="flex items-center px-2" style="height: 25px"><ark-skeleton width="60%" height="1.2rem"></ark-skeleton></div>
+                        <div class="flex items-center px-2" style="height: 25px"><ark-skeleton width="50%" height="1.2rem"></ark-skeleton></div>
+                        <div class="flex items-center px-2" style="height: 25px"><ark-skeleton width="60%" height="1.2rem"></ark-skeleton></div>
                     </div>
                 </ng-template>
-            </p-virtualscroller>
+            </ark-virtualscroller>
         </div>
         <app-code></app-code>
     `,

@@ -4,7 +4,7 @@ import { Product } from '@/domain/product';
 import { ProductService } from '@/service/productservice';
 import { CommonModule } from '@angular/common';
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { PickListModule } from 'primeng/picklist';
+import { PickListModule } from 'ark-ng/picklist';
 
 @Component({
     selector: 'filter-doc',
@@ -16,7 +16,7 @@ import { PickListModule } from 'primeng/picklist';
             <p>Filter value is checked against the property of an object configured with the <i>filterBy</i> property.</p>
         </app-docsectiontext>
         <div class="card">
-            <p-picklist
+            <ark-picklist
                 [source]="sourceProducts()"
                 [target]="targetProducts()"
                 [dragdrop]="true"
@@ -44,7 +44,7 @@ import { PickListModule } from 'primeng/picklist';
                         <span class="font-bold sm:ml-8">{{ '$' + option.price }}</span>
                     </div>
                 </ng-template>
-            </p-picklist>
+            </ark-picklist>
         </div>
         <app-code [extFiles]="['Product']"></app-code>
     `

@@ -9,7 +9,7 @@ import { AppCode } from '@/components/doc/app.code';
     imports: [AppDocSectionText, AppCode],
     template: `
         <app-docsectiontext>
-            <p>PrimeNG is available for download on the <a href="https://www.npmjs.com/package/primeng">npm registry</a>.</p>
+            <p>ArkNG is available for download on the <a href="https://www.npmjs.com/package/ark-ng">npm registry</a>. Its default visual style is built in, so no separate themes package is needed.</p>
         </app-docsectiontext>
         <app-code [code]="code" [hideToggleCode]="true"></app-code>
     `
@@ -17,12 +17,12 @@ import { AppCode } from '@/components/doc/app.code';
 export class DownloadDoc {
     code: Code = {
         command: `# Using npm
-npm install primeng @primeuix/themes
+npm install ark-ng primeicons
 
 # Using yarn
-yarn add primeng @primeuix/themes
+yarn add ark-ng primeicons
 
 # Using pnpm
-pnpm add primeng @primeuix/themes`
+pnpm add ark-ng primeicons`
     };
 }

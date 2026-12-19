@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { InputOtpModule } from 'primeng/inputotp';
-import { ButtonModule } from 'primeng/button';
+import { InputOtpModule } from 'ark-ng/inputotp';
+import { ButtonModule } from 'ark-ng/button';
 import { AppCodeModule } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 
@@ -18,17 +18,17 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             <div class="flex flex-col items-center">
                 <div class="font-bold text-xl mb-2">Authenticate Your Account</div>
                 <p class="text-muted-color block mb-8">Please enter the code sent to your phone.</p>
-                <p-inputotp [(ngModel)]="value" [length]="6">
+                <ark-inputotp [(ngModel)]="value" [length]="6">
                     <ng-template #input let-token let-events="events" let-index="index">
                         <input type="text" [maxLength]="1" (input)="events.input($event)" (keydown)="events.keydown($event)" [attr.value]="token" class="custom-otp-input" />
                         <div *ngIf="index === 3" class="px-4">
                             <i class="pi pi-minus"></i>
                         </div>
                     </ng-template>
-                </p-inputotp>
+                </ark-inputotp>
                 <div class="flex justify-between mt-8 self-stretch">
-                    <p-button label="Resend Code" [link]="true" class="p-0" />
-                    <p-button label="Submit Code" />
+                    <ark-button label="Resend Code" [link]="true" class="p-0" />
+                    <ark-button label="Submit Code" />
                 </div>
             </div>
         </div>
@@ -36,7 +36,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
     `,
     styles: [
         `
-            .p-inputotp {
+            .ark-inputotp {
                 gap: 0;
             }
 
@@ -48,17 +48,17 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                 text-align: center;
                 transition: all 0.2s;
                 border-radius: 0;
-                border: 1px solid var(--p-inputtext-border-color);
+                border: 1px solid var(--ark-inputtext-border-color);
                 background: transparent;
                 outline-offset: -2px;
                 outline-color: transparent;
                 border-right: 0 none;
                 transition: outline-color 0.3s;
-                color: var(--p-inputtext-color);
+                color: var(--ark-inputtext-color);
             }
 
             .custom-otp-input:focus {
-                outline: 2px solid var(--p-focus-ring-color);
+                outline: 2px solid var(--ark-focus-ring-color);
             }
 
             .custom-otp-input:first-child,
@@ -73,7 +73,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                 border-bottom-right-radius: 12px;
                 border-right-width: 1px;
                 border-right-style: solid;
-                border-color: var(--p-inputtext-border-color);
+                border-color: var(--ark-inputtext-border-color);
             }
         `
     ]

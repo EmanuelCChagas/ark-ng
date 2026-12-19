@@ -1,6 +1,6 @@
 import { Component, ViewEncapsulation } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { InputSwitchModule } from 'primeng/inputswitch';
+import { InputSwitchModule } from 'ark-ng/inputswitch';
 import { AppCodeModule } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 
@@ -16,12 +16,12 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                 without a layer has the highest CSS specificity, so you'll be able to override styles regardless of the location or how strong a class is written.
             </p>
             <p>
-                For example, let's assume you need to remove the rounded borders of the InputSwitch component defined by the theme in use. In order to achieve this, <i>.p-inputswitch .p-inputswitch-slider</i> selector needs to be overriden. Without
+                For example, let's assume you need to remove the rounded borders of the InputSwitch component defined by the theme in use. In order to achieve this, <i>.ark-inputswitch .ark-inputswitch-slider</i> selector needs to be overriden. Without
                 the layers, we'd have to write a stronger css or use <i>!important</i> however, with layers, this does not present an issue as your CSS can always override PrimeNG with a more straightforward class name such as <i>my-inputswitch</i>.
                 Another advantage of this approach is that it does not force you to figure out the built-in class names of the components.
             </p>
             <div class="card flex justify-center">
-                <p-inputSwitch [(ngModel)]="checked" styleClass="my-inputswitch" />
+                <ark-inputSwitch [(ngModel)]="checked" styleClass="my-inputswitch" />
             </div>
 
             <app-code [hideStackBlitz]="true" [hideCodeSandbox]="true"></app-code>
@@ -29,10 +29,10 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
     `,
     encapsulation: ViewEncapsulation.None,
     styles: `
-        .my-inputswitch .p-inputswitch-slider {
+        .my-inputswitch .ark-inputswitch-slider {
             border-radius: 0;
         }
-        .my-inputswitch .p-inputswitch-slider:before {
+        .my-inputswitch .ark-inputswitch-slider:before {
             border-radius: 0;
         }
     `

@@ -1,7 +1,7 @@
 import { AppDocPtViewer, getPTOptions } from '@/components/doc/app.docptviewer';
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { SkeletonModule } from 'primeng/skeleton';
+import { SkeletonModule } from 'ark-ng/skeleton';
 
 @Component({
     selector: 'skeleton-pt-viewer',
@@ -10,11 +10,11 @@ import { SkeletonModule } from 'primeng/skeleton';
     template: `
         <app-docptviewer [docs]="docs">
             <div class="w-full">
-                <p-skeleton styleClass="mb-2"></p-skeleton>
-                <p-skeleton width="10rem" styleClass="mb-2"></p-skeleton>
-                <p-skeleton width="5rem" styleClass="mb-2"></p-skeleton>
-                <p-skeleton height="2rem" styleClass="mb-2"></p-skeleton>
-                <p-skeleton width="10rem" height="4rem"></p-skeleton>
+                <ark-skeleton styleClass="mb-2"></ark-skeleton>
+                <ark-skeleton width="10rem" styleClass="mb-2"></ark-skeleton>
+                <ark-skeleton width="5rem" styleClass="mb-2"></ark-skeleton>
+                <ark-skeleton height="2rem" styleClass="mb-2"></ark-skeleton>
+                <ark-skeleton width="10rem" height="4rem"></ark-skeleton>
             </div>
         </app-docptviewer>
     `

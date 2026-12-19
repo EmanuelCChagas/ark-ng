@@ -3,7 +3,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { Product } from '@/domain/product';
 import { ProductService } from '@/service/productservice';
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { OrderListModule } from 'primeng/orderlist';
+import { OrderListModule } from 'ark-ng/orderlist';
 
 @Component({
     selector: 'basic-doc',
@@ -15,18 +15,18 @@ import { OrderListModule } from 'primeng/orderlist';
             <p>OrderList is used as a controlled input with <i>value</i> property. Content of a list item needs to be defined with the <i>item</i> template that receives an object in the list as parameter.</p>
         </app-docsectiontext>
         <div class="card sm:flex sm:justify-center">
-            <p-orderlist [value]="products()" dataKey="id" [responsive]="true" breakpoint="575px">
+            <ark-orderlist [value]="products()" dataKey="id" [responsive]="true" breakpoint="575px">
                 <ng-template #item let-option>
                     {{ option.name }}
                 </ng-template>
-            </p-orderlist>
+            </ark-orderlist>
         </div>
         <app-code [extFiles]="['Product']"></app-code>
     `,
     styles: [
         `
             @media (min-width: 576px) {
-                :host ::ng-deep .p-listbox {
+                :host ::ng-deep .ark-listbox {
                     width: 14rem;
                 }
             }

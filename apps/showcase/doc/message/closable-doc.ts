@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { MessageModule } from 'primeng/message';
+import { MessageModule } from 'ark-ng/message';
 import { AppCodeModule } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 
@@ -12,7 +12,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             <p>Enable <i>closable</i> option to display an icon to remove a message.</p>
         </app-docsectiontext>
         <div class="card">
-            <p-message closable>Closable Message</p-message>
+            <ark-message closable>Closable Message</ark-message>
         </div>
         <app-code></app-code>
     `

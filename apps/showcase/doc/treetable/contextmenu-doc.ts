@@ -4,10 +4,10 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { NodeService } from '@/service/nodeservice';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { MenuItem, MessageService, TreeNode } from 'primeng/api';
-import { ContextMenuModule } from 'primeng/contextmenu';
-import { ToastModule } from 'primeng/toast';
-import { TreeTableModule } from 'primeng/treetable';
+import { MenuItem, MessageService, TreeNode } from 'ark-ng/api';
+import { ContextMenuModule } from 'ark-ng/contextmenu';
+import { ToastModule } from 'ark-ng/toast';
+import { TreeTableModule } from 'ark-ng/treetable';
 
 interface Column {
     field: string;
@@ -27,9 +27,9 @@ interface Column {
             </p>
         </app-docsectiontext>
         <div class="card">
-            <p-toast [style]="{ marginTop: '80px' }" />
-            <p-deferred-demo (load)="loadDemoData()">
-                <p-treetable [value]="files" [columns]="cols" dataKey="name" [(contextMenuSelection)]="selectedNode" [contextMenu]="cm" [scrollable]="true" [tableStyle]="{ 'min-width': '50rem' }">
+            <ark-toast [style]="{ marginTop: '80px' }" />
+            <ark-deferred-demo (load)="loadDemoData()">
+                <ark-treetable [value]="files" [columns]="cols" dataKey="name" [(contextMenuSelection)]="selectedNode" [contextMenu]="cm" [scrollable]="true" [tableStyle]="{ 'min-width': '50rem' }">
                     <ng-template #header let-columns>
                         <tr>
                             @for (col of columns; track col) {
@@ -45,7 +45,7 @@ interface Column {
                                 <td>
                                     @if (first) {
                                         <div class="flex items-center gap-2">
-                                            <p-treetable-toggler [rowNode]="rowNode"></p-treetable-toggler>
+                                            <ark-treetable-toggler [rowNode]="rowNode"></ark-treetable-toggler>
                                             <span>{{ rowData[col.field] }}</span>
                                         </div>
                                     } @else {
@@ -55,9 +55,9 @@ interface Column {
                             }
                         </tr>
                     </ng-template>
-                </p-treetable>
-            </p-deferred-demo>
-            <p-contextmenu #cm [model]="items" />
+                </ark-treetable>
+            </ark-deferred-demo>
+            <ark-contextmenu #cm [model]="items" />
         </div>
         <app-code></app-code>
     `,

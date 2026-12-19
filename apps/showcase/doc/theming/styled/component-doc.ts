@@ -18,7 +18,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 })
 export class ComponentDoc {
     code = {
-        typescript: `const MyPreset = definePreset(Aura, {
+        typescript: `const MyPreset = definePreset(ArkTheme, {
     components: {
         card: {
             colorScheme: {

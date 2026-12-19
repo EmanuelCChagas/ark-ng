@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
-import { ButtonModule } from 'primeng/button';
-import { DividerModule } from 'primeng/divider';
-import { InputTextModule } from 'primeng/inputtext';
+import { ButtonModule } from 'ark-ng/button';
+import { DividerModule } from 'ark-ng/divider';
+import { InputTextModule } from 'ark-ng/inputtext';
 
 @Component({
     selector: 'login-doc',
@@ -18,22 +18,22 @@ import { InputTextModule } from 'primeng/inputtext';
                 <div class="w-full md:w-5/12 flex flex-col items-center justify-center gap-3 py-5">
                     <div class="flex flex-col gap-2">
                         <label for="username">Username</label>
-                        <input pInputText id="username" type="text" />
+                        <input arkInputText id="username" type="text" />
                     </div>
                     <div class="flex flex-col gap-2">
                         <label for="password">Password</label>
-                        <input pInputText id="password" type="password" />
+                        <input arkInputText id="password" type="password" />
                     </div>
                     <div class="flex">
-                        <p-button label="Login" icon="pi pi-user" class="w-full max-w-[17.35rem]" styleClass="w-full mx-auto" />
+                        <ark-button label="Login" icon="pi pi-user" class="w-full max-w-[17.35rem]" styleClass="w-full mx-auto" />
                     </div>
                 </div>
                 <div class="w-full md:w-2/12">
-                    <p-divider layout="vertical" class="!hidden md:!flex"><b>OR</b></p-divider>
-                    <p-divider layout="horizontal" class="!flex md:!hidden" align="center"><b>OR</b></p-divider>
+                    <ark-divider layout="vertical" class="!hidden md:!flex"><b>OR</b></ark-divider>
+                    <ark-divider layout="horizontal" class="!flex md:!hidden" align="center"><b>OR</b></ark-divider>
                 </div>
                 <div class="w-full md:w-5/12 flex items-center justify-center py-5">
-                    <p-button label="Sign Up" icon="pi pi-user-plus" severity="success" class="w-full max-w-[17.35rem]" styleClass="w-full mx-auto" />
+                    <ark-button label="Sign Up" icon="pi pi-user-plus" severity="success" class="w-full max-w-[17.35rem]" styleClass="w-full mx-auto" />
                 </div>
             </div>
         </div>

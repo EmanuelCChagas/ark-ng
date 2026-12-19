@@ -1,6 +1,6 @@
 import { Code } from '@/domain/code';
 import { Component } from '@angular/core';
-import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
+import { DialogService, DynamicDialogRef } from 'ark-ng/dynamicdialog';
 import { ProductListDemo } from './productlistdemo';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
@@ -41,12 +41,12 @@ export class PassingDataDoc {
     code: Code = {
         typescript: `
 import { Component } from '@angular/core';
-import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
+import { DialogService, DynamicDialogRef } from 'ark-ng/dynamicdialog';
 import { ProductListDemo } from './productlistdemo';
-import { ButtonModule } from 'primeng/button';
+import { ButtonModule } from 'ark-ng/button';
 
 @Component({
-    template: \`<p-button (click)="show()" label="Show" />\`,
+    template: \`<ark-button (click)="show()" label="Show" />\`,
     imports: [ButtonModule],
     providers: [DialogService]
 })

@@ -2,8 +2,8 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
-import { FloatLabelModule } from 'primeng/floatlabel';
-import { InputTextModule } from 'primeng/inputtext';
+import { FloatLabelModule } from 'ark-ng/floatlabel';
+import { InputTextModule } from 'ark-ng/inputtext';
 
 @Component({
     selector: 'basic-doc',
@@ -14,10 +14,10 @@ import { InputTextModule } from 'primeng/inputtext';
             <p>FloatLabel is used by wrapping the input and its label.</p>
         </app-docsectiontext>
         <div class="card flex justify-center">
-            <p-floatlabel>
-                <input id="username" pInputText [(ngModel)]="value" autocomplete="off" />
+            <ark-floatlabel>
+                <input id="username" arkInputText [(ngModel)]="value" autocomplete="off" />
                 <label for="username">Username</label>
-            </p-floatlabel>
+            </ark-floatlabel>
         </div>
         <app-code></app-code>
     `

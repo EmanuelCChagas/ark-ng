@@ -1,9 +1,9 @@
 import { AppDocPtViewer, getPTOptions } from '@/components/doc/app.docptviewer';
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { MenuItem } from 'primeng/api';
-import { SplitButtonModule } from 'primeng/splitbutton';
-import { ToastModule } from 'primeng/toast';
+import { MenuItem } from 'ark-ng/api';
+import { SplitButtonModule } from 'ark-ng/splitbutton';
+import { ToastModule } from 'ark-ng/toast';
 
 @Component({
     selector: 'splitbutton-pt-viewer',
@@ -11,8 +11,8 @@ import { ToastModule } from 'primeng/toast';
     imports: [CommonModule, AppDocPtViewer, SplitButtonModule, ToastModule],
     template: `
         <app-docptviewer [docs]="docs">
-            <p-toast />
-            <p-splitbutton label="Save" icon="pi pi-check" dropdownIcon="pi pi-cog" [model]="items" />
+            <ark-toast />
+            <ark-splitbutton label="Save" icon="pi pi-check" dropdownIcon="pi pi-cog" [model]="items" />
         </app-docptviewer>
     `
 })

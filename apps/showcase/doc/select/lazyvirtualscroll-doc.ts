@@ -1,8 +1,8 @@
 import { AppCode } from '@/components/doc/app.code';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ScrollerOptions, SelectItem } from 'primeng/api';
-import { SelectModule } from 'primeng/select';
+import { ScrollerOptions, SelectItem } from 'ark-ng/api';
+import { SelectModule } from 'ark-ng/select';
 
 @Component({
     selector: 'lazyvirtualscroll-doc',
@@ -10,7 +10,7 @@ import { SelectModule } from 'primeng/select';
     imports: [AppCode, FormsModule, SelectModule],
     template: `
         <div class="card flex justify-center">
-            <p-select [options]="items" [(ngModel)]="selectedItem" placeholder="Select Item" [virtualScroll]="true" [virtualScrollItemSize]="32" [virtualScrollOptions]="options" class="w-full md:w-56" />
+            <ark-select [options]="items" [(ngModel)]="selectedItem" placeholder="Select Item" [virtualScroll]="true" [virtualScrollItemSize]="32" [virtualScrollOptions]="options" class="w-full md:w-56" />
         </div>
         <app-code></app-code>
     `

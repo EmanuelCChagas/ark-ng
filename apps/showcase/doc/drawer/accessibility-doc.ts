@@ -74,19 +74,19 @@ import { Component } from '@angular/core';
 })
 export class AccessibilityDoc {
     code: Code = {
-        html: `<p-button
+        html: `<ark-button
     icon="pi pi-arrow-right"
     (click)="visible = true"
     aria-controls="{{visible ? 'drawer' : null}}"
     aria-expanded="{{visible ? true : false}}"
-></p-button>
-<p-drawer
+></ark-button>
+<ark-drawer
     [(visible)]="visible"
     id="drawer"
     (onHide)="visible = false"
     role="region"
 >
     content
-</p-drawer>`
+</ark-drawer>`
     };
 }

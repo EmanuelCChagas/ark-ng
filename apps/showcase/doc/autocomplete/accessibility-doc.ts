@@ -140,11 +140,11 @@ import { Component } from '@angular/core';
 export class AccessibilityDoc {
     code: Code = {
         html: `<label for="ac1">Username</label>
-<p-autocomplete inputId="ac1"/>
+<ark-autocomplete inputId="ac1"/>
 
 <span id="ac2">Email</span>
-<p-autocomplete ariaLabelledBy="ac2" />
+<ark-autocomplete ariaLabelledBy="ac2" />
 
-<p-autocomplete ariaLabel="City" />`
+<ark-autocomplete ariaLabel="City" />`
     };
 }

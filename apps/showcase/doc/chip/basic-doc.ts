@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
-import { ChipModule } from 'primeng/chip';
+import { ChipModule } from 'ark-ng/chip';
 
 @Component({
     selector: 'basic-doc',
@@ -15,10 +15,10 @@ import { ChipModule } from 'primeng/chip';
             </p>
         </app-docsectiontext>
         <div class="card flex items-center gap-2 flex-wrap">
-            <p-chip label="Action" />
-            <p-chip label="Comedy" />
-            <p-chip label="Mystery" />
-            <p-chip label="Thriller" [removable]="true" />
+            <ark-chip label="Action" />
+            <ark-chip label="Comedy" />
+            <ark-chip label="Mystery" />
+            <ark-chip label="Thriller" [removable]="true" />
         </div>
         <app-code></app-code>
     `

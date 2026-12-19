@@ -4,21 +4,21 @@ import { Customer } from '@/domain/customer';
 import { CustomerService } from '@/service/customerservice';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component } from '@angular/core';
-import { TableModule } from 'primeng/table';
+import { TableModule } from 'ark-ng/table';
 
 @Component({
     selector: 'columnresizescrollablemode-doc',
     standalone: true,
     imports: [CommonModule, TableModule, AppCode, DeferredDemo],
-    template: ` <p-deferred-demo (load)="loadDemoData()">
+    template: ` <ark-deferred-demo (load)="loadDemoData()">
             <div class="card">
-                <p-table [value]="customers" showGridlines [scrollable]="true" scrollHeight="400px" [resizableColumns]="true" [tableStyle]="{ 'min-width': '50rem' }">
+                <ark-table [value]="customers" showGridlines [scrollable]="true" scrollHeight="400px" [resizableColumns]="true" [tableStyle]="{ 'min-width': '50rem' }">
                     <ng-template #header>
                         <tr>
-                            <th pResizableColumn>Name</th>
-                            <th pResizableColumn>Country</th>
-                            <th pResizableColumn>Company</th>
-                            <th pResizableColumn>Representative</th>
+                            <th arkResizableColumn>Name</th>
+                            <th arkResizableColumn>Country</th>
+                            <th arkResizableColumn>Company</th>
+                            <th arkResizableColumn>Representative</th>
                         </tr>
                     </ng-template>
                     <ng-template #body let-customer>
@@ -29,9 +29,9 @@ import { TableModule } from 'primeng/table';
                             <td>{{ customer.representative.name }}</td>
                         </tr>
                     </ng-template>
-                </p-table>
+                </ark-table>
             </div>
-        </p-deferred-demo>
+        </ark-deferred-demo>
         <app-code></app-code>`,
     changeDetection: ChangeDetectionStrategy.OnPush
 })

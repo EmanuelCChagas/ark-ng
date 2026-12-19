@@ -3,18 +3,18 @@ import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { ChangeDetectorRef, Component, Inject, OnDestroy, OnInit, PLATFORM_ID } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
-import { MenuItem, SelectItem } from 'primeng/api';
-import { AvatarModule } from 'primeng/avatar';
-import { BadgeModule } from 'primeng/badge';
-import { ButtonModule } from 'primeng/button';
-import { ChartModule } from 'primeng/chart';
-import { DividerModule } from 'primeng/divider';
-import { DrawerModule } from 'primeng/drawer';
-import { KnobModule } from 'primeng/knob';
-import { OverlayBadgeModule } from 'primeng/overlaybadge';
-import { SelectButton } from 'primeng/selectbutton';
-import { ToggleSwitchModule } from 'primeng/toggleswitch';
-import { TooltipModule } from 'primeng/tooltip';
+import { MenuItem, SelectItem } from 'ark-ng/api';
+import { AvatarModule } from 'ark-ng/avatar';
+import { BadgeModule } from 'ark-ng/badge';
+import { ButtonModule } from 'ark-ng/button';
+import { ChartModule } from 'ark-ng/chart';
+import { DividerModule } from 'ark-ng/divider';
+import { DrawerModule } from 'ark-ng/drawer';
+import { KnobModule } from 'ark-ng/knob';
+import { OverlayBadgeModule } from 'ark-ng/overlaybadge';
+import { SelectButton } from 'ark-ng/selectbutton';
+import { ToggleSwitchModule } from 'ark-ng/toggleswitch';
+import { TooltipModule } from 'ark-ng/tooltip';
 import { Subscription } from 'rxjs';
 import { CardsApp } from './samples/cardsapp.component';
 import { ChatApp } from './samples/chatapp.component';
@@ -51,27 +51,38 @@ import { OverviewApp } from './samples/overviewapp.component';
     template: `
         <section class="landing-hero py-20 px-8 lg:px-20">
             <div class="flex flex-col items-center">
-                <h1 class="text-5xl font-bold text-center xl:text-left leading-tight">The Next-Gen UI Suite for <span class="font-bold text-primary">Angular</span></h1>
-                <p class="text-center mt-0 mb-8 text-surface-500 dark:text-surface-400 font-medium text-xl leading-relaxed lg:px-56">
-                    Enhance your web applications with PrimeNG's comprehensive suite of customizable, feature-rich UI components. With PrimeNG, turning your development vision into reality has never been easier.
+                <div class="inline-flex items-center gap-2 px-3 py-1 mb-6 text-xs font-semibold rounded-full bg-primary/10 text-primary border border-primary/20">
+                    <span>ArkNG v22</span>
+                    <span>·</span>
+                    <span>MIT Licensed</span>
+                    <span>·</span>
+                    <span>Zero &#64;primeuix Dependencies</span>
+                </div>
+                <h1 class="text-5xl font-bold text-center xl:text-left leading-tight">The MIT UI Suite for <span class="font-bold text-primary">Angular 22</span></h1>
+                <p class="text-center mt-0 mb-8 text-surface-500 dark:text-surface-400 font-medium text-xl leading-relaxed lg:px-40">
+                    ArkNG is an independent MIT-licensed fork of PrimeNG v21.1.10, ported to Angular 22 with zero &#64;primeuix dependencies, built-in design tokens, Tailwind CSS support, and 80+ accessible components.
                 </p>
-                <div class="flex items-center gap-4">
+                <div class="flex flex-wrap items-center justify-center gap-4">
                     <a [routerLink]="'installation'" class="linkbox linkbox-primary">
                         <span>Get Started</span>
                         <i class="pi pi-arrow-right ms-4"></i>
                     </a>
-                    <a href="https://github.com/primefaces/primeng" target="_blank" rel="noopener noreferrer" class="linkbox">
-                        <span>Give a Star</span>
-                        <i class="pi pi-star-fill ms-4 text-yellow-500"></i>
+                    <a [routerLink]="'button'" class="linkbox">
+                        <span>Browse Components</span>
+                        <i class="pi pi-compass ms-4"></i>
+                    </a>
+                    <a href="https://github.com/EmanuelCChagas/ark-ng" target="_blank" rel="noopener noreferrer" class="linkbox">
+                        <span>GitHub</span>
+                        <i class="pi pi-github ms-4"></i>
                     </a>
                 </div>
                 <div class="w-full flex lg:hidden items-center justify-center mt-16 mb-4">
-                    <p-selectbutton [(ngModel)]="selectedSampleOption" [options]="sampleOptions" optionLabel="title" styleClass="dark:border dark:border-white/20">
-                        <ng-template let-item pTemplate="item">
+                    <ark-selectbutton [(ngModel)]="selectedSampleOption" [options]="sampleOptions" optionLabel="title" styleClass="dark:border dark:border-white/20">
+                        <ng-template let-item arkTemplate="item">
                             <i [class]="item.icon"></i>
                             <div class="hidden sm:flex flex-1 text-sm font-medium leading-5">{{ item.title }}</div>
                         </ng-template>
-                    </p-selectbutton>
+                    </ark-selectbutton>
                 </div>
                 <div class="bg-surface-0 border border-black/10 dark:border-white/20 dark:bg-surface-950 w-full rounded-3xl p-0 flex lg:hidden items-start gap-6 overflow-hidden">
                     <ng-container *ngFor="let sampleOption of sampleOptions">
@@ -94,22 +105,8 @@ import { OverviewApp } from './samples/overviewapp.component';
                         >
                             <div class="flex items-center gap-3">
                                 <div class="w-11 h-11 border border-primary rounded-xl flex items-center justify-center">
-                                    <svg width="20" height="24" viewBox="0 0 20 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <path d="M14.65 11.0645L13.1283 10.7253L14.3119 12.4216V17.6803L18.3698 14.2876V8.52002L16.5099 9.19856L14.65 11.0645Z" fill="var(--p-primary-color)" />
-                                        <path d="M5.18078 11.0645L6.70251 10.7253L5.51894 12.4216V17.6803L1.46098 14.2876V8.52002L3.32088 9.19856L5.18078 11.0645Z" fill="var(--p-primary-color)" />
-                                        <path
-                                            fill-rule="evenodd"
-                                            clip-rule="evenodd"
-                                            d="M6.02649 12.7634L7.37914 10.7278L8.22455 11.2367H11.6062L12.4516 10.7278L13.8042 12.7634V20.397L12.7898 21.9237L11.6062 23.1111H8.22455L7.04098 21.9237L6.02649 20.397V12.7634Z"
-                                            fill="var(--p-primary-color)"
-                                        />
-                                        <path d="M14.311 20.9058L16.5091 18.7005V16.4952L14.311 18.3612V20.9058Z" fill="var(--p-primary-color)" />
-                                        <path d="M5.51868 20.9058L3.32062 18.7005V16.4952L5.51868 18.3612V20.9058Z" fill="var(--p-primary-color)" />
-                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M9.578 0.888672H7.7177L6.36505 4.11174L8.56311 10.5579H11.4375L13.4665 4.11174L12.1138 0.888672H10.2543V10.5578H9.578V0.888672Z" fill="var(--p-primary-color)" />
-                                        <path d="M8.56283 10.5575L1.29232 7.84329L0.277832 3.60242L6.53385 4.11132L8.73191 10.5575H8.56283Z" fill="var(--p-primary-color)" />
-                                        <path d="M11.4372 10.5575L18.7077 7.84329L19.7222 3.60242L13.2971 4.11132L11.2681 10.5575H11.4372Z" fill="var(--p-primary-color)" />
-                                        <path d="M13.8041 3.60283L17.3548 3.26356L14.9876 0.888672H12.6205L13.8041 3.60283Z" fill="var(--p-primary-color)" />
-                                        <path d="M6.02676 3.60283L2.47604 3.26356L4.84318 0.888672H7.21033L6.02676 3.60283Z" fill="var(--p-primary-color)" />
+                                    <svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M16 5.5L6.5 25.5H10.8L12.8 20.9H19.2L21.2 25.5H25.5L16 5.5ZM14.3 17.3L16 13.2L17.7 17.3H14.3Z" fill="var(--ark-primary-color)" />
                                     </svg>
                                 </div>
                                 <div
@@ -117,15 +114,15 @@ import { OverviewApp } from './samples/overviewapp.component';
                                         hidden: isSlimMenu,
                                         block: !isSlimMenu
                                     }"
-                                    class="text-surface-950 dark:text-surface-0 font-medium text-3xl"
+                                    class="text-surface-950 dark:text-surface-0 font-semibold text-2xl tracking-tight"
                                 >
-                                    Prime
+                                    ArkNG
                                 </div>
                             </div>
                             <div class="mt-10 flex flex-col gap-2">
                                 <div
                                     *ngFor="let navItem of sampleAppsSidebarNavs"
-                                    [pTooltip]="isSlimMenu ? navItem.title : null"
+                                    [arkTooltip]="isSlimMenu ? navItem.title : null"
                                     (click)="setSelectedSampleAppsSidebarNav(navItem.title)"
                                     class="px-4 py-1 flex items-center gap-1 cursor-pointer text-base rounded-lg transition-all select-none"
                                     [ngClass]="{
@@ -162,7 +159,7 @@ import { OverviewApp } from './samples/overviewapp.component';
                             <div class="mt-10 flex flex-col gap-2">
                                 <div
                                     *ngIf="false"
-                                    [pTooltip]="isSlimMenu ? 'Expanded Mode' : null"
+                                    [arkTooltip]="isSlimMenu ? 'Expanded Mode' : null"
                                     class="px-4 py-1 flex items-center gap-1 cursor-pointer text-base rounded-lg transition-all select-none text-muted-color hover:bg-emphasis"
                                     [ngClass]="{
                                         'w-12 justify-center py-4': isSlimMenu,
@@ -179,7 +176,7 @@ import { OverviewApp } from './samples/overviewapp.component';
                                 </div>
                                 <div
                                     *ngFor="let navItem of sampleAppsSidebarNavsMore"
-                                    [pTooltip]="isSlimMenu ? navItem.title : null"
+                                    [arkTooltip]="isSlimMenu ? navItem.title : null"
                                     (click)="dashboardSidebarVisible = true"
                                     class="px-4 py-1 flex items-center gap-1 cursor-pointer text-base rounded-lg transition-all select-none"
                                     [ngClass]="{
@@ -194,9 +191,9 @@ import { OverviewApp } from './samples/overviewapp.component';
                                     <span [class]="isSlimMenu ? 'hidden' : 'font-medium leading-none'">{{ navItem.title }}</span>
                                 </div>
                             </div>
-                            <p-divider />
+                            <ark-divider />
                             <div [class]="isSlimMenu ? 'justify-center' : ' gap-3'" class="flex items-center">
-                                <p-avatar image="https://www.primefaces.org/cdn/primevue/images/landing/apps/main-avatar.png" size="large" shape="circle" class="shrink-0" />
+                                <ark-avatar image="https://www.primefaces.org/cdn/primevue/images/landing/apps/main-avatar.png" size="large" shape="circle" class="shrink-0" />
                                 <div>
                                     <div [class]="isSlimMenu ? 'hidden' : 'text-base font-medium text-color leading-5'">Robin Jonas</div>
                                     <div [class]="isSlimMenu ? 'hidden' : 'text-sm text-muted-color mt-1'">hi&#64;robin.xyz</div>
@@ -212,54 +209,54 @@ import { OverviewApp } from './samples/overviewapp.component';
                     <customers-app *ngIf="selectedSampleAppsSidebarNav === 'Customers'" />
                 </div>
             </div>
-            <p-drawer [(visible)]="dashboardSidebarVisible" position="right" closeIcon="pi pi-sign-out" styleClass="!max-w-2xl !w-full !h-screen rounded-l-2xl">
+            <ark-drawer [(visible)]="dashboardSidebarVisible" position="right" closeIcon="pi pi-sign-out" styleClass="!max-w-2xl !w-full !h-screen rounded-l-2xl">
                 <ng-template #headless>
                     <div class="flex flex-col h-screen overflow-auto">
                         <div class="">
                             <div class="flex align-items-center gap-3 p-6">
-                                <p-avatar image="https://www.primefaces.org/cdn/primevue/images/landing/apps/avatar11.jpg" size="large" class="rounded-xl overflow-hidden" />
+                                <ark-avatar image="https://www.primefaces.org/cdn/primevue/images/landing/apps/avatar11.jpg" size="large" class="rounded-xl overflow-hidden" />
                                 <div class="flex-1">
                                     <div class="leading-6 text-color font-medium">Brook Simmons</div>
                                     <div class="mt-1 leading-5 text-muted-color text-sm">Sales Executive</div>
                                 </div>
-                                <p-button (onClick)="dashboardSidebarVisible = false" icon="pi pi-sign-out" text rounded severity="secondary" />
+                                <ark-button (onClick)="dashboardSidebarVisible = false" icon="pi pi-sign-out" text rounded severity="secondary" />
                             </div>
-                            <p-selectbutton [(ngModel)]="selectedSidebarOption" [options]="sidebarOptions" class="w-full px-6 py-3" styleClass="flex-1 w-full py-2.5">
-                                <ng-template pTemplate="item" let-item>
+                            <ark-selectbutton [(ngModel)]="selectedSidebarOption" [options]="sidebarOptions" class="w-full px-6 py-3" styleClass="flex-1 w-full py-2.5">
+                                <ng-template arkTemplate="item" let-item>
                                     <span class="text-sm">{{ item }}</span>
                                 </ng-template>
-                            </p-selectbutton>
+                            </ark-selectbutton>
                         </div>
                         <div *ngIf="selectedSidebarOption === 'Interaction Logs'" class="h-[calc(100%-172px)] flex flex-col gap-4 p-6">
                             <div class="h-1/3 flex flex-col p-3 rounded-xl bg-emphasis">
                                 <div class="flex items-start justify-between">
                                     <div class="leading-6 font-medium text-color">Call Logs</div>
-                                    <p-button icon="pi pi-download text-sm" styleClass="w-8 h-8 !border-surface !bg-surface-0 dark:!bg-surface-900 hover:opacity-75 transition-all" severity="secondary" text />
+                                    <ark-button icon="pi pi-download text-sm" styleClass="w-8 h-8 !border-surface !bg-surface-0 dark:!bg-surface-900 hover:opacity-75 transition-all" severity="secondary" text />
                                 </div>
                                 <div class="overflow-y-auto flex-1 bg-surface-0 dark:bg-surface-900 mt-2 flex flex-col rounded-lg overflow-hidden divide-y divide-surface-200 dark:divide-surface-800">
                                     <div *ngFor="let data of callLogs" class="flex items-center gap-3 p-2">
-                                        <p-overlayBadge severity="success" styleClass="w-fit">
-                                            <p-avatar [image]="data.image" size="normal" styleClass="rounded-md w-10 h-10 overflow-hidden flex" />
-                                        </p-overlayBadge>
+                                        <ark-overlayBadge severity="success" styleClass="w-fit">
+                                            <ark-avatar [image]="data.image" size="normal" styleClass="rounded-md w-10 h-10 overflow-hidden flex" />
+                                        </ark-overlayBadge>
 
                                         <div class="flex-1">
                                             <div class="text-sm leading-5 font-medium text-color">{{ data.name }}</div>
                                             <div class="mt-1 text-sm leading-5 text-muted-color">{{ data.time }}</div>
                                         </div>
-                                        <p-button icon="pi pi-phone text-sm" text styleClass="bg-primary/10 dark:bg-primary/20 w-8 h-8" />
+                                        <ark-button icon="pi pi-phone text-sm" text styleClass="bg-primary/10 dark:bg-primary/20 w-8 h-8" />
                                     </div>
                                 </div>
                             </div>
                             <div class="h-1/3 flex flex-col p-3 rounded-xl bg-emphasis">
                                 <div class="flex items-start justify-between">
                                     <div class="leading-6 font-medium text-color">Email Records</div>
-                                    <p-button icon="pi pi-download text-sm" styleClass="w-8 h-8 !border-surface !bg-surface-0 dark:!bg-surface-900 hover:opacity-75 transition-all" severity="secondary" text />
+                                    <ark-button icon="pi pi-download text-sm" styleClass="w-8 h-8 !border-surface !bg-surface-0 dark:!bg-surface-900 hover:opacity-75 transition-all" severity="secondary" text />
                                 </div>
                                 <div class="overflow-y-auto flex-1 bg-surface-0 dark:bg-surface-900 mt-2 flex flex-col rounded-lg overflow-hidden divide-y divide-surface-200 dark:divide-surface-800">
                                     <div *ngFor="let data of emailRecords" class="flex items-center gap-3 p-2">
-                                        <p-overlayBadge severity="danger" styleClass="w-fit">
-                                            <p-avatar [image]="data.image" size="normal" styleClass="rounded-md overflow-hidden w-10 h-10 flex" />
-                                        </p-overlayBadge>
+                                        <ark-overlayBadge severity="danger" styleClass="w-fit">
+                                            <ark-avatar [image]="data.image" size="normal" styleClass="rounded-md overflow-hidden w-10 h-10 flex" />
+                                        </ark-overlayBadge>
 
                                         <div class="w-1/5 text-sm leading-5 font-medium text-color">{{ data.name }}</div>
                                         <div class="flex-1">
@@ -279,7 +276,7 @@ import { OverviewApp } from './samples/overviewapp.component';
                             <div class="h-1/3 flex flex-col p-3 rounded-xl bg-emphasis">
                                 <div class="flex items-start justify-between">
                                     <div class="leading-6 font-medium text-color">Meeting Notes</div>
-                                    <p-button icon="pi pi-download text-sm" styleClass="w-8 h-8 !border-surface !bg-surface-0 dark:!bg-surface-900 hover:opacity-75 transition-all leading-none" severity="secondary" text />
+                                    <ark-button icon="pi pi-download text-sm" styleClass="w-8 h-8 !border-surface !bg-surface-0 dark:!bg-surface-900 hover:opacity-75 transition-all leading-none" severity="secondary" text />
                                 </div>
                                 <div class="overflow-y-auto flex-1 bg-surface-0 dark:bg-surface-900 mt-2 p-4 flex flex-col rounded-lg overflow-hidden">
                                     <div class="flex items-start justify-between gap-1">
@@ -312,7 +309,7 @@ import { OverviewApp } from './samples/overviewapp.component';
                                     <div *ngFor="let pref of data.prefs" class="flex items-center gap-2">
                                         <i class="text-lg text-color" [class]="pref.icon"></i>
                                         <div class="font-medium text-color flex-1">{{ pref.title }}</div>
-                                        <p-toggleswitch [(ngModel)]="pref.checked" />
+                                        <ark-toggleswitch [(ngModel)]="pref.checked" />
                                     </div>
                                 </div>
                             </div>
@@ -322,7 +319,7 @@ import { OverviewApp } from './samples/overviewapp.component';
                                 <div class="flex items-start justify-between gap-2">
                                     <div class="font-medium text-color mt-0.5">{{ data.title }}</div>
                                     <a [href]="data.link" target="_blank" rel="noopener">
-                                        <p-button icon="pi pi-arrow-up-right text-sm !leading-none" styleClass="w-8 h-8 !border-surface !bg-surface-0 dark:!bg-surface-900" severity="secondary" text />
+                                        <ark-button icon="pi pi-arrow-up-right text-sm !leading-none" styleClass="w-8 h-8 !border-surface !bg-surface-0 dark:!bg-surface-900" severity="secondary" text />
                                     </a>
                                 </div>
                                 <img class="w-full rounded-lg mt-2 block" [src]="data.image" alt="Opportunutiy Image" />
@@ -338,7 +335,7 @@ import { OverviewApp } from './samples/overviewapp.component';
                                         <div class="font-medium text-color p-2">Customer Satisfaction Score</div>
                                     </div>
                                     <div class="flex-1 py-4 mt-2 flex items-center justify-center rounded-lg bg-surface-0 dark:bg-surface-900 shadow-sm">
-                                        <p-knob [(ngModel)]="customerSatisfaction" [size]="150" [strokeWidth]="8" valueTemplate="{value}%" styleClass="pointer-events-none" />
+                                        <ark-knob [(ngModel)]="customerSatisfaction" [size]="150" [strokeWidth]="8" valueTemplate="{value}%" styleClass="pointer-events-none" />
                                     </div>
                                 </div>
                                 <div class="w-full h-full flex flex-col p-3 rounded-xl bg-emphasis">
@@ -357,26 +354,26 @@ import { OverviewApp } from './samples/overviewapp.component';
                                         <div class="font-medium text-color p-2">Product Usage</div>
                                     </div>
                                     <div class="flex-1 mt-2 py-4 rounded-lg bg-surface-0 dark:bg-surface-900 shadow-sm">
-                                        <p-chart type="line" [data]="lineChartData" [options]="lineChartOptions" styleClass="min-h-44 w-full" width="100%" height="11rem" />
+                                        <ark-chart type="line" [data]="lineChartData" [options]="lineChartOptions" styleClass="min-h-44 w-full" width="100%" height="11rem" />
                                     </div>
                                 </div>
                                 <div class="w-full h-full flex flex-col p-3 rounded-xl bg-emphasis">
                                     <div class="font-medium text-color p-2">Churn Risk</div>
                                     <div class="flex-1 py-4 mt-2 flex items-center justify-center rounded-lg bg-surface-0 dark:bg-surface-900 shadow-sm">
-                                        <p-knob [(ngModel)]="churnRisk" [size]="150" [strokeWidth]="8" valueTemplate="{value}%" class="pointer-events-none" />
+                                        <ark-knob [(ngModel)]="churnRisk" [size]="150" [strokeWidth]="8" valueTemplate="{value}%" class="pointer-events-none" />
                                     </div>
                                 </div>
                             </div>
                             <div class="mt-4 w-full flex flex-col p-3 rounded-xl bg-emphasis">
                                 <div class="font-medium text-color p-2">Total Purchases</div>
                                 <div class="flex-1 py-4 px-2 w-full mt-2 flex items-center justify-center rounded-lg bg-surface-0 dark:bg-surface-900 shadow-sm">
-                                    <p-chart type="bar" [data]="chartData2" [options]="chartOptions2" height="15rem" class="w-full" />
+                                    <ark-chart type="bar" [data]="chartData2" [options]="chartOptions2" height="15rem" class="w-full" />
                                 </div>
                             </div>
                         </div>
                     </div>
                 </ng-template>
-            </p-drawer>
+            </ark-drawer>
         </section>
     `
 })
@@ -679,8 +676,8 @@ export class HeroSectionComponent implements OnInit, OnDestroy {
 
     setChartData() {
         const documentStyle = getComputedStyle(document.documentElement);
-        const borderColor = documentStyle.getPropertyValue('--p-content-border-color');
-        const hoverBackgroundColor = documentStyle.getPropertyValue('--p-primary-color');
+        const borderColor = documentStyle.getPropertyValue('--ark-content-border-color');
+        const hoverBackgroundColor = documentStyle.getPropertyValue('--ark-primary-color');
 
         return {
             labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
@@ -705,10 +702,10 @@ export class HeroSectionComponent implements OnInit, OnDestroy {
 
     setChartOptions() {
         const documentStyle = getComputedStyle(document.documentElement);
-        const backgroundColor = documentStyle.getPropertyValue('--p-content-background');
-        const textColor = documentStyle.getPropertyValue('--p-text-color');
-        const borderColor = documentStyle.getPropertyValue('--p-content-border-color');
-        const textMutedColor = documentStyle.getPropertyValue('--p-text-muted-color');
+        const backgroundColor = documentStyle.getPropertyValue('--ark-content-background');
+        const textColor = documentStyle.getPropertyValue('--ark-text-color');
+        const borderColor = documentStyle.getPropertyValue('--ark-content-border-color');
+        const textMutedColor = documentStyle.getPropertyValue('--ark-text-muted-color');
 
         const getOrCreateTooltip = (chart) => {
             let tooltipEl = chart.canvas.parentNode.querySelector('div.chartjs-tooltip');
@@ -901,10 +898,10 @@ export class HeroSectionComponent implements OnInit, OnDestroy {
 
     setLineChartOptions() {
         const documentStyle = getComputedStyle(document.documentElement);
-        const backgroundColor = documentStyle.getPropertyValue('--p-content-background');
-        const textColor = documentStyle.getPropertyValue('--p-text-color');
-        const borderColor = documentStyle.getPropertyValue('--p-content-border-color');
-        const textMutedColor = documentStyle.getPropertyValue('--p-text-muted-color');
+        const backgroundColor = documentStyle.getPropertyValue('--ark-content-background');
+        const textColor = documentStyle.getPropertyValue('--ark-text-color');
+        const borderColor = documentStyle.getPropertyValue('--ark-content-border-color');
+        const textMutedColor = documentStyle.getPropertyValue('--ark-text-muted-color');
 
         const getOrCreateTooltip = (chart) => {
             let tooltipEl = chart.canvas.parentNode.querySelector('div.chartjs-tooltip');

@@ -9,7 +9,7 @@ import { AppCode } from '@/components/doc/app.code';
     imports: [AppDocSectionText, AppCode],
     template: `
         <app-docsectiontext>
-            <p>Add <i>providePrimeNG</i> to the list of providers in your <i>app.config.ts</i> and use the <i>theme</i> property to configure a theme such as Aura.</p>
+            <p>Add <i>provideArkNG</i> to the list of providers in your <i>app.config.ts</i>. ArkNG applies its built-in visual style automatically and lets you override colors, design tokens, or CSS options directly under <i>theme</i>.</p>
             <app-code [code]="code" [hideToggleCode]="true"></app-code>
         </app-docsectiontext>
     `
@@ -17,16 +17,11 @@ import { AppCode } from '@/components/doc/app.code';
 export class ProviderDoc {
     code: Code = {
         typescript: `import { ApplicationConfig } from '@angular/core';
-import { providePrimeNG } from 'primeng/config';
-import Aura from '@primeuix/themes/aura';
+import { provideArkNG } from 'ark-ng/config';
 
 export const appConfig: ApplicationConfig = {
     providers: [
-        providePrimeNG({
-            theme: {
-                preset: Aura
-            }
-        })
+        provideArkNG()
     ]
 };`
     };

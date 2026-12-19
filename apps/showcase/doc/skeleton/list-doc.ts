@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { AppCode } from '@/components/doc/app.code';
-import { SkeletonModule } from 'primeng/skeleton';
+import { SkeletonModule } from 'ark-ng/skeleton';
 
 @Component({
     selector: 'list-doc',
@@ -16,37 +16,37 @@ import { SkeletonModule } from 'primeng/skeleton';
                 <ul class="m-0 p-0 list-none">
                     <li class="mb-4">
                         <div class="flex">
-                            <p-skeleton shape="circle" size="4rem" class="mr-2" />
+                            <ark-skeleton shape="circle" size="4rem" class="mr-2" />
                             <div class="self-center" style="flex: 1">
-                                <p-skeleton width="100%" class="mb-2" />
-                                <p-skeleton width="75%" />
+                                <ark-skeleton width="100%" class="mb-2" />
+                                <ark-skeleton width="75%" />
                             </div>
                         </div>
                     </li>
                     <li class="mb-4">
                         <div class="flex">
-                            <p-skeleton shape="circle" size="4rem" class="mr-2" />
+                            <ark-skeleton shape="circle" size="4rem" class="mr-2" />
                             <div class="self-center" style="flex: 1">
-                                <p-skeleton width="100%" class="mb-2" />
-                                <p-skeleton width="75%" />
+                                <ark-skeleton width="100%" class="mb-2" />
+                                <ark-skeleton width="75%" />
                             </div>
                         </div>
                     </li>
                     <li class="mb-4">
                         <div class="flex">
-                            <p-skeleton shape="circle" size="4rem" class="mr-2" />
+                            <ark-skeleton shape="circle" size="4rem" class="mr-2" />
                             <div class="self-center" style="flex: 1">
-                                <p-skeleton width="100%" class="mb-2" />
-                                <p-skeleton width="75%" />
+                                <ark-skeleton width="100%" class="mb-2" />
+                                <ark-skeleton width="75%" />
                             </div>
                         </div>
                     </li>
                     <li>
                         <div class="flex">
-                            <p-skeleton shape="circle" size="4rem" class="mr-2" />
+                            <ark-skeleton shape="circle" size="4rem" class="mr-2" />
                             <div class="self-center" style="flex: 1">
-                                <p-skeleton width="100%" class="mb-2" />
-                                <p-skeleton width="75%" />
+                                <ark-skeleton width="100%" class="mb-2" />
+                                <ark-skeleton width="75%" />
                             </div>
                         </div>
                     </li>

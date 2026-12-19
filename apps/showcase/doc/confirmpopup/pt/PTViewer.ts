@@ -1,9 +1,9 @@
 import { AppDocPtViewer, getPTOptions } from '@/components/doc/app.docptviewer';
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { ConfirmationService } from 'primeng/api';
-import { ButtonModule } from 'primeng/button';
-import { ConfirmPopupModule } from 'primeng/confirmpopup';
+import { ConfirmationService } from 'ark-ng/api';
+import { ButtonModule } from 'ark-ng/button';
+import { ConfirmPopupModule } from 'ark-ng/confirmpopup';
 
 @Component({
     selector: 'confirmpopup-pt-viewer',
@@ -12,8 +12,8 @@ import { ConfirmPopupModule } from 'primeng/confirmpopup';
     providers: [ConfirmationService],
     template: `
         <app-docptviewer [docs]="docs">
-            <p-confirmpopup />
-            <p-button (onClick)="confirm($event)" label="Open Popup" outlined></p-button>
+            <ark-confirmpopup />
+            <ark-button (onClick)="confirm($event)" label="Open Popup" outlined></ark-button>
         </app-docptviewer>
     `
 })

@@ -1,7 +1,7 @@
 import { AppCodeModule } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { Component } from '@angular/core';
-import { InplaceModule } from 'primeng/inplace';
+import { InplaceModule } from 'ark-ng/inplace';
 
 @Component({
     selector: 'basic-doc',
@@ -12,7 +12,7 @@ import { InplaceModule } from 'primeng/inplace';
             <p><i>Inplace</i> component requires <i>display</i> and <i>content</i> templates to define the content of each state.</p>
         </app-docsectiontext>
         <div class="card">
-            <p-inplace>
+            <ark-inplace>
                 <ng-template #display>
                     <span>View Content</span>
                 </ng-template>
@@ -22,7 +22,7 @@ import { InplaceModule } from 'primeng/inplace';
                         consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
                     </p>
                 </ng-template>
-            </p-inplace>
+            </ark-inplace>
         </div>
         <app-code></app-code>
     `

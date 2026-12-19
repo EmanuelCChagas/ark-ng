@@ -2,10 +2,10 @@ import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { ConfirmationService, MessageService } from 'primeng/api';
-import { ButtonModule } from 'primeng/button';
-import { ConfirmPopupModule } from 'primeng/confirmpopup';
-import { ToastModule } from 'primeng/toast';
+import { ConfirmationService, MessageService } from 'ark-ng/api';
+import { ButtonModule } from 'ark-ng/button';
+import { ConfirmPopupModule } from 'ark-ng/confirmpopup';
+import { ToastModule } from 'ark-ng/toast';
 
 @Component({
     selector: 'template-doc',
@@ -16,16 +16,16 @@ import { ToastModule } from 'primeng/toast';
             <p>Content section can be customized using <i>content</i> template.</p>
         </app-docsectiontext>
         <div class="card flex justify-center">
-            <p-toast />
-            <p-confirmpopup>
+            <ark-toast />
+            <ark-confirmpopup>
                 <ng-template #content let-message>
                     <div class="flex flex-col items-center w-full gap-4 border-b border-surface-200 dark:border-surface-700 p-4 mb-4 pb-0">
                         <i [class]="message.icon" class="!text-6xl text-primary-500"></i>
                         <p>{{ message.message }}</p>
                     </div>
                 </ng-template>
-            </p-confirmpopup>
-            <p-button (click)="confirm($event)" label="Save" />
+            </ark-confirmpopup>
+            <ark-button (click)="confirm($event)" label="Save" />
         </div>
         <app-code></app-code>
     `,

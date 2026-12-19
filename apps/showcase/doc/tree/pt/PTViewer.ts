@@ -1,8 +1,8 @@
 import { AppDocPtViewer, getPTOptions } from '@/components/doc/app.docptviewer';
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, signal } from '@angular/core';
-import { TreeNode } from 'primeng/api';
-import { TreeModule } from 'primeng/tree';
+import { TreeNode } from 'ark-ng/api';
+import { TreeModule } from 'ark-ng/tree';
 import { NodeService } from '@/service/nodeservice';
 
 @Component({
@@ -12,7 +12,7 @@ import { NodeService } from '@/service/nodeservice';
     providers: [NodeService],
     template: `
         <app-docptviewer [docs]="docs">
-            <p-tree [value]="nodes()" [(selection)]="selectedKey" filter selectionMode="checkbox" class="w-full md:w-[30rem]" />
+            <ark-tree [value]="nodes()" [(selection)]="selectedKey" filter selectionMode="checkbox" class="w-full md:w-[30rem]" />
         </app-docptviewer>
     `
 })

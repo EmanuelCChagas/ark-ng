@@ -1,8 +1,8 @@
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { Component } from '@angular/core';
-import { ButtonModule } from 'primeng/button';
-import { PanelModule } from 'primeng/panel';
+import { ButtonModule } from 'ark-ng/button';
+import { PanelModule } from 'ark-ng/panel';
 
 @Component({
     selector: 'pcprefix-doc',
@@ -16,7 +16,7 @@ import { PanelModule } from 'primeng/panel';
             </p>
         </app-docsectiontext>
         <div class="card flex justify-center">
-            <p-button
+            <ark-button
                 type="button"
                 label="Messages"
                 icon="pi pi-inbox"

@@ -1,9 +1,9 @@
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { Component } from '@angular/core';
-import { ButtonModule } from 'primeng/button';
-import { DialogModule } from 'primeng/dialog';
-import { InputTextModule } from 'primeng/inputtext';
+import { ButtonModule } from 'ark-ng/button';
+import { DialogModule } from 'ark-ng/dialog';
+import { InputTextModule } from 'ark-ng/inputtext';
 
 @Component({
     selector: 'dialog-doc',
@@ -13,22 +13,22 @@ import { InputTextModule } from 'primeng/inputtext';
         <app-docsectiontext>
             <p>Overlays such as Dialog and Drawer are positioned relative to the viewport and have their own animations.</p>
             <div class="card flex justify-center">
-                <p-button (click)="showDialog()" label="Show" />
-                <p-dialog header="Edit Profile" [modal]="true" [(visible)]="visible" [style]="{ width: '25rem' }" styleClass="demo-dialog">
-                    <span class="p-text-secondary block mb-8">Update your information.</span>
+                <ark-button (click)="showDialog()" label="Show" />
+                <ark-dialog header="Edit Profile" [modal]="true" [(visible)]="visible" [style]="{ width: '25rem' }" styleClass="demo-dialog">
+                    <span class="ark-text-secondary block mb-8">Update your information.</span>
                     <div class="flex items-center gap-4 mb-4">
                         <label for="username" class="font-semibold w-24">Username</label>
-                        <input pInputText id="username" class="flex-auto" autocomplete="off" />
+                        <input arkInputText id="username" class="flex-auto" autocomplete="off" />
                     </div>
                     <div class="flex items-center gap-4 mb-8">
                         <label for="email" class="font-semibold w-24">Email</label>
-                        <input pInputText id="email" class="flex-auto" autocomplete="off" />
+                        <input arkInputText id="email" class="flex-auto" autocomplete="off" />
                     </div>
                     <div class="flex justify-end gap-2">
-                        <p-button label="Cancel" severity="secondary" (click)="visible = false" />
-                        <p-button label="Save" (click)="visible = false" />
+                        <ark-button label="Cancel" severity="secondary" (click)="visible = false" />
+                        <ark-button label="Save" (click)="visible = false" />
                     </div>
-                </p-dialog>
+                </ark-dialog>
             </div>
             <app-code [code]="code" hideToggleCode hideStackBlitz></app-code>
         </app-docsectiontext>
@@ -36,11 +36,11 @@ import { InputTextModule } from 'primeng/inputtext';
     styles: [
         `
             :host::ng-deep {
-                .demo-dialog.p-dialog-enter-active {
+                .demo-dialog.ark-dialog-enter-active {
                     animation: demo-dialog-in 500ms ease-out;
                 }
 
-                .demo-dialog.p-dialog-leave-active {
+                .demo-dialog.ark-dialog-leave-active {
                     animation: demo-dialog-out 300ms ease-in;
                 }
             }
@@ -70,11 +70,11 @@ export class DialogDoc {
     }
 
     code = {
-        typescript: `.p-dialog-enter-active {
+        typescript: `.ark-dialog-enter-active {
     animation: demo-dialog-in 500ms ease-out;
 }
     
-.p-dialog-leave-active {
+.ark-dialog-leave-active {
     animation: demo-dialog-out 300ms ease-in;
 }
 

@@ -2,10 +2,10 @@ import { DesignerService } from '@/service/designerservice';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, EventEmitter, inject, input, Input, model, OnInit, Output } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { $dt } from '@primeuix/themes';
-import { AutoCompleteModule } from 'primeng/autocomplete';
-import { TooltipModule } from 'primeng/tooltip';
-import { UniqueComponentId } from 'primeng/utils';
+import { AutoCompleteModule } from 'ark-ng/autocomplete';
+import { $dt } from 'ark-ng/config';
+import { TooltipModule } from 'ark-ng/tooltip';
+import { UniqueComponentId } from 'ark-ng/utils';
 
 @Component({
     selector: 'design-token-field',
@@ -19,7 +19,7 @@ import { UniqueComponentId } from 'primeng/utils';
             </button>
         </div>
         <div [id]="id" class="relative">
-            <p-autocomplete
+            <ark-autocomplete
                 [class.ng-invalid]="isInvalid()"
                 [class.ng-dirty]="isInvalid()"
                 [class.ng-pristine]="!isInvalid()"
@@ -55,7 +55,7 @@ import { UniqueComponentId } from 'primeng/utils';
                 [disabled]="designerService.isThemeViewOnly()"
             >
                 <ng-template #item let-option>
-                    <div [pTooltip]="getTooltipData(option)" tooltipPosition="left" class="w-full flex items-center justify-between gap-4 px-2">
+                    <div [arkTooltip]="getTooltipData(option)" tooltipPosition="left" class="w-full flex items-center justify-between gap-4 px-2">
                         <span>{{ option.label }}</span>
                         @if (getIsColor(option)) {
                             <div *ngIf="option.isColor" class="border border-surface-200 dark:border-surface-700 w-4 h-4 rounded-full" [style]="{ backgroundColor: designerService.resolveColorPlain(option.value) }"></div>
@@ -66,7 +66,7 @@ import { UniqueComponentId } from 'primeng/utils';
                         }
                     </div>
                 </ng-template>
-            </p-autocomplete>
+            </ark-autocomplete>
             <div *ngIf="isColorType()" class="absolute right-[4px] top-1/2 -mt-2 w-4 h-4 rounded-md border border-surface-300 dark:border-surface-600" [style]="{ backgroundColor: previewColor() }"></div>
         </div>
     </div>`,

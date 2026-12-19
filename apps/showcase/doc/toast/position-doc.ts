@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
-import { MessageService } from 'primeng/api';
+import { MessageService } from 'ark-ng/api';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { AppCode } from '@/components/doc/app.code';
-import { ToastModule } from 'primeng/toast';
-import { ButtonModule } from 'primeng/button';
-import { Ripple } from 'primeng/ripple';
+import { ToastModule } from 'ark-ng/toast';
+import { ButtonModule } from 'ark-ng/button';
+import { Ripple } from 'ark-ng/ripple';
 
 @Component({
     selector: 'position-doc',
@@ -15,13 +15,13 @@ import { Ripple } from 'primeng/ripple';
             <p>Location of the toast is customized with the <i>position</i> property. Valid values are <i>top-left</i>, <i>top-center</i>, <i>top-right</i>, <i>bottom-left</i>, <i>bottom-center</i>, <i>bottom-right</i> and <i>center</i>.</p>
         </app-docsectiontext>
         <div class="card flex justify-center">
-            <p-toast position="top-left" key="tl" />
-            <p-toast position="bottom-left" key="bl" />
-            <p-toast position="bottom-right" key="br" />
+            <ark-toast position="top-left" key="tl" />
+            <ark-toast position="bottom-left" key="bl" />
+            <ark-toast position="bottom-right" key="br" />
             <div class="flex flex-wrap gap-2">
-                <p-button pRipple (click)="showTopLeft()" label="Top Left" />
-                <p-button pRipple (click)="showBottomLeft()" label="Bottom Left" />
-                <p-button pRipple (click)="showBottomRight()" label="Bottom Right" />
+                <ark-button arkRipple (click)="showTopLeft()" label="Top Left" />
+                <ark-button arkRipple (click)="showBottomLeft()" label="Bottom Left" />
+                <ark-button arkRipple (click)="showBottomRight()" label="Bottom Right" />
             </div>
         </div>
         <app-code></app-code>

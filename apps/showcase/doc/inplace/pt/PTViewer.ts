@@ -1,7 +1,7 @@
 import { AppDocPtViewer, getPTOptions } from '@/components/doc/app.docptviewer';
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { InplaceModule } from 'primeng/inplace';
+import { InplaceModule } from 'ark-ng/inplace';
 
 @Component({
     selector: 'inplace-pt-viewer',
@@ -9,7 +9,7 @@ import { InplaceModule } from 'primeng/inplace';
     imports: [CommonModule, AppDocPtViewer, InplaceModule],
     template: `
         <app-docptviewer [docs]="docs">
-            <p-inplace>
+            <ark-inplace>
                 <ng-template #display> View Content </ng-template>
                 <ng-template #content>
                     <p class="m-0">
@@ -17,7 +17,7 @@ import { InplaceModule } from 'primeng/inplace';
                         consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
                     </p>
                 </ng-template>
-            </p-inplace>
+            </ark-inplace>
         </app-docptviewer>
     `
 })

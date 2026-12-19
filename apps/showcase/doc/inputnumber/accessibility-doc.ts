@@ -66,14 +66,14 @@ import { Component } from '@angular/core';
 export class AccessibilityDoc {
     code: Code = {
         html: `<label for="price">Price</label>
-<p-inputnumber inputId="price" />
+<ark-inputnumber inputId="price" />
 
 <span id="label_number">Number</span>
-<p-inputnumber ariaLabelledBy="label_number" />
+<ark-inputnumber ariaLabelledBy="label_number" />
 
-<p-inputnumber ariaLabel="Number" />
+<ark-inputnumber ariaLabel="Number" />
 
-<p-inputnumber ariaDescribedBy="describe" />
+<ark-inputnumber ariaDescribedBy="describe" />
 <small id="describe">Information</small>`
     };
 }

@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { MeterGroupModule } from 'primeng/metergroup';
+import { MeterGroupModule } from 'ark-ng/metergroup';
 import { AppCodeModule } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 
@@ -12,11 +12,11 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             <p>MeterGroup requires a <i>value</i> as the data to display where each item in the collection should be a type of <i>MeterItem</i>.</p>
         </app-docsectiontext>
         <div class="card">
-            <p-metergroup [value]="value" />
+            <ark-metergroup [value]="value" />
         </div>
         <app-code></app-code>
     `
 })
 export class BasicDoc {
-    value = [{ label: 'Space used', value: 15, color: 'var(--p-primary-color)' }];
+    value = [{ label: 'Space used', value: 15, color: 'var(--ark-primary-color)' }];
 }

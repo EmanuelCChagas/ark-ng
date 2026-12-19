@@ -16,7 +16,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 })
 export class DtDoc {
     code1 = {
-        typescript: `import { $dt } from '@primeuix/themes';`
+        typescript: `import { $dt } from 'ark-ng/config';`
     };
 
     code2 = {
@@ -24,7 +24,7 @@ export class DtDoc {
 /*
     duration: {
         name: '--transition-duration',
-        variable: 'var(--p-transition-duration)',
+        variable: 'var(--ark-transition-duration)',
         value: '0.2s'
     }
 */
@@ -33,7 +33,7 @@ const primaryColor = $dt('primary.color');
 /*
     primaryColor: {
         name: '--primary-color',
-        variable: 'var(--p-primary-color)',
+        variable: 'var(--ark-primary-color)',
         value: {
         light: {
             value: '#10b981',

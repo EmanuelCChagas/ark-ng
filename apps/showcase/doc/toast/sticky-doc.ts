@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
-import { MessageService } from 'primeng/api';
+import { MessageService } from 'ark-ng/api';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { AppCode } from '@/components/doc/app.code';
-import { ToastModule } from 'primeng/toast';
-import { ButtonModule } from 'primeng/button';
-import { Ripple } from 'primeng/ripple';
+import { ToastModule } from 'ark-ng/toast';
+import { ButtonModule } from 'ark-ng/button';
+import { Ripple } from 'ark-ng/ripple';
 
 @Component({
     selector: 'sticky-doc',
@@ -15,10 +15,10 @@ import { Ripple } from 'primeng/ripple';
             <p>A toast disappears after the time defined by the <i>life</i> option, set <i>sticky</i> option <i>true</i> on the message to override this and not hide the toast automatically.</p>
         </app-docsectiontext>
         <div class="card flex justify-center">
-            <p-toast />
+            <ark-toast />
             <div class="flex flex-wrap gap-2">
-                <p-button pRipple (click)="show()" label="Sticky" />
-                <p-button pRipple (click)="clear()" severity="secondary" label="Clear" />
+                <ark-button arkRipple (click)="show()" label="Sticky" />
+                <ark-button arkRipple (click)="clear()" severity="secondary" label="Clear" />
             </div>
         </div>
         <app-code></app-code>

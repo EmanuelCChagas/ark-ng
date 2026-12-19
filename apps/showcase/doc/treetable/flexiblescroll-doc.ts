@@ -3,10 +3,10 @@ import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { NodeService } from '@/service/nodeservice';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component } from '@angular/core';
-import { TreeNode } from 'primeng/api';
-import { ButtonModule } from 'primeng/button';
-import { DialogModule } from 'primeng/dialog';
-import { TreeTableModule } from 'primeng/treetable';
+import { TreeNode } from 'ark-ng/api';
+import { ButtonModule } from 'ark-ng/button';
+import { DialogModule } from 'ark-ng/dialog';
+import { TreeTableModule } from 'ark-ng/treetable';
 
 @Component({
     selector: 'flexiblescroll-doc',
@@ -19,11 +19,11 @@ import { TreeTableModule } from 'primeng/treetable';
             </p>
         </app-docsectiontext>
         <div class="card flex justify-center">
-            <p-deferred-demo (load)="loadDemoData()">
-                <p-button label="Show" icon="pi pi-external-link" (onClick)="dialogVisible = true" />
-                <p-dialog [(visible)]="dialogVisible" header="Flex Scroll" [style]="{ width: '75vw' }" maximizable modal [contentStyle]="{ height: '300px' }">
+            <ark-deferred-demo (load)="loadDemoData()">
+                <ark-button label="Show" icon="pi pi-external-link" (onClick)="dialogVisible = true" />
+                <ark-dialog [(visible)]="dialogVisible" header="Flex Scroll" [style]="{ width: '75vw' }" maximizable modal [contentStyle]="{ height: '300px' }">
                     <ng-template #content>
-                        <p-treetable [value]="files" [scrollable]="true" scrollHeight="flex" [tableStyle]="{ 'min-width': '50rem' }">
+                        <ark-treetable [value]="files" [scrollable]="true" scrollHeight="flex" [tableStyle]="{ 'min-width': '50rem' }">
                             <ng-template #header>
                                 <tr>
                                     <th>Name</th>
@@ -35,7 +35,7 @@ import { TreeTableModule } from 'primeng/treetable';
                                 <tr [ttRow]="rowNode">
                                     <td>
                                         <div class="flex items-center gap-2">
-                                            <p-treetable-toggler [rowNode]="rowNode" />
+                                            <ark-treetable-toggler [rowNode]="rowNode" />
                                             <span>{{ rowData.name }}</span>
                                         </div>
                                     </td>
@@ -43,13 +43,13 @@ import { TreeTableModule } from 'primeng/treetable';
                                     <td>{{ rowData.type }}</td>
                                 </tr>
                             </ng-template>
-                        </p-treetable>
+                        </ark-treetable>
                     </ng-template>
                     <ng-template #footer>
-                        <p-button label="Ok" icon="pi pi-check" (onClick)="dialogVisible = false" />
+                        <ark-button label="Ok" icon="pi pi-check" (onClick)="dialogVisible = false" />
                     </ng-template>
-                </p-dialog>
-            </p-deferred-demo>
+                </ark-dialog>
+            </ark-deferred-demo>
         </div>
         <app-code></app-code>`,
     changeDetection: ChangeDetectionStrategy.OnPush

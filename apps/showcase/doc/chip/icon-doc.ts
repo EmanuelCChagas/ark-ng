@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
-import { ChipModule } from 'primeng/chip';
+import { ChipModule } from 'ark-ng/chip';
 
 @Component({
     selector: 'icon-doc',
@@ -12,10 +12,10 @@ import { ChipModule } from 'primeng/chip';
             <p>A font icon next to the label can be displayed with the <i>icon</i> property.</p>
         </app-docsectiontext>
         <div class="card flex items-center gap-2 flex-wrap">
-            <p-chip label="Apple" icon="pi pi-apple" />
-            <p-chip label="Facebook" icon="pi pi-facebook" />
-            <p-chip label="Google" icon="pi pi-google" />
-            <p-chip label="Microsoft" icon="pi pi-microsoft" [removable]="true" />
+            <ark-chip label="Apple" icon="pi pi-apple" />
+            <ark-chip label="Facebook" icon="pi pi-facebook" />
+            <ark-chip label="Google" icon="pi pi-google" />
+            <ark-chip label="Microsoft" icon="pi pi-microsoft" [removable]="true" />
         </div>
         <app-code></app-code>
     `

@@ -16,7 +16,7 @@ import { AppCode } from '@/components/doc/app.code';
 })
 export class FilterModeDoc {
     code: Code = {
-        typescript: `import { PrimeNGConfig } from 'primeng/api';
+        typescript: `import { PrimeNGConfig } from 'ark-ng/api';
 
 @Component({
     selector: 'app-root',

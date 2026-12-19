@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { SelectButton } from 'primeng/selectbutton';
+import { SelectButton } from 'ark-ng/selectbutton';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { AppCode } from '@/components/doc/app.code';
 
@@ -13,11 +13,11 @@ import { AppCode } from '@/components/doc/app.code';
             <p>For custom content support define a template named <i>item</i> where the default local template variable refers to an option.</p>
         </app-docsectiontext>
         <div class="card flex justify-center">
-            <p-selectbutton [options]="justifyOptions" [(ngModel)]="value" optionLabel="justify">
+            <ark-selectbutton [options]="justifyOptions" [(ngModel)]="value" optionLabel="justify">
                 <ng-template #item let-item>
                     <i [class]="item.icon"></i>
                 </ng-template>
-            </p-selectbutton>
+            </ark-selectbutton>
         </div>
         <app-code></app-code>
     `

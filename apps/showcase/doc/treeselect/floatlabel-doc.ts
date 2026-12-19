@@ -2,8 +2,8 @@ import { NodeService } from '@/service/nodeservice';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
-import { TreeSelectModule } from 'primeng/treeselect';
-import { FloatLabelModule } from 'primeng/floatlabel';
+import { TreeSelectModule } from 'ark-ng/treeselect';
+import { FloatLabelModule } from 'ark-ng/floatlabel';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 
@@ -19,20 +19,20 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             </p>
         </app-docsectiontext>
         <div class="card flex flex-wrap justify-center items-end gap-4">
-            <p-floatlabel class="w-full md:w-80">
-                <p-treeselect [(ngModel)]="value1" inputId="over_label" [options]="nodes" class="w-full" />
+            <ark-floatlabel class="w-full md:w-80">
+                <ark-treeselect [(ngModel)]="value1" inputId="over_label" [options]="nodes" class="w-full" />
                 <label for="over_label">Over Label</label>
-            </p-floatlabel>
+            </ark-floatlabel>
 
-            <p-floatlabel class="w-full md:w-80" variant="in">
-                <p-treeselect [(ngModel)]="value2" inputId="in_label" [options]="nodes" class="w-full" />
+            <ark-floatlabel class="w-full md:w-80" variant="in">
+                <ark-treeselect [(ngModel)]="value2" inputId="in_label" [options]="nodes" class="w-full" />
                 <label for="in_label">In Label</label>
-            </p-floatlabel>
+            </ark-floatlabel>
 
-            <p-floatlabel class="w-full md:w-80" variant="on">
-                <p-treeselect [(ngModel)]="value3" inputId="on_label" [options]="nodes" class="w-full" />
+            <ark-floatlabel class="w-full md:w-80" variant="on">
+                <ark-treeselect [(ngModel)]="value3" inputId="on_label" [options]="nodes" class="w-full" />
                 <label for="on_label">On Label</label>
-            </p-floatlabel>
+            </ark-floatlabel>
         </div>
         <app-code></app-code>
     `

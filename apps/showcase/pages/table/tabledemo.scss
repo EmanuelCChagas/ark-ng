@@ -1,15 +1,15 @@
 :host ::ng-deep {
-    .p-paginator {
-        .p-paginator-current {
+    .ark-paginator {
+        .ark-paginator-current {
             margin-left: auto;
         }
     }
     
-    .p-progressbar {
+    .ark-progressbar {
         height: .5rem;
         background-color: #D8DADC;
     
-        .p-progressbar-value {
+        .ark-progressbar-value {
             background-color: #607D8B;
         }
     }
@@ -19,7 +19,7 @@
         justify-content: space-between;
     }
     
-    .p-calendar .p-datepicker {
+    .ark-calendar .ark-datepicker {
         min-width: 25rem;
     
         td {
@@ -27,26 +27,26 @@
         }
     }
     
-    .p-datatable.p-datatable-customers {
-        .p-datatable-header {
+    .ark-datatable.ark-datatable-customers {
+        .ark-datatable-header {
             padding: 1rem;
             text-align: left;
             font-size: 1.5rem;
         }
     
-        .p-paginator {
+        .ark-paginator {
             padding: 1rem;
         }
     
-        .p-datatable-thead > tr > th {
+        .ark-datatable-thead > tr > th {
             text-align: left;
         }
     
-        .p-datatable-tbody > tr > td {
+        .ark-datatable-tbody > tr > td {
             cursor: auto;
         }
     
-        .p-select-label:not(.p-placeholder) {
+        .ark-select-label:not(.ark-placeholder) {
             text-transform: uppercase;
         }
     }
@@ -56,21 +56,21 @@
     }
     
     /* Responsive */
-    .p-datatable-customers .p-datatable-tbody > tr > td .p-column-title {
+    .ark-datatable-customers .ark-datatable-tbody > tr > td .ark-column-title {
         display: none;
     }
 }
 
 @media screen and (max-width: 960px) {
     :host ::ng-deep {
-        .p-datatable {
-            &.p-datatable-customers {
-                .p-datatable-thead > tr > th,
-                .p-datatable-tfoot > tr > td {
+        .ark-datatable {
+            &.ark-datatable-customers {
+                .ark-datatable-thead > tr > th,
+                .ark-datatable-tfoot > tr > td {
                     display: none !important;
                 }
     
-                .p-datatable-tbody > tr {
+                .ark-datatable-tbody > tr {
                     border-bottom: 1px solid var(--layer-2);
     
                     > td {
@@ -80,13 +80,13 @@
                         align-items: center;
                         border: 0 none;
     
-                        .p-column-title {
+                        .ark-column-title {
                             min-width: 30%;
                             display: inline-block;
                             font-weight: bold;
                         }
         
-                        p-progressbar {
+                        ark-progressbar {
                             width: 100%;
                         }
 

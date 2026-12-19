@@ -1,20 +1,21 @@
 {
-    "name": "@primeng/mcp",
-    "version": "21.1.10",
-    "author": "PrimeTek Informatics",
-    "description": "Model Context Protocol (MCP) server for PrimeNg component library",
-    "homepage": "https://primeng.org/",
-    "license": "SEE LICENSE IN LICENSE.md",
+    "name": "@ark-ng/mcp",
+    "version": "22.0.0",
+    "author": "Emanuel Chagas (forked from PrimeNG 21.1.10 by PrimeTek Informatics)",
+    "description": "Model Context Protocol (MCP) server for ArkNG component library",
+    "homepage": "https://github.com/EmanuelCChagas/ark-ng",
+    "license": "MIT",
     "repository": {
         "type": "git",
-        "url": "https://github.com/primefaces/primeng.git",
+        "url": "https://github.com/EmanuelCChagas/ark-ng.git",
         "directory": "packages/mcp"
     },
     "bugs": {
-        "url": "https://github.com/primefaces/primeng/issues"
+        "url": "https://github.com/EmanuelCChagas/ark-ng/issues"
     },
     "keywords": [
-        "primeng",
+        "ark-ng",
+        "arkng",
         "mcp",
         "model-context-protocol",
         "ai",
@@ -23,7 +24,7 @@
         "components"
     ],
     "bin": {
-        "primeng-mcp": "./dist/index.js"
+        "ark-ng-mcp": "./dist/index.js"
     },
     "type": "module",
     "main": "./dist/index.js",
@@ -51,12 +52,13 @@
         "dev:link": "pnpm link --global && npm link"
     },
     "dependencies": {
-        "@primeuix/mcp": "catalog:"
+        "@modelcontextprotocol/sdk": "^1.25.2",
+        "zod": "^3.25.76"
     },
     "devDependencies": {
         "tsup": "^8.1.0"
     },
     "engines": {
-        "node": ">=12.11.0"
+        "node": ">=18.0.0"
     }
 }

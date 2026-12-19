@@ -1,71 +1,71 @@
 :host ::ng-deep {
     .speeddial-linear-demo {
-        .p-speeddial-direction-up {
+        .ark-speeddial-direction-up {
             left: calc(50% - 2rem);
             bottom: 0;
         }
 
-        .p-speeddial-direction-down {
+        .ark-speeddial-direction-down {
             left: calc(50% - 2rem);
             top: 0;
         }
 
-        .p-speeddial-direction-left {
+        .ark-speeddial-direction-left {
             right: 0;
             top: calc(50% - 2rem);
         }
 
-        .p-speeddial-direction-right {
+        .ark-speeddial-direction-right {
             left: 0;
             top: calc(50% - 2rem);
         }
     }
 
     .speeddial-circle-demo {
-        .p-speeddial-circle {
+        .ark-speeddial-circle {
             top: calc(50% - 2rem);
             left: calc(50% - 2rem);
         }
 
-        .p-speeddial-semi-circle {
-            &.p-speeddial-direction-up {
+        .ark-speeddial-semi-circle {
+            &.ark-speeddial-direction-up {
                 left: calc(50% - 2rem);
                 bottom: 0;
             }
 
-            &.p-speeddial-direction-down {
+            &.ark-speeddial-direction-down {
                 left: calc(50% - 2rem);
                 top: 0;
             }
 
-            &.p-speeddial-direction-left {
+            &.ark-speeddial-direction-left {
                 right: 0;
                 top: calc(50% - 2rem);
             }
 
-            &.p-speeddial-direction-right {
+            &.ark-speeddial-direction-right {
                 left: 0;
                 top: calc(50% - 2rem);
             }
         }
 
-        .p-speeddial-quarter-circle {
-            &.p-speeddial-direction-up-left {
+        .ark-speeddial-quarter-circle {
+            &.ark-speeddial-direction-up-left {
                 right: 0;
                 bottom: 0;
             }
 
-            &.p-speeddial-direction-up-right {
+            &.ark-speeddial-direction-up-right {
                 left: 0;
                 bottom: 0;
             }
 
-            &.p-speeddial-direction-down-left {
+            &.ark-speeddial-direction-down-left {
                 right: 0;
                 top: 0;
             }
 
-            &.p-speeddial-direction-down-right {
+            &.ark-speeddial-direction-down-right {
                 left: 0;
                 top: 0;
             }
@@ -73,7 +73,7 @@
     }
 
     .speeddial-tooltip-demo {
-        .p-speeddial-direction-up {
+        .ark-speeddial-direction-up {
             &.speeddial-left {
                 left: 0;
                 bottom: 0;
@@ -87,14 +87,14 @@
     }
 
     .speeddial-delay-demo {
-        .p-speeddial-direction-up {
+        .ark-speeddial-direction-up {
             left: calc(50% - 2rem);
             bottom: 0;
         }
     }
 
     .speeddial-mask-demo {
-        .p-speeddial-direction-up {
+        .ark-speeddial-direction-up {
             right: 0;
             bottom: 0;
         }

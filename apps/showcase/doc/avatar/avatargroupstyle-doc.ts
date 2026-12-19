@@ -14,7 +14,7 @@ import { Component } from '@angular/core';
                 </thead>
                 <tbody>
                     <tr>
-                        <td>p-avatar-group</td>
+                        <td>ark-avatar-group</td>
                         <td>Container element.</td>
                     </tr>
                 </tbody>

@@ -2,9 +2,9 @@ import { DesignerService } from '@/service/designerservice';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { usePreset } from '@primeuix/styled';
-import { MessageService } from 'primeng/api';
-import { ToastModule } from 'primeng/toast';
+import { usePreset } from 'ark-ng/styled';
+import { MessageService } from 'ark-ng/api';
+import { ToastModule } from 'ark-ng/toast';
 
 @Component({
     selector: 'design-custom-tokens',

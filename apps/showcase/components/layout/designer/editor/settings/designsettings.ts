@@ -2,8 +2,8 @@ import { DesignerService } from '@/service/designerservice';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ConfirmationService } from 'primeng/api';
-import { ConfirmPopupModule } from 'primeng/confirmpopup';
+import { ConfirmationService } from 'ark-ng/api';
+import { ConfirmPopupModule } from 'ark-ng/confirmpopup';
 
 @Component({
     selector: 'design-settings',
@@ -73,7 +73,7 @@ import { ConfirmPopupModule } from 'primeng/confirmpopup';
                 </div>
             }
         </section>
-        <p-confirmpopup />`,
+        <ark-confirmpopup />`,
     changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class DesignSettings {

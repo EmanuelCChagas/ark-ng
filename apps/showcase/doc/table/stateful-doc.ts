@@ -4,11 +4,11 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { Customer } from '@/domain/customer';
 import { CustomerService } from '@/service/customerservice';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component } from '@angular/core';
-import { IconFieldModule } from 'primeng/iconfield';
-import { InputIconModule } from 'primeng/inputicon';
-import { InputTextModule } from 'primeng/inputtext';
-import { TableModule } from 'primeng/table';
-import { TagModule } from 'primeng/tag';
+import { IconFieldModule } from 'ark-ng/iconfield';
+import { InputIconModule } from 'ark-ng/inputicon';
+import { InputTextModule } from 'ark-ng/inputtext';
+import { TableModule } from 'ark-ng/table';
+import { TagModule } from 'ark-ng/tag';
 
 @Component({
     selector: 'stateful-doc',
@@ -21,9 +21,9 @@ import { TagModule } from 'primeng/tag';
                 browser is closed. Other alternative is <i>local</i> referring to <i>localStorage</i> for an extended lifetime.
             </p>
         </app-docsectiontext>
-        <p-deferred-demo (load)="loadDemoData()">
+        <ark-deferred-demo (load)="loadDemoData()">
             <div class="card">
-                <p-table
+                <ark-table
                     #dt1
                     [value]="customers"
                     [globalFilterFields]="['name', 'country.name', 'representative.name', 'status']"
@@ -37,43 +37,43 @@ import { TagModule } from 'primeng/tag';
                     stateKey="statedemo-session"
                 >
                     <ng-template #caption>
-                        <p-iconfield iconPosition="left">
-                            <p-inputicon>
+                        <ark-iconfield iconPosition="left">
+                            <ark-inputicon>
                                 <i class="pi pi-search"></i>
-                            </p-inputicon>
-                            <input pInputText type="text" [value]="dt1.filters['global']?.value" (input)="dt1.filterGlobal($event.target.value, 'contains')" placeholder="Global Search" />
-                        </p-iconfield>
+                            </ark-inputicon>
+                            <input arkInputText type="text" [value]="dt1.filters['global']?.value" (input)="dt1.filterGlobal($event.target.value, 'contains')" placeholder="Global Search" />
+                        </ark-iconfield>
                     </ng-template>
                     <ng-template #header>
                         <tr>
-                            <th pSortableColumn="name" style="width:25%">
+                            <th arkSortableColumn="name" style="width:25%">
                                 <div class="flex items-center gap-2">
                                     Name
-                                    <p-sortIcon field="name" />
+                                    <ark-sortIcon field="name" />
                                 </div>
                             </th>
-                            <th pSortableColumn="country.name" style="width:25%">
+                            <th arkSortableColumn="country.name" style="width:25%">
                                 <div class="flex items-center gap-2">
                                     Country
-                                    <p-sortIcon field="country.name" />
+                                    <ark-sortIcon field="country.name" />
                                 </div>
                             </th>
-                            <th pSortableColumn="representative.name" style="width:25%">
+                            <th arkSortableColumn="representative.name" style="width:25%">
                                 <div class="flex items-center gap-2">
                                     Representative
-                                    <p-sortIcon field="representative.name" />
+                                    <ark-sortIcon field="representative.name" />
                                 </div>
                             </th>
-                            <th pSortableColumn="status" style="width:25%">
+                            <th arkSortableColumn="status" style="width:25%">
                                 <div class="flex items-center gap-2">
                                     Status
-                                    <p-sortIcon field="status" />
+                                    <ark-sortIcon field="status" />
                                 </div>
                             </th>
                         </tr>
                     </ng-template>
                     <ng-template #body let-customer>
-                        <tr [pSelectableRow]="customer">
+                        <tr [arkSelectableRow]="customer">
                             <td>
                                 {{ customer.name }}
                             </td>
@@ -90,12 +90,12 @@ import { TagModule } from 'primeng/tag';
                                 </div>
                             </td>
                             <td>
-                                <p-tag [value]="customer.status" [severity]="getSeverity(customer.status)" />
+                                <ark-tag [value]="customer.status" [severity]="getSeverity(customer.status)" />
                             </td>
                         </tr>
                     </ng-template>
                     <ng-template #body let-customer>
-                        <tr [pSelectableRow]="customer">
+                        <tr [arkSelectableRow]="customer">
                             <td>
                                 {{ customer.name }}
                             </td>
@@ -108,7 +108,7 @@ import { TagModule } from 'primeng/tag';
                                 <span class="ml-1 align-middle">{{ customer.representative.name }}</span>
                             </td>
                             <td>
-                                <p-tag [value]="customer.status" [severity]="getSeverity(customer.status)" />
+                                <ark-tag [value]="customer.status" [severity]="getSeverity(customer.status)" />
                             </td>
                         </tr>
                     </ng-template>
@@ -117,9 +117,9 @@ import { TagModule } from 'primeng/tag';
                             <td colspan="4">No customers found.</td>
                         </tr>
                     </ng-template>
-                </p-table>
+                </ark-table>
             </div>
-        </p-deferred-demo>
+        </ark-deferred-demo>
         <app-code [extFiles]="['Customer']"></app-code>`,
     changeDetection: ChangeDetectionStrategy.OnPush
 })

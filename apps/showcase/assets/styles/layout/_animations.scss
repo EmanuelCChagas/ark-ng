@@ -33,12 +33,12 @@
         background: transparent;
     }
     to {
-        background: var(--p-mask-background)
+        background: var(--ark-mask-background)
     }
 }
 @keyframes px-animate-modal-leave {
     from {
-        background: var(--p-mask-background)
+        background: var(--ark-mask-background)
     }
     to {
         background: transparent;

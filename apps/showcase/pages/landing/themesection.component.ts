@@ -4,13 +4,13 @@ import { AppConfigService } from '@/service/appconfigservice';
 import { CustomerService } from '@/service/customerservice';
 import { CommonModule } from '@angular/common';
 import { Component, Inject, PLATFORM_ID, ViewChild } from '@angular/core';
-import { ButtonModule } from 'primeng/button';
-import { IconField } from 'primeng/iconfield';
-import { InputIcon } from 'primeng/inputicon';
-import { InputTextModule } from 'primeng/inputtext';
-import { ProgressBar } from 'primeng/progressbar';
-import { Table, TableModule } from 'primeng/table';
-import { Tag } from 'primeng/tag';
+import { ButtonModule } from 'ark-ng/button';
+import { IconField } from 'ark-ng/iconfield';
+import { InputIcon } from 'ark-ng/inputicon';
+import { InputTextModule } from 'ark-ng/inputtext';
+import { ProgressBar } from 'ark-ng/progressbar';
+import { Table, TableModule } from 'ark-ng/table';
+import { Tag } from 'ark-ng/tag';
 
 @Component({
     selector: 'theme-section',
@@ -22,72 +22,72 @@ import { Tag } from 'primeng/tag';
             <p class="section-detail">The most complete UI component library for Angular based on a design-agnostic infrastructure.</p>
             <div class="themes-main flex mt-16 justify-center px-8 lg:px-20">
                 <div class="box overflow-hidden z-10 p-8 table-container">
-                    <p-table #dt [value]="customers" [(selection)]="selectedCustomers" dataKey="id" [rowHover]="true" [rows]="5" [loading]="loading" [paginator]="true" [globalFilterFields]="['name', 'country.name', 'representative.name', 'status']">
+                    <ark-table #dt [value]="customers" [(selection)]="selectedCustomers" dataKey="id" [rowHover]="true" [rows]="5" [loading]="loading" [paginator]="true" [globalFilterFields]="['name', 'country.name', 'representative.name', 'status']">
                         <ng-template #caption>
                             <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center">
                                 <span class="text-xl font-bold">Customers</span>
-                                <p-iconfield class="mt-4 sm:mt-0 w-full sm:w-auto">
-                                    <p-inputicon>
+                                <ark-iconfield class="mt-4 sm:mt-0 w-full sm:w-auto">
+                                    <ark-inputicon>
                                         <i class="pi pi-search"></i>
-                                    </p-inputicon>
-                                    <input class="w-full" pInputText type="text" (input)="dt.filterGlobal($event.target.value, 'contains')" placeholder="Search" />
-                                </p-iconfield>
+                                    </ark-inputicon>
+                                    <input class="w-full" arkInputText type="text" (input)="dt.filterGlobal($event.target.value, 'contains')" placeholder="Search" />
+                                </ark-iconfield>
                             </div>
                         </ng-template>
                         <ng-template #header>
                             <tr>
                                 <th style="width: 3rem">
-                                    <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+                                    <ark-tableHeaderCheckbox></ark-tableHeaderCheckbox>
                                 </th>
-                                <th pSortableColumn="name">
+                                <th arkSortableColumn="name">
                                     <div class="flex justify-content-between align-items-center gap-2">
                                         Name
-                                        <p-sortIcon field="name"></p-sortIcon>
+                                        <ark-sortIcon field="name"></ark-sortIcon>
                                     </div>
                                 </th>
-                                <th pSortableColumn="country.name">
+                                <th arkSortableColumn="country.name">
                                     <div class="flex justify-content-between align-items-center gap-2">
                                         Country
-                                        <p-sortIcon field="country.name"></p-sortIcon>
+                                        <ark-sortIcon field="country.name"></ark-sortIcon>
                                     </div>
                                 </th>
-                                <th pSortableColumn="representative.name">
+                                <th arkSortableColumn="representative.name">
                                     <div class="flex justify-content-between align-items-center gap-2">
                                         Agent
-                                        <p-sortIcon field="representative.name"></p-sortIcon>
+                                        <ark-sortIcon field="representative.name"></ark-sortIcon>
                                     </div>
                                 </th>
-                                <th pSortableColumn="date">
+                                <th arkSortableColumn="date">
                                     <div class="flex justify-content-between align-items-center gap-2">
                                         Date
-                                        <p-sortIcon field="date"></p-sortIcon>
+                                        <ark-sortIcon field="date"></ark-sortIcon>
                                     </div>
                                 </th>
-                                <th pSortableColumn="balance">
+                                <th arkSortableColumn="balance">
                                     <div class="flex justify-content-between align-items-center gap-2">
                                         Balance
-                                        <p-sortIcon field="balance"></p-sortIcon>
+                                        <ark-sortIcon field="balance"></ark-sortIcon>
                                     </div>
                                 </th>
-                                <th pSortableColumn="status">
+                                <th arkSortableColumn="status">
                                     <div class="flex justify-content-between align-items-center gap-2">
                                         Status
-                                        <p-sortIcon field="status"></p-sortIcon>
+                                        <ark-sortIcon field="status"></ark-sortIcon>
                                     </div>
                                 </th>
-                                <th pSortableColumn="activity">
+                                <th arkSortableColumn="activity">
                                     <div class="flex justify-content-between align-items-center gap-2">
                                         Activity
-                                        <p-sortIcon field="activity"></p-sortIcon>
+                                        <ark-sortIcon field="activity"></ark-sortIcon>
                                     </div>
                                 </th>
                                 <th style="width: 8rem"></th>
                             </tr>
                         </ng-template>
                         <ng-template #body let-customer>
-                            <tr class="p-selectable-row">
+                            <tr class="ark-selectable-row">
                                 <td>
-                                    <p-tableCheckbox [value]="customer"></p-tableCheckbox>
+                                    <ark-tableCheckbox [value]="customer"></ark-tableCheckbox>
                                 </td>
                                 <td style="width: 14%; min-width: 14rem">
                                     {{ customer.name }}
@@ -118,13 +118,13 @@ import { Tag } from 'primeng/tag';
                                     {{ customer.balance | currency: 'USD' : 'symbol' }}
                                 </td>
                                 <td style="width: 14%; min-width: 10rem">
-                                    <p-tag [value]="customer.status" [severity]="getSeverity(customer.status)" styleClass="text-sm font-bold"></p-tag>
+                                    <ark-tag [value]="customer.status" [severity]="getSeverity(customer.status)" styleClass="text-sm font-bold"></ark-tag>
                                 </td>
                                 <td style="width: 14%; min-width: 6rem">
-                                    <p-progressbar [value]="customer.activity" [showValue]="false" [style]="{ height: '6px' }"></p-progressbar>
+                                    <ark-progressbar [value]="customer.activity" [showValue]="false" [style]="{ height: '6px' }"></ark-progressbar>
                                 </td>
                                 <td style="text-align: center">
-                                    <button pButton type="button" class="p-button-text p-button-icon-only" icon="pi pi-cog"></button>
+                                    <button arkButton type="button" class="ark-button-text ark-button-icon-only" icon="pi pi-cog"></button>
                                 </td>
                             </tr>
                         </ng-template>
@@ -133,7 +133,7 @@ import { Tag } from 'primeng/tag';
                                 <td colspan="8">No customers found.</td>
                             </tr>
                         </ng-template>
-                    </p-table>
+                    </ark-table>
                 </div>
             </div>
         </section>

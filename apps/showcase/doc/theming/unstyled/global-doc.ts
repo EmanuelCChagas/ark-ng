@@ -2,7 +2,7 @@ import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { Code } from '@/domain/code';
 import { Component } from '@angular/core';
-import { ButtonModule } from 'primeng/button';
+import { ButtonModule } from 'ark-ng/button';
 
 @Component({
     selector: 'global-doc',
@@ -22,9 +22,11 @@ export class GlobalDoc {
     code: Code = {
         typescript: `import { ApplicationConfig } from '@angular/core';
 
+import { provideArkNG } from 'ark-ng/config';
+
 export const appConfig: ApplicationConfig = {
     providers: [
-        providePrimeNG({
+        provideArkNG({
             unstyled: true,
             pt: {
                 button: {

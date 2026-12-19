@@ -1,7 +1,7 @@
 import { PhotoService } from '@/service/photoservice';
 import { Component, inject, model, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { GalleriaModule } from 'primeng/galleria';
+import { GalleriaModule } from 'ark-ng/galleria';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 
@@ -14,7 +14,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             <p>Description of an image is specified with the <i>caption</i> template.</p>
         </app-docsectiontext>
         <div class="card">
-            <p-galleria [(value)]="images" [responsiveOptions]="responsiveOptions" [containerStyle]="{ 'max-width': '640px' }" [numVisible]="5">
+            <ark-galleria [(value)]="images" [responsiveOptions]="responsiveOptions" [containerStyle]="{ 'max-width': '640px' }" [numVisible]="5">
                 <ng-template #item let-item>
                     <img [src]="item.itemImageSrc" style="width: 100%; display: block;" />
                 </ng-template>
@@ -25,7 +25,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                     <div class="text-xl mb-2 font-bold">{{ item.title }}</div>
                     <p class="text-white">{{ item.alt }}</p>
                 </ng-template>
-            </p-galleria>
+            </ark-galleria>
         </div>
         <app-code></app-code>
     `

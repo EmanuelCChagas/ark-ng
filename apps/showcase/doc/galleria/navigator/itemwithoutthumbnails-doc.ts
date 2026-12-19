@@ -3,7 +3,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { PhotoService } from '@/service/photoservice';
 import { CommonModule } from '@angular/common';
 import { Component, inject, model, OnInit } from '@angular/core';
-import { GalleriaModule } from 'primeng/galleria';
+import { GalleriaModule } from 'ark-ng/galleria';
 
 @Component({
     selector: 'itemwithoutthumbnails-doc',
@@ -14,11 +14,11 @@ import { GalleriaModule } from 'primeng/galleria';
             <p>Simple example with indicators only.</p>
         </app-docsectiontext>
         <div class="card">
-            <p-galleria [(value)]="images" [numVisible]="5" [circular]="true" [showItemNavigators]="true" [showThumbnails]="false" [responsiveOptions]="responsiveOptions" [containerStyle]="{ 'max-width': '640px' }">
+            <ark-galleria [(value)]="images" [numVisible]="5" [circular]="true" [showItemNavigators]="true" [showThumbnails]="false" [responsiveOptions]="responsiveOptions" [containerStyle]="{ 'max-width': '640px' }">
                 <ng-template #item let-item>
                     <img [src]="item.itemImageSrc" style="width: 100%; display: block;" />
                 </ng-template>
-            </p-galleria>
+            </ark-galleria>
         </div>
         <app-code></app-code>
     `,

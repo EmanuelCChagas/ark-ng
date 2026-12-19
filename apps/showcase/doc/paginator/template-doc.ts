@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
-import { PaginatorState, PaginatorModule } from 'primeng/paginator';
-import { ButtonModule } from 'primeng/button';
-import { DividerModule } from 'primeng/divider';
-import { SelectModule } from 'primeng/select';
-import { SliderModule } from 'primeng/slider';
+import { PaginatorState, PaginatorModule } from 'ark-ng/paginator';
+import { ButtonModule } from 'ark-ng/button';
+import { DividerModule } from 'ark-ng/divider';
+import { SelectModule } from 'ark-ng/select';
+import { SliderModule } from 'ark-ng/slider';
 import { FormsModule } from '@angular/forms';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
@@ -19,20 +19,20 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
         <div class="card flex flex-col gap-4">
             <div class="flex items-center justify-center">
                 <div>
-                    <p-button icon="pi pi-star" outlined />
+                    <ark-button icon="pi pi-star" outlined />
                 </div>
                 <div class="flex-1">
-                    <p-paginator (onPageChange)="onPageChange1($event)" [first]="first1" [rows]="rows1" [totalRecords]="120" [rowsPerPageOptions]="[10, 20, 30]" [showFirstLastIcon]="false" />
+                    <ark-paginator (onPageChange)="onPageChange1($event)" [first]="first1" [rows]="rows1" [totalRecords]="120" [rowsPerPageOptions]="[10, 20, 30]" [showFirstLastIcon]="false" />
                 </div>
                 <div class="justify-end">
-                    <p-button icon="pi pi-search" />
+                    <ark-button icon="pi pi-search" />
                 </div>
             </div>
-            <p-divider />
+            <ark-divider />
             <div class="flex items-center justify-end">
                 <span class="mx-1 text-color">Items per page: </span>
-                <p-select [options]="options" optionLabel="label" optionValue="value" [(ngModel)]="rows2" (ngModelChange)="first2 = 0" />
-                <p-paginator
+                <ark-select [options]="options" optionLabel="label" optionValue="value" [(ngModel)]="rows2" (ngModelChange)="first2 = 0" />
+                <ark-paginator
                     [first]="first2"
                     [rows]="rows2"
                     [totalRecords]="120"
@@ -41,15 +41,15 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                     currentPageReportTemplate="{first} - {last} of {totalRecords}"
                     [showPageLinks]="false"
                     [showFirstLastIcon]="false"
-                ></p-paginator>
+                ></ark-paginator>
             </div>
-            <p-divider />
+            <ark-divider />
             <div class="flex items-center justify-start">
                 <div class="flex justify-center items-center gap-4">
                     <span>Items per page: </span>
-                    <p-slider [(ngModel)]="rows3" (ngModelChange)="first3 = 0" [style]="{ width: '10rem' }" [min]="10" [max]="120" [step]="30" />
+                    <ark-slider [(ngModel)]="rows3" (ngModelChange)="first3 = 0" [style]="{ width: '10rem' }" [min]="10" [max]="120" [step]="30" />
                 </div>
-                <p-paginator
+                <ark-paginator
                     (onPageChange)="onPageChange3($event)"
                     [first]="first3"
                     [rows]="rows3"
@@ -57,7 +57,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                     [showFirstLastIcon]="false"
                     [showCurrentPageReport]="true"
                     currentPageReportTemplate="{first} - {last} of {totalRecords}"
-                ></p-paginator>
+                ></ark-paginator>
             </div>
         </div>
         <app-code></app-code>

@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
-import { TextareaModule } from 'primeng/textarea';
+import { TextareaModule } from 'ark-ng/textarea';
 
 @Component({
     selector: 'disabled-doc',
@@ -12,7 +12,7 @@ import { TextareaModule } from 'primeng/textarea';
             <p>When <i>disabled</i> is present, the element cannot be edited and focused.</p>
         </app-docsectiontext>
         <div class="card flex justify-center">
-            <textarea rows="5" cols="30" pTextarea [disabled]="true"></textarea>
+            <textarea rows="5" cols="30" arkTextarea [disabled]="true"></textarea>
         </div>
         <app-code></app-code>
     `

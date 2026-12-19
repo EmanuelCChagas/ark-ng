@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { TreeNode } from 'primeng/api';
+import { TreeNode } from 'ark-ng/api';
 
 @Injectable()
 export class NodeService {

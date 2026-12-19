@@ -8,9 +8,9 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
     template: `
         <app-docsectiontext>
             <p>
-                Aura, Material, Lara and Nora are the available built-in options, created to demonstrate the power of the design-agnostic theming. Aura is PrimeTek's own vision, Material follows Google Material Design v2, Lara is based on Bootstrap
-                and Nora is inspired by enterprise applications. Visit the <a href="https://github.com/primefaces/primeng/tree/master/packages/themes/src/presets" target="_blank" rel="noopener noreferrer">source code</a> to learn more about the
-                structure of presets. You may use them out of the box with modifications or utilize them as reference in case you need to build your own presets from scratch.
+                Aura is the built-in theme preset for ArkNG, demonstrating design-agnostic theming with design tokens. Visit the
+                <a href="https://github.com/EmanuelCChagas/ark-ng/tree/main/packages/themes/src/presets/aura" target="_blank" rel="noopener noreferrer">source code</a> to learn more about the structure of the preset. You may use it out of the box
+                with modifications or utilize it as a reference in case you need to build your own presets from scratch.
             </p>
         </app-docsectiontext>
     `

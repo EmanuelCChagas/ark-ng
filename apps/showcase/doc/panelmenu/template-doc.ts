@@ -2,10 +2,10 @@ import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { MenuItem } from 'primeng/api';
-import { BadgeModule } from 'primeng/badge';
-import { PanelMenu } from 'primeng/panelmenu';
-import { Ripple } from 'primeng/ripple';
+import { MenuItem } from 'ark-ng/api';
+import { BadgeModule } from 'ark-ng/badge';
+import { PanelMenu } from 'ark-ng/panelmenu';
+import { Ripple } from 'ark-ng/ripple';
 
 @Component({
     selector: 'template-doc',
@@ -16,16 +16,16 @@ import { Ripple } from 'primeng/ripple';
             <p>PanelMenu requires a collection of menuitems as its <i>model</i>.</p>
         </app-docsectiontext>
         <div class="card flex flex-col items-center">
-            <p-panelmenu [model]="items" class="w-full md:w-80">
+            <ark-panelmenu [model]="items" class="w-full md:w-80">
                 <ng-template #item let-item>
-                    <a pRipple class="flex items-center px-4 py-2 cursor-pointer group">
+                    <a arkRipple class="flex items-center px-4 py-2 cursor-pointer group">
                         <i [class]="item.icon + ' text-primary group-hover:text-inherit'"></i>
                         <span class="ms-2">{{ item.label }}</span>
-                        <p-badge *ngIf="item.badge" class="ms-auto" [value]="item.badge" />
+                        <ark-badge *ngIf="item.badge" class="ms-auto" [value]="item.badge" />
                         <span *ngIf="item.shortcut" class="ms-auto border border-surface rounded bg-emphasis text-muted-color text-xs p-1">{{ item.shortcut }}</span>
                     </a>
                 </ng-template>
-            </p-panelmenu>
+            </ark-panelmenu>
         </div>
         <app-code></app-code>
     `

@@ -1,8 +1,8 @@
 import { AppDocPtViewer, getPTOptions } from '@/components/doc/app.docptviewer';
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { DockModule } from 'primeng/dock';
-import { TooltipModule } from 'primeng/tooltip';
+import { DockModule } from 'ark-ng/dock';
+import { TooltipModule } from 'ark-ng/tooltip';
 
 @Component({
     selector: 'dock-pt-viewer',
@@ -11,11 +11,11 @@ import { TooltipModule } from 'primeng/tooltip';
     template: `
         <app-docptviewer [docs]="docs">
             <div class="relative w-full">
-                <p-dock [model]="items">
+                <ark-dock [model]="items">
                     <ng-template #item let-item>
-                        <img [pTooltip]="item.label" tooltipPosition="top" [alt]="item.label" [src]="item.icon" style="width: 100%" />
+                        <img [arkTooltip]="item.label" tooltipPosition="top" [alt]="item.label" [src]="item.icon" style="width: 100%" />
                     </ng-template>
-                </p-dock>
+                </ark-dock>
             </div>
         </app-docptviewer>
     `

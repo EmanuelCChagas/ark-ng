@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
-import { MessageService } from 'primeng/api';
+import { MessageService } from 'ark-ng/api';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { AppCode } from '@/components/doc/app.code';
-import { ToastModule } from 'primeng/toast';
-import { ButtonModule } from 'primeng/button';
-import { Ripple } from 'primeng/ripple';
+import { ToastModule } from 'ark-ng/toast';
+import { ButtonModule } from 'ark-ng/button';
+import { Ripple } from 'ark-ng/ripple';
 
 @Component({
     selector: 'severity-doc',
@@ -18,13 +18,13 @@ import { Ripple } from 'primeng/ripple';
             </p>
         </app-docsectiontext>
         <div class="card flex justify-center gap-2">
-            <p-toast />
-            <p-button type="button" pRipple (click)="showSuccess()" label="Success" severity="success" />
-            <p-button type="button" pRipple (click)="showInfo()" label="Info" severity="info" />
-            <p-button type="button" pRipple (click)="showWarn()" label="Warn" severity="warn" />
-            <p-button type="button" pRipple (click)="showError()" label="Error" severity="danger" />
-            <p-button type="button" pRipple (click)="showSecondary()" label="Secondary" severity="secondary" />
-            <p-button type="button" pRipple (click)="showContrast()" label="Contrast" severity="contrast" />
+            <ark-toast />
+            <ark-button type="button" arkRipple (click)="showSuccess()" label="Success" severity="success" />
+            <ark-button type="button" arkRipple (click)="showInfo()" label="Info" severity="info" />
+            <ark-button type="button" arkRipple (click)="showWarn()" label="Warn" severity="warn" />
+            <ark-button type="button" arkRipple (click)="showError()" label="Error" severity="danger" />
+            <ark-button type="button" arkRipple (click)="showSecondary()" label="Secondary" severity="secondary" />
+            <ark-button type="button" arkRipple (click)="showContrast()" label="Contrast" severity="contrast" />
         </div>
         <app-code></app-code>
     `,

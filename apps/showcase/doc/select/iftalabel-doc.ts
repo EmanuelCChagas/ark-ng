@@ -2,8 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { AppCode } from '@/components/doc/app.code';
 import { FormsModule } from '@angular/forms';
-import { SelectModule } from 'primeng/select';
-import { IftaLabelModule } from 'primeng/iftalabel';
+import { SelectModule } from 'ark-ng/select';
+import { IftaLabelModule } from 'ark-ng/iftalabel';
 import { RouterModule } from '@angular/router';
 
 interface City {
@@ -20,10 +20,10 @@ interface City {
             <p>IftaLabel is used to create infield top aligned labels. Visit <a routerLink="/iftalabel">IftaLabel</a> documentation for more information.</p>
         </app-docsectiontext>
         <div class="card flex justify-center">
-            <p-iftalabel class="w-full md:w-56">
-                <p-select [(ngModel)]="selectedCity" inputId="dd-city" [options]="cities" optionLabel="name" class="w-full" />
+            <ark-iftalabel class="w-full md:w-56">
+                <ark-select [(ngModel)]="selectedCity" inputId="dd-city" [options]="cities" optionLabel="name" class="w-full" />
                 <label for="dd-city">City</label>
-            </p-iftalabel>
+            </ark-iftalabel>
         </div>
         <app-code></app-code>
     `

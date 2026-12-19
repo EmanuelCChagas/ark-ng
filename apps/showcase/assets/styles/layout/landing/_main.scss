@@ -127,7 +127,7 @@
         height: 1.5rem;
         position: absolute;
         z-index: 0;
-        background-image: linear-gradient(-225deg, var(--p-blue-400) 30%, var(--p-cyan-400) 60%, var(--p-purple-400) 80%);
+        background-image: linear-gradient(-225deg, var(--ark-blue-400) 30%, var(--ark-cyan-400) 60%, var(--ark-purple-400) 80%);
         filter: blur(24px);
         opacity: 0.6;
     }
@@ -135,7 +135,7 @@
     > span {
         position: relative;
         z-index: 3;
-        background-image: linear-gradient(-225deg, var(--p-blue-400) 30%, var(--p-cyan-400) 60%, var(--p-purple-400) 80%);
+        background-image: linear-gradient(-225deg, var(--ark-blue-400) 30%, var(--ark-cyan-400) 60%, var(--ark-purple-400) 80%);
         animation: color-animation 2s linear infinite;
         background-size: auto auto;
         background-clip: border-box;

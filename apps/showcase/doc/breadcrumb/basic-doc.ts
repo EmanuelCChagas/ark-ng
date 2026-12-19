@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { MenuItem } from 'primeng/api';
-import { BreadcrumbModule } from 'primeng/breadcrumb';
+import { MenuItem } from 'ark-ng/api';
+import { BreadcrumbModule } from 'ark-ng/breadcrumb';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 
@@ -13,7 +13,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             <p>Breadcrumb provides contextual information about page hierarchy.</p>
         </app-docsectiontext>
         <div class="card flex justify-center">
-            <p-breadcrumb [model]="items" [home]="home" />
+            <ark-breadcrumb [model]="items" [home]="home" />
         </div>
         <app-code></app-code>
     `

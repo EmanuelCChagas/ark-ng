@@ -4,8 +4,8 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { Product } from '@/domain/product';
 import { ProductService } from '@/service/productservice';
 import { ChangeDetectionStrategy, Component, ViewChild } from '@angular/core';
-import { SortEvent } from 'primeng/api';
-import { Table, TableModule } from 'primeng/table';
+import { SortEvent } from 'ark-ng/api';
+import { Table, TableModule } from 'ark-ng/table';
 
 @Component({
     selector: 'removablesort-doc',
@@ -15,33 +15,33 @@ import { Table, TableModule } from 'primeng/table';
         <app-docsectiontext>
             <p>The removable sort can be implemented using the <i>customSort</i> property.</p>
         </app-docsectiontext>
-        <p-deferred-demo (load)="loadDemoData()">
+        <ark-deferred-demo (load)="loadDemoData()">
             <div class="card">
-                <p-table #dt [value]="products" (sortFunction)="customSort($event)" [customSort]="true">
+                <ark-table #dt [value]="products" (sortFunction)="customSort($event)" [customSort]="true">
                     <ng-template #header>
                         <tr>
-                            <th pSortableColumn="code">
+                            <th arkSortableColumn="code">
                                 <div class="flex items-center gap-2">
                                     Code
-                                    <p-sortIcon field="code" />
+                                    <ark-sortIcon field="code" />
                                 </div>
                             </th>
-                            <th pSortableColumn="name">
+                            <th arkSortableColumn="name">
                                 <div class="flex items-center gap-2">
                                     Name
-                                    <p-sortIcon field="name" />
+                                    <ark-sortIcon field="name" />
                                 </div>
                             </th>
-                            <th pSortableColumn="category">
+                            <th arkSortableColumn="category">
                                 <div class="flex items-center gap-2">
                                     Category
-                                    <p-sortIcon field="category" />
+                                    <ark-sortIcon field="category" />
                                 </div>
                             </th>
-                            <th pSortableColumn="quantity">
+                            <th arkSortableColumn="quantity">
                                 <div class="flex items-center gap-2">
                                     Quantity
-                                    <p-sortIcon field="quantity" />
+                                    <ark-sortIcon field="quantity" />
                                 </div>
                             </th>
                         </tr>
@@ -54,9 +54,9 @@ import { Table, TableModule } from 'primeng/table';
                             <td>{{ product.quantity }}</td>
                         </tr>
                     </ng-template>
-                </p-table>
+                </ark-table>
             </div>
-        </p-deferred-demo>
+        </ark-deferred-demo>
         <app-code [extFiles]="['Product']"></app-code>
     `,
     changeDetection: ChangeDetectionStrategy.OnPush

@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
-import { TreeNode } from 'primeng/api';
-import { OrganizationChartModule } from 'primeng/organizationchart';
+import { TreeNode } from 'ark-ng/api';
+import { OrganizationChartModule } from 'ark-ng/organizationchart';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 
@@ -10,17 +10,17 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
     imports: [OrganizationChartModule, AppCode, AppDocSectionText],
     template: `
         <app-docsectiontext>
-            <p>Custom content instead of a node <i>label</i> is defined using the <i>pTemplate</i> property.</p>
+            <p>Custom content instead of a node <i>label</i> is defined using the <i>arkTemplate</i> property.</p>
         </app-docsectiontext>
         <div class="card overflow-x-auto">
-            <p-organization-chart [value]="data" [collapsible]="true">
-                <ng-template let-node pTemplate="default">
+            <ark-organization-chart [value]="data" [collapsible]="true">
+                <ng-template let-node arkTemplate="default">
                     <div class="flex flex-col items-center">
                         <img src="https://primefaces.org/cdn/primeng/images/flag/flag_placeholder.png" [alt]="node.label" [class]="'flag' + ' flag-' + node.data" width="32" />
                         <div class="mt-4 font-medium text-lg">{{ node.label }}</div>
                     </div>
                 </ng-template>
-            </p-organization-chart>
+            </ark-organization-chart>
         </div>
         <app-code></app-code>
     `

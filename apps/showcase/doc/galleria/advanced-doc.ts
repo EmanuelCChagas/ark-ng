@@ -3,8 +3,8 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { PhotoService } from '@/service/photoservice';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { Component, inject, OnDestroy, OnInit, PLATFORM_ID, signal, ViewChild } from '@angular/core';
-import { ButtonModule } from 'primeng/button';
-import { Galleria, GalleriaModule } from 'primeng/galleria';
+import { ButtonModule } from 'ark-ng/button';
+import { Galleria, GalleriaModule } from 'ark-ng/galleria';
 
 @Component({
     selector: 'advanced-doc',
@@ -15,7 +15,7 @@ import { Galleria, GalleriaModule } from 'primeng/galleria';
             <p>Galleria can be extended further to implement complex requirements.</p>
         </app-docsectiontext>
         <div class="card">
-            <p-galleria
+            <ark-galleria
                 #galleria
                 [(value)]="images"
                 [(activeIndex)]="activeIndex"
@@ -41,14 +41,14 @@ import { Galleria, GalleriaModule } from 'primeng/galleria';
                     <div class="flex items-stretch gap-2 bg-surface-950 text-white h-10">
                         <button
                             type="button"
-                            pButton
+                            arkButton
                             icon="pi pi-th-large"
                             (click)="onThumbnailButtonClick()"
                             class="bg-transparent border-none rounded-none hover:bg-white/10 text-white inline-flex justify-center items-center cursor-pointer px-3"
                         ></button>
                         <button
                             type="button"
-                            pButton
+                            arkButton
                             [icon]="slideButtonIcon()"
                             (click)="toggleAutoSlide()"
                             class="bg-transparent border-none rounded-none hover:bg-white/10 text-white inline-flex justify-center items-center cursor-pointer px-3"
@@ -60,14 +60,14 @@ import { Galleria, GalleriaModule } from 'primeng/galleria';
                         </span>
                         <button
                             type="button"
-                            pButton
+                            arkButton
                             [icon]="fullScreenIcon()"
                             (click)="toggleFullScreen()"
                             class="bg-transparent border-none rounded-none hover:bg-white/10 text-white inline-flex justify-center items-center cursor-pointer px-3 ml-auto"
                         ></button>
                     </div>
                 </ng-template>
-            </p-galleria>
+            </ark-galleria>
         </div>
         <app-code></app-code>
     `
@@ -137,7 +137,7 @@ export class AdvancedDoc implements OnInit, OnDestroy {
     }
 
     openPreviewFullScreen() {
-        let elem = this.galleria?.element.nativeElement.querySelector('.p-galleria');
+        let elem = this.galleria?.element.nativeElement.querySelector('.ark-galleria');
         if (elem.requestFullscreen) {
             elem.requestFullscreen();
         } else if (elem['mozRequestFullScreen']) {

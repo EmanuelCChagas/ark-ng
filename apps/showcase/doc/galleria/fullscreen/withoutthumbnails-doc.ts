@@ -3,8 +3,8 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { PhotoService } from '@/service/photoservice';
 import { CommonModule } from '@angular/common';
 import { Component, inject, model, OnInit } from '@angular/core';
-import { ButtonModule } from 'primeng/button';
-import { GalleriaModule } from 'primeng/galleria';
+import { ButtonModule } from 'ark-ng/button';
+import { GalleriaModule } from 'ark-ng/galleria';
 
 @Component({
     selector: 'without-thumbnails-doc',
@@ -15,8 +15,8 @@ import { GalleriaModule } from 'primeng/galleria';
             <p>Thumbnails can also be hidden in full screen mode.</p>
         </app-docsectiontext>
         <div class="card flex justify-center">
-            <p-button icon="pi pi-external-link" label="Show" (click)="displayBasic = true" />
-            <p-galleria
+            <ark-button icon="pi pi-external-link" label="Show" (click)="displayBasic = true" />
+            <ark-galleria
                 [(value)]="images"
                 [(visible)]="displayBasic"
                 [responsiveOptions]="responsiveOptions"
@@ -30,7 +30,7 @@ import { GalleriaModule } from 'primeng/galleria';
                 <ng-template #item let-item>
                     <img [src]="item.itemImageSrc" style="width: 100%; display: block;" />
                 </ng-template>
-            </p-galleria>
+            </ark-galleria>
         </div>
         <app-code></app-code>
     `

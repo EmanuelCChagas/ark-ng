@@ -4,9 +4,9 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { NodeService } from '@/service/nodeservice';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { MessageService, TreeNode } from 'primeng/api';
-import { ToastModule } from 'primeng/toast';
-import { TreeTableModule } from 'primeng/treetable';
+import { MessageService, TreeNode } from 'ark-ng/api';
+import { ToastModule } from 'ark-ng/toast';
+import { TreeTableModule } from 'ark-ng/treetable';
 
 interface Column {
     field: string;
@@ -27,9 +27,9 @@ interface NodeEvent {
             <p>TreeTable provides <i>onNodeSelect</i> and <i>onNodeUnselect</i> events to listen selection events.</p>
         </app-docsectiontext>
         <div class="card">
-            <p-toast />
-            <p-deferred-demo (load)="loadDemoData()">
-                <p-treetable
+            <ark-toast />
+            <ark-deferred-demo (load)="loadDemoData()">
+                <ark-treetable
                     [value]="files"
                     [columns]="cols"
                     selectionMode="single"
@@ -55,7 +55,7 @@ interface NodeEvent {
                                 <td>
                                     @if (first) {
                                         <div class="flex items-center gap-2">
-                                            <p-treetable-toggler [rowNode]="rowNode"></p-treetable-toggler>
+                                            <ark-treetable-toggler [rowNode]="rowNode"></ark-treetable-toggler>
                                             <span>{{ rowData[col.field] }}</span>
                                         </div>
                                     } @else {
@@ -65,8 +65,8 @@ interface NodeEvent {
                             }
                         </tr>
                     </ng-template>
-                </p-treetable>
-            </p-deferred-demo>
+                </ark-treetable>
+            </ark-deferred-demo>
         </div>
         <app-code></app-code>
     `,

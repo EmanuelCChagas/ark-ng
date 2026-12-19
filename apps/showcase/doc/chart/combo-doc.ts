@@ -4,7 +4,7 @@ import { isPlatformBrowser } from '@angular/common';
 import { ChangeDetectorRef, Component, effect, inject, OnInit, PLATFORM_ID } from '@angular/core';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
-import { ChartModule } from 'primeng/chart';
+import { ChartModule } from 'ark-ng/chart';
 
 @Component({
     selector: 'combo-doc',
@@ -15,7 +15,7 @@ import { ChartModule } from 'primeng/chart';
             <p>Different chart types can be combined in the same graph using the <i>type</i> option of a dataset.</p>
         </app-docsectiontext>
         <div class="card">
-            <p-chart type="line" [data]="data" [options]="options" class="h-[30rem]" />
+            <ark-chart type="line" [data]="data" [options]="options" class="h-[30rem]" />
         </div>
         <app-code></app-code>
     `
@@ -48,9 +48,9 @@ export class ComboDoc implements OnInit {
     initChart() {
         if (isPlatformBrowser(this.platformId)) {
             const documentStyle = getComputedStyle(document.documentElement);
-            const textColor = documentStyle.getPropertyValue('--p-text-color');
-            const textColorSecondary = documentStyle.getPropertyValue('--p-text-muted-color');
-            const surfaceBorder = documentStyle.getPropertyValue('--p-content-border-color');
+            const textColor = documentStyle.getPropertyValue('--ark-text-color');
+            const textColorSecondary = documentStyle.getPropertyValue('--ark-text-muted-color');
+            const surfaceBorder = documentStyle.getPropertyValue('--ark-content-border-color');
 
             this.data = {
                 labels: ['January', 'February', 'March', 'April', 'May', 'June', 'July'],
@@ -58,7 +58,7 @@ export class ComboDoc implements OnInit {
                     {
                         type: 'line',
                         label: 'Dataset 1',
-                        borderColor: documentStyle.getPropertyValue('--p-orange-500'),
+                        borderColor: documentStyle.getPropertyValue('--ark-orange-500'),
                         borderWidth: 2,
                         fill: false,
                         tension: 0.4,
@@ -67,7 +67,7 @@ export class ComboDoc implements OnInit {
                     {
                         type: 'bar',
                         label: 'Dataset 2',
-                        backgroundColor: documentStyle.getPropertyValue('--p-gray-500'),
+                        backgroundColor: documentStyle.getPropertyValue('--ark-gray-500'),
                         data: [21, 84, 24, 75, 37, 65, 34],
                         borderColor: 'white',
                         borderWidth: 2
@@ -75,7 +75,7 @@ export class ComboDoc implements OnInit {
                     {
                         type: 'bar',
                         label: 'Dataset 3',
-                        backgroundColor: documentStyle.getPropertyValue('--p-cyan-500'),
+                        backgroundColor: documentStyle.getPropertyValue('--ark-cyan-500'),
                         data: [41, 52, 24, 74, 23, 21, 32]
                     }
                 ]

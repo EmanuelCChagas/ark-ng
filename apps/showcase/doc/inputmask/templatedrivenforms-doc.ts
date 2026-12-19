@@ -1,29 +1,29 @@
 import { AppCodeModule } from '@/components/doc/app.code';
 import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { MessageService } from 'primeng/api';
-import { ButtonModule } from 'primeng/button';
-import { FluidModule } from 'primeng/fluid';
-import { InputMaskModule } from 'primeng/inputmask';
-import { InputText } from 'primeng/inputtext';
-import { MessageModule } from 'primeng/message';
-import { ToastModule } from 'primeng/toast';
+import { MessageService } from 'ark-ng/api';
+import { ButtonModule } from 'ark-ng/button';
+import { FluidModule } from 'ark-ng/fluid';
+import { InputMaskModule } from 'ark-ng/inputmask';
+import { InputText } from 'ark-ng/inputtext';
+import { MessageModule } from 'ark-ng/message';
+import { ToastModule } from 'ark-ng/toast';
 
 @Component({
     selector: 'templatedrivenforms-doc',
     standalone: true,
     imports: [FormsModule, InputMaskModule, InputText, ButtonModule, ToastModule, MessageModule, FluidModule, AppCodeModule],
     template: `
-        <p-toast />
+        <ark-toast />
         <div class="card flex justify-center">
             <form #exampleForm="ngForm" (ngSubmit)="onSubmit(exampleForm)" class="flex justify-center flex-col gap-4 md:w-56">
                 <div class="flex flex-col gap-1">
-                    <input pInputText name="serial" pInputMask="99-999999" #serialNumber="ngModel" [(ngModel)]="value" placeholder="99-999999" [invalid]="serialNumber.invalid && (serialNumber.touched || exampleForm.submitted)" required fluid />
+                    <input arkInputText name="serial" arkInputMask="99-999999" #serialNumber="ngModel" [(ngModel)]="value" placeholder="99-999999" [invalid]="serialNumber.invalid && (serialNumber.touched || exampleForm.submitted)" required fluid />
                     @if (serialNumber.invalid && (serialNumber.touched || exampleForm.submitted)) {
-                        <p-message severity="error" size="small" variant="simple">Serial number is required.</p-message>
+                        <ark-message severity="error" size="small" variant="simple">Serial number is required.</ark-message>
                     }
                 </div>
-                <button pButton severity="secondary" type="submit"><span pButtonLabel>Submit</span></button>
+                <button arkButton severity="secondary" type="submit"><span arkButtonLabel>Submit</span></button>
             </form>
         </div>
         <app-code></app-code>

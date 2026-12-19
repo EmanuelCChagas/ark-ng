@@ -2,7 +2,7 @@ import { AppDocPtViewer, getPTOptions } from '@/components/doc/app.docptviewer';
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { CascadeSelectModule } from 'primeng/cascadeselect';
+import { CascadeSelectModule } from 'ark-ng/cascadeselect';
 
 @Component({
     selector: 'cascadeselect-pt-viewer',
@@ -10,7 +10,7 @@ import { CascadeSelectModule } from 'primeng/cascadeselect';
     imports: [CommonModule, AppDocPtViewer, CascadeSelectModule, FormsModule],
     template: `
         <app-docptviewer [docs]="docs">
-            <p-cascadeselect [(ngModel)]="selectedCity" [options]="countries" optionLabel="cname" optionGroupLabel="name" [optionGroupChildren]="['states', 'cities']" [style]="{ 'min-width': '14rem' }" placeholder="Select a City" />
+            <ark-cascadeselect [(ngModel)]="selectedCity" [options]="countries" optionLabel="cname" optionGroupLabel="name" [optionGroupChildren]="['states', 'cities']" [style]="{ 'min-width': '14rem' }" placeholder="Select a City" />
         </app-docptviewer>
     `
 })

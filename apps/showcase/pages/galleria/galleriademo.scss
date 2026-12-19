@@ -1,11 +1,11 @@
 :host ::ng-deep {
     .custom-galleria {
-        &.p-galleria {
+        &.ark-galleria {
             &.fullscreen {
                 display: flex;
                 flex-direction: column;
 
-                .p-galleria-content {
+                .ark-galleria-content {
                     flex-grow: 1;
                     justify-content: center;
                 }

@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/core';
-import { DividerModule } from 'primeng/divider';
+import { DividerModule } from 'ark-ng/divider';
 
 @Component({
     selector: 'template-separator',
@@ -8,11 +8,11 @@ import { DividerModule } from 'primeng/divider';
     imports: [CommonModule, DividerModule],
     template: `
         <div class="flex items-center w-full gap-6">
-            <p-divider class="flex-1" />
+            <ark-divider class="flex-1" />
             <div class="w-12 h-12 overflow-hidden flex items-center justify-center border border-surface rounded-full bg-surface-0 dark:bg-surface-900">
                 <ng-content></ng-content>
             </div>
-            <p-divider class="flex-1" />
+            <ark-divider class="flex-1" />
         </div>
     `,
     changeDetection: ChangeDetectionStrategy.OnPush,

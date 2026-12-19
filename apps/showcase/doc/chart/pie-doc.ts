@@ -4,7 +4,7 @@ import { isPlatformBrowser } from '@angular/common';
 import { ChangeDetectorRef, Component, effect, inject, OnInit, PLATFORM_ID } from '@angular/core';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
-import { ChartModule } from 'primeng/chart';
+import { ChartModule } from 'ark-ng/chart';
 
 @Component({
     selector: 'pie-doc',
@@ -15,7 +15,7 @@ import { ChartModule } from 'primeng/chart';
             <p>A pie chart is a circular statistical graphic which is divided into slices to illustrate numerical proportion.</p>
         </app-docsectiontext>
         <div class="card flex justify-center">
-            <p-chart type="pie" [data]="data" [options]="options" class="w-full md:w-[30rem]" />
+            <ark-chart type="pie" [data]="data" [options]="options" class="w-full md:w-[30rem]" />
         </div>
         <app-code></app-code>
     `
@@ -55,8 +55,8 @@ export class PieDoc implements OnInit {
                 datasets: [
                     {
                         data: [540, 325, 702],
-                        backgroundColor: [documentStyle.getPropertyValue('--p-cyan-500'), documentStyle.getPropertyValue('--p-orange-500'), documentStyle.getPropertyValue('--p-gray-500')],
-                        hoverBackgroundColor: [documentStyle.getPropertyValue('--p-cyan-400'), documentStyle.getPropertyValue('--p-orange-400'), documentStyle.getPropertyValue('--p-gray-400')]
+                        backgroundColor: [documentStyle.getPropertyValue('--ark-cyan-500'), documentStyle.getPropertyValue('--ark-orange-500'), documentStyle.getPropertyValue('--ark-gray-500')],
+                        hoverBackgroundColor: [documentStyle.getPropertyValue('--ark-cyan-400'), documentStyle.getPropertyValue('--ark-orange-400'), documentStyle.getPropertyValue('--ark-gray-400')]
                     }
                 ]
             };

@@ -3,14 +3,14 @@ import { DesignerService } from '@/service/designerservice';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { palette } from '@primeuix/themes';
-import { FieldsetModule } from 'primeng/fieldset';
+import { palette } from 'ark-ng/config';
+import { FieldsetModule } from 'ark-ng/fieldset';
 
 @Component({
     selector: 'design-colors',
     standalone: true,
     imports: [CommonModule, FieldsetModule, FormsModule, DesignColorPalette],
-    template: ` <p-fieldset legend="Colors" [toggleable]="true">
+    template: ` <ark-fieldset legend="Colors" [toggleable]="true">
         <ng-container *ngFor="let key of objectKeys(designerService.designer().theme?.preset?.primitive)">
             <section *ngIf="key !== 'borderRadius'" class="flex justify-between items-center mb-4 gap-8">
                 <div class="flex gap-2 items-center">
@@ -27,7 +27,7 @@ import { FieldsetModule } from 'primeng/fieldset';
                 <design-color-palette [value]="designerService.designer().theme?.preset?.primitive[key]" />
             </section>
         </ng-container>
-    </p-fieldset>`,
+    </ark-fieldset>`,
     changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class DesignColors {

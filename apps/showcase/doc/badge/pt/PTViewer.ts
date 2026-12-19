@@ -1,8 +1,8 @@
 import { AppDocPtViewer, getPTOptions } from '@/components/doc/app.docptviewer';
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { BadgeModule } from 'primeng/badge';
-import { OverlayBadgeModule } from 'primeng/overlaybadge';
+import { BadgeModule } from 'ark-ng/badge';
+import { OverlayBadgeModule } from 'ark-ng/overlaybadge';
 
 @Component({
     selector: 'badge-pt-viewer',
@@ -11,10 +11,10 @@ import { OverlayBadgeModule } from 'primeng/overlaybadge';
     template: `
         <app-docptviewer [docs]="docs">
             <div class="flex flex-wrap gap-8">
-                <p-badge value="2"></p-badge>
-                <p-overlaybadge value="3">
+                <ark-badge value="2"></ark-badge>
+                <ark-overlaybadge value="3">
                     <i class="pi pi-bell" style="font-size: 2rem"></i>
-                </p-overlaybadge>
+                </ark-overlaybadge>
             </div>
         </app-docptviewer>
     `

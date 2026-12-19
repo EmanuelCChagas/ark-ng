@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
-import { TreeNode } from 'primeng/api';
-import { OrganizationChartModule } from 'primeng/organizationchart';
+import { TreeNode } from 'ark-ng/api';
+import { OrganizationChartModule } from 'ark-ng/organizationchart';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 
@@ -13,7 +13,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             <p>OrganizationChart requires a collection of <i>TreeNode</i> instances as a <i>value</i>.</p>
         </app-docsectiontext>
         <div class="card flex justify-center overflow-x-auto">
-            <p-organization-chart [value]="data" />
+            <ark-organization-chart [value]="data" />
         </div>
         <app-code></app-code>
     `

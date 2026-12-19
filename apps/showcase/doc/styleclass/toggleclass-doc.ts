@@ -1,9 +1,9 @@
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { Component } from '@angular/core';
-import { ButtonModule } from 'primeng/button';
-import { InputTextModule } from 'primeng/inputtext';
-import { StyleClassModule } from 'primeng/styleclass';
+import { ButtonModule } from 'ark-ng/button';
+import { InputTextModule } from 'ark-ng/inputtext';
+import { StyleClassModule } from 'ark-ng/styleclass';
 
 @Component({
     selector: 'toggleclass-doc',
@@ -17,8 +17,8 @@ import { StyleClassModule } from 'primeng/styleclass';
             </p>
         </app-docsectiontext>
         <div class="card flex flex-col items-center">
-            <p-button label="Toggle Display" pStyleClass="@next" toggleClass="hidden" />
-            <input type="text" pInputText class="hidden mt-4" />
+            <ark-button label="Toggle Display" arkStyleClass="@next" toggleClass="hidden" />
+            <input type="text" arkInputText class="hidden mt-4" />
         </div>
         <app-code></app-code>
     `

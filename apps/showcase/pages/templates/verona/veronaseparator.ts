@@ -19,7 +19,7 @@ import { Component, inject } from '@angular/core';
                     <path d="M30.1539 14.3382L30.0337 14.2654L19.3041 33.7536L19.4244 33.8264L30.1539 14.3382Z" [attr.fill]="fillColor" />
                     <path d="M32.6656 17.4603L32.5459 17.3865L22.8027 34.7793L22.9225 34.8531L32.6656 17.4603Z" [attr.fill]="fillColor" />
                     <path d="M34.541 21.3825L34.4209 21.3094L27.2179 34.3463L27.338 34.4193L34.541 21.3825Z" [attr.fill]="fillColor" />
-                    <path d="M28.4863 25.8294L32.9655 17.778L34.3133 20.6083L28.0059 32.0445L18.5141 14.5333L20.9781 13.2376L27.6071 25.8194L28.0375 26.6363L28.4863 25.8294Z" [attr.fill]="fillColor" stroke="var(--p-surface-900)" />
+                    <path d="M28.4863 25.8294L32.9655 17.778L34.3133 20.6083L28.0059 32.0445L18.5141 14.5333L20.9781 13.2376L27.6071 25.8194L28.0375 26.6363L28.4863 25.8294Z" [attr.fill]="fillColor" stroke="var(--ark-surface-900)" />
                     <path
                         d="M28.0018 33.1409L27.9796 33.1001L17.7893 14.2999L21.9377 14.2281L21.9451 14.2421L28.0495 25.5322L32.2144 18.0938L34.252 21.8213L34.2446 21.8347L28.0018 33.1409ZM17.877 14.3524L28.0023 33.0324L34.1927 21.821L32.2141 18.2015L28.0488 25.6402L28.0269 25.5994L21.9079 14.2826L17.877 14.3524Z"
                         [attr.fill]="fillColor"
@@ -32,7 +32,7 @@ import { Component, inject } from '@angular/core';
                         </mask>
                         <path
                             d="M36 24C36 30.6274 30.6274 36 24 36C17.3726 36 12 30.6274 12 24C12 17.3726 17.3726 12 24 12C30.6274 12 36 17.3726 36 24ZM13.2 24C13.2 29.9647 18.0353 34.8 24 34.8C29.9647 34.8 34.8 29.9647 34.8 24C34.8 18.0353 29.9647 13.2 24 13.2C18.0353 13.2 13.2 18.0353 13.2 24Z"
-                            stroke="var(--p-surface-900)"
+                            stroke="var(--ark-surface-900)"
                             strokeWidth="2"
                             mask="url(#path-15-inside-1_987_15401)"
                         />
@@ -46,6 +46,6 @@ export class VeronaSeparator {
     configService = inject(AppConfigService);
 
     get fillColor() {
-        return this.configService.appState().darkTheme ? 'var(--p-surface-0)' : 'var(--p-surface-900)';
+        return this.configService.appState().darkTheme ? 'var(--ark-surface-0)' : 'var(--ark-surface-900)';
     }
 }

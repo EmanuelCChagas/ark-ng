@@ -42,11 +42,11 @@ import { Component } from '@angular/core';
 export class AccessibilityDoc {
     code: Code = {
         html: `<label for="firstname">Firstname</label>
-<input pInputText id="firstname" />
+<input arkInputText id="firstname" />
 
 <span id="lastname">Lastname</span>
-<input pInputText aria-labelledby="lastname" />
+<input arkInputText aria-labelledby="lastname" />
 
-<input pInputText aria-label="Age" />`
+<input arkInputText aria-label="Age" />`
     };
 }

@@ -1,5 +1,5 @@
 import APIDocs from '@/doc/apidoc/index.json';
-import ComponentTokens from '@primeuix/themes/tokens';
+import ComponentTokens from 'ark-ng/config';
 
 interface PropInfo {
     name: string;

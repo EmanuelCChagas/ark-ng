@@ -3,9 +3,9 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { NodeService } from '@/service/nodeservice';
 import { Component, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { MessageService, TreeNode } from 'primeng/api';
-import { ToastModule } from 'primeng/toast';
-import { TreeModule } from 'primeng/tree';
+import { MessageService, TreeNode } from 'ark-ng/api';
+import { ToastModule } from 'ark-ng/toast';
+import { TreeModule } from 'ark-ng/tree';
 
 @Component({
     selector: 'event-doc',
@@ -16,8 +16,8 @@ import { TreeModule } from 'primeng/tree';
             <p>An event is provided for each type of user interaction such as expand, collapse and selection.</p>
         </app-docsectiontext>
         <div class="card">
-            <p-toast />
-            <p-tree
+            <ark-toast />
+            <ark-tree
                 [value]="files()"
                 class="w-full md:w-[30rem]"
                 selectionMode="single"

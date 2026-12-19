@@ -1,9 +1,8 @@
 import { environment } from '@/environments/environment';
 import { HttpClient } from '@angular/common/http';
 import { computed, inject, Injectable, signal } from '@angular/core';
-import { $dt, usePreset } from '@primeuix/styled';
-import Aura from '@primeuix/themes/aura';
-import { MessageService } from 'primeng/api';
+import { MessageService } from 'ark-ng/api';
+import { $dt, ArkTheme, usePreset } from 'ark-ng/config';
 
 export interface Theme {
     key: string;
@@ -199,7 +198,7 @@ export class DesignerService {
                     this.otp.set(null);
                     this.currentTheme.set(null);
 
-                    usePreset(Aura);
+                    usePreset(ArkTheme);
                 }
             }
         });
@@ -276,7 +275,7 @@ export class DesignerService {
         if (!this.designer().verified) {
             this.messageService.add({ key: 'designer', severity: 'error', summary: 'Not Available', detail: 'A license is required for download.', life: 3000 });
         } else {
-            this.http.get(`${this.baseUrl}/theme/download/${theme.t_key}`, { withCredentials: true, responseType: 'blob', headers: { 'X-CSRF-Token': this.designer().csrfToken }, params: { library: 'primeng' } }).subscribe({
+            this.http.get(`${this.baseUrl}/theme/download/${theme.t_key}`, { withCredentials: true, responseType: 'blob', headers: { 'X-CSRF-Token': this.designer().csrfToken }, params: { library: 'ark-ng' } }).subscribe({
                 next: (res: any) => {
                     const blobUrl = window.URL.createObjectURL(res);
                     const link = document.createElement('a');
@@ -438,7 +437,7 @@ export class DesignerService {
             const body = {
                 name: this.themeName(),
                 preset: this.newPreset(),
-                project: 'primeng',
+                project: 'ark-ng',
                 base: this.basePreset(),
                 config: {
                     font_size: '14px',
@@ -492,7 +491,7 @@ export class DesignerService {
             const body = {
                 name: this.themeName(),
                 figma_tokens: this.figmaData(),
-                project: 'primeng',
+                project: 'ark-ng',
                 base: 'Figma',
                 config: {
                     font_size: '14px',

@@ -38,7 +38,7 @@ export class ColorsDoc {
 
     code = {
         typescript: `// With CSS
-var(--p-blue-500)
+var(--ark-blue-500)
 
 // With JS
 $dt('blue.500').value`

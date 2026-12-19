@@ -84,8 +84,8 @@ import { Component } from '@angular/core';
 export class AccessibilityDoc {
     code: Code = {
         html: `<span id="label_number">Number</span>
-<p-knob ariaLabelledBy="label_number"/>
+<ark-knob ariaLabelledBy="label_number"/>
 
-<p-knob ariaLabel="Number"/>`
+<ark-knob ariaLabel="Number"/>`
     };
 }

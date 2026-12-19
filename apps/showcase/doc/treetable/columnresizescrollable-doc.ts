@@ -4,8 +4,8 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { NodeService } from '@/service/nodeservice';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { TreeNode } from 'primeng/api';
-import { TreeTableModule } from 'primeng/treetable';
+import { TreeNode } from 'ark-ng/api';
+import { TreeTableModule } from 'ark-ng/treetable';
 
 interface Column {
     field: string;
@@ -21,8 +21,8 @@ interface Column {
             <p>To utilize the column resize modes with a <i>scrollable</i> TreeTable, a <i>colgroup</i> template must be defined. The default value of scrollHeight is "flex," it can also be set as a string value.</p>
         </app-docsectiontext>
         <div class="card">
-            <p-deferred-demo (load)="loadDemoData()">
-                <p-treetable [value]="files" [columns]="cols" [resizableColumns]="true" [scrollable]="true" scrollHeight="200px" [tableStyle]="{ 'min-width': '50rem' }" showGridlines>
+            <ark-deferred-demo (load)="loadDemoData()">
+                <ark-treetable [value]="files" [columns]="cols" [resizableColumns]="true" [scrollable]="true" scrollHeight="200px" [tableStyle]="{ 'min-width': '50rem' }" showGridlines>
                     <ng-template #colgroup let-columns>
                         <colgroup>
                             @for (col of columns; track col) {
@@ -45,7 +45,7 @@ interface Column {
                                 <td>
                                     @if (first) {
                                         <div class="flex items-center gap-2">
-                                            <p-treetable-toggler [rowNode]="rowNode"></p-treetable-toggler>
+                                            <ark-treetable-toggler [rowNode]="rowNode"></ark-treetable-toggler>
                                             <span>{{ rowData[col.field] }}</span>
                                         </div>
                                     } @else {
@@ -55,8 +55,8 @@ interface Column {
                             }
                         </tr>
                     </ng-template>
-                </p-treetable>
-            </p-deferred-demo>
+                </ark-treetable>
+            </ark-deferred-demo>
         </div>
         <app-code></app-code>
     `,

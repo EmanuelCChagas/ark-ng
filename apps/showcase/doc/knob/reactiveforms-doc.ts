@@ -2,11 +2,11 @@ import { AppCodeModule } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { Component, inject } from '@angular/core';
 import { AbstractControl, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { MessageService } from 'primeng/api';
-import { ButtonModule } from 'primeng/button';
-import { KnobModule } from 'primeng/knob';
-import { MessageModule } from 'primeng/message';
-import { ToastModule } from 'primeng/toast';
+import { MessageService } from 'ark-ng/api';
+import { ButtonModule } from 'ark-ng/button';
+import { KnobModule } from 'ark-ng/knob';
+import { MessageModule } from 'ark-ng/message';
+import { ToastModule } from 'ark-ng/toast';
 
 @Component({
     selector: 'reactiveforms-doc',
@@ -17,16 +17,16 @@ import { ToastModule } from 'primeng/toast';
             <p>Knob can also be used with reactive forms. In this case, the <i>formControlName</i> property is used to bind the component to a form control.</p>
         </app-docsectiontext>
 
-        <p-toast />
+        <ark-toast />
         <div class="card flex justify-center">
             <form [formGroup]="exampleForm" (ngSubmit)="onSubmit()" class="flex flex-col items-center gap-4">
                 <div class="flex flex-col items-center gap-1">
-                    <p-knob formControlName="value" [invalid]="isInvalid('value')" />
+                    <ark-knob formControlName="value" [invalid]="isInvalid('value')" />
                     @if (isInvalid('value')) {
-                        <p-message severity="error" size="small" variant="simple">{{ getErrorMessage('value') }}</p-message>
+                        <ark-message severity="error" size="small" variant="simple">{{ getErrorMessage('value') }}</ark-message>
                     }
                 </div>
-                <button pButton severity="secondary" type="submit"><span pButtonLabel>Submit</span></button>
+                <button arkButton severity="secondary" type="submit"><span arkButtonLabel>Submit</span></button>
             </form>
         </div>
         <app-code></app-code>

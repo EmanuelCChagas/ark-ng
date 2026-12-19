@@ -2,18 +2,18 @@ import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
-import { MenuItem } from 'primeng/api';
-import { BadgeModule } from 'primeng/badge';
-import { ChartModule } from 'primeng/chart';
-import { SelectButton } from 'primeng/selectbutton';
-import { AvatarModule } from 'primeng/avatar';
-import { IconField } from 'primeng/iconfield';
-import { InputIcon } from 'primeng/inputicon';
-import { ButtonModule } from 'primeng/button';
-import { InputTextModule } from 'primeng/inputtext';
-import { MenuModule } from 'primeng/menu';
-import { Textarea } from 'primeng/textarea';
-import { ToggleSwitchModule } from 'primeng/toggleswitch';
+import { MenuItem } from 'ark-ng/api';
+import { BadgeModule } from 'ark-ng/badge';
+import { ChartModule } from 'ark-ng/chart';
+import { SelectButton } from 'ark-ng/selectbutton';
+import { AvatarModule } from 'ark-ng/avatar';
+import { IconField } from 'ark-ng/iconfield';
+import { InputIcon } from 'ark-ng/inputicon';
+import { ButtonModule } from 'ark-ng/button';
+import { InputTextModule } from 'ark-ng/inputtext';
+import { MenuModule } from 'ark-ng/menu';
+import { Textarea } from 'ark-ng/textarea';
+import { ToggleSwitchModule } from 'ark-ng/toggleswitch';
 
 @Component({
     selector: 'chat-app',
@@ -24,17 +24,17 @@ import { ToggleSwitchModule } from 'primeng/toggleswitch';
             <div class="flex flex-col gap-6 pt-3 pb-2 -mb-2 px-5 sticky top-0 bg-surface-0 dark:bg-surface-950 z-10">
                 <div class="flex items-center justify-between gap-6 text-color">
                     <div class="text-2xl font-medium lead">Chats</div>
-                    <p-button icon="pi pi-plus" text />
+                    <ark-button icon="pi pi-plus" text />
                 </div>
             </div>
             <div class="px-5">
-                <p-iconField iconPosition="left">
-                    <p-inputIcon class="pi pi-search"> </p-inputIcon>
-                    <input type="text" pInputText [(ngModel)]="search" placeholder="Search" class="w-full" />
-                </p-iconField>
+                <ark-iconField iconPosition="left">
+                    <ark-inputIcon class="pi pi-search"> </ark-inputIcon>
+                    <input type="text" arkInputText [(ngModel)]="search" placeholder="Search" class="w-full" />
+                </ark-iconField>
             </div>
             <div class="w-full px-5">
-                <p-selectButton [(ngModel)]="value" [options]="options" aria-labelledby="basic" class="w-full" styleClass="w-full" />
+                <ark-selectButton [(ngModel)]="value" [options]="options" aria-labelledby="basic" class="w-full" styleClass="w-full" />
             </div>
             <div class="flex-1 flex flex-col">
                 <div
@@ -45,9 +45,9 @@ import { ToggleSwitchModule } from 'primeng/toggleswitch';
                     }"
                 >
                     <div class="relative">
-                        <p-badge *ngIf="chat.active !== undefined" [severity]="chat.active ? 'success' : 'danger'" class="absolute top-0 right-0 p-[1px] bg-surface-0 dark:bg-surface-950 rounded-full flex items-center justify-center" />
+                        <ark-badge *ngIf="chat.active !== undefined" [severity]="chat.active ? 'success' : 'danger'" class="absolute top-0 right-0 p-[1px] bg-surface-0 dark:bg-surface-950 rounded-full flex items-center justify-center" />
 
-                        <p-avatar
+                        <ark-avatar
                             [image]="chat.image"
                             [label]="!chat.image ? chat.capName : ''"
                             [ngClass]="{
@@ -67,7 +67,7 @@ import { ToggleSwitchModule } from 'primeng/toggleswitch';
                             <div class="text-muted-color text-sm leading-5 line-clamp-1">
                                 {{ chat.lastMessage }}
                             </div>
-                            <p-badge *ngIf="chat.unreadMessageCount > 0" [value]="chat.unreadMessageCount" severity="contrast" />
+                            <ark-badge *ngIf="chat.unreadMessageCount > 0" [value]="chat.unreadMessageCount" severity="contrast" />
                         </div>
                     </div>
                 </div>
@@ -76,17 +76,17 @@ import { ToggleSwitchModule } from 'primeng/toggleswitch';
         <div class="w-8/12 xl:w-6/12 border-x border-surface flex flex-col">
             <div class="flex items-center p-4 gap-7 border-b border-surface">
                 <div class="flex items-center">
-                    <p-avatar image="https://www.primefaces.org/cdn/primevue/images/landing/apps/avatar-primetek.png" styleClass="mr-2 av" size="large" shape="circle" />
+                    <ark-avatar image="https://www.primefaces.org/cdn/primevue/images/landing/apps/avatar-primetek.png" styleClass="mr-2 av" size="large" shape="circle" />
                     <div class="flex-1">
                         <div class="text-color leading-6 cursor-pointer hover:text-muted-color-emphasis transition-colors">PrimeTek</div>
                         <div class="text-muted-color leading-5 line-clamp-1 mt-1">Cody Fisher, Esther Howard, Jerome Bell, Kristin Watson, Ronald Richards, Darrell Steward</div>
                     </div>
                 </div>
                 <div class="flex items-center gap-2">
-                    <p-button icon="pi pi-phone" text />
-                    <p-button icon="pi pi-search" text />
-                    <p-button type="button" icon="pi pi-ellipsis-h" text (click)="menu.toggle($event)" aria-haspopup="true" aria-controls="overlay_menu" />
-                    <p-menu #menu id="overlay_menu" [model]="menuItems" [popup]="true" />
+                    <ark-button icon="pi pi-phone" text />
+                    <ark-button icon="pi pi-search" text />
+                    <ark-button type="button" icon="pi pi-ellipsis-h" text (click)="menu.toggle($event)" aria-haspopup="true" aria-controls="overlay_menu" />
+                    <ark-menu #menu id="overlay_menu" [model]="menuItems" [popup]="true" />
                 </div>
             </div>
             <div class="flex-1 overflow-y-auto flex flex-col gap-8 py-8 px-6">
@@ -97,7 +97,7 @@ import { ToggleSwitchModule } from 'primeng/toggleswitch';
                             'flex-row-reverse': message.type === 'sent'
                         }"
                     >
-                        <p-avatar
+                        <ark-avatar
                             [image]="message.image"
                             [label]="!message.image ? message.capName : ''"
                             [ngClass]="{
@@ -127,7 +127,7 @@ import { ToggleSwitchModule } from 'primeng/toggleswitch';
                         <p [ngClass]="message.type === 'received' ? 'text-color leading-6 mb-0' : 'text-primary-contrast leading-6 mb-0'">
                             {{ message.message }}
                         </p>
-                        <div *ngIf="message.attachment" :class="message.type === 'received' ? 'bg-surface-200 dark:bg-surface-700' : 'bg-primary-emphasis'" class="mt-2 w-full rounded-lg mb-0.5 hover:opacity-75 transition-all">
+                        <div *ngIf="message.attachment" [ngClass]="message.type === 'received' ? 'bg-surface-200 dark:bg-surface-700' : 'bg-primary-emphasis'" class="mt-2 w-full rounded-lg mb-0.5 hover:opacity-75 transition-all">
                             <img class="w-full h-auto block cursor-pointer" [src]="message.attachment" alt="Message Image" />
                         </div>
                     </div>
@@ -135,52 +135,52 @@ import { ToggleSwitchModule } from 'primeng/toggleswitch';
             </div>
             <div class="p-4 border-t border-surface flex items-end justify-between gap-2">
                 <div class="flex items-end gap-1 flex-1">
-                    <p-button icon="pi pi-face-smile" text />
-                    <p-button icon="pi pi-paperclip" text />
-                    <textarea pTextarea class="ml-1 flex-1 border-0 shadow-none max-h-32 min-h-9 bg-emphasis overflow-auto" autoResize rows="1" placeholder="Write your message..."></textarea>
+                    <ark-button icon="pi pi-face-smile" text />
+                    <ark-button icon="pi pi-paperclip" text />
+                    <textarea arkTextarea class="ml-1 flex-1 border-0 shadow-none max-h-32 min-h-9 bg-emphasis overflow-auto" autoResize rows="1" placeholder="Write your message..."></textarea>
                 </div>
-                <p-button icon="pi pi-send" />
+                <ark-button icon="pi pi-send" />
             </div>
         </div>
         <div class="w-3/12 xl:block hidden min-w-40 py-6 px-3 overflow-auto">
             <div class="flex flex-col items-center justify-center">
-                <p-avatar image="https://www.primefaces.org/cdn/primevue/images/landing/apps/avatar-primetek.png" styleClass="w-32 h-32" size="xlarge" shape="circle" />
+                <ark-avatar image="https://www.primefaces.org/cdn/primevue/images/landing/apps/avatar-primetek.png" styleClass="w-32 h-32" size="xlarge" shape="circle" />
                 <div class="leading-6 font-medium text-color mt-4 w-full text-center">PrimeTek</div>
                 <div class="leading-5 text-sm text-muted-color mt-1 w-full text-center">&#64;primetek</div>
                 <div class="flex items-center justify-center flex-wrap gap-1 mt-4">
-                    <p-button icon="pi pi-phone text-muted-color" severity="secondary" text />
-                    <p-button icon="pi pi-video text-muted-color" severity="secondary" text />
-                    <p-button icon="pi pi-sign-in text-muted-color" severity="secondary" text />
-                    <p-button icon="pi pi-info-circle text-muted-color" severity="secondary" text />
-                    <p-button type="button" icon="pi pi-ellipsis-v text-muted-color" severity="secondary" text (click)="menu.toggle($event)" aria-haspopup="true" aria-controls="overlay_menu" />
-                    <p-menu #menu id="overlay_menu" [model]="menuItems" [popup]="true" />
+                    <ark-button icon="pi pi-phone text-muted-color" severity="secondary" text />
+                    <ark-button icon="pi pi-video text-muted-color" severity="secondary" text />
+                    <ark-button icon="pi pi-sign-in text-muted-color" severity="secondary" text />
+                    <ark-button icon="pi pi-info-circle text-muted-color" severity="secondary" text />
+                    <ark-button type="button" icon="pi pi-ellipsis-v text-muted-color" severity="secondary" text (click)="menu.toggle($event)" aria-haspopup="true" aria-controls="overlay_menu" />
+                    <ark-menu #menu id="overlay_menu" [model]="menuItems" [popup]="true" />
                 </div>
             </div>
             <div class="flex flex-col gap-4 mt-4">
                 <div class="flex items-center gap-2">
                     <i class="pi pi-bell text-color"></i>
                     <div class="leading-6 font-medium text-color flex-1">Notification</div>
-                    <p-toggleswitch [(ngModel)]="notification" />
+                    <ark-toggleswitch [(ngModel)]="notification" />
                 </div>
                 <div class="flex items-center gap-2">
                     <i class="pi pi-volume-down text-color"></i>
                     <div class="leading-6 font-medium text-color flex-1">Sound</div>
-                    <p-toggleswitch [(ngModel)]="sound" />
+                    <ark-toggleswitch [(ngModel)]="sound" />
                 </div>
                 <div class="flex items-center gap-2">
                     <i class="pi pi-download text-color"></i>
                     <div class="leading-6 font-medium text-color flex-1">Save to downloads</div>
-                    <p-toggleswitch [(ngModel)]="download" />
+                    <ark-toggleswitch [(ngModel)]="download" />
                 </div>
             </div>
             <div class="mt-6">
                 <div class="flex items-center gap-2">
                     <div class="flex-1 text-color leading-6 font-medium">Members</div>
-                    <p-button label="See All" styleClass="text-sm py-0.5 px-2 text-muted-color" text />
+                    <ark-button label="See All" styleClass="text-sm py-0.5 px-2 text-muted-color" text />
                 </div>
                 <div class="mt-4 flex flex-col gap-2">
                     <div *ngFor="let member of members" class="flex items-center gap-2 cursor-pointer">
-                        <p-avatar
+                        <ark-avatar
                             [image]="member.image"
                             [label]="!member.image ? member.capName : ''"
                             [ngClass]="{
@@ -198,7 +198,7 @@ import { ToggleSwitchModule } from 'primeng/toggleswitch';
                 </div>
             </div>
             <div class="mt-5">
-                <p-selectbutton [(ngModel)]="media" [options]="mediaOptions" class="w-full" styleClass="flex-1 w-full" />
+                <ark-selectbutton [(ngModel)]="media" [options]="mediaOptions" class="w-full" styleClass="flex-1 w-full" />
 
                 <div class="mt-3 mb-5 grid grid-cols-3 gap-2">
                     <div *ngFor="let media of chatMedia" class="bg-emphasis hover:opacity-70 transition-all flex-1 aspect-square rounded-lg border border-surface cursor-pointer">
@@ -208,7 +208,7 @@ import { ToggleSwitchModule } from 'primeng/toggleswitch';
                         <span class="text-muted-color font-medium">99+</span>
                     </div>
                 </div>
-                <p-button label="Show more" icon="pi pi-arrow-right" iconPos="right" outlined styleClass="w-full text-left" />
+                <ark-button label="Show more" icon="pi pi-arrow-right" iconPos="right" outlined styleClass="w-full text-left" />
             </div>
         </div>
     `,

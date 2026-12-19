@@ -1,4 +1,4 @@
-import { ComponentsData, runPrimeMcpServer } from '@primeuix/mcp';
+import { ComponentsData, runPrimeMcpServer } from './core';
 import ComponentJson from '../data/components.json';
 import pkg from '../package.json';
 
@@ -24,6 +24,25 @@ const migrationGuides = {
         breaking: ['PrimeNG v21 requires Angular 19+', 'Standalone components are now the default', 'Updated module structure'],
         deprecations: ['NgModule-based imports deprecated in favor of standalone'],
         whatsnew: ['Full Angular 19 compatibility', 'Standalone components by default', 'Improved performance with zoneless support', 'New animation system']
+    },
+    v21_to_v22: {
+        version: 'v22 (ArkNG)',
+        from: 'PrimeNG v21',
+        breaking: [
+            'Package renamed from primeng/* to ark-ng/* with Angular 21–22 and TypeScript 6.0 support',
+            'HTML element selectors renamed from <p-*> to <ark-*> (e.g. <ark-button>, <ark-table>, <ark-dialog>)',
+            'Directives and inputs renamed from [p*] to [ark*] (e.g. [arkButton], [arkTooltip], [arkTemplate]) and PrimeTemplate renamed to ArkTemplate',
+            'Emitted CSS classes renamed from .p-* to .ark-*, data attributes from data-p*/data-pc* to data-ark*/data-arkc*, and default CSS custom properties from --p-* to --ark-*',
+            'Configuration symbols renamed: providePrimeNG -> provideArkNG, PrimeNG -> ArkNG, PRIME_NG_CONFIG -> ARK_NG_CONFIG, PrimeNGConfigType -> ArkNGConfigType, global inputStyle -> inputVariant',
+            'Replace tailwindcss-primeui with the built-in ark-ng/tailwind plugin'
+        ],
+        deprecations: ['Separate @primeng/themes package no longer needed; built-in ArkTheme and token helpers are exported directly from ark-ng/config'],
+        whatsnew: [
+            '100% MIT-licensed independent fork of PrimeNG 21.1.10 ported to Angular 22 & TypeScript 6.0',
+            'Built-in ArkTheme design system with --ark-* CSS variables and zero-config provideArkNG()',
+            'Built-in ark-ng/tailwind plugin for Tailwind CSS v3 & v4',
+            'Automated npx ark-ng-migrate CLI with strict Tailwind p-4 and HTML <p> protection'
+        ]
     }
 };
 
@@ -55,29 +74,29 @@ function formatMigrationContent(guide: (typeof migrationGuides)[keyof typeof mig
         content += '\n';
     }
 
-    content += `For detailed migration guide, visit: https://primeng.org/installation`;
+    content += `For detailed migration guide, visit: https://github.com/EmanuelCChagas/ark-ng/blob/main/MIGRATION.md`;
     return content;
 }
 
-// Run PrimeNG MCP server with core + Angular-specific tools
+// Run ArkNG MCP server with core + Angular-specific tools
 runPrimeMcpServer({
-    name: '@primeng/mcp',
+    name: '@ark-ng/mcp',
     version: pkg.version,
-    baseUrl: 'https://primeng.org',
-    frameworkName: 'PrimeNG',
+    baseUrl: 'https://github.com/EmanuelCChagas/ark-ng',
+    frameworkName: 'ArkNG',
     slotKey: 'templates',
     codeLanguage: 'typescript',
-    compatibility: 'Angular 17+',
+    compatibility: 'Angular 21–22',
     loadComponentsData: async () => ComponentJson as ComponentsData,
     customTools: [
         // Angular-specific: get_migration_guide
         {
             name: 'get_migration_guide',
-            description: 'Get migration guide for upgrading PrimeNG versions (v19, v20, v21)',
+            description: 'Get migration guide for upgrading versions (v19, v20, v21, v22)',
             parameters: {
                 version: {
                     type: 'string',
-                    description: "Target version: 'v19', 'v20', or 'v21'. If not specified, returns a summary of all migrations."
+                    description: "Target version: 'v19', 'v20', 'v21', or 'v22'. If not specified, returns a summary of all migrations."
                 },
                 section: {
                     type: 'string',
@@ -114,7 +133,7 @@ runPrimeMcpServer({
                         content: [
                             {
                                 type: 'text' as const,
-                                text: `Migration guide for ${version} not found. Available: v19, v20, v21`
+                                text: `Migration guide for ${version} not found. Available: v19, v20, v21, v22`
                             }
                         ]
                     };

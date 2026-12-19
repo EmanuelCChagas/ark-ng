@@ -8,18 +8,18 @@ import { Component } from '@angular/core';
     imports: [CommonModule, AppDocPtViewer],
     template: `
         <app-docptviewer [docs]="docs">
-            <div class="p-toast p-component" data-pc-name="toast" data-pc-section="root">
+            <div class="ark-toast ark-component" data-arkc-name="toast" data-arkc-section="root">
                 <div>
-                    <div class="p-toast-message p-toast-message-info" data-pc-section="message">
-                        <div class="p-toast-message-content" data-pc-section="messagecontent">
-                            <i class="pi pi-info-circle p-toast-message-icon" data-pc-section="messageicon"></i>
-                            <div class="p-toast-message-text" data-pc-section="messagetext">
-                                <span class="p-toast-summary" data-pc-section="summary">Message Summary</span>
-                                <div class="p-toast-detail" data-pc-section="detail">Message Detail</div>
+                    <div class="ark-toast-message ark-toast-message-info" data-arkc-section="message">
+                        <div class="ark-toast-message-content" data-arkc-section="messagecontent">
+                            <i class="pi pi-info-circle ark-toast-message-icon" data-arkc-section="messageicon"></i>
+                            <div class="ark-toast-message-text" data-arkc-section="messagetext">
+                                <span class="ark-toast-summary" data-arkc-section="summary">Message Summary</span>
+                                <div class="ark-toast-detail" data-arkc-section="detail">Message Detail</div>
                             </div>
-                            <div data-pc-section="buttoncontainer">
-                                <button class="p-toast-close-button" type="button" data-pc-section="closebutton">
-                                    <i class="pi pi-times p-toast-close-icon" data-pc-section="closeicon"></i>
+                            <div data-arkc-section="buttoncontainer">
+                                <button class="ark-toast-close-button" type="button" data-arkc-section="closebutton">
+                                    <i class="pi pi-times ark-toast-close-icon" data-arkc-section="closeicon"></i>
                                 </button>
                             </div>
                         </div>

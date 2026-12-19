@@ -3,7 +3,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { Product } from '@/domain/product';
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { DragDropModule } from 'primeng/dragdrop';
+import { DragDropModule } from 'ark-ng/dragdrop';
 
 @Component({
     selector: 'basic-doc',
@@ -12,19 +12,19 @@ import { DragDropModule } from 'primeng/dragdrop';
     template: `
         <app-docsectiontext>
             <p>
-                <i>pDraggable</i> and <i>pDroppable</i> are attached to a target element to add drag-drop behavior. The value of a Directive attribute is required and it defines the scope to match draggables with droppables. Droppable scope can also
+                <i>arkDraggable</i> and <i>arkDroppable</i> are attached to a target element to add drag-drop behavior. The value of a Directive attribute is required and it defines the scope to match draggables with droppables. Droppable scope can also
                 be an array to accept multiple droppables.
             </p>
         </app-docsectiontext>
         <div class="card flex flex-wrap gap-4">
             <div class="p-2 border border-surface rounded-border w-60">
                 <ul class="list-none flex flex-col gap-2 p-0 m-0">
-                    <li *ngFor="let product of availableProducts" class="p-2 rounded-border shadow-sm" pDraggable (onDragStart)="dragStart(product)" (onDragEnd)="dragEnd()">
+                    <li *ngFor="let product of availableProducts" class="p-2 rounded-border shadow-sm" arkDraggable (onDragStart)="dragStart(product)" (onDragEnd)="dragEnd()">
                         {{ product.name }}
                     </li>
                 </ul>
             </div>
-            <div class="p-2 border border-surface rounded-border w-60" pDroppable (onDrop)="drop()">
+            <div class="p-2 border border-surface rounded-border w-60" arkDroppable (onDrop)="drop()">
                 <p class="text-center border-surface border-b">Drop Zone</p>
                 <ul class="list-none flex flex-col gap-2 p-0 m-0" *ngIf="selectedProducts">
                     <li *ngFor="let product of selectedProducts" class="p-2 rounded-border shadow-sm">

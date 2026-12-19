@@ -3,7 +3,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { NodeService } from '@/service/nodeservice';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { TreeSelectModule } from 'primeng/treeselect';
+import { TreeSelectModule } from 'ark-ng/treeselect';
 
 @Component({
     selector: 'virtualscroll-doc',
@@ -16,7 +16,7 @@ import { TreeSelectModule } from 'primeng/treeselect';
             </p>
         </app-docsectiontext>
         <div class="card flex justify-center">
-            <p-treeselect
+            <ark-treeselect
                 class="w-full md:w-80"
                 [(ngModel)]="selectedNodes"
                 [options]="nodes"
@@ -27,7 +27,7 @@ import { TreeSelectModule } from 'primeng/treeselect';
                 [virtualScroll]="true"
                 [virtualScrollItemSize]="35"
                 [virtualScrollOptions]="{ scrollHeight: '200px' }"
-            ></p-treeselect>
+            ></ark-treeselect>
         </div>
         <app-code></app-code>`
 })

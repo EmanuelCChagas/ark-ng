@@ -2,7 +2,7 @@ import { AppDocPtViewer, getPTOptions } from '@/components/doc/app.docptviewer';
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { TextareaModule } from 'primeng/textarea';
+import { TextareaModule } from 'ark-ng/textarea';
 
 @Component({
     selector: 'textarea-pt-viewer',
@@ -10,7 +10,7 @@ import { TextareaModule } from 'primeng/textarea';
     imports: [CommonModule, AppDocPtViewer, TextareaModule, FormsModule],
     template: `
         <app-docptviewer [docs]="docs">
-            <textarea pTextarea [(ngModel)]="value" rows="5" cols="30" style="resize: none"></textarea>
+            <textarea arkTextarea [(ngModel)]="value" rows="5" cols="30" style="resize: none"></textarea>
         </app-docptviewer>
     `
 })

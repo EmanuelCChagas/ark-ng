@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { SelectButton } from 'primeng/selectbutton';
+import { SelectButton } from 'ark-ng/selectbutton';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { AppCode } from '@/components/doc/app.code';
 
@@ -13,9 +13,9 @@ import { AppCode } from '@/components/doc/app.code';
             <p>SelectButton provides <i>small</i> and <i>large</i> sizes as alternatives to the base.</p>
         </app-docsectiontext>
         <div class="card flex flex-col items-center gap-4">
-            <p-selectbutton [(ngModel)]="value1" [options]="options" size="small" />
-            <p-selectbutton [(ngModel)]="value2" [options]="options" />
-            <p-selectbutton [(ngModel)]="value3" [options]="options" size="large" />
+            <ark-selectbutton [(ngModel)]="value1" [options]="options" size="small" />
+            <ark-selectbutton [(ngModel)]="value2" [options]="options" />
+            <ark-selectbutton [(ngModel)]="value3" [options]="options" size="large" />
         </div>
         <app-code></app-code>
     `

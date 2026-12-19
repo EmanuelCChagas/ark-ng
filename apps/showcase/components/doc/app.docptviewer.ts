@@ -2,8 +2,8 @@ import APIDoc from '@/doc/apidoc/index.json';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectorRef, Component, computed, ElementRef, inject, input, InputSignal, viewChild } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { addClass, find, removeClass } from '@primeuix/utils/dom';
-import { PrimeNG } from 'primeng/config';
+import { addClass, find, removeClass } from 'ark-ng/utils';
+import { ArkNG } from 'ark-ng/config';
 import { AppDocSectionText } from './app.docsectiontext';
 
 interface DocItem {
@@ -83,7 +83,7 @@ export const getPTOptions = (name) => {
     template: `
         <app-docsectiontext>
             <p>
-                Some sections may not be visible due to the availability of the particular feature. Section names that start with the <i>pc</i> prefix indicate that the element is a PrimeNG component not a DOM element. Visit the
+                Some sections may not be visible due to the availability of the particular feature. Section names that start with the <i>pc</i> prefix indicate that the element is an ArkNG component not a DOM element. Visit the
                 <a routerLink="/passthrough">pass-through</a> documentation for more information.
             </p>
         </app-docsectiontext>
@@ -115,7 +115,7 @@ export class AppDocPtViewer {
 
     container = viewChild<ElementRef>('container');
 
-    primeng: PrimeNG = inject(PrimeNG);
+    primeng: ArkNG = inject(ArkNG);
 
     hoveredElements: any[] = [];
 
@@ -164,12 +164,12 @@ export class AppDocPtViewer {
         let cmpName = componentName;
 
         if (componentName === 'ConfirmDialog') cmpName = 'Dialog';
-        if (componentName === 'ScrollTop') selector = `[data-pc-extend="button"][data-pc-section="root"]`;
-        if (item.label === 'host') selector = `p-${cmpName.toLowerCase()}[data-pc-section="host"]`;
-        else if (item.label === 'root') selector = `[data-pc-name="${cmpName.toLowerCase()}"][data-pc-section="root"]`;
-        else if (item.label.startsWith('pc')) selector = `[data-pc-name="${item.label.toLowerCase()}"][data-pc-section="root"]`;
-        else if (componentName === 'InputMask') selector = `[data-pc-name="inputtext"][data-pc-section="root"]`;
-        else selector = `[data-pc-section="${item.label.toLowerCase()}"]`;
+        if (componentName === 'ScrollTop') selector = `[data-arkc-extend="button"][data-arkc-section="root"]`;
+        if (item.label === 'host') selector = `p-${cmpName.toLowerCase()}[data-arkc-section="host"]`;
+        else if (item.label === 'root') selector = `[data-arkc-name="${cmpName.toLowerCase()}"][data-arkc-section="root"]`;
+        else if (item.label.startsWith('pc')) selector = `[data-arkc-name="${item.label.toLowerCase()}"][data-arkc-section="root"]`;
+        else if (componentName === 'InputMask') selector = `[data-arkc-name="inputtext"][data-arkc-section="root"]`;
+        else selector = `[data-arkc-section="${item.label.toLowerCase()}"]`;
 
         if (this.hoveredElements.length === 0) {
             const body = document.querySelector('body');

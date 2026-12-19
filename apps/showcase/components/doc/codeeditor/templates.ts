@@ -10,25 +10,24 @@ export interface Props {
     routeFiles?: RouteFile[];
     selector?: string;
 }
-const version = require('package.json').version;
+const version = '22.0.0';
 
 const dependencies = {
-    '@angular/cdk': '^21.0.0',
-    '@angular/common': '^21.0.0',
-    '@angular/compiler': '^21.0.0',
-    '@angular/core': '^21.0.0',
-    '@angular/forms': '^21.0.0',
-    '@angular/platform-browser': '^21.0.0',
-    '@angular/platform-browser-dynamic': '^21.0.0',
-    '@angular/router': '^21.0.0',
-    '@primeuix/themes': '^2.0.2',
+    '@angular/cdk': '^22.0.0',
+    '@angular/common': '^22.0.0',
+    '@angular/compiler': '^22.0.0',
+    '@angular/core': '^22.0.0',
+    '@angular/forms': '^22.0.0',
+    '@angular/platform-browser': '^22.0.0',
+    '@angular/platform-browser-dynamic': '^22.0.0',
+    '@angular/router': '^22.0.0',
+    'ark-ng': `${version}`,
     'chart.js': '4.4.2',
     primeicons: '^7.0.0',
-    primeng: `${version}`,
     quill: '2.0.2',
     rxjs: '~7.8.0',
     tailwindcss: '^3.4.10',
-    'tailwindcss-primeui': '^0.6.1',
+    'ark-ng/tailwind': '^0.6.1',
     tslib: '^2.3.0',
     'zone.js': '~0.15.0'
 };
@@ -78,23 +77,23 @@ const staticStyles = {
 @import "primeicons/primeicons.css";
 
 :root {
-  --body-bg: var(--p-surface-50);
-  --body-text-color: var(--p-surface-900);
+  --body-bg: var(--ark-surface-50);
+  --body-text-color: var(--ark-surface-900);
   --card-border: 1px solid var(--border-color);
-  --card-bg: var(--p-surface-0);
-  --border-color: var(--p-surface-200);
-  --text-color: var(--p-surface-700);
+  --card-bg: var(--ark-surface-0);
+  --border-color: var(--ark-surface-200);
+  --text-color: var(--ark-surface-700);
   --overlay-background: #ffffff;
 }
 
-:root[class='p-dark'] {
-  --body-bg: var(--p-surface-950);
-  --body-text-color: var(--p-surface-50);
+:root[class='ark-dark'] {
+  --body-bg: var(--ark-surface-950);
+  --body-text-color: var(--ark-surface-50);
   --card-border: 1px solid transparent;
-  --card-bg: var(--p-surface-900);
+  --card-bg: var(--ark-surface-900);
   --border-color: rgba(255, 255, 255, 0.1);
-  --text-color: var(--p-surface-0);
-  --overlay-background: var(--p-surface-900);
+  --text-color: var(--ark-surface-0);
+  --overlay-background: var(--ark-surface-900);
 }
 
 html {
@@ -363,10 +362,10 @@ const tsconfig_spec_json = `{
 
 const tailwind_config = `
 /** @type {import('tailwindcss').Config} */
-import PrimeUI from 'tailwindcss-primeui';
+import PrimeUI from 'ark-ng/tailwind';
 
 export default {
-    darkMode: ['selector', '[class="p-dark"]'],
+    darkMode: ['selector', '[class="ark-dark"]'],
     content: ['./src/**/*.{html,ts}'],
     plugins: [PrimeUI],
     theme: {
@@ -386,22 +385,14 @@ const theme_switcher = `
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Component, computed, effect, inject, PLATFORM_ID, signal } from '@angular/core';
-import { $t, updatePreset, updateSurfacePalette } from '@primeuix/themes';
-import Aura from '@primeuix/themes/aura';
-import Lara from '@primeuix/themes/lara';
-import Material from '@primeuix/themes/material';
-import Nora from '@primeuix/themes/nora';
-import { PrimeNG } from 'primeng/config';
-import { SelectButtonModule } from 'primeng/selectbutton';
-import { StyleClassModule } from 'primeng/styleclass';
-import { ToggleSwitchModule } from 'primeng/toggleswitch';
+import { $t, ArkNG, ArkTheme, updatePreset, updateSurfacePalette } from 'ark-ng/config';
+import { SelectButtonModule } from 'ark-ng/selectbutton';
+import { StyleClassModule } from 'ark-ng/styleclass';
+import { ToggleSwitchModule } from 'ark-ng/toggleswitch';
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 
 const presets = {
-    Aura,
-    Material,
-    Lara,
-    Nora
+    Aura: ArkTheme
 };
 
 export interface ThemeState {
@@ -424,7 +415,7 @@ export interface ThemeState {
             </li>
             <li class="relative">
                 <button
-                    pStyleClass="@next"
+                    arkStyleClass="@next"
                     enterFromClass="hidden"
                     enterActiveClass="animate-scalein"
                     leaveToClass="hidden"
@@ -447,7 +438,7 @@ export interface ThemeState {
                                     class="outline outline-2 outline-offset-1 outline-transparent cursor-pointer p-0 rounded-[50%] w-5 h-5"
                                     [ngStyle]="{
                                         'background-color': primaryColor.name === 'noir' ? 'var(--text-color)' : primaryColor.palette['500'],
-                                        'outline-color': selectedPrimaryColor() === primaryColor.name ? 'var(--p-primary-color)' : ''
+                                        'outline-color': selectedPrimaryColor() === primaryColor.name ? 'var(--ark-primary-color)' : ''
                                     }"
                                 ></button>
                             }
@@ -464,7 +455,7 @@ export interface ThemeState {
                                     class="outline outline-2 outline-offset-1 outline-transparent cursor-pointer p-0 rounded-[50%] w-5 h-5"
                                     [ngStyle]="{
                                         'background-color': surface.palette['500'],
-                                        'outline-color': selectedSurfaceColor() === surface.name ? 'var(--p-primary-color)' : ''
+                                        'outline-color': selectedSurfaceColor() === surface.name ? 'var(--ark-primary-color)' : ''
                                     }"
                                 ></button>
                             }
@@ -473,12 +464,12 @@ export interface ThemeState {
                     <div class="flex-col justify-start items-start gap-2 inline-flex w-full">
                         <span class="text-sm font-medium">Preset</span>
                         <div class="inline-flex p-[0.28rem] items-start gap-[0.28rem] rounded-[0.71rem] border border-[#00000003] w-full">
-                            <p-selectbutton [options]="presets" [ngModel]="selectedPreset()" (ngModelChange)="onPresetChange($event)" [unselectable]="false" size="small" />
+                            <ark-selectbutton [options]="presets" [ngModel]="selectedPreset()" (ngModelChange)="onPresetChange($event)" [unselectable]="false" size="small" />
                         </div>
                     </div>
                     <div class="inline-flex flex-col justify-start items-start gap-2 w-full pt-4 pb-2">
                         <span class="text-sm font-medium m-0">Ripple Effect</span>
-                        <p-toggleswitch [(ngModel)]="ripple" />
+                        <ark-toggleswitch [(ngModel)]="ripple" />
                     </div>
                 </div>
             </li>
@@ -498,7 +489,7 @@ export class ThemeSwitcher {
 
   platformId = inject(PLATFORM_ID);
 
-  config: PrimeNG = inject(PrimeNG);
+  config: ArkNG = inject(ArkNG);
 
   themeState = signal<ThemeState>(null);
 
@@ -540,7 +531,7 @@ export class ThemeSwitcher {
   transitionComplete = signal<boolean>(false);
 
   primaryColors = computed(() => {
-    const presetPalette = presets[this.themeState().preset].primitive;
+    const presetPalette = (presets[this.themeState().preset] ?? presets.Aura).primitive;
     const colors = [
       'emerald',
       'green',
@@ -771,121 +762,43 @@ export class ThemeSwitcher {
         },
       };
     } else {
-      if (this.themeState().preset === 'Nora') {
-        return {
-          semantic: {
-            primary: color.palette,
-            colorScheme: {
-              light: {
-                primary: {
-                  color: '{primary.600}',
-                  contrastColor: '#ffffff',
-                  hoverColor: '{primary.700}',
-                  activeColor: '{primary.800}',
-                },
-                highlight: {
-                  background: '{primary.600}',
-                  focusBackground: '{primary.700}',
-                  color: '#ffffff',
-                  focusColor: '#ffffff',
-                },
+      return {
+        semantic: {
+          primary: color.palette,
+          colorScheme: {
+            light: {
+              primary: {
+                color: '{primary.500}',
+                contrastColor: '#ffffff',
+                hoverColor: '{primary.600}',
+                activeColor: '{primary.700}',
               },
-              dark: {
-                primary: {
-                  color: '{primary.500}',
-                  contrastColor: '{surface.900}',
-                  hoverColor: '{primary.400}',
-                  activeColor: '{primary.300}',
-                },
-                highlight: {
-                  background: '{primary.500}',
-                  focusBackground: '{primary.400}',
-                  color: '{surface.900}',
-                  focusColor: '{surface.900}',
-                },
+              highlight: {
+                background: '{primary.50}',
+                focusBackground: '{primary.100}',
+                color: '{primary.700}',
+                focusColor: '{primary.800}',
+              },
+            },
+            dark: {
+              primary: {
+                color: '{primary.400}',
+                contrastColor: '{surface.900}',
+                hoverColor: '{primary.300}',
+                activeColor: '{primary.200}',
+              },
+              highlight: {
+                background:
+                  'color-mix(in srgb, {primary.400}, transparent 84%)',
+                focusBackground:
+                  'color-mix(in srgb, {primary.400}, transparent 76%)',
+                color: 'rgba(255,255,255,.87)',
+                focusColor: 'rgba(255,255,255,.87)',
               },
             },
           },
-        };
-      } else if (this.themeState().preset === 'Material') {
-        return {
-          semantic: {
-            primary: color.palette,
-            colorScheme: {
-              light: {
-                primary: {
-                  color: '{primary.500}',
-                  contrastColor: '#ffffff',
-                  hoverColor: '{primary.400}',
-                  activeColor: '{primary.300}',
-                },
-                highlight: {
-                  background:
-                    'color-mix(in srgb, {primary.color}, transparent 88%)',
-                  focusBackground:
-                    'color-mix(in srgb, {primary.color}, transparent 76%)',
-                  color: '{primary.700}',
-                  focusColor: '{primary.800}',
-                },
-              },
-              dark: {
-                primary: {
-                  color: '{primary.400}',
-                  contrastColor: '{surface.900}',
-                  hoverColor: '{primary.300}',
-                  activeColor: '{primary.200}',
-                },
-                highlight: {
-                  background:
-                    'color-mix(in srgb, {primary.400}, transparent 84%)',
-                  focusBackground:
-                    'color-mix(in srgb, {primary.400}, transparent 76%)',
-                  color: 'rgba(255,255,255,.87)',
-                  focusColor: 'rgba(255,255,255,.87)',
-                },
-              },
-            },
-          },
-        };
-      } else {
-        return {
-          semantic: {
-            primary: color.palette,
-            colorScheme: {
-              light: {
-                primary: {
-                  color: '{primary.500}',
-                  contrastColor: '#ffffff',
-                  hoverColor: '{primary.600}',
-                  activeColor: '{primary.700}',
-                },
-                highlight: {
-                  background: '{primary.50}',
-                  focusBackground: '{primary.100}',
-                  color: '{primary.700}',
-                  focusColor: '{primary.800}',
-                },
-              },
-              dark: {
-                primary: {
-                  color: '{primary.400}',
-                  contrastColor: '{surface.900}',
-                  hoverColor: '{primary.300}',
-                  activeColor: '{primary.200}',
-                },
-                highlight: {
-                  background:
-                    'color-mix(in srgb, {primary.400}, transparent 84%)',
-                  focusBackground:
-                    'color-mix(in srgb, {primary.400}, transparent 76%)',
-                  color: 'rgba(255,255,255,.87)',
-                  focusColor: 'rgba(255,255,255,.87)',
-                },
-              },
-            },
-          },
-        };
-      }
+        },
+      };
     }
   }
 
@@ -899,9 +812,9 @@ export class ThemeSwitcher {
 
   toggleDarkMode(state: ThemeState): void {
     if (state.darkTheme) {
-      this.document.documentElement.classList.add('p-dark');
+      this.document.documentElement.classList.add('ark-dark');
     } else {
-      this.document.documentElement.classList.remove('p-dark');
+      this.document.documentElement.classList.remove('ark-dark');
     }
   }
 
@@ -944,17 +857,10 @@ export class ThemeSwitcher {
 
   onPresetChange(event: any) {
     this.themeState.update((state) => ({ ...state, preset: event }));
-    const preset = presets[event];
+    const preset = presets[event] ?? presets.Aura;
     const surfacePalette = this.surfaces.find(
       (s) => s.name === this.selectedSurfaceColor()
     )?.palette;
-    if (this.themeState().preset === 'Material') {
-      document.body.classList.add('material');
-      this.config.ripple.set(true);
-    } else {
-      document.body.classList.remove('material');
-      this.config.ripple.set(false);
-    }
     $t()
       .preset(preset)
       .preset(this.getPresetExt())
@@ -966,7 +872,11 @@ export class ThemeSwitcher {
     if (isPlatformBrowser(this.platformId)) {
       const storedState = localStorage.getItem(this.STORAGE_KEY);
       if (storedState) {
-        return JSON.parse(storedState);
+        const parsed = JSON.parse(storedState);
+        return {
+          ...parsed,
+          preset: presets[parsed.preset] ? parsed.preset : 'Aura',
+        };
       }
     }
     return {
@@ -1013,14 +923,13 @@ const getAngularApp = (props: Props = {}) => {
 import { ${componentName} } from './app/${selector}';
 import { provideHttpClient, withFetch } from '@angular/common/http';
 import { ApplicationConfig } from '@angular/core';
-import { providePrimeNG } from 'primeng/config';
-import Aura from '@primeuix/themes/aura';
+import { ArkTheme, provideArkNG } from 'ark-ng/config';
 
   export const appConfig: ApplicationConfig = {
       providers: [
       provideHttpClient(withFetch()),
-      providePrimeNG({
-          theme: { preset: Aura, options: { darkModeSelector: '.p-dark' } },
+      provideArkNG({
+          theme: { preset: ArkTheme, options: { darkModeSelector: '.ark-dark' } },
       }),
     ],
   };

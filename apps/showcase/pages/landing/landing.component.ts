@@ -3,34 +3,25 @@ import { AppConfigService } from '@/service/appconfigservice';
 import { CommonModule } from '@angular/common';
 import { Component, computed, OnInit } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
-import { ButtonModule } from 'primeng/button';
-import { Subscription } from 'rxjs';
-import { BlockSectionComponent } from './blocksection.component';
+import { ButtonModule } from 'ark-ng/button';
 import { FeaturesSectionComponent } from './featuressection.component';
 import { FooterSectionComponent } from './footersection.component';
 import { HeroSectionComponent } from './herosection.component';
-import { TemplateSectionComponent } from './templatesection.component';
 import { ThemeSectionComponent } from './themesection.component';
-import { UsersSectionComponent } from './userssection.component';
 
 @Component({
     selector: 'landing',
     standalone: true,
     templateUrl: './landing.component.html',
-    imports: [CommonModule, AppTopBarComponent, ButtonModule, HeroSectionComponent, FeaturesSectionComponent, UsersSectionComponent, ThemeSectionComponent, BlockSectionComponent, TemplateSectionComponent, FooterSectionComponent]
+    imports: [CommonModule, AppTopBarComponent, ButtonModule, HeroSectionComponent, FeaturesSectionComponent, ThemeSectionComponent, FooterSectionComponent]
 })
 export class LandingComponent implements OnInit {
-    subscription!: Subscription;
-
-    isNewsActive = computed(() => this.configService.newsActive());
-
     isDarkMode = computed(() => this.configService.appState().darkTheme);
 
     landingClass = computed(() => {
         return {
             'layout-dark': this.isDarkMode(),
-            'layout-light': !this.isDarkMode(),
-            'layout-news-active': this.isNewsActive()
+            'layout-light': !this.isDarkMode()
         };
     });
 
@@ -41,10 +32,10 @@ export class LandingComponent implements OnInit {
     ) {}
 
     ngOnInit() {
-        this.titleService.setTitle('PrimeNG - Angular UI Component Library');
+        this.titleService.setTitle('ArkNG — MIT Angular 22 UI Component Library');
         this.metaService.updateTag({
             name: 'description',
-            content: 'The ultimate collection of design-agnostic, flexible and accessible Angular UI Components.'
+            content: 'ArkNG — Independent MIT-licensed fork of PrimeNG v21.1.10, ported to Angular 22 with zero @primeuix dependencies.'
         });
     }
 }

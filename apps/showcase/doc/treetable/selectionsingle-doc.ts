@@ -5,9 +5,9 @@ import { NodeService } from '@/service/nodeservice';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { TreeNode } from 'primeng/api';
-import { ToggleSwitchModule } from 'primeng/toggleswitch';
-import { TreeTableModule } from 'primeng/treetable';
+import { TreeNode } from 'ark-ng/api';
+import { ToggleSwitchModule } from 'ark-ng/toggleswitch';
+import { TreeTableModule } from 'ark-ng/treetable';
 
 interface Column {
     field: string;
@@ -28,11 +28,11 @@ interface Column {
         </app-docsectiontext>
         <div class="card">
             <div class="flex gap-4 items-center justify-center mb-6">
-                <p-toggleswitch [(ngModel)]="metaKeySelection" />
+                <ark-toggleswitch [(ngModel)]="metaKeySelection" />
                 <span>Metakey</span>
             </div>
-            <p-deferred-demo (load)="loadDemoData()">
-                <p-treetable [value]="files" [columns]="cols" selectionMode="single" [metaKeySelection]="metaKeySelection" [(selection)]="selectedNode" dataKey="name" [scrollable]="true" [tableStyle]="{ 'min-width': '50rem' }">
+            <ark-deferred-demo (load)="loadDemoData()">
+                <ark-treetable [value]="files" [columns]="cols" selectionMode="single" [metaKeySelection]="metaKeySelection" [(selection)]="selectedNode" dataKey="name" [scrollable]="true" [tableStyle]="{ 'min-width': '50rem' }">
                     <ng-template #header let-columns>
                         <tr>
                             @for (col of columns; track col) {
@@ -48,7 +48,7 @@ interface Column {
                                 <td>
                                     @if (first) {
                                         <div class="flex items-center gap-2">
-                                            <p-treetable-toggler [rowNode]="rowNode"></p-treetable-toggler>
+                                            <ark-treetable-toggler [rowNode]="rowNode"></ark-treetable-toggler>
                                             <span>{{ rowData[col.field] }}</span>
                                         </div>
                                     } @else {
@@ -58,8 +58,8 @@ interface Column {
                             }
                         </tr>
                     </ng-template>
-                </p-treetable>
-            </p-deferred-demo>
+                </ark-treetable>
+            </ark-deferred-demo>
         </div>
         <app-code></app-code>
     `,

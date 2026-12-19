@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
-import { MenuItem } from 'primeng/api';
-import { BreadcrumbModule } from 'primeng/breadcrumb';
+import { MenuItem } from 'ark-ng/api';
+import { BreadcrumbModule } from 'ark-ng/breadcrumb';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 
@@ -13,7 +13,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             <p>Menu items support navigation via routerLink, programmatic routing using commands, or external URLs.</p>
         </app-docsectiontext>
         <div class="card flex justify-center">
-            <p-breadcrumb [home]="home" [model]="items" />
+            <ark-breadcrumb [home]="home" [model]="items" />
         </div>
         <app-code></app-code>
     `

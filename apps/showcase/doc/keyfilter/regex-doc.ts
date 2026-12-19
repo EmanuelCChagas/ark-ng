@@ -1,8 +1,8 @@
 import { AppCodeModule } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { Component } from '@angular/core';
-import { InputTextModule } from 'primeng/inputtext';
-import { KeyFilterModule } from 'primeng/keyfilter';
+import { InputTextModule } from 'ark-ng/inputtext';
+import { KeyFilterModule } from 'ark-ng/keyfilter';
 
 @Component({
     selector: 'regex-doc',
@@ -15,11 +15,11 @@ import { KeyFilterModule } from 'primeng/keyfilter';
         <div class="card flex flex-wrap gap-4">
             <div class="flex-auto">
                 <label for="blockspace" class="font-bold block mb-2"> Block Space </label>
-                <input pInputText id="blockspace" [pKeyFilter]="blockSpace" class="w-full" />
+                <input arkInputText id="blockspace" [arkKeyFilter]="blockSpace" class="w-full" />
             </div>
             <div class="flex-auto">
                 <label for="block" class="font-bold block mb-2"> Block < > * ! </label>
-                <input pInputText id="block" [pKeyFilter]="blockChars" class="w-full" />
+                <input arkInputText id="block" [arkKeyFilter]="blockChars" class="w-full" />
             </div>
         </div>
         <app-code></app-code>

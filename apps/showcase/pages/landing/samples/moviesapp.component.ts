@@ -2,17 +2,17 @@ import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
-import { SelectButton } from 'primeng/selectbutton';
-import { Slider } from 'primeng/slider';
-import { AvatarModule } from 'primeng/avatar';
-import { TooltipModule } from 'primeng/tooltip';
-import { IconField } from 'primeng/iconfield';
-import { InputIcon } from 'primeng/inputicon';
-import { ButtonModule } from 'primeng/button';
-import { InputTextModule } from 'primeng/inputtext';
-import { ProgressBar } from 'primeng/progressbar';
-import { Carousel } from 'primeng/carousel';
-import { OverlayBadgeModule } from 'primeng/overlaybadge';
+import { SelectButton } from 'ark-ng/selectbutton';
+import { Slider } from 'ark-ng/slider';
+import { AvatarModule } from 'ark-ng/avatar';
+import { TooltipModule } from 'ark-ng/tooltip';
+import { IconField } from 'ark-ng/iconfield';
+import { InputIcon } from 'ark-ng/inputicon';
+import { ButtonModule } from 'ark-ng/button';
+import { InputTextModule } from 'ark-ng/inputtext';
+import { ProgressBar } from 'ark-ng/progressbar';
+import { Carousel } from 'ark-ng/carousel';
+import { OverlayBadgeModule } from 'ark-ng/overlaybadge';
 
 @Component({
     selector: 'movies-app',
@@ -20,33 +20,33 @@ import { OverlayBadgeModule } from 'primeng/overlaybadge';
     imports: [CommonModule, RouterModule, SelectButton, FormsModule, AvatarModule, TooltipModule, IconField, InputIcon, ButtonModule, InputTextModule, ProgressBar, Carousel, OverlayBadgeModule],
     template: `
         <div class="flex flex-wrap gap-4 items-center justify-between">
-            <p-selectbutton [(ngModel)]="value" [options]="options" aria-labelledby="basic" />
+            <ark-selectbutton [(ngModel)]="value" [options]="options" aria-labelledby="basic" />
             <div class="flex gap-2.5 items-center">
-                <p-iconfield iconPosition="left">
-                    <p-inputicon class="pi pi-search"></p-inputicon>
-                    <input type="text" pInputText [(ngModel)]="search" placeholder="Search" />
-                </p-iconfield>
-                <p-button severity="secondary" outlined>
-                    <p-overlayBadge severity="danger" badgeSize="small" styleClass="!min-w-0 !w-2.5 !h-2.5">
+                <ark-iconfield iconPosition="left">
+                    <ark-inputicon class="pi pi-search"></ark-inputicon>
+                    <input type="text" arkInputText [(ngModel)]="search" placeholder="Search" />
+                </ark-iconfield>
+                <ark-button severity="secondary" outlined>
+                    <ark-overlayBadge severity="danger" badgeSize="small" styleClass="!min-w-0 !w-2.5 !h-2.5">
                         <i class="pi pi-bell"></i>
-                    </p-overlayBadge>
-                </p-button>
-                <p-avatar image="https://www.primefaces.org/cdn/primevue/images/landing/apps/avatar11.jpg" shape="circle" class="w-9 h-9 cursor-pointer" />
+                    </ark-overlayBadge>
+                </ark-button>
+                <ark-avatar image="https://www.primefaces.org/cdn/primevue/images/landing/apps/avatar11.jpg" shape="circle" class="w-9 h-9 cursor-pointer" />
             </div>
         </div>
         <div class="">
             <div class="flex items-center justify-between gap-2 mb-6">
                 <div class="text-color text-xl font-medium leading-7">Keep watching</div>
                 <div class="xl:flex hidden items-center gap-2">
-                    <p-button [disabled]="page === 0" (click)="previousPage()" icon="pi pi-chevron-left" severity="secondary" outlined />
-                    <p-button [disabled]="page === carouselData.length - page" (click)="nextPage()" icon="pi pi-chevron-right" severity="secondary" outlined />
+                    <ark-button [disabled]="page === 0" (click)="previousPage()" icon="pi pi-chevron-left" severity="secondary" outlined />
+                    <ark-button [disabled]="page === carouselData.length - page" (click)="nextPage()" icon="pi pi-chevron-right" severity="secondary" outlined />
                 </div>
                 <div class="xl:hidden flex items-center gap-2">
-                    <p-button [disabled]="page === 0" (click)="previousPage()" icon="pi pi-chevron-left" severity="secondary" outlined />
-                    <p-button [disabled]="page === carouselData.length - 3" (click)="nextPage()" icon="pi pi-chevron-right" severity="secondary" outlined />
+                    <ark-button [disabled]="page === 0" (click)="previousPage()" icon="pi pi-chevron-left" severity="secondary" outlined />
+                    <ark-button [disabled]="page === carouselData.length - 3" (click)="nextPage()" icon="pi pi-chevron-right" severity="secondary" outlined />
                 </div>
             </div>
-            <p-carousel [value]="carouselData" [page]="page" [numVisible]="5" [numScroll]="1" [responsiveOptions]="responsiveOptions" [showIndicators]="false" [showNavigators]="false">
+            <ark-carousel [value]="carouselData" [page]="page" [numVisible]="5" [numScroll]="1" [responsiveOptions]="responsiveOptions" [showIndicators]="false" [showNavigators]="false">
                 <ng-template #item let-item>
                     <div class="p-2 rounded-xl hover:bg-emphasis transition-colors cursor-pointer">
                         <div class="relative w-full aspect-[195/118.5] rounded-lg overflow-hidden">
@@ -55,11 +55,11 @@ import { OverlayBadgeModule } from 'primeng/overlaybadge';
                                 {{ item.point }}
                             </div>
                             <div class="absolute z-10 bottom-2 inset-x-2">
-                                <p-progressbar
+                                <ark-progressbar
                                     [value]="item.watchedPercent"
                                     [showValue]="false"
                                     styleClass="!h-1.5 !bg-surface-950 dark:!bg-surface-50 !rounded-full"
-                                    valueStyleClass="p-progressbar-value !bg-surface-0 dark:!bg-surface-950 !rounded-full"
+                                    valueStyleClass="ark-progressbar-value !bg-surface-0 dark:!bg-surface-950 !rounded-full"
                                 />
                             </div>
                         </div>
@@ -70,21 +70,21 @@ import { OverlayBadgeModule } from 'primeng/overlaybadge';
                                     {{ item.categories.join(', ') }}
                                 </div>
                             </div>
-                            <p-button *ngIf="item.bookmarked" icon="pi pi-bookmark-fill" severity="contrast" text rounded />
+                            <ark-button *ngIf="item.bookmarked" icon="pi pi-bookmark-fill" severity="contrast" text rounded />
                         </div>
                     </div>
                 </ng-template>
-            </p-carousel>
+            </ark-carousel>
         </div>
         <div>
             <div class="mb-6 flex items-center gap-4 justify-between">
                 <div class="flex items-center gap-2">
-                    <p-button label="Popular" severity="secondary" />
-                    <p-button label="New Releases" text severity="secondary" />
-                    <p-button label="Recently Added" text severity="secondary" />
-                    <p-button label="For you" text severity="secondary" />
+                    <ark-button label="Popular" severity="secondary" />
+                    <ark-button label="New Releases" text severity="secondary" />
+                    <ark-button label="Recently Added" text severity="secondary" />
+                    <ark-button label="For you" text severity="secondary" />
                 </div>
-                <p-button label="Show All" severity="secondary" outlined />
+                <ark-button label="Show All" severity="secondary" outlined />
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-x-4 gap-y-6">
                 <div *ngFor="let movie of popularMovies" class="cursor-pointer">
@@ -101,7 +101,7 @@ import { OverlayBadgeModule } from 'primeng/overlaybadge';
                                 {{ movie.categories.join(', ') }}
                             </div>
                         </div>
-                        <p-button *ngIf="movie.bookmarked" icon="pi pi-bookmark-fill" severity="contrast" text rounded />
+                        <ark-button *ngIf="movie.bookmarked" icon="pi pi-bookmark-fill" severity="contrast" text rounded />
                     </div>
                 </div>
             </div>

@@ -3,9 +3,9 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { NodeService } from '@/service/nodeservice';
 import { Component, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { TreeNode } from 'primeng/api';
-import { ToggleSwitchModule } from 'primeng/toggleswitch';
-import { TreeModule } from 'primeng/tree';
+import { TreeNode } from 'ark-ng/api';
+import { ToggleSwitchModule } from 'ark-ng/toggleswitch';
+import { TreeModule } from 'ark-ng/tree';
 
 @Component({
     selector: 'multiple-doc',
@@ -21,10 +21,10 @@ import { TreeModule } from 'primeng/tree';
         </app-docsectiontext>
         <div class="card">
             <div class="flex items-center mb-6 gap-2">
-                <p-toggleswitch inputId="input-metakey" [(ngModel)]="metaKeySelection" />
+                <ark-toggleswitch inputId="input-metakey" [(ngModel)]="metaKeySelection" />
                 <label for="input-metakey">MetaKey</label>
             </div>
-            <p-tree [metaKeySelection]="metaKeySelection" [value]="files()" class="w-full md:w-[30rem]" selectionMode="multiple" [(selection)]="selectedFiles" />
+            <ark-tree [metaKeySelection]="metaKeySelection" [value]="files()" class="w-full md:w-[30rem]" selectionMode="multiple" [(selection)]="selectedFiles" />
         </div>
         <app-code></app-code>
     `

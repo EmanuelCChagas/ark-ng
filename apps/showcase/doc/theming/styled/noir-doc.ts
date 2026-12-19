@@ -18,7 +18,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 })
 export class NoirDoc {
     code = {
-        typescript: `const Noir = definePreset(Aura, {
+        typescript: `const Noir = definePreset(ArkTheme, {
     semantic: {
         primary: {
             50: '{zinc.50}',

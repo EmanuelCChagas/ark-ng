@@ -4,7 +4,7 @@ export default defineConfig({
     entry: ['./src/index.ts'],
     format: ['esm'],
     dts: true,
-    external: [/^@primeuix\/(.*)$/, /^@primeng\/(.*)$/],
+    external: [/^@ark-ng\/(.*)$/],
     splitting: false,
     clean: true,
     shims: true,

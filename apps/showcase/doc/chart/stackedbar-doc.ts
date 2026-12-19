@@ -4,7 +4,7 @@ import { isPlatformBrowser } from '@angular/common';
 import { ChangeDetectorRef, Component, effect, inject, OnInit, PLATFORM_ID } from '@angular/core';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
-import { ChartModule } from 'primeng/chart';
+import { ChartModule } from 'ark-ng/chart';
 
 @Component({
     selector: 'stackedbar-doc',
@@ -15,7 +15,7 @@ import { ChartModule } from 'primeng/chart';
             <p>Bars can be stacked on top of each other when <i>stacked</i> option of a scale is enabled.</p>
         </app-docsectiontext>
         <div class="card">
-            <p-chart type="bar" [data]="data" [options]="options" class="h-[30rem]" />
+            <ark-chart type="bar" [data]="data" [options]="options" class="h-[30rem]" />
         </div>
         <app-code></app-code>
     `
@@ -48,9 +48,9 @@ export class StackedBarDoc implements OnInit {
     initChart() {
         if (isPlatformBrowser(this.platformId)) {
             const documentStyle = getComputedStyle(document.documentElement);
-            const textColor = documentStyle.getPropertyValue('--p-text-color');
-            const textColorSecondary = documentStyle.getPropertyValue('--p-text-muted-color');
-            const surfaceBorder = documentStyle.getPropertyValue('--p-content-border-color');
+            const textColor = documentStyle.getPropertyValue('--ark-text-color');
+            const textColorSecondary = documentStyle.getPropertyValue('--ark-text-muted-color');
+            const surfaceBorder = documentStyle.getPropertyValue('--ark-content-border-color');
 
             this.data = {
                 labels: ['January', 'February', 'March', 'April', 'May', 'June', 'July'],
@@ -58,19 +58,19 @@ export class StackedBarDoc implements OnInit {
                     {
                         type: 'bar',
                         label: 'Dataset 1',
-                        backgroundColor: documentStyle.getPropertyValue('--p-cyan-500'),
+                        backgroundColor: documentStyle.getPropertyValue('--ark-cyan-500'),
                         data: [50, 25, 12, 48, 90, 76, 42]
                     },
                     {
                         type: 'bar',
                         label: 'Dataset 2',
-                        backgroundColor: documentStyle.getPropertyValue('--p-gray-500'),
+                        backgroundColor: documentStyle.getPropertyValue('--ark-gray-500'),
                         data: [21, 84, 24, 75, 37, 65, 34]
                     },
                     {
                         type: 'bar',
                         label: 'Dataset 3',
-                        backgroundColor: documentStyle.getPropertyValue('--p-orange-500'),
+                        backgroundColor: documentStyle.getPropertyValue('--ark-orange-500'),
                         data: [41, 52, 24, 74, 23, 21, 32]
                     }
                 ]

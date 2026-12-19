@@ -4,7 +4,7 @@ import { Code } from '@/domain/code';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
-import { ButtonModule } from 'primeng/button';
+import { ButtonModule } from 'ark-ng/button';
 
 interface City {
     name: string;
@@ -28,7 +28,7 @@ interface City {
             </p>
 
             <div class="card flex justify-center">
-                <p-button
+                <ark-button
                     label="Search"
                     icon="pi pi-search"
                     [unstyled]="true"
@@ -45,7 +45,7 @@ interface City {
 })
 export class ExampleDoc {
     code: Code = {
-        html: `<p-button
+        html: `<ark-button
     label="Search"
     icon="pi pi-search"
     [unstyled]="true"

@@ -69,12 +69,12 @@ import { Component } from '@angular/core';
 export class AccessibilityDoc {
     code: Code = {
         html: `<span id="image_label">Compare Images</span>
-<p-imagecompare class="shadow-lg rounded-2xl" aria-labelledby="image-label">
+<ark-imagecompare class="shadow-lg rounded-2xl" aria-labelledby="image-label">
     ...
-</p-imagecompare>
+</ark-imagecompare>
 
-<p-imagecompare class="shadow-lg rounded-2xl" aria-label="Compare Images">
+<ark-imagecompare class="shadow-lg rounded-2xl" aria-label="Compare Images">
     ...
-</p-imagecompare>`
+</ark-imagecompare>`
     };
 }

@@ -3,23 +3,10 @@ import { DesignerService } from '@/service/designerservice';
 import { CommonModule } from '@angular/common';
 import { Component, computed, inject, PLATFORM_ID } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { $t, updatePreset, updateSurfacePalette } from '@primeuix/themes';
-import Aura from '@primeuix/themes/aura';
-import Lara from '@primeuix/themes/lara';
-import Material from '@primeuix/themes/material';
-import Nora from '@primeuix/themes/nora';
-import { ButtonModule } from 'primeng/button';
-import { PrimeNG } from 'primeng/config';
-import { RadioButtonModule } from 'primeng/radiobutton';
-import { SelectButton } from 'primeng/selectbutton';
-import { ToggleSwitchModule } from 'primeng/toggleswitch';
-
-const presets = {
-    Aura,
-    Material,
-    Lara,
-    Nora
-};
+import { ButtonModule } from 'ark-ng/button';
+import { ArkNG, ArkTheme, updatePreset, updateSurfacePalette } from 'ark-ng/config';
+import { RadioButtonModule } from 'ark-ng/radiobutton';
+import { ToggleSwitchModule } from 'ark-ng/toggleswitch';
 
 @Component({
     selector: 'app-configurator',
@@ -60,21 +47,17 @@ const presets = {
                 </div>
             </div>
 
-            <div class="config-panel-settings">
-                <span class="config-panel-label">Presets</span>
-                <p-selectbutton [options]="presets" [ngModel]="selectedPreset()" (ngModelChange)="onPresetChange($event)" [allowEmpty]="false" size="small" />
-            </div>
             <div class="flex">
                 <div class="flex-1">
                     <div class="config-panel-settings">
                         <span class="config-panel-label">Ripple</span>
-                        <p-toggleswitch [(ngModel)]="ripple" />
+                        <ark-toggleswitch [(ngModel)]="ripple" />
                     </div>
                 </div>
                 <div class="flex-1">
                     <div class="config-panel-settings items-end">
                         <span class="config-panel-label">RTL</span>
-                        <p-toggleswitch [ngModel]="isRTL" (ngModelChange)="onRTLChange($event)" />
+                        <ark-toggleswitch [ngModel]="isRTL" (ngModelChange)="onRTLChange($event)" />
                     </div>
                 </div>
             </div>
@@ -83,7 +66,7 @@ const presets = {
     host: {
         class: 'config-panel hidden'
     },
-    imports: [CommonModule, FormsModule, ButtonModule, RadioButtonModule, SelectButton, ToggleSwitchModule]
+    imports: [CommonModule, FormsModule, ButtonModule, RadioButtonModule, ToggleSwitchModule]
 })
 export class AppConfiguratorComponent {
     get ripple() {
@@ -98,13 +81,11 @@ export class AppConfiguratorComponent {
         return this.configService.appState().RTL;
     }
 
-    config: PrimeNG = inject(PrimeNG);
+    config: ArkNG = inject(ArkNG);
 
     configService: AppConfigService = inject(AppConfigService);
 
     platformId = inject(PLATFORM_ID);
-
-    presets = Object.keys(presets);
 
     designerService = inject(DesignerService);
 
@@ -273,10 +254,8 @@ export class AppConfiguratorComponent {
 
     selectedSurfaceColor = computed(() => this.configService.appState().surface);
 
-    selectedPreset = computed(() => this.configService.appState().preset);
-
     primaryColors = computed(() => {
-        const presetPalette = presets[this.configService.appState().preset].primitive;
+        const presetPalette = ArkTheme.primitive;
         const colors = ['emerald', 'green', 'lime', 'orange', 'amber', 'yellow', 'teal', 'cyan', 'sky', 'blue', 'indigo', 'violet', 'purple', 'fuchsia', 'pink', 'rose'];
         const palettes = [{ name: 'noir', palette: {} }];
 
@@ -342,115 +321,41 @@ export class AppConfiguratorComponent {
                 }
             };
         } else {
-            if (this.configService.appState().preset === 'Nora') {
-                return {
-                    semantic: {
-                        primary: color.palette,
-                        colorScheme: {
-                            light: {
-                                primary: {
-                                    color: '{primary.600}',
-                                    contrastColor: '#ffffff',
-                                    hoverColor: '{primary.700}',
-                                    activeColor: '{primary.800}'
-                                },
-                                highlight: {
-                                    background: '{primary.600}',
-                                    focusBackground: '{primary.700}',
-                                    color: '#ffffff',
-                                    focusColor: '#ffffff'
-                                }
+            return {
+                semantic: {
+                    primary: color.palette,
+                    colorScheme: {
+                        light: {
+                            primary: {
+                                color: '{primary.500}',
+                                contrastColor: '#ffffff',
+                                hoverColor: '{primary.600}',
+                                activeColor: '{primary.700}'
                             },
-                            dark: {
-                                primary: {
-                                    color: '{primary.500}',
-                                    contrastColor: '{surface.900}',
-                                    hoverColor: '{primary.400}',
-                                    activeColor: '{primary.300}'
-                                },
-                                highlight: {
-                                    background: '{primary.500}',
-                                    focusBackground: '{primary.400}',
-                                    color: '{surface.900}',
-                                    focusColor: '{surface.900}'
-                                }
+                            highlight: {
+                                background: '{primary.50}',
+                                focusBackground: '{primary.100}',
+                                color: '{primary.700}',
+                                focusColor: '{primary.800}'
+                            }
+                        },
+                        dark: {
+                            primary: {
+                                color: '{primary.400}',
+                                contrastColor: '{surface.900}',
+                                hoverColor: '{primary.300}',
+                                activeColor: '{primary.200}'
+                            },
+                            highlight: {
+                                background: 'color-mix(in srgb, {primary.400}, transparent 84%)',
+                                focusBackground: 'color-mix(in srgb, {primary.400}, transparent 76%)',
+                                color: 'rgba(255,255,255,.87)',
+                                focusColor: 'rgba(255,255,255,.87)'
                             }
                         }
                     }
-                };
-            } else if (this.configService.appState().preset === 'Material') {
-                return {
-                    semantic: {
-                        primary: color.palette,
-                        colorScheme: {
-                            light: {
-                                primary: {
-                                    color: '{primary.500}',
-                                    contrastColor: '#ffffff',
-                                    hoverColor: '{primary.400}',
-                                    activeColor: '{primary.300}'
-                                },
-                                highlight: {
-                                    background: 'color-mix(in srgb, {primary.color}, transparent 88%)',
-                                    focusBackground: 'color-mix(in srgb, {primary.color}, transparent 76%)',
-                                    color: '{primary.700}',
-                                    focusColor: '{primary.800}'
-                                }
-                            },
-                            dark: {
-                                primary: {
-                                    color: '{primary.400}',
-                                    contrastColor: '{surface.900}',
-                                    hoverColor: '{primary.300}',
-                                    activeColor: '{primary.200}'
-                                },
-                                highlight: {
-                                    background: 'color-mix(in srgb, {primary.400}, transparent 84%)',
-                                    focusBackground: 'color-mix(in srgb, {primary.400}, transparent 76%)',
-                                    color: 'rgba(255,255,255,.87)',
-                                    focusColor: 'rgba(255,255,255,.87)'
-                                }
-                            }
-                        }
-                    }
-                };
-            } else {
-                return {
-                    semantic: {
-                        primary: color.palette,
-                        colorScheme: {
-                            light: {
-                                primary: {
-                                    color: '{primary.500}',
-                                    contrastColor: '#ffffff',
-                                    hoverColor: '{primary.600}',
-                                    activeColor: '{primary.700}'
-                                },
-                                highlight: {
-                                    background: '{primary.50}',
-                                    focusBackground: '{primary.100}',
-                                    color: '{primary.700}',
-                                    focusColor: '{primary.800}'
-                                }
-                            },
-                            dark: {
-                                primary: {
-                                    color: '{primary.400}',
-                                    contrastColor: '{surface.900}',
-                                    hoverColor: '{primary.300}',
-                                    activeColor: '{primary.200}'
-                                },
-                                highlight: {
-                                    background: 'color-mix(in srgb, {primary.400}, transparent 84%)',
-                                    focusBackground: 'color-mix(in srgb, {primary.400}, transparent 76%)',
-                                    color: 'rgba(255,255,255,.87)',
-                                    focusColor: 'rgba(255,255,255,.87)'
-                                }
-                            }
-                        }
-                    }
-                };
-            }
+                }
+            };
         }
     }
 
@@ -470,19 +375,5 @@ export class AppConfiguratorComponent {
         } else if (type === 'surface') {
             updateSurfacePalette(color.palette);
         }
-    }
-
-    onPresetChange(event: any) {
-        this.configService.appState.update((state) => ({ ...state, preset: event }));
-        const preset = presets[event];
-        const surfacePalette = this.surfaces.find((s) => s.name === this.selectedSurfaceColor())?.palette;
-        if (this.configService.appState().preset === 'Material') {
-            document.body.classList.add('material');
-            this.config.ripple.set(true);
-        } else {
-            document.body.classList.remove('material');
-            this.config.ripple.set(false);
-        }
-        $t().preset(preset).preset(this.getPresetExt()).surfacePalette(surfacePalette).use({ useDefaultOptions: true });
     }
 }

@@ -1,16 +1,16 @@
 import { NodeService } from '@/service/nodeservice';
 import { PhotoService } from '@/service/photoservice';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { MenuItem, MessageService } from 'primeng/api';
-import { TerminalModule, TerminalService } from 'primeng/terminal';
+import { MenuItem, MessageService } from 'ark-ng/api';
+import { TerminalModule, TerminalService } from 'ark-ng/terminal';
 import { Subscription } from 'rxjs';
-import { Dock } from 'primeng/dock';
-import { DialogModule } from 'primeng/dialog';
-import { GalleriaModule } from 'primeng/galleria';
-import { MenubarModule } from 'primeng/menubar';
-import { ToastModule } from 'primeng/toast';
-import { TooltipModule } from 'primeng/tooltip';
-import { TreeModule } from 'primeng/tree';
+import { Dock } from 'ark-ng/dock';
+import { DialogModule } from 'ark-ng/dialog';
+import { GalleriaModule } from 'ark-ng/galleria';
+import { MenubarModule } from 'ark-ng/menubar';
+import { ToastModule } from 'ark-ng/toast';
+import { TooltipModule } from 'ark-ng/tooltip';
+import { TreeModule } from 'ark-ng/tree';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 
@@ -23,7 +23,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             <p>A mock desktop UI implemented with various components in addition to Dock.</p>
         </app-docsectiontext>
         <div class="card dock-demo">
-            <p-menubar [model]="menubarItems">
+            <ark-menubar [model]="menubarItems">
                 <ng-template #start>
                     <i class="pi pi-apple px-2"></i>
                 </ng-template>
@@ -35,27 +35,27 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                     <i class="pi pi-search px-2"></i>
                     <i class="pi pi-bars px-2"></i>
                 </ng-template>
-            </p-menubar>
+            </ark-menubar>
             <div class="dock-window">
-                <p-dock [model]="dockItems" position="bottom">
+                <ark-dock [model]="dockItems" position="bottom">
                     <ng-template #item let-item>
-                        <a [pTooltip]="item.label" tooltipPosition="top" class="p-dock-item-link">
+                        <a [arkTooltip]="item.label" tooltipPosition="top" class="ark-dock-item-link">
                             <img [alt]="item.label" [src]="item.icon" style="width: 100%" />
                         </a>
                     </ng-template>
-                </p-dock>
+                </ark-dock>
 
-                <p-toast position="top-center" key="tc" />
+                <ark-toast position="top-center" key="tc" />
 
-                <p-dialog [(visible)]="displayFinder" [breakpoints]="{ '960px': '50vw' }" [style]="{ width: '30vw', height: '18rem' }" [draggable]="false" [resizable]="false" header="Finder">
-                    <p-tree [value]="nodes" />
-                </p-dialog>
+                <ark-dialog [(visible)]="displayFinder" [breakpoints]="{ '960px': '50vw' }" [style]="{ width: '30vw', height: '18rem' }" [draggable]="false" [resizable]="false" header="Finder">
+                    <ark-tree [value]="nodes" />
+                </ark-dialog>
 
-                <p-dialog [maximizable]="true" [(visible)]="displayTerminal" [breakpoints]="{ '960px': '50vw' }" [style]="{ width: '30vw' }" [draggable]="false" [resizable]="false" header="Terminal">
-                    <p-terminal welcomeMessage="Welcome to PrimeNG (cmd: 'date', 'greet {0}', 'random')" prompt="primeng $" />
-                </p-dialog>
+                <ark-dialog [maximizable]="true" [(visible)]="displayTerminal" [breakpoints]="{ '960px': '50vw' }" [style]="{ width: '30vw' }" [draggable]="false" [resizable]="false" header="Terminal">
+                    <ark-terminal welcomeMessage="Welcome to PrimeNG (cmd: 'date', 'greet {0}', 'random')" prompt="primeng $" />
+                </ark-dialog>
 
-                <p-galleria
+                <ark-galleria
                     [(value)]="images"
                     [showThumbnails]="false"
                     [showThumbnailNavigators]="false"
@@ -70,7 +70,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                     <ng-template #item let-item>
                         <img [src]="item.itemImageSrc" style="width: 100%; display: block;" />
                     </ng-template>
-                </p-galleria>
+                </ark-galleria>
             </div>
         </div>
         <app-code></app-code>
@@ -87,7 +87,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                     background-size: cover;
                 }
 
-                .dock-demo .p-menubar {
+                .dock-demo .ark-menubar {
                     padding: 0;
                     border-radius: 0;
                 }

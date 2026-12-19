@@ -4,8 +4,8 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { NodeService } from '@/service/nodeservice';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { TreeNode } from 'primeng/api';
-import { TreeTableModule } from 'primeng/treetable';
+import { TreeNode } from 'ark-ng/api';
+import { TreeTableModule } from 'ark-ng/treetable';
 
 interface Column {
     field: string;
@@ -21,8 +21,8 @@ interface Column {
             <p>Particular rows and cells can be styled based on conditions. The <i>ngClass</i> receives a row data as a parameter to return a style class for a row whereas cells are customized using the <i>body</i> template.</p>
         </app-docsectiontext>
         <div class="card">
-            <p-deferred-demo (load)="loadDemoData()">
-                <p-treetable [value]="files" [columns]="cols" [scrollable]="true" [tableStyle]="{ 'min-width': '50rem' }">
+            <ark-deferred-demo (load)="loadDemoData()">
+                <ark-treetable [value]="files" [columns]="cols" [scrollable]="true" [tableStyle]="{ 'min-width': '50rem' }">
                     <ng-template #header let-columns>
                         <tr>
                             @for (col of columns; track col) {
@@ -38,7 +38,7 @@ interface Column {
                                 <td [class]="{ 'line-through': col.field === 'size' && rowData.size.endsWith('kb') }">
                                     @if (first) {
                                         <div class="flex items-center gap-2">
-                                            <p-treetable-toggler [rowNode]="rowNode"></p-treetable-toggler>
+                                            <ark-treetable-toggler [rowNode]="rowNode"></ark-treetable-toggler>
                                             <span>{{ rowData[col.field] }}</span>
                                         </div>
                                     } @else {
@@ -48,8 +48,8 @@ interface Column {
                             }
                         </tr>
                     </ng-template>
-                </p-treetable>
-            </p-deferred-demo>
+                </ark-treetable>
+            </ark-deferred-demo>
         </div>
         <app-code></app-code>
     `,

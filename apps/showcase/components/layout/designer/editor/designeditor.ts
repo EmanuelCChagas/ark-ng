@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { TabsModule } from 'primeng/tabs';
+import { TabsModule } from 'ark-ng/tabs';
 import { DesignBorderRadius } from './primitive/designborderradius';
 import { DesignColors } from './primitive/designcolors';
 import { DesignSemantic } from './semantic/designsemantic';
@@ -16,43 +16,43 @@ import { Subscription } from 'rxjs';
     selector: 'design-editor',
     standalone: true,
     imports: [CommonModule, TabsModule, FormsModule, DesignBorderRadius, DesignComponent, DesignColors, DesignSemantic, DesignCustomTokens, DesignSettings],
-    template: ` <p-tabs [(value)]="activeTab" [lazy]="true">
-        <p-tablist>
-            <p-tab [value]="0"> Primitive </p-tab>
-            <p-tab [value]="1"> Semantic </p-tab>
-            <p-tab [value]="2" [disabled]="!isComponentRoute()">Component</p-tab>
-            <p-tab [value]="3">Custom</p-tab>
-            <p-tab [value]="4" class="!ml-auto">Settings</p-tab>
-        </p-tablist>
-        <p-tabpanels>
-            <p-tabpanel [value]="0">
+    template: ` <ark-tabs [(value)]="activeTab" [lazy]="true">
+        <ark-tablist>
+            <ark-tab [value]="0"> Primitive </ark-tab>
+            <ark-tab [value]="1"> Semantic </ark-tab>
+            <ark-tab [value]="2" [disabled]="!isComponentRoute()">Component</ark-tab>
+            <ark-tab [value]="3">Custom</ark-tab>
+            <ark-tab [value]="4" class="!ml-auto">Settings</ark-tab>
+        </ark-tablist>
+        <ark-tabpanels>
+            <ark-tabpanel [value]="0">
                 <div>
                     <form (keydown)="onKeyDown($event)" class="flex flex-col gap-3">
                         <design-border-radius />
                         <design-colors />
                     </form>
                 </div>
-            </p-tabpanel>
+            </ark-tabpanel>
 
-            <p-tabpanel [value]="1">
+            <ark-tabpanel [value]="1">
                 <design-semantic />
-            </p-tabpanel>
+            </ark-tabpanel>
 
-            <p-tabpanel [value]="2">
+            <ark-tabpanel [value]="2">
                 <form *ngIf="isComponentRoute()" (keydown)="onKeyDown($event)">
                     <design-component />
                 </form>
-            </p-tabpanel>
+            </ark-tabpanel>
 
-            <p-tabpanel [value]="3">
+            <ark-tabpanel [value]="3">
                 <design-custom-tokens />
-            </p-tabpanel>
+            </ark-tabpanel>
 
-            <p-tabpanel [value]="4">
+            <ark-tabpanel [value]="4">
                 <design-settings />
-            </p-tabpanel>
-        </p-tabpanels>
-    </p-tabs>`,
+            </ark-tabpanel>
+        </ark-tabpanels>
+    </ark-tabs>`,
     changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class DesignEditor implements OnInit, OnDestroy {

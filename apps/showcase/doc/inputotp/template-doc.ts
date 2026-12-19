@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { InputOtpModule } from 'primeng/inputotp';
+import { InputOtpModule } from 'ark-ng/inputotp';
 import { AppCodeModule } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 
@@ -13,11 +13,11 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             <p>Define a template with your own UI elements with bindings to the provided events and attributes to replace the default design.</p>
         </app-docsectiontext>
         <div class="card flex justify-center">
-            <p-inputotp [(ngModel)]="value">
+            <ark-inputotp [(ngModel)]="value">
                 <ng-template #input let-token let-events="events">
                     <input class="custom-otp-input" (keydown)="events.keydown($event)" (input)="events.input($event)" type="text" [attr.value]="token" [maxLength]="1" />
                 </ng-template>
-            </p-inputotp>
+            </ark-inputotp>
         </div>
         <app-code></app-code>
     `,
@@ -31,13 +31,13 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                 text-align: center;
                 transition: all 0.2s;
                 background: transparent;
-                border-bottom: 2px solid var(--p-inputtext-border-color);
+                border-bottom: 2px solid var(--ark-inputtext-border-color);
                 border-radius: 0px;
             }
 
             .custom-otp-input:focus {
                 outline: 0 none;
-                border-bottom-color: var(--p-primary-color);
+                border-bottom-color: var(--ark-primary-color);
             }
         `
     ]

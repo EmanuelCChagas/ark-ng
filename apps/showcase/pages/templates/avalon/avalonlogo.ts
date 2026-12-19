@@ -22,6 +22,6 @@ export class AvalonLogo {
     configService = inject(AppConfigService);
 
     get fillColor() {
-        return this.configService.appState().darkTheme ? 'var(--p-surface-900)' : 'var(--p-surface-0)';
+        return this.configService.appState().darkTheme ? 'var(--ark-surface-900)' : 'var(--ark-surface-0)';
     }
 }

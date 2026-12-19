@@ -6,13 +6,13 @@ import { ProductService } from '@/service/productservice';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { MessageService } from 'primeng/api';
-import { ButtonModule } from 'primeng/button';
-import { RatingModule } from 'primeng/rating';
-import { RippleModule } from 'primeng/ripple';
-import { TableModule, TableRowCollapseEvent, TableRowExpandEvent } from 'primeng/table';
-import { TagModule } from 'primeng/tag';
-import { ToastModule } from 'primeng/toast';
+import { MessageService } from 'ark-ng/api';
+import { ButtonModule } from 'ark-ng/button';
+import { RatingModule } from 'ark-ng/rating';
+import { RippleModule } from 'ark-ng/ripple';
+import { TableModule, TableRowCollapseEvent, TableRowExpandEvent } from 'ark-ng/table';
+import { TagModule } from 'ark-ng/tag';
+import { ToastModule } from 'ark-ng/toast';
 
 @Component({
     selector: 'rowexpansion-doc',
@@ -20,18 +20,18 @@ import { ToastModule } from 'primeng/toast';
     imports: [TableModule, ToastModule, ButtonModule, FormsModule, RippleModule, AppDocSectionText, AppCode, DeferredDemo, CommonModule, RatingModule, TagModule],
     template: ` <app-docsectiontext>
             <p>
-                Row expansion allows displaying detailed content for a particular row. To use this feature, define a <i>dataKey</i>, add a template named <i>expandedrow</i> and use the <i>pRowToggler</i> directive on an element as the target to
-                toggle an expansion. This enables providing your custom UI such as buttons, links and so on. Example below uses an anchor with an icon as a toggler. Setting <i>pRowTogglerDisabled</i> as true disables the toggle event for the element.
+                Row expansion allows displaying detailed content for a particular row. To use this feature, define a <i>dataKey</i>, add a template named <i>expandedrow</i> and use the <i>arkRowToggler</i> directive on an element as the target to
+                toggle an expansion. This enables providing your custom UI such as buttons, links and so on. Example below uses an anchor with an icon as a toggler. Setting <i>arkRowTogglerDisabled</i> as true disables the toggle event for the element.
             </p>
         </app-docsectiontext>
-        <p-deferred-demo (load)="loadDemoData()">
+        <ark-deferred-demo (load)="loadDemoData()">
             <div class="card">
-                <p-toast />
-                <p-table [value]="products" dataKey="id" [tableStyle]="{ 'min-width': '60rem' }" [expandedRowKeys]="expandedRows" (onRowExpand)="onRowExpand($event)" (onRowCollapse)="onRowCollapse($event)">
+                <ark-toast />
+                <ark-table [value]="products" dataKey="id" [tableStyle]="{ 'min-width': '60rem' }" [expandedRowKeys]="expandedRows" (onRowExpand)="onRowExpand($event)" (onRowCollapse)="onRowCollapse($event)">
                     <ng-template #caption>
                         <div class="flex flex-wrap justify-end gap-2">
-                            <p-button label="Expand All" icon="pi pi-plus" text (onClick)="expandAll()" />
-                            <p-button label="Collapse All" icon="pi pi-minus" text (onClick)="collapseAll()" />
+                            <ark-button label="Expand All" icon="pi pi-plus" text (onClick)="expandAll()" />
+                            <ark-button label="Collapse All" icon="pi pi-minus" text (onClick)="collapseAll()" />
                         </div>
                     </ng-template>
                     <ng-template #header>
@@ -48,7 +48,7 @@ import { ToastModule } from 'primeng/toast';
                     <ng-template #body let-product let-expanded="expanded">
                         <tr>
                             <td>
-                                <p-button type="button" pRipple [pRowToggler]="product" [text]="true" severity="secondary" [rounded]="true" [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'" />
+                                <ark-button type="button" arkRipple [arkRowToggler]="product" [text]="true" severity="secondary" [rounded]="true" [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'" />
                             </td>
                             <td>{{ product.name }}</td>
                             <td>
@@ -57,10 +57,10 @@ import { ToastModule } from 'primeng/toast';
                             <td>{{ product.price | currency: 'USD' }}</td>
                             <td>{{ product.category }}</td>
                             <td>
-                                <p-rating [(ngModel)]="product.rating" [readonly]="true" [cancel]="false" />
+                                <ark-rating [(ngModel)]="product.rating" [readonly]="true" [cancel]="false" />
                             </td>
                             <td>
-                                <p-tag [value]="product.inventoryStatus" [severity]="getSeverity(product.inventoryStatus)" />
+                                <ark-tag [value]="product.inventoryStatus" [severity]="getSeverity(product.inventoryStatus)" />
                             </td>
                         </tr>
                     </ng-template>
@@ -69,37 +69,37 @@ import { ToastModule } from 'primeng/toast';
                             <td colspan="7">
                                 <div class="p-4">
                                     <h5>Orders for {{ product.name }}</h5>
-                                    <p-table [value]="product.orders" dataKey="id">
+                                    <ark-table [value]="product.orders" dataKey="id">
                                         <ng-template #header>
                                             <tr>
-                                                <th pSortableColumn="id">
+                                                <th arkSortableColumn="id">
                                                     <div class="flex items-center gap-2">
                                                         Id
-                                                        <p-sortIcon field="price" />
+                                                        <ark-sortIcon field="price" />
                                                     </div>
                                                 </th>
-                                                <th pSortableColumn="customer">
+                                                <th arkSortableColumn="customer">
                                                     <div class="flex items-center gap-2">
                                                         Customer
-                                                        <p-sortIcon field="customer" />
+                                                        <ark-sortIcon field="customer" />
                                                     </div>
                                                 </th>
-                                                <th pSortableColumn="date">
+                                                <th arkSortableColumn="date">
                                                     <div class="flex items-center gap-2">
                                                         Date
-                                                        <p-sortIcon field="date" />
+                                                        <ark-sortIcon field="date" />
                                                     </div>
                                                 </th>
-                                                <th pSortableColumn="amount">
+                                                <th arkSortableColumn="amount">
                                                     <div class="flex items-center gap-2">
                                                         Amount
-                                                        <p-sortIcon field="amount" />
+                                                        <ark-sortIcon field="amount" />
                                                     </div>
                                                 </th>
-                                                <th pSortableColumn="status">
+                                                <th arkSortableColumn="status">
                                                     <div class="flex items-center gap-2">
                                                         Status
-                                                        <p-sortIcon field="status" />
+                                                        <ark-sortIcon field="status" />
                                                     </div>
                                                 </th>
                                                 <th style="width: 4rem"></th>
@@ -112,10 +112,10 @@ import { ToastModule } from 'primeng/toast';
                                                 <td>{{ order.date }}</td>
                                                 <td>{{ order.amount | currency: 'USD' }}</td>
                                                 <td>
-                                                    <p-tag [value]="order.status" [severity]="getStatusSeverity(order.status)" />
+                                                    <ark-tag [value]="order.status" [severity]="getStatusSeverity(order.status)" />
                                                 </td>
                                                 <td>
-                                                    <p-button type="button" icon="pi pi-search" />
+                                                    <ark-button type="button" icon="pi pi-search" />
                                                 </td>
                                             </tr>
                                         </ng-template>
@@ -124,14 +124,14 @@ import { ToastModule } from 'primeng/toast';
                                                 <td colspan="6">There are no order for this product yet.</td>
                                             </tr>
                                         </ng-template>
-                                    </p-table>
+                                    </ark-table>
                                 </div>
                             </td>
                         </tr>
                     </ng-template>
-                </p-table>
+                </ark-table>
             </div>
-        </p-deferred-demo>
+        </ark-deferred-demo>
         <app-code [extFiles]="['Product']"></app-code>`,
     changeDetection: ChangeDetectionStrategy.OnPush,
     providers: [MessageService]

@@ -4,7 +4,7 @@ import { isPlatformBrowser } from '@angular/common';
 import { ChangeDetectorRef, Component, effect, inject, OnInit, PLATFORM_ID } from '@angular/core';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
-import { ChartModule } from 'primeng/chart';
+import { ChartModule } from 'ark-ng/chart';
 
 @Component({
     selector: 'basic-doc',
@@ -18,7 +18,7 @@ import { ChartModule } from 'primeng/chart';
             </p>
         </app-docsectiontext>
         <div class="card">
-            <p-chart type="bar" [data]="basicData" [options]="basicOptions" />
+            <ark-chart type="bar" [data]="basicData" [options]="basicOptions" />
         </div>
         <app-code></app-code>
     `
@@ -51,9 +51,9 @@ export class BasicDoc implements OnInit {
     initChart() {
         if (isPlatformBrowser(this.platformId)) {
             const documentStyle = getComputedStyle(document.documentElement);
-            const textColor = documentStyle.getPropertyValue('--p-text-color');
-            const textColorSecondary = documentStyle.getPropertyValue('--p-text-muted-color');
-            const surfaceBorder = documentStyle.getPropertyValue('--p-content-border-color');
+            const textColor = documentStyle.getPropertyValue('--ark-text-color');
+            const textColorSecondary = documentStyle.getPropertyValue('--ark-text-muted-color');
+            const surfaceBorder = documentStyle.getPropertyValue('--ark-content-border-color');
 
             this.basicData = {
                 labels: ['Q1', 'Q2', 'Q3', 'Q4'],

@@ -1,7 +1,7 @@
 import { NodeService } from '@/service/nodeservice';
 import { ChangeDetectionStrategy, Component, ViewChild } from '@angular/core';
-import { SortEvent, TreeNode } from 'primeng/api';
-import { TreeTable, TreeTableModule } from 'primeng/treetable';
+import { SortEvent, TreeNode } from 'ark-ng/api';
+import { TreeTable, TreeTableModule } from 'ark-ng/treetable';
 import { CommonModule } from '@angular/common';
 import { DeferredDemo } from '@/components/demo/deferreddemo';
 import { AppCode } from '@/components/doc/app.code';
@@ -21,8 +21,8 @@ interface Column {
             <p>The removable sort can be implemented using the <i>customSort</i> property.</p>
         </app-docsectiontext>
         <div class="card">
-            <p-deferred-demo (load)="loadDemoData()">
-                <p-treetable
+            <ark-deferred-demo (load)="loadDemoData()">
+                <ark-treetable
                     #tt
                     [value]="files"
                     (sortFunction)="customSort($event)"
@@ -35,24 +35,24 @@ interface Column {
                     [scrollable]="true"
                     [tableStyle]="{ 'min-width': '50rem' }"
                 >
-                    <ng-template pTemplate="header" let-columns>
+                    <ng-template arkTemplate="header" let-columns>
                         <tr>
                             <th *ngFor="let col of columns" [ttSortableColumn]="col.field">
                                 {{ col.header }}
-                                <p-treetableSortIcon [field]="col.field" />
+                                <ark-treetableSortIcon [field]="col.field" />
                             </th>
                         </tr>
                     </ng-template>
-                    <ng-template pTemplate="body" let-rowNode let-rowData="rowData" let-columns="columns">
+                    <ng-template arkTemplate="body" let-rowNode let-rowData="rowData" let-columns="columns">
                         <tr [ttRow]="rowNode" [ttSelectableRow]="rowNode">
                             <td *ngFor="let col of columns; let i = index">
-                                <p-treeTableToggler [rowNode]="rowNode" *ngIf="i === 0" />
+                                <ark-treeTableToggler [rowNode]="rowNode" *ngIf="i === 0" />
                                 {{ rowData[col.field] }}
                             </td>
                         </tr>
                     </ng-template>
-                </p-treetable>
-            </p-deferred-demo>
+                </ark-treetable>
+            </ark-deferred-demo>
         </div>
         <app-code></app-code>
     `,

@@ -1,7 +1,7 @@
 import { AppDocPtViewer, getPTOptions } from '@/components/doc/app.docptviewer';
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { DividerModule } from 'primeng/divider';
+import { DividerModule } from 'ark-ng/divider';
 
 @Component({
     selector: 'divider-pt-viewer',
@@ -12,21 +12,21 @@ import { DividerModule } from 'primeng/divider';
             <div>
                 <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Asperiores debitis praesentium aliquam.</p>
 
-                <p-divider align="left" type="solid">
+                <ark-divider align="left" type="solid">
                     <b>Left</b>
-                </p-divider>
+                </ark-divider>
 
                 <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem doloremque laudantium.</p>
 
-                <p-divider align="center" type="dotted">
+                <ark-divider align="center" type="dotted">
                     <b>Center</b>
-                </p-divider>
+                </ark-divider>
 
                 <p>Temporibus autem quibusdam et aut officiis debitis aut rerum saepe eveniet ut et voluptates.</p>
 
-                <p-divider align="right" type="dashed">
+                <ark-divider align="right" type="dashed">
                     <b>Right</b>
-                </p-divider>
+                </ark-divider>
             </div>
         </app-docptviewer>
     `

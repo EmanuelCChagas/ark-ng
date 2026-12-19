@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { MessageModule } from 'primeng/message';
+import { MessageModule } from 'ark-ng/message';
 import { AppCodeModule } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 
@@ -12,12 +12,12 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             <p>The <i>severity</i> option specifies the type of the message.</p>
         </app-docsectiontext>
         <div class="card flex flex-wrap gap-4 justify-center">
-            <p-message severity="success">Success Message</p-message>
-            <p-message severity="info">Info Message</p-message>
-            <p-message severity="warn">Warn Message</p-message>
-            <p-message severity="error">Error Message</p-message>
-            <p-message severity="secondary">Secondary Message</p-message>
-            <p-message severity="contrast">Contrast Message</p-message>
+            <ark-message severity="success">Success Message</ark-message>
+            <ark-message severity="info">Info Message</ark-message>
+            <ark-message severity="warn">Warn Message</ark-message>
+            <ark-message severity="error">Error Message</ark-message>
+            <ark-message severity="secondary">Secondary Message</ark-message>
+            <ark-message severity="contrast">Contrast Message</ark-message>
         </div>
         <app-code></app-code>
     `

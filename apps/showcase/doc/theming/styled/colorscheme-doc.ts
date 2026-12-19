@@ -31,12 +31,10 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 export class ColorSchemeDoc {
     code1 = {
         typescript: `import { bootstrapApplication } from '@angular/platform-browser';
-import { providePrimeNG } from 'primeng/config';
-import { definePreset } from '@primeuix/themes';
-import Aura from '@primeuix/themes/aura';
+import { ArkTheme, definePreset, provideArkNG } from 'ark-ng/config';
 import { AppComponent } from './app/app.component';
 
-const MyPreset = definePreset(Aura, {
+const MyPreset = definePreset(ArkTheme, {
     semantic: {
         colorScheme: {
             light: {
@@ -51,7 +49,7 @@ const MyPreset = definePreset(Aura, {
 
 bootstrapApplication(AppComponent, {
     providers: [
-        providePrimeNG({
+        provideArkNG({
             theme: {
                 preset: MyPreset
             }
@@ -62,7 +60,7 @@ bootstrapApplication(AppComponent, {
 
     code2 = {
         typescript: `/* Fails as Aura defines highlight tokens in colorScheme */
-const MyPreset = definePreset(Aura, {
+const MyPreset = definePreset(ArkTheme, {
     semantic: {
         highlight: {
             background: '{primary.50}',
@@ -74,7 +72,7 @@ const MyPreset = definePreset(Aura, {
 
     code3 = {
         typescript: `/* Works because highlight tokens are defined under colorScheme */
-const MyPreset = definePreset(Aura, {
+const MyPreset = definePreset(ArkTheme, {
     semantic: {
         colorScheme: {
             light: {

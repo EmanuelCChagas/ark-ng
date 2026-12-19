@@ -4,10 +4,10 @@ import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, model, OnInit, Renderer2, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
-import { ConfirmationService } from 'primeng/api';
-import { ConfirmPopupModule } from 'primeng/confirmpopup';
-import { Menu, MenuModule } from 'primeng/menu';
-import { ToastModule } from 'primeng/toast';
+import { ConfirmationService } from 'ark-ng/api';
+import { ConfirmPopupModule } from 'ark-ng/confirmpopup';
+import { Menu, MenuModule } from 'ark-ng/menu';
+import { ToastModule } from 'ark-ng/toast';
 
 @Component({
     selector: 'design-dashboard',
@@ -95,7 +95,7 @@ import { ToastModule } from 'primeng/toast';
                 </button>
             </div>
         </div>
-        <p-menu #menu [model]="themeOptions" [popup]="true" appendTo="body" (onShow)="onMenuShow()" (onHide)="onMenuHide()" />`,
+        <ark-menu #menu [model]="themeOptions" [popup]="true" appendTo="body" (onShow)="onMenuShow()" (onHide)="onMenuHide()" />`,
     changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class DesignDashboard implements OnInit {

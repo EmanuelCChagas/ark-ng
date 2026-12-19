@@ -2,7 +2,7 @@ import { AppCodeModule } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { Code } from '@/domain/code';
 import { Component } from '@angular/core';
-import { CheckboxModule } from 'primeng/checkbox';
+import { CheckboxModule } from 'ark-ng/checkbox';
 
 @Component({
     selector: 'waiaria-doc',
@@ -34,14 +34,14 @@ import { CheckboxModule } from 'primeng/checkbox';
             <p class="doc-section-description mt-4">
                 However the best practice is combining semantic HTML for accessibility while keeping the design for UX. This approach involves hiding a native checkbox for accessibility and using javascript events to update its state. Notice the
                 usage of
-                <i>p-sr-only</i>
+                <i>ark-sr-only</i>
                 that hides the elements from the user but not from the screen reader.
             </p>
             <app-code [code]="code4" [hideToggleCode]="true"></app-code>
             <p class="doc-section-description mt-4">A working sample is the PrimeNG checkbox that is tabbable, keyboard accessible and is compliant with a screen reader. Instead of ARIA roles it relies on a hidden native checkbox.</p>
             <div class="card flex items-center">
                 <label for="binary" class="mr-2">Remember Me</label>
-                <p-checkbox inputId="binary" [binary]="true"></p-checkbox>
+                <ark-checkbox inputId="binary" [binary]="true"></ark-checkbox>
             </div>
         </app-docsectiontext>
     `
@@ -67,7 +67,7 @@ export class WAIARIADoc {
     code4: Code = {
         html: `<label for="chkbox">Remember Me></label>
 <div class="fancy-checkbox" (click)="toggle()">
-    <input class="p-sr-only" type="checkbox" id="chkbox" (focus)="updateParentVisuals()" (blur)="updateParentVisuals()" (keydown)="$event.keyCode === 32 && updateParentVisuals()">
+    <input class="ark-sr-only" type="checkbox" id="chkbox" (focus)="updateParentVisuals()" (blur)="updateParentVisuals()" (keydown)="$event.keyCode === 32 && updateParentVisuals()">
     <i *ngIf="checked" class="checked-icon"></i>
 </div>`
     };

@@ -51,7 +51,7 @@
                 text-align: start;
                 cursor: pointer;
                 user-select: none;
-                --p-focus-ring-offset: -1px;
+                --ark-focus-ring-offset: -1px;
                 @include focus-visible();
 
                 .menu-icon {
@@ -79,7 +79,7 @@
                     gap: 0.5rem;
                     margin-inline-start: auto;
 
-                    .p-tag {
+                    .ark-tag {
                         position: static;
                         transform: none;
                     }
@@ -136,7 +136,7 @@
                             transition: outline-color 0.2s, border-color .2s;
                             outline-color: transparent;
                             position: relative;
-                            --p-focus-ring-offset: -1px;
+                            --ark-focus-ring-offset: -1px;
                             @include focus-visible();
 
                             &:hover {
@@ -166,13 +166,13 @@
             }
         }
 
-        .p-tag {
+        .ark-tag {
             position: absolute;
             inset-inline-end: 0;
             top: 50%;
             transform: translateY(-50%);
 
-            .p-tag-label {
+            .ark-tag-label {
                 line-height: 1;
                 font-size: 0.75rem;
             }

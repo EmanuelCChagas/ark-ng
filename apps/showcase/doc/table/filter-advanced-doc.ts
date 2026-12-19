@@ -6,16 +6,16 @@ import { CustomerService } from '@/service/customerservice';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ButtonModule } from 'primeng/button';
-import { IconFieldModule } from 'primeng/iconfield';
-import { InputIconModule } from 'primeng/inputicon';
-import { InputTextModule } from 'primeng/inputtext';
-import { MultiSelectModule } from 'primeng/multiselect';
-import { ProgressBarModule } from 'primeng/progressbar';
-import { SelectModule } from 'primeng/select';
-import { SliderModule } from 'primeng/slider';
-import { Table, TableModule } from 'primeng/table';
-import { TagModule } from 'primeng/tag';
+import { ButtonModule } from 'ark-ng/button';
+import { IconFieldModule } from 'ark-ng/iconfield';
+import { InputIconModule } from 'ark-ng/inputicon';
+import { InputTextModule } from 'ark-ng/inputtext';
+import { MultiSelectModule } from 'ark-ng/multiselect';
+import { ProgressBarModule } from 'ark-ng/progressbar';
+import { SelectModule } from 'ark-ng/select';
+import { SliderModule } from 'ark-ng/slider';
+import { Table, TableModule } from 'ark-ng/table';
+import { TagModule } from 'ark-ng/tag';
 
 @Component({
     selector: 'filter-advanced-doc',
@@ -24,18 +24,18 @@ import { TagModule } from 'primeng/tag';
     template: ` <app-docsectiontext>
             <p>Filters are displayed in an overlay.</p>
         </app-docsectiontext>
-        <p-deferred-demo (load)="loadDemoData()">
+        <ark-deferred-demo (load)="loadDemoData()">
             <div class="card">
-                <p-table #dt1 [value]="customers()" dataKey="id" [rows]="10" [rowsPerPageOptions]="[10, 25, 50]" [loading]="loading()" [paginator]="true" [globalFilterFields]="['name', 'country.name', 'representative.name', 'status']" showGridlines>
+                <ark-table #dt1 [value]="customers()" dataKey="id" [rows]="10" [rowsPerPageOptions]="[10, 25, 50]" [loading]="loading()" [paginator]="true" [globalFilterFields]="['name', 'country.name', 'representative.name', 'status']" showGridlines>
                     <ng-template #caption>
                         <div class="flex">
-                            <p-button label="Clear" [outlined]="true" icon="pi pi-filter-slash" (click)="clear(dt1)" />
-                            <p-iconfield iconPosition="left" class="ml-auto">
-                                <p-inputicon>
+                            <ark-button label="Clear" [outlined]="true" icon="pi pi-filter-slash" (click)="clear(dt1)" />
+                            <ark-iconfield iconPosition="left" class="ml-auto">
+                                <ark-inputicon>
                                     <i class="pi pi-search"></i>
-                                </p-inputicon>
-                                <input pInputText type="text" (input)="dt1.filterGlobal($event.target.value, 'contains')" placeholder="Search keyword" />
-                            </p-iconfield>
+                                </ark-inputicon>
+                                <input arkInputText type="text" (input)="dt1.filterGlobal($event.target.value, 'contains')" placeholder="Search keyword" />
+                            </ark-iconfield>
                         </div>
                     </ng-template>
                     <ng-template #header>
@@ -43,76 +43,76 @@ import { TagModule } from 'primeng/tag';
                             <th style="min-width:15rem">
                                 <div class="flex items-center justify-between">
                                     Name
-                                    <p-columnFilter type="text" field="name" display="menu" />
+                                    <ark-columnFilter type="text" field="name" display="menu" />
                                 </div>
                             </th>
                             <th style="min-width:15rem">
                                 <div class="flex items-center justify-between">
                                     Country
-                                    <p-columnFilter type="text" field="country.name" display="menu" />
+                                    <ark-columnFilter type="text" field="country.name" display="menu" />
                                 </div>
                             </th>
                             <th style="min-width:15rem">
                                 <div class="flex items-center justify-between">
                                     Agent
-                                    <p-columnFilter field="representative" matchMode="in" display="menu" [showMatchModes]="false" [showOperator]="false" [showAddButton]="false">
+                                    <ark-columnFilter field="representative" matchMode="in" display="menu" [showMatchModes]="false" [showOperator]="false" [showAddButton]="false">
                                         <ng-template #filter let-value let-filter="filterCallback">
-                                            <p-multiselect [(ngModel)]="value" [options]="representatives()" placeholder="Any" (onChange)="filter($event.value)" optionLabel="name" style="min-width: 14rem" [panelStyle]="{ minWidth: '16rem' }">
+                                            <ark-multiselect [(ngModel)]="value" [options]="representatives()" placeholder="Any" (onChange)="filter($event.value)" optionLabel="name" style="min-width: 14rem" [panelStyle]="{ minWidth: '16rem' }">
                                                 <ng-template let-option #item>
                                                     <div class="flex items-center gap-2">
                                                         <img [alt]="option.label" src="https://primefaces.org/cdn/primeng/images/demo/avatar/{{ option.image }}" style="width: 32px" />
                                                         <span>{{ option.name }}</span>
                                                     </div>
                                                 </ng-template>
-                                            </p-multiselect>
+                                            </ark-multiselect>
                                         </ng-template>
-                                    </p-columnFilter>
+                                    </ark-columnFilter>
                                 </div>
                             </th>
                             <th style="min-width:10rem">
                                 <div class="flex items-center justify-between">
                                     Date
-                                    <p-columnFilter type="date" field="date" display="menu"></p-columnFilter>
+                                    <ark-columnFilter type="date" field="date" display="menu"></ark-columnFilter>
                                 </div>
                             </th>
                             <th style="min-width:10rem">
                                 <div class="flex items-center justify-between">
                                     Balance
-                                    <p-columnFilter type="numeric" field="balance" display="menu" currency="USD" />
+                                    <ark-columnFilter type="numeric" field="balance" display="menu" currency="USD" />
                                 </div>
                             </th>
                             <th style="min-width:10rem">
                                 <div class="flex items-center justify-between">
                                     Status
-                                    <p-columnFilter field="status" matchMode="equals" display="menu">
+                                    <ark-columnFilter field="status" matchMode="equals" display="menu">
                                         <ng-template #filter let-value let-filter="filterCallback">
-                                            <p-select [(ngModel)]="value" [options]="statuses()" (onChange)="filter($event.value)" placeholder="Select One" class="w-full">
+                                            <ark-select [(ngModel)]="value" [options]="statuses()" (onChange)="filter($event.value)" placeholder="Select One" class="w-full">
                                                 <ng-template let-option #item>
-                                                    <p-tag [value]="option.value" [severity]="getSeverity(option.value)"></p-tag>
+                                                    <ark-tag [value]="option.value" [severity]="getSeverity(option.value)"></ark-tag>
                                                 </ng-template>
-                                            </p-select>
+                                            </ark-select>
                                         </ng-template>
-                                    </p-columnFilter>
+                                    </ark-columnFilter>
                                 </div>
                             </th>
                             <th style="min-width:10rem">
                                 <div class="flex items-center justify-between">
                                     Activity
-                                    <p-columnFilter field="activity" matchMode="between" display="menu" [showMatchModes]="false" [showOperator]="false" [showAddButton]="false">
+                                    <ark-columnFilter field="activity" matchMode="between" display="menu" [showMatchModes]="false" [showOperator]="false" [showAddButton]="false">
                                         <ng-template #filter let-value let-filter="filterCallback">
-                                            <p-slider [(ngModel)]="value" [range]="true" class="m-4" (onSlideEnd)="filter($event.values)" />
+                                            <ark-slider [(ngModel)]="value" [range]="true" class="m-4" (onSlideEnd)="filter($event.values)" />
                                             <div class="flex items-center px-2">
                                                 <span *ngIf="!value">0</span>
                                                 <span *ngIf="value">{{ value[0] }} - {{ value[1] }}</span>
                                             </div>
                                         </ng-template>
-                                    </p-columnFilter>
+                                    </ark-columnFilter>
                                 </div>
                             </th>
                             <th style="width: 3rem">
                                 <div class="flex items-center justify-between">
                                     Verified
-                                    <p-columnFilter type="boolean" field="verified" display="menu" />
+                                    <ark-columnFilter type="boolean" field="verified" display="menu" />
                                 </div>
                             </th>
                         </tr>
@@ -141,10 +141,10 @@ import { TagModule } from 'primeng/tag';
                                 {{ customer.balance | currency: 'USD' : 'symbol' }}
                             </td>
                             <td>
-                                <p-tag [value]="customer.status" [severity]="getSeverity(customer.status)" />
+                                <ark-tag [value]="customer.status" [severity]="getSeverity(customer.status)" />
                             </td>
                             <td>
-                                <p-progressbar [value]="customer.activity" [showValue]="false" />
+                                <ark-progressbar [value]="customer.activity" [showValue]="false" />
                             </td>
                             <td class="text-center">
                                 <i
@@ -162,9 +162,9 @@ import { TagModule } from 'primeng/tag';
                             <td colspan="7">No customers found.</td>
                         </tr>
                     </ng-template>
-                </p-table>
+                </ark-table>
             </div>
-        </p-deferred-demo>
+        </ark-deferred-demo>
         <app-code></app-code>`,
     changeDetection: ChangeDetectionStrategy.OnPush
 })

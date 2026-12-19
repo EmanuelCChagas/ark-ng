@@ -127,14 +127,13 @@ function generateStackBlitzProject(demo, selector) {
 import { ${componentName} } from './app/${selector}';
 import { provideHttpClient, withFetch } from '@angular/common/http';
 import { ApplicationConfig } from '@angular/core';
-import { providePrimeNG } from 'primeng/config';
-import Aura from '@primeuix/themes/aura';
+import { ArkTheme, provideArkNG } from 'ark-ng/config';
 
 export const appConfig: ApplicationConfig = {
     providers: [
         provideHttpClient(withFetch()),
-        providePrimeNG({
-            theme: { preset: Aura, options: { darkModeSelector: '.p-dark' } },
+        provideArkNG({
+            theme: { preset: ArkTheme, options: { darkModeSelector: '.p-dark' } },
         }),
     ],
 };
@@ -197,7 +196,7 @@ function validateTypeScript(tsContent, filePath, selector) {
     }
 
     // Check for invalid imports
-    if (tsContent.includes("from 'primeng/") && tsContent.includes('ImportsModule')) {
+    if (tsContent.includes("from 'ark-ng/") && tsContent.includes('ImportsModule')) {
         // Should not have direct primeng imports when using ImportsModule
         const directImports = tsContent.match(/import\s+\{[^}]*Module[^}]*\}\s+from\s+'primeng\/[^']+'/g);
         if (directImports) {

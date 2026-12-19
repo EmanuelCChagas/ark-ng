@@ -10,7 +10,7 @@ import { AppCode } from '@/components/doc/app.code';
 })
 export class ImportDoc {
     code: Code = {
-        typescript: `import { BadgeModule } from 'primeng/badge';
-import { OverlayBadgeModule } from 'primeng/overlaybadge';`
+        typescript: `import { BadgeModule } from 'ark-ng/badge';
+import { OverlayBadgeModule } from 'ark-ng/overlaybadge';`
     };
 }

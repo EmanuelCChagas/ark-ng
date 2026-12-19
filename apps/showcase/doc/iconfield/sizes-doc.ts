@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { IconFieldModule } from 'primeng/iconfield';
-import { InputIconModule } from 'primeng/inputicon';
-import { InputTextModule } from 'primeng/inputtext';
+import { IconFieldModule } from 'ark-ng/iconfield';
+import { InputIconModule } from 'ark-ng/inputicon';
+import { InputTextModule } from 'ark-ng/inputtext';
 import { AppCodeModule } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 
@@ -12,24 +12,24 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
     imports: [AppDocSectionText, AppCodeModule, FormsModule, IconFieldModule, InputIconModule, InputTextModule],
     template: `
         <app-docsectiontext>
-            <p>IconField is compatible with the pSize setting of the input field.</p>
+            <p>IconField is compatible with the arkSize setting of the input field.</p>
         </app-docsectiontext>
         <div class="card flex flex-col items-center gap-4">
-            <p-iconfield>
-                <p-inputicon class="pi pi-search" />
-                <input pInputText [(ngModel)]="value1" placeholder="Small" pSize="small" />
-            </p-iconfield>
+            <ark-iconfield>
+                <ark-inputicon class="pi pi-search" />
+                <input arkInputText [(ngModel)]="value1" placeholder="Small" arkSize="small" />
+            </ark-iconfield>
 
-            <p-iconfield>
-                <input pInputText [(ngModel)]="value2" placeholder="Normal" />
-                <p-inputicon class="pi pi-user" />
-            </p-iconfield>
+            <ark-iconfield>
+                <input arkInputText [(ngModel)]="value2" placeholder="Normal" />
+                <ark-inputicon class="pi pi-user" />
+            </ark-iconfield>
 
-            <p-iconfield>
-                <p-inputicon class="pi pi-lock" />
-                <input pInputText [(ngModel)]="value3" placeholder="Large" pSize="large" />
-                <p-inputicon class="pi pi-spin pi-spinner" />
-            </p-iconfield>
+            <ark-iconfield>
+                <ark-inputicon class="pi pi-lock" />
+                <input arkInputText [(ngModel)]="value3" placeholder="Large" arkSize="large" />
+                <ark-inputicon class="pi pi-spin pi-spinner" />
+            </ark-iconfield>
         </div>
         <app-code></app-code>
     `

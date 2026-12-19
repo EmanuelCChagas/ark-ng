@@ -2,8 +2,8 @@ import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { ChangeDetectorRef, Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { TreeNode } from 'primeng/api';
-import { TreeSelectModule } from 'primeng/treeselect';
+import { TreeNode } from 'ark-ng/api';
+import { TreeSelectModule } from 'ark-ng/treeselect';
 
 @Component({
     selector: 'lazy-doc',
@@ -17,7 +17,7 @@ import { TreeSelectModule } from 'primeng/treeselect';
             </p>
         </app-docsectiontext>
         <div class="card flex justify-center">
-            <p-treeselect
+            <ark-treeselect
                 class="w-full md:w-80"
                 [(ngModel)]="selectedNodes"
                 (onNodeExpand)="onNodeExpand($event)"

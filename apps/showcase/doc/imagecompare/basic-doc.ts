@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { ImageCompareModule } from 'primeng/imagecompare';
+import { ImageCompareModule } from 'ark-ng/imagecompare';
 import { AppCodeModule } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 
@@ -12,14 +12,14 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             <p>Images are defined using templating with <i>left</i> and <i>right</i> templates. Use the <i>style</i> or <i>class</i> properties to define the size of the container.</p>
         </app-docsectiontext>
         <div class="card flex justify-center">
-            <p-imagecompare class="shadow-lg rounded-2xl">
+            <ark-imagecompare class="shadow-lg rounded-2xl">
                 <ng-template #left>
                     <img src="https://primefaces.org/cdn/primevue/images/compare/island1.jpg" />
                 </ng-template>
                 <ng-template #right>
                     <img src="https://primefaces.org/cdn/primevue/images/compare/island2.jpg" />
                 </ng-template>
-            </p-imagecompare>
+            </ark-imagecompare>
         </div>
         <app-code></app-code>
     `

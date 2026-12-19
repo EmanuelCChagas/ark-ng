@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { AppCode } from '@/components/doc/app.code';
-import { StepperModule } from 'primeng/stepper';
-import { ButtonModule } from 'primeng/button';
+import { StepperModule } from 'ark-ng/stepper';
+import { ButtonModule } from 'ark-ng/button';
 
 @Component({
     selector: 'basic-doc',
@@ -13,48 +13,48 @@ import { ButtonModule } from 'primeng/button';
             <p>Stepper consists of a combination of <i>StepList</i>, <i>Step</i>, <i>StepPanels</i> and <i>StepPanel</i> components. The <i>value</i> property is essential for associating Step and StepPanel with each other.</p>
         </app-docsectiontext>
         <div class="card flex justify-center">
-            <p-stepper [value]="1" class="basis-[50rem]">
-                <p-step-list>
-                    <p-step [value]="1">Header I</p-step>
-                    <p-step [value]="2">Header II</p-step>
-                    <p-step [value]="3">Header II</p-step>
-                </p-step-list>
-                <p-step-panels>
-                    <p-step-panel [value]="1">
+            <ark-stepper [value]="1" class="basis-[50rem]">
+                <ark-step-list>
+                    <ark-step [value]="1">Header I</ark-step>
+                    <ark-step [value]="2">Header II</ark-step>
+                    <ark-step [value]="3">Header II</ark-step>
+                </ark-step-list>
+                <ark-step-panels>
+                    <ark-step-panel [value]="1">
                         <ng-template #content let-activateCallback="activateCallback">
                             <div class="flex flex-col h-48">
                                 <div class="border-2 border-dashed border-surface-200 dark:border-surface-700 rounded bg-surface-50 dark:bg-surface-950 flex-auto flex justify-center items-center font-medium">Content I</div>
                             </div>
                             <div class="flex pt-6 justify-end">
-                                <p-button label="Next" icon="pi pi-arrow-right" iconPos="right" (onClick)="activateCallback(2)" />
+                                <ark-button label="Next" icon="pi pi-arrow-right" iconPos="right" (onClick)="activateCallback(2)" />
                             </div>
                         </ng-template>
-                    </p-step-panel>
+                    </ark-step-panel>
 
-                    <p-step-panel [value]="2">
+                    <ark-step-panel [value]="2">
                         <ng-template #content let-activateCallback="activateCallback">
                             <div class="flex flex-col h-48">
                                 <div class="border-2 border-dashed border-surface-200 dark:border-surface-700 rounded bg-surface-50 dark:bg-surface-950 flex-auto flex justify-center items-center font-medium">Content II</div>
                             </div>
                             <div class="flex pt-6 justify-between">
-                                <p-button label="Back" severity="secondary" icon="pi pi-arrow-left" (onClick)="activateCallback(1)" />
-                                <p-button label="Next" icon="pi pi-arrow-right" iconPos="right" (onClick)="activateCallback(3)" />
+                                <ark-button label="Back" severity="secondary" icon="pi pi-arrow-left" (onClick)="activateCallback(1)" />
+                                <ark-button label="Next" icon="pi pi-arrow-right" iconPos="right" (onClick)="activateCallback(3)" />
                             </div>
                         </ng-template>
-                    </p-step-panel>
+                    </ark-step-panel>
 
-                    <p-step-panel [value]="3">
+                    <ark-step-panel [value]="3">
                         <ng-template #content let-activateCallback="activateCallback">
                             <div class="flex flex-col h-48">
                                 <div class="border-2 border-dashed border-surface-200 dark:border-surface-700 rounded bg-surface-50 dark:bg-surface-950 flex-auto flex justify-center items-center font-medium">Content III</div>
                             </div>
                             <div class="flex pt-6 justify-start">
-                                <p-button label="Back" icon="pi pi-arrow-left" iconPos="right" (onClick)="activateCallback(2)" />
+                                <ark-button label="Back" icon="pi pi-arrow-left" iconPos="right" (onClick)="activateCallback(2)" />
                             </div>
                         </ng-template>
-                    </p-step-panel>
-                </p-step-panels>
-            </p-stepper>
+                    </ark-step-panel>
+                </ark-step-panels>
+            </ark-stepper>
         </div>
         <app-code></app-code>
     `

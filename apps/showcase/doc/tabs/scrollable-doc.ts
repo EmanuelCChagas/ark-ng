@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { AppCode } from '@/components/doc/app.code';
-import { TabsModule } from 'primeng/tabs';
+import { TabsModule } from 'ark-ng/tabs';
 
 @Component({
     selector: 'scrollable-doc',
@@ -13,22 +13,22 @@ import { TabsModule } from 'primeng/tabs';
             <p>Adding <i>scrollable</i> property displays navigational buttons at each side to scroll between tabs.</p>
         </app-docsectiontext>
         <div class="card">
-            <p-tabs value="0" scrollable>
-                <p-tablist>
+            <ark-tabs value="0" scrollable>
+                <ark-tablist>
                     @for (tab of scrollableTabs; track tab.value) {
-                        <p-tab [value]="tab.value">
+                        <ark-tab [value]="tab.value">
                             {{ tab.title }}
-                        </p-tab>
+                        </ark-tab>
                     }
-                </p-tablist>
-                <p-tabpanels>
+                </ark-tablist>
+                <ark-tabpanels>
                     @for (tab of scrollableTabs; track tab.value) {
-                        <p-tabpanel [value]="tab.value">
+                        <ark-tabpanel [value]="tab.value">
                             <p class="m-0">{{ tab.content }}</p>
-                        </p-tabpanel>
+                        </ark-tabpanel>
                     }
-                </p-tabpanels>
-            </p-tabs>
+                </ark-tabpanels>
+            </ark-tabs>
         </div>
         <app-code></app-code>
     `

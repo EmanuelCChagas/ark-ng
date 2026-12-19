@@ -19,7 +19,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 })
 export class ExtendDoc {
     code = {
-        typescript: `const MyPreset = definePreset(Aura, {
+        typescript: `const MyPreset = definePreset(ArkTheme, {
     components: {
         // custom button tokens and additional style
         button: {
@@ -30,7 +30,7 @@ export class ExtendDoc {
                 }
             }
             css: ({ dt }) => \`
-.p-button-accent {
+.ark-button-accent {
     background: \${dt('button.accent.color')};
     color: \${dt('button.accent.inverse.color')};
     transition-duration: \${dt('my.transition.fast')};

@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { isPlatformBrowser } from '@angular/common';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { Injectable, inject, signal, computed, PLATFORM_ID } from '@angular/core';
 import { Demo, DemosJson } from '@/domain/democode';
 import { firstValueFrom } from 'rxjs';
@@ -7,6 +7,7 @@ import { firstValueFrom } from 'rxjs';
 @Injectable({ providedIn: 'root' })
 export class DemoCodeService {
     private http = inject(HttpClient);
+    private document = inject(DOCUMENT);
     private platformId = inject(PLATFORM_ID);
     private demosJson = signal<DemosJson | null>(null);
     private loadPromise: Promise<void> | null = null;
@@ -35,7 +36,8 @@ export class DemoCodeService {
 
     private async fetchDemos(): Promise<void> {
         try {
-            const data = await firstValueFrom(this.http.get<DemosJson>('/demos.json'));
+            const demosUrl = new URL('demos.json', this.document.baseURI).toString();
+            const data = await firstValueFrom(this.http.get<DemosJson>(demosUrl));
             this.demosJson.set(data);
             console.log(`[DemoCodeService] Loaded ${data.totalDemos} demos`);
         } catch (error) {

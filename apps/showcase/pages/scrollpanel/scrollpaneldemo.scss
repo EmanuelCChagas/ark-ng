@@ -1,4 +1,4 @@
-.p-scrollpanel {
+.ark-scrollpanel {
     p {
         padding: 0.5rem;
         line-height: 1.5;
@@ -6,8 +6,8 @@
     }
 
     &.custombar {
-        .p-scrollpanel-bar {
-            background-color: var(--p-scrollpanel-bar-background),
+        .ark-scrollpanel-bar {
+            background-color: var(--ark-scrollpanel-bar-background),
         }
     }   
 }

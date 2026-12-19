@@ -1,8 +1,8 @@
 import { AppDocPtViewer, getPTOptions } from '@/components/doc/app.docptviewer';
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { MenuItem } from 'primeng/api';
-import { BreadcrumbModule } from 'primeng/breadcrumb';
+import { MenuItem } from 'ark-ng/api';
+import { BreadcrumbModule } from 'ark-ng/breadcrumb';
 
 @Component({
     selector: 'breadcrumb-pt-viewer',
@@ -10,7 +10,7 @@ import { BreadcrumbModule } from 'primeng/breadcrumb';
     imports: [CommonModule, AppDocPtViewer, BreadcrumbModule],
     template: `
         <app-docptviewer [docs]="docs">
-            <p-breadcrumb [model]="items" [home]="home" />
+            <ark-breadcrumb [model]="items" [home]="home" />
         </app-docptviewer>
     `
 })

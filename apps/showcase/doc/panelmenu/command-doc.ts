@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
-import { MenuItem, MessageService } from 'primeng/api';
-import { PanelMenu } from 'primeng/panelmenu';
-import { ToastModule } from 'primeng/toast';
+import { MenuItem, MessageService } from 'ark-ng/api';
+import { PanelMenu } from 'ark-ng/panelmenu';
+import { ToastModule } from 'ark-ng/toast';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 
@@ -14,8 +14,8 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             <p>The <i>command</i> property defines the callback to run when an item is activated by click or a key event.</p>
         </app-docsectiontext>
         <div class="card flex justify-center">
-            <p-toast />
-            <p-panelmenu [model]="items" class="w-full md:w-80" />
+            <ark-toast />
+            <ark-panelmenu [model]="items" class="w-full md:w-80" />
         </div>
         <app-code></app-code>
     `,

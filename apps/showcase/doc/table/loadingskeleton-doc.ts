@@ -3,8 +3,8 @@ import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { Product } from '@/domain/product';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component } from '@angular/core';
-import { SkeletonModule } from 'primeng/skeleton';
-import { TableModule } from 'primeng/table';
+import { SkeletonModule } from 'ark-ng/skeleton';
+import { TableModule } from 'ark-ng/table';
 
 @Component({
     selector: 'loadingskeleton-doc',
@@ -13,9 +13,9 @@ import { TableModule } from 'primeng/table';
     template: ` <app-docsectiontext>
             <p>Skeleton component can be used as a placeholder during the loading process.</p>
         </app-docsectiontext>
-        <p-deferred-demo (load)="loadDemoData()">
+        <ark-deferred-demo (load)="loadDemoData()">
             <div class="card">
-                <p-table [value]="products" [tableStyle]="{ 'min-width': '50rem' }">
+                <ark-table [value]="products" [tableStyle]="{ 'min-width': '50rem' }">
                     <ng-template #header>
                         <tr>
                             <th>Code</th>
@@ -26,15 +26,15 @@ import { TableModule } from 'primeng/table';
                     </ng-template>
                     <ng-template #body let-product>
                         <tr>
-                            <td><p-skeleton /></td>
-                            <td><p-skeleton /></td>
-                            <td><p-skeleton /></td>
-                            <td><p-skeleton /></td>
+                            <td><ark-skeleton /></td>
+                            <td><ark-skeleton /></td>
+                            <td><ark-skeleton /></td>
+                            <td><ark-skeleton /></td>
                         </tr>
                     </ng-template>
-                </p-table>
+                </ark-table>
             </div>
-        </p-deferred-demo>
+        </ark-deferred-demo>
         <app-code></app-code>`,
     changeDetection: ChangeDetectionStrategy.OnPush
 })

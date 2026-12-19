@@ -1,9 +1,9 @@
 import { AppDocPtViewer, getPTOptions } from '@/components/doc/app.docptviewer';
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { MenuItem, MessageService } from 'primeng/api';
-import { SpeedDialModule } from 'primeng/speeddial';
-import { ToastModule } from 'primeng/toast';
+import { MenuItem, MessageService } from 'ark-ng/api';
+import { SpeedDialModule } from 'ark-ng/speeddial';
+import { ToastModule } from 'ark-ng/toast';
 
 @Component({
     selector: 'speeddial-pt-viewer',
@@ -12,8 +12,8 @@ import { ToastModule } from 'primeng/toast';
     template: `
         <app-docptviewer [docs]="docs">
             <div style="height: 500px; position: relative;">
-                <p-toast />
-                <p-speeddial [model]="items" direction="up" [style]="{ position: 'absolute', left: 'calc(50% - 2rem)', bottom: 0 }" />
+                <ark-toast />
+                <ark-speeddial [model]="items" direction="up" [style]="{ position: 'absolute', left: 'calc(50% - 2rem)', bottom: 0 }" />
             </div>
         </app-docptviewer>
     `,

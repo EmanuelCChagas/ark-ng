@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { AnimateOnScrollModule } from 'primeng/animateonscroll';
-import { AvatarModule } from 'primeng/avatar';
+import { AnimateOnScrollModule } from 'ark-ng/animateonscroll';
+import { AvatarModule } from 'ark-ng/avatar';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 
@@ -23,7 +23,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             <div class="h-[40rem]"></div>
             <div class="flex flex-wrap justify-center gap-8">
                 <div
-                    pAnimateOnScroll
+                    arkAnimateOnScroll
                     enterClass="animate-enter fade-in-10 slide-in-from-l-8 animate-duration-1000"
                     leaveClass="animate-leave fade-out-0"
                     class="flex flex-col border border-surface shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4"
@@ -34,7 +34,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                     <span class="text-2xl font-bold">Individual</span>
                     <span class="text-muted-color text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
                 </div>
-                <div pAnimateOnScroll enterClass="animate-enter fade-in-10 animate-duration-1000" leaveClass="animate-leave fade-out-0" class="flex flex-col border border-surface shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4">
+                <div arkAnimateOnScroll enterClass="animate-enter fade-in-10 animate-duration-1000" leaveClass="animate-leave fade-out-0" class="flex flex-col border border-surface shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4">
                     <div class="rounded-full bg-primary text-primary-contrast w-12 h-12 flex items-center justify-center">
                         <i class="pi pi-users !text-2xl"></i>
                     </div>
@@ -42,7 +42,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                     <span class="text-muted-color text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
                 </div>
                 <div
-                    pAnimateOnScroll
+                    arkAnimateOnScroll
                     enterClass="animate-enter fade-in-10 slide-in-from-r-8 animate-duration-1000"
                     leaveClass="animate-leave fade-out-0"
                     class="flex flex-col border border-surface shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4"
@@ -57,23 +57,23 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             <div class="h-[30rem]"></div>
             <div class="flex flex-wrap justify-center gap-8">
                 <div
-                    pAnimateOnScroll
+                    arkAnimateOnScroll
                     enterClass="animate-enter fade-in-10 slide-in-from-t-20 animate-duration-1000"
                     leaveClass="animate-leave fade-out-0"
                     class="flex flex-col border border-primary-200 shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4"
                 >
-                    <p-avatar image="https://primefaces.org/cdn/primeng/images/demo/avatar/amyelsner.png" shape="circle" size="xlarge" />
+                    <ark-avatar image="https://primefaces.org/cdn/primeng/images/demo/avatar/amyelsner.png" shape="circle" size="xlarge" />
                     <span class="text-2xl font-medium">Jenna Thompson</span>
                     <span class="text-muted-color text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
                 </div>
 
-                <div pAnimateOnScroll enterClass="animate-enter fade-in-10 slide-in-from-b-20 animate-duration-1000" class="flex flex-col border border-primary-200 shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4">
-                    <p-avatar image="https://primefaces.org/cdn/primeng/images/demo/avatar/asiyajavayant.png" shape="circle" size="xlarge" />
+                <div arkAnimateOnScroll enterClass="animate-enter fade-in-10 slide-in-from-b-20 animate-duration-1000" class="flex flex-col border border-primary-200 shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4">
+                    <ark-avatar image="https://primefaces.org/cdn/primeng/images/demo/avatar/asiyajavayant.png" shape="circle" size="xlarge" />
                     <span class="text-2xl font-medium">Isabel Garcia</span>
                     <span class="text-muted-color text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
                 </div>
-                <div pAnimateOnScroll enterClass="animate-enter fade-in-10 slide-in-from-t-20 animate-duration-1000" class="flex flex-col border border-primary-200 shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4">
-                    <p-avatar image="https://primefaces.org/cdn/primeng/images/demo/avatar/onyamalimba.png" shape="circle" size="xlarge" />
+                <div arkAnimateOnScroll enterClass="animate-enter fade-in-10 slide-in-from-t-20 animate-duration-1000" class="flex flex-col border border-primary-200 shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4">
+                    <ark-avatar image="https://primefaces.org/cdn/primeng/images/demo/avatar/onyamalimba.png" shape="circle" size="xlarge" />
                     <span class="text-2xl font-medium">Xavier Mason</span>
                     <span class="text-muted-color text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
                 </div>
@@ -81,7 +81,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             <div class="h-[30rem]"></div>
             <div class="flex flex-wrap justify-center gap-8">
                 <div
-                    pAnimateOnScroll
+                    arkAnimateOnScroll
                     enterClass="animate-enter fade-in-10 spin-in-45 slide-in-from-t-12 animate-duration-1000"
                     class="flex flex-col bg-primary text-primary-contrast border-primary shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4"
                 >
@@ -90,7 +90,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                     <span class="text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
                 </div>
                 <div
-                    pAnimateOnScroll="{ enterClass: 'animate-enter fade-in-10 zoom-in-50 slide-in-from-t-20 animate-duration-1000' }"
+                    arkAnimateOnScroll="{ enterClass: 'animate-enter fade-in-10 zoom-in-50 slide-in-from-t-20 animate-duration-1000' }"
                     class="flex flex-col bg-primary text-primary-contrast border-primary shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4"
                 >
                     <span class="bg-white/20 text-xl font-medium rounded-xl px-4 py-2">$1.5M</span>
@@ -98,7 +98,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                     <span class="text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
                 </div>
                 <div
-                    pAnimateOnScroll
+                    arkAnimateOnScroll
                     enterClass="animate-enter fade-in-10 spin-in-[-45deg] slide-in-from-t-16 animate-duration-1000"
                     class="flex flex-col bg-primary text-primary-contrast border-primary shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4"
                 >
@@ -109,21 +109,21 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             </div>
             <div class="h-[30rem]"></div>
             <div class="flex flex-wrap justify-center gap-8">
-                <div pAnimateOnScroll enterClass="animate-enter fade-in-10 zoom-in-50 animate-duration-1000" class="flex flex-col bg-purple-500 text-white border-purple-500 shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4">
+                <div arkAnimateOnScroll enterClass="animate-enter fade-in-10 zoom-in-50 animate-duration-1000" class="flex flex-col bg-purple-500 text-white border-purple-500 shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4">
                     <div class="rounded-full border-2 border-white w-12 h-12 flex items-center justify-center">
                         <i class="pi pi-wifi !text-2xl"></i>
                     </div>
                     <span class="text-2xl font-bold">Bandwidth</span>
                     <span class="text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
                 </div>
-                <div pAnimateOnScroll enterClass="animate-enter fade-in-10 zoom-in-75 animate-duration-1000" class="flex flex-col bg-teal-500 text-white border-teal-500 shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4">
+                <div arkAnimateOnScroll enterClass="animate-enter fade-in-10 zoom-in-75 animate-duration-1000" class="flex flex-col bg-teal-500 text-white border-teal-500 shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4">
                     <div class="rounded-full border-2 border-white w-12 h-12 flex items-center justify-center">
                         <i class="pi pi-database !text-2xl"></i>
                     </div>
                     <span class="text-2xl font-bold">Storage</span>
                     <span class="text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
                 </div>
-                <div pAnimateOnScroll enterClass="animate-enter fade-in-10 zoom-in-50 animate-duration-1000" class="flex flex-col bg-indigo-500 text-white border-indigo-500 shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4">
+                <div arkAnimateOnScroll enterClass="animate-enter fade-in-10 zoom-in-50 animate-duration-1000" class="flex flex-col bg-indigo-500 text-white border-indigo-500 shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4">
                     <div class="rounded-full border-2 border-white w-12 h-12 flex items-center justify-center">
                         <i class="pi pi-arrows-v !text-2xl"></i>
                     </div>

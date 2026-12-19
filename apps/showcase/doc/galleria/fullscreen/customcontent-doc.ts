@@ -3,7 +3,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { PhotoService } from '@/service/photoservice';
 import { CommonModule } from '@angular/common';
 import { Component, inject, model, OnInit } from '@angular/core';
-import { GalleriaModule } from 'primeng/galleria';
+import { GalleriaModule } from 'ark-ng/galleria';
 
 @Component({
     selector: 'custom-content-doc',
@@ -19,7 +19,7 @@ import { GalleriaModule } from 'primeng/galleria';
                     <img [src]="image.thumbnailImageSrc" [alt]="image.alt" style="cursor: pointer" (click)="imageClick(index)" />
                 </div>
             </div>
-            <p-galleria
+            <ark-galleria
                 [(value)]="images"
                 [(visible)]="displayCustom"
                 [(activeIndex)]="activeIndex"
@@ -34,7 +34,7 @@ import { GalleriaModule } from 'primeng/galleria';
                 <ng-template #item let-item>
                     <img [src]="item.itemImageSrc" style="width: 100%; display: block;" />
                 </ng-template>
-            </p-galleria>
+            </ark-galleria>
         </div>
         <app-code></app-code>
     `

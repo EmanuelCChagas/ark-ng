@@ -10,7 +10,7 @@ import { RouterModule } from '@angular/router';
     imports: [RouterModule, AppDocSectionText, AppCode],
     template: `
         <app-docsectiontext>
-            <p>PrimeNG provides 4 predefined themes out of the box; Aura, Material, Lara and Nora. See the <a routerLink="/theming">theming</a> documentation for details.</p>
+            <p>ArkNG embeds its built-in visual style (<i>ArkTheme</i>) out of the box and supports direct token overrides in <i>app.config.ts</i>. See the <a routerLink="/theming">theming</a> documentation for details.</p>
         </app-docsectiontext>
         <app-code [code]="code" [hideToggleCode]="true"></app-code>
     `
@@ -18,17 +18,12 @@ import { RouterModule } from '@angular/router';
 export class ThemeDoc {
     code: Code = {
         typescript: `import { ApplicationConfig } from '@angular/core';
-import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
-import { providePrimeNG } from 'primeng/config';
-
-import Aura from '@primeuix/themes/aura';
+import { provideArkNG } from 'ark-ng/config';
 
 export const appConfig: ApplicationConfig = {
     providers: [
-        provideAnimationsAsync(),
-        providePrimeNG({
+        provideArkNG({
             theme: {
-                preset: Aura,
                 options: {
                     prefix: 'p',
                     darkModeSelector: 'system',

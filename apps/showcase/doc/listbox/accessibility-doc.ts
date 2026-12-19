@@ -102,8 +102,8 @@ import { Component } from '@angular/core';
 export class AccessibilityDoc {
     code: Code = {
         html: `<span id="lb">Options</span>
-<p-listbox ariaLabelledBy="lb"/>
+<ark-listbox ariaLabelledBy="lb"/>
 
-<p-listbox ariaLabel="City"/>`
+<ark-listbox ariaLabel="City"/>`
     };
 }

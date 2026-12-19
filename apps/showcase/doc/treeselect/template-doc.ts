@@ -1,8 +1,8 @@
 import { NodeService } from '@/service/nodeservice';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { TreeSelectModule } from 'primeng/treeselect';
-import { ButtonModule } from 'primeng/button';
+import { TreeSelectModule } from 'ark-ng/treeselect';
+import { ButtonModule } from 'ark-ng/button';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 
@@ -15,7 +15,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             <p>TreeSelect offers multiple templates for customization through templating.</p>
         </app-docsectiontext>
         <div class="card flex justify-center">
-            <p-treeselect class="md:w-80 w-full" [(ngModel)]="selectedNodes" [options]="nodes" placeholder="Select Item">
+            <ark-treeselect class="md:w-80 w-full" [(ngModel)]="selectedNodes" [options]="nodes" placeholder="Select Item">
                 <ng-template #dropdownicon>
                     <i class="pi pi-search"></i>
                 </ng-template>
@@ -24,11 +24,11 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                 </ng-template>
                 <ng-template #footer>
                     <div class="px-3 pt-1 pb-2 flex justify-between">
-                        <p-button label="Add New" severity="secondary" text size="small" icon="pi pi-plus" />
-                        <p-button label="Remove All" severity="danger" text size="small" icon="pi pi-plus" />
+                        <ark-button label="Add New" severity="secondary" text size="small" icon="pi pi-plus" />
+                        <ark-button label="Remove All" severity="danger" text size="small" icon="pi pi-plus" />
                     </div>
                 </ng-template>
-            </p-treeselect>
+            </ark-treeselect>
         </div>
         <app-code></app-code>
     `

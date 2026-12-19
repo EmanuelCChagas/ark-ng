@@ -5,7 +5,7 @@ import { Car } from '@/domain/car';
 import { CarService } from '@/service/carservice';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { TableModule } from 'primeng/table';
+import { TableModule } from 'ark-ng/table';
 
 interface Column {
     field: string;
@@ -23,9 +23,9 @@ interface Column {
             </p>
             <p>In this example, <b>10000</b> preloaded records are rendered by the Table.</p>
         </app-docsectiontext>
-        <p-deferred-demo (load)="loadDemoData()">
+        <ark-deferred-demo (load)="loadDemoData()">
             <div class="card">
-                <p-table [columns]="cols" [value]="cars" [scrollable]="true" scrollHeight="400px" [virtualScroll]="true" [virtualScrollItemSize]="46">
+                <ark-table [columns]="cols" [value]="cars" [scrollable]="true" scrollHeight="400px" [virtualScroll]="true" [virtualScrollItemSize]="46">
                     <ng-template #header let-columns>
                         <tr>
                             <th *ngFor="let col of columns" style="width: 20%;">
@@ -40,9 +40,9 @@ interface Column {
                             </td>
                         </tr>
                     </ng-template>
-                </p-table>
+                </ark-table>
             </div>
-        </p-deferred-demo>
+        </ark-deferred-demo>
         <app-code [extFiles]="['Car']"></app-code>`,
     changeDetection: ChangeDetectionStrategy.OnPush
 })

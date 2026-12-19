@@ -3,8 +3,8 @@ import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
-import { IftaLabelModule } from 'primeng/iftalabel';
-import { TextareaModule } from 'primeng/textarea';
+import { IftaLabelModule } from 'ark-ng/iftalabel';
+import { TextareaModule } from 'ark-ng/textarea';
 
 @Component({
     selector: 'iftalabel-doc',
@@ -15,10 +15,10 @@ import { TextareaModule } from 'primeng/textarea';
             <p>IftaLabel is used to create infield top aligned labels. Visit <a routerLink="/iftalabel">IftaLabel</a> documentation for more information.</p>
         </app-docsectiontext>
         <div class="card flex justify-center">
-            <p-iftalabel>
-                <textarea pTextarea id="description" [(ngModel)]="value" rows="5" cols="30" style="resize: none"></textarea>
+            <ark-iftalabel>
+                <textarea arkTextarea id="description" [(ngModel)]="value" rows="5" cols="30" style="resize: none"></textarea>
                 <label for="description">Description</label>
-            </p-iftalabel>
+            </ark-iftalabel>
         </div>
         <app-code></app-code>
     `

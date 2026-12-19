@@ -5,10 +5,10 @@ import { Product } from '@/domain/product';
 import { ProductService } from '@/service/productservice';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component } from '@angular/core';
-import { MenuItem, MessageService } from 'primeng/api';
-import { ContextMenuModule } from 'primeng/contextmenu';
-import { TableModule } from 'primeng/table';
-import { ToastModule } from 'primeng/toast';
+import { MenuItem, MessageService } from 'ark-ng/api';
+import { ContextMenuModule } from 'ark-ng/contextmenu';
+import { TableModule } from 'ark-ng/table';
+import { ToastModule } from 'ark-ng/toast';
 
 @Component({
     selector: 'contextmenu-doc',
@@ -16,15 +16,15 @@ import { ToastModule } from 'primeng/toast';
     imports: [CommonModule, TableModule, ContextMenuModule, ToastModule, AppDocSectionText, AppCode, DeferredDemo],
     template: ` <app-docsectiontext>
             <p>
-                Table has exclusive integration with <i>contextmenu</i> component. In order to attach a menu to a table, add <i>pContextMenuRow</i> directive to the rows that can be selected with context menu, define a local template variable for the
-                menu and bind it to the <i>contextMenu</i> property of the table. This enables displaying the menu whenever a row is right clicked. Optional <i>pContextMenuRowIndex</i> property is available to access the row index. A separate
-                <i>contextMenuSelection</i> property is used to get a hold of the right clicked row. For dynamic columns, setting <i>pContextMenuRowDisabled</i> property as true disables context menu for that particular row.
+                Table has exclusive integration with <i>contextmenu</i> component. In order to attach a menu to a table, add <i>arkContextMenuRow</i> directive to the rows that can be selected with context menu, define a local template variable for the
+                menu and bind it to the <i>contextMenu</i> property of the table. This enables displaying the menu whenever a row is right clicked. Optional <i>arkContextMenuRowIndex</i> property is available to access the row index. A separate
+                <i>contextMenuSelection</i> property is used to get a hold of the right clicked row. For dynamic columns, setting <i>arkContextMenuRowDisabled</i> property as true disables context menu for that particular row.
             </p>
         </app-docsectiontext>
-        <p-deferred-demo (load)="loadDemoData()">
+        <ark-deferred-demo (load)="loadDemoData()">
             <div class="card">
-                <p-contextmenu #cm [model]="items" (onHide)="selectedProduct = null" />
-                <p-table [value]="products" [(contextMenuSelection)]="selectedProduct" [contextMenu]="cm" dataKey="code" [tableStyle]="{ 'min-width': '50rem' }">
+                <ark-contextmenu #cm [model]="items" (onHide)="selectedProduct = null" />
+                <ark-table [value]="products" [(contextMenuSelection)]="selectedProduct" [contextMenu]="cm" dataKey="code" [tableStyle]="{ 'min-width': '50rem' }">
                     <ng-template #header>
                         <tr>
                             <th>Code</th>
@@ -34,17 +34,17 @@ import { ToastModule } from 'primeng/toast';
                         </tr>
                     </ng-template>
                     <ng-template #body let-product>
-                        <tr [pContextMenuRow]="product">
+                        <tr [arkContextMenuRow]="product">
                             <td>{{ product.code }}</td>
                             <td>{{ product.name }}</td>
                             <td>{{ product.category }}</td>
                             <td>{{ product.price | currency: 'USD' }}</td>
                         </tr>
                     </ng-template>
-                </p-table>
-                <p-toast />
+                </ark-table>
+                <ark-toast />
             </div>
-        </p-deferred-demo>
+        </ark-deferred-demo>
         <app-code [extFiles]="['Product']"></app-code>`,
     changeDetection: ChangeDetectionStrategy.OnPush,
     providers: [MessageService]

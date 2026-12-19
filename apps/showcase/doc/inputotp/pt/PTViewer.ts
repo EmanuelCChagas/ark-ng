@@ -2,7 +2,7 @@ import { AppDocPtViewer, getPTOptions } from '@/components/doc/app.docptviewer';
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { InputOtpModule } from 'primeng/inputotp';
+import { InputOtpModule } from 'ark-ng/inputotp';
 
 @Component({
     selector: 'inputotp-pt-viewer',
@@ -10,7 +10,7 @@ import { InputOtpModule } from 'primeng/inputotp';
     imports: [CommonModule, FormsModule, AppDocPtViewer, InputOtpModule],
     template: `
         <app-docptviewer [docs]="docs">
-            <p-inputotp [(ngModel)]="value" />
+            <ark-inputotp [(ngModel)]="value" />
         </app-docptviewer>
     `
 })

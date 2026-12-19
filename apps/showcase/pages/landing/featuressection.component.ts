@@ -1,7 +1,7 @@
 import { AppConfigService } from '@/service/appconfigservice';
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { AnimateOnScrollModule } from 'primeng/animateonscroll';
+import { AnimateOnScrollModule } from 'ark-ng/animateonscroll';
 
 @Component({
     selector: 'features-section',
@@ -9,65 +9,81 @@ import { AnimateOnScrollModule } from 'primeng/animateonscroll';
     imports: [CommonModule, AnimateOnScrollModule],
     template: `
         <section class="landing-features py-20">
-            <div class="section-header">Features</div>
-            <p class="section-detail">PrimeNG is the most complete solution for your UI requirements.</p>
+            <div class="section-header">Why ArkNG</div>
+            <p class="section-detail">An independent MIT-licensed fork of PrimeNG v21.1.10, built for Angular 22 with zero external PrimeUIX dependencies.</p>
             <div class="mt-16 px-8 lg:px-20">
                 <div class="features-container">
                     <div class="grid grid-cols-12 gap-4">
                         <div class="col-span-12 md:col-span-6 xl:col-span-3 flex justify-center">
-                            <div class="box p-6 w-full animate-duration-500" pAnimateOnScroll enterClass="animate-fadein">
-                                <img src="https://primefaces.org/cdn/primeng/images/landing/features/icon-components.svg" class="block mb-4" alt="components icon" />
-                                <div class="font-semibold mb-4 text-lg">80+ UI Components</div>
-                                <p class="m-0 text-surface-500 dark:text-surface-400 font-medium">The ultimate set of UI Components to assist you with 80+ impressive Angular Components.</p>
+                            <div class="box p-6 w-full animate-duration-500" arkAnimateOnScroll enterClass="animate-fadein">
+                                <div class="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-4">
+                                    <i class="pi pi-objects-column text-2xl"></i>
+                                </div>
+                                <div class="font-semibold mb-3 text-lg">80+ UI Components</div>
+                                <p class="m-0 text-surface-500 dark:text-surface-400 font-medium">Full suite of standalone Angular components across 264 secondary entrypoints with clean ark-* selectors.</p>
                             </div>
                         </div>
                         <div class="col-span-12 md:col-span-6 xl:col-span-3 flex justify-center">
-                            <div class="box p-6 w-full animate-duration-500" pAnimateOnScroll enterClass="animate-fadein">
-                                <img src="https://primefaces.org/cdn/primeng/images/landing/features/icon-theme.svg" alt="components icon" class="block mb-4" />
-                                <div class="font-semibold mb-4 text-lg">Styled or Unstyled</div>
-                                <p class="m-0 text-surface-500 dark:text-surface-400 font-medium">Choose from a variety of pre-built themes or implement your design systems with the CSS library of your choice like TailwindCSS.</p>
+                            <div class="box p-6 w-full animate-duration-500" arkAnimateOnScroll enterClass="animate-fadein">
+                                <div class="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-4">
+                                    <i class="pi pi-shield text-2xl"></i>
+                                </div>
+                                <div class="font-semibold mb-3 text-lg">100% MIT Licensed</div>
+                                <p class="m-0 text-surface-500 dark:text-surface-400 font-medium">Forked cleanly from the final MIT Community release (v21.1.10) with zero commercial licensing restrictions.</p>
                             </div>
                         </div>
                         <div class="col-span-12 md:col-span-6 xl:col-span-3 flex justify-center">
-                            <div class="box p-6 w-full animate-duration-500" pAnimateOnScroll enterClass="animate-fadein">
-                                <img src="https://primefaces.org/cdn/primeng/images/landing/features/icon-community.svg" alt="components icon" class="block mb-4" />
-                                <div class="font-semibold mb-4 text-lg">Community</div>
-                                <p class="m-0 text-surface-500 dark:text-surface-400 font-medium">Connect with the other open source community members, collaborate and have a voice in the project roadmap.</p>
+                            <div class="box p-6 w-full animate-duration-500" arkAnimateOnScroll enterClass="animate-fadein">
+                                <div class="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-4">
+                                    <i class="pi pi-box text-2xl"></i>
+                                </div>
+                                <div class="font-semibold mb-3 text-lg">Zero &#64;primeuix Deps</div>
+                                <p class="m-0 text-surface-500 dark:text-surface-400 font-medium">Styling, design-token, utility, and motion engines are internalized in pure TypeScript—only tslib + Angular peers.</p>
                             </div>
                         </div>
                         <div class="col-span-12 md:col-span-6 xl:col-span-3 flex justify-center">
-                            <div class="box p-6 w-full animate-duration-500" pAnimateOnScroll enterClass="animate-fadein">
-                                <img src="https://primefaces.org/cdn/primeng/images/landing/features/icon-accessibility.svg" alt="components icon" class="block mb-4" />
-                                <div class="font-semibold mb-4 text-lg">Accessibility</div>
-                                <p class="m-0 text-surface-500 dark:text-surface-400 font-medium">Compliant with the Web Content Accessibility Guidelines (WCAG 2.0).</p>
+                            <div class="box p-6 w-full animate-duration-500" arkAnimateOnScroll enterClass="animate-fadein">
+                                <div class="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-4">
+                                    <i class="pi pi-palette text-2xl"></i>
+                                </div>
+                                <div class="font-semibold mb-3 text-lg">Built-In Design System</div>
+                                <p class="m-0 text-surface-500 dark:text-surface-400 font-medium">Cohesive ArkTheme design tokens emitting --ark-* CSS variables plus a built-in ark-ng/tailwind plugin.</p>
                             </div>
                         </div>
                         <div class="col-span-12 md:col-span-6 xl:col-span-3 flex justify-center">
-                            <div class="box p-6 w-full animate-duration-500" pAnimateOnScroll enterClass="animate-fadein">
-                                <img src="https://primefaces.org/cdn/primeng/images/landing/features/icon-support.svg" alt="components icon" class="block mb-4" />
-                                <div class="font-semibold mb-4 text-lg">Enterprise Support</div>
-                                <p class="m-0 text-surface-500 dark:text-surface-400 font-medium">Exceptional support service featuring response within 1 business day and option to request enhancements and new features for the library.</p>
+                            <div class="box p-6 w-full animate-duration-500" arkAnimateOnScroll enterClass="animate-fadein">
+                                <div class="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-4">
+                                    <i class="pi pi-bolt text-2xl"></i>
+                                </div>
+                                <div class="font-semibold mb-3 text-lg">Angular 21 &amp; 22 Ready</div>
+                                <p class="m-0 text-surface-500 dark:text-surface-400 font-medium">Compiled with Angular 22, zoneless change detection, and TypeScript 6.0 with smooth upgrade compatibility.</p>
                             </div>
                         </div>
                         <div class="col-span-12 md:col-span-6 xl:col-span-3 flex justify-center">
-                            <div class="box p-6 w-full animate-duration-500" pAnimateOnScroll enterClass="animate-fadein">
-                                <img src="https://primefaces.org/cdn/primeng/images/landing/features/icon-mobile.svg" alt="components icon" class="block mb-4" />
-                                <div class="font-semibold mb-4 text-lg">Mobile</div>
-                                <p class="m-0 text-surface-500 dark:text-surface-400 font-medium">First class support for responsive design led by touch optimized elements.</p>
+                            <div class="box p-6 w-full animate-duration-500" arkAnimateOnScroll enterClass="animate-fadein">
+                                <div class="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-4">
+                                    <i class="pi pi-arrow-right-arrow-left text-2xl"></i>
+                                </div>
+                                <div class="font-semibold mb-3 text-lg">Migration CLI</div>
+                                <p class="m-0 text-surface-500 dark:text-surface-400 font-medium">Run npx ark-ng-migrate to convert PrimeNG 21 templates, styles, and imports safely without touching Tailwind classes.</p>
                             </div>
                         </div>
                         <div class="col-span-12 md:col-span-6 xl:col-span-3 flex justify-center">
-                            <div class="box p-6 w-full animate-duration-500" pAnimateOnScroll enterClass="animate-fadein">
-                                <img src="https://primefaces.org/cdn/primeng/images/landing/features/icon-productivity.svg" alt="components icon" class="block mb-4" />
-                                <div class="font-semibold mb-4 text-lg">Blocks</div>
-                                <p class="m-0 text-surface-500 dark:text-surface-400 font-medium">500+ pre-designed copy paste ready UI blocks to build spectacular apps in no time.</p>
+                            <div class="box p-6 w-full animate-duration-500" arkAnimateOnScroll enterClass="animate-fadein">
+                                <div class="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-4">
+                                    <i class="pi pi-check-circle text-2xl"></i>
+                                </div>
+                                <div class="font-semibold mb-3 text-lg">WCAG Accessibility</div>
+                                <p class="m-0 text-surface-500 dark:text-surface-400 font-medium">Keyboard navigation, ARIA roles, screen-reader attributes, and RTL layout support across interactive controls.</p>
                             </div>
                         </div>
                         <div class="col-span-12 md:col-span-6 xl:col-span-3 flex justify-center">
-                            <div class="box p-6 w-full animate-duration-500" pAnimateOnScroll enterClass="animate-fadein">
-                                <img src="https://primefaces.org/cdn/primeng/images/landing/features/icon-ts.svg" alt="components icon" class="block mb-4" />
-                                <div class="font-semibold mb-4 text-lg">Typescript</div>
-                                <p class="m-0 text-surface-500 dark:text-surface-400 font-medium">Top-notch support for Typescript with types and tooling assistance.</p>
+                            <div class="box p-6 w-full animate-duration-500" arkAnimateOnScroll enterClass="animate-fadein">
+                                <div class="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-4">
+                                    <i class="pi pi-sparkles text-2xl"></i>
+                                </div>
+                                <div class="font-semibold mb-3 text-lg">AI &amp; MCP Ready</div>
+                                <p class="m-0 text-surface-500 dark:text-surface-400 font-medium">Ships with &#64;ark-ng/mcp server and llms.txt documentation so coding assistants understand every ark-* API.</p>
                             </div>
                         </div>
                     </div>

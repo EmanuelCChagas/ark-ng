@@ -3,8 +3,8 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { PhotoService } from '@/service/photoservice';
 import { CommonModule } from '@angular/common';
 import { Component, inject, model, OnInit } from '@angular/core';
-import { ButtonModule } from 'primeng/button';
-import { GalleriaModule } from 'primeng/galleria';
+import { ButtonModule } from 'ark-ng/button';
+import { GalleriaModule } from 'ark-ng/galleria';
 
 @Component({
     selector: 'with-thumbnails-doc',
@@ -15,15 +15,15 @@ import { GalleriaModule } from 'primeng/galleria';
             <p>Full screen mode is enabled by adding <i>fullScreen</i> property.</p>
         </app-docsectiontext>
         <div class="card flex justify-center">
-            <p-button icon="pi pi-external-link" label="Show" (click)="displayBasic = true" />
-            <p-galleria [(value)]="images" [(visible)]="displayBasic" [responsiveOptions]="responsiveOptions" [containerStyle]="{ 'max-width': '50%' }" [numVisible]="9" [circular]="true" [fullScreen]="true" [showItemNavigators]="true">
+            <ark-button icon="pi pi-external-link" label="Show" (click)="displayBasic = true" />
+            <ark-galleria [(value)]="images" [(visible)]="displayBasic" [responsiveOptions]="responsiveOptions" [containerStyle]="{ 'max-width': '50%' }" [numVisible]="9" [circular]="true" [fullScreen]="true" [showItemNavigators]="true">
                 <ng-template #item let-item>
                     <img [src]="item.itemImageSrc" style="width: 100%; display: block;" />
                 </ng-template>
                 <ng-template #thumbnail let-item>
                     <img [src]="item.thumbnailImageSrc" style="display: block;" />
                 </ng-template>
-            </p-galleria>
+            </ark-galleria>
         </div>
         <app-code></app-code>
     `

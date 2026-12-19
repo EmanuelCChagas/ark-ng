@@ -1,13 +1,13 @@
 import { Component, OnInit } from '@angular/core';
-import { MenuItem } from 'primeng/api';
+import { MenuItem } from 'ark-ng/api';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { AppCode } from '@/components/doc/app.code';
-import { ToolbarModule } from 'primeng/toolbar';
-import { ButtonModule } from 'primeng/button';
-import { SplitButtonModule } from 'primeng/splitbutton';
-import { InputTextModule } from 'primeng/inputtext';
-import { IconFieldModule } from 'primeng/iconfield';
-import { InputIconModule } from 'primeng/inputicon';
+import { ToolbarModule } from 'ark-ng/toolbar';
+import { ButtonModule } from 'ark-ng/button';
+import { SplitButtonModule } from 'ark-ng/splitbutton';
+import { InputTextModule } from 'ark-ng/inputtext';
+import { IconFieldModule } from 'ark-ng/iconfield';
+import { InputIconModule } from 'ark-ng/inputicon';
 
 @Component({
     selector: 'basic-doc',
@@ -21,22 +21,22 @@ import { InputIconModule } from 'primeng/inputicon';
             </p>
         </app-docsectiontext>
         <div class="card">
-            <p-toolbar>
+            <ark-toolbar>
                 <ng-template #start>
-                    <p-button icon="pi pi-plus" class="mr-2" text severity="secondary" />
-                    <p-button icon="pi pi-print" class="mr-2" text severity="secondary" />
-                    <p-button icon="pi pi-upload" text severity="secondary" />
+                    <ark-button icon="pi pi-plus" class="mr-2" text severity="secondary" />
+                    <ark-button icon="pi pi-print" class="mr-2" text severity="secondary" />
+                    <ark-button icon="pi pi-upload" text severity="secondary" />
                 </ng-template>
                 <ng-template #center>
-                    <p-iconfield iconPosition="left">
-                        <p-inputicon class="pi pi-search" />
-                        <input type="text" pInputText placeholder="Search" />
-                    </p-iconfield>
+                    <ark-iconfield iconPosition="left">
+                        <ark-inputicon class="pi pi-search" />
+                        <input type="text" arkInputText placeholder="Search" />
+                    </ark-iconfield>
                 </ng-template>
                 <ng-template #end>
-                    <p-splitbutton label="Save" [model]="items" />
+                    <ark-splitbutton label="Save" [model]="items" />
                 </ng-template>
-            </p-toolbar>
+            </ark-toolbar>
         </div>
         <app-code></app-code>
     `

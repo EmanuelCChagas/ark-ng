@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { KnobModule } from 'primeng/knob';
+import { KnobModule } from 'ark-ng/knob';
 import { AppCodeModule } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 
@@ -13,7 +13,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             <p>When <i>readonly</i> present, value cannot be edited.</p>
         </app-docsectiontext>
         <div class="card flex justify-center">
-            <p-knob [(ngModel)]="value" [readonly]="true" />
+            <ark-knob [(ngModel)]="value" [readonly]="true" />
         </div>
         <app-code></app-code>
     `

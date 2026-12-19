@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
-import { MenuItem, MessageService } from 'primeng/api';
+import { MenuItem, MessageService } from 'ark-ng/api';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { AppCode } from '@/components/doc/app.code';
-import { SpeedDialModule } from 'primeng/speeddial';
-import { ToastModule } from 'primeng/toast';
+import { SpeedDialModule } from 'ark-ng/speeddial';
+import { ToastModule } from 'ark-ng/toast';
 import { RouterModule } from '@angular/router';
 
 @Component({
@@ -16,8 +16,8 @@ import { RouterModule } from '@angular/router';
         </app-docsectiontext>
         <div class="card p-4">
             <div [style]="{ position: 'relative', height: '350px' }">
-                <p-toast />
-                <p-speeddial [model]="items" direction="up" mask [style]="{ position: 'absolute', right: '1rem', bottom: '1rem' }" />
+                <ark-toast />
+                <ark-speeddial [model]="items" direction="up" mask [style]="{ position: 'absolute', right: '1rem', bottom: '1rem' }" />
             </div>
         </div>
         <app-code></app-code>

@@ -1,7 +1,7 @@
 import { AppDocPtViewer, getPTOptions } from '@/components/doc/app.docptviewer';
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { TieredMenuModule } from 'primeng/tieredmenu';
+import { TieredMenuModule } from 'ark-ng/tieredmenu';
 
 @Component({
     selector: 'tieredmenu-pt-viewer',
@@ -9,7 +9,7 @@ import { TieredMenuModule } from 'primeng/tieredmenu';
     imports: [CommonModule, AppDocPtViewer, TieredMenuModule],
     template: `
         <app-docptviewer [docs]="docs">
-            <p-tieredmenu [model]="items" />
+            <ark-tieredmenu [model]="items" />
         </app-docptviewer>
     `
 })

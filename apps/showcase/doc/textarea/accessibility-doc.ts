@@ -42,11 +42,11 @@ import { Component } from '@angular/core';
 export class AccessibilityDoc {
     code: Code = {
         html: `<label for="address1">Address 1</label>
-<textarea pTextarea id="address1"></textarea>
+<textarea arkTextarea id="address1"></textarea>
 
 <span id="address2">Address 2</span>
-<textarea pTextarea aria-labelledby="address2"></textarea>
+<textarea arkTextarea aria-labelledby="address2"></textarea>
 
-<textarea pTextarea aria-label="Address Details"></textarea>`
+<textarea arkTextarea aria-label="Address Details"></textarea>`
     };
 }

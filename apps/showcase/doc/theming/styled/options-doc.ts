@@ -10,7 +10,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
         <app-docsectiontext>
             <p>The <i>options</i> property defines the how the CSS would be generated from the design tokens of the preset.</p>
             <h4>prefix</h4>
-            <p>The prefix of the CSS variables, defaults to <i>p</i>. For instance, the <i>primary.color</i> design token would be <i>var(--p-primary-color)</i>.</p>
+            <p>The prefix of the CSS variables, defaults to <i>p</i>. For instance, the <i>primary.color</i> design token would be <i>var(--ark-primary-color)</i>.</p>
             <app-code [code]="code1" [hideToggleCode]="true"></app-code>
             <h4>darkModeSelector</h4>
             <p>
@@ -44,7 +44,7 @@ export class OptionsDoc {
     code3 = {
         typescript: `options: {
     cssLayer: {
-        name: 'primeng',
+        name: 'ark-ng',
         order: 'app-styles, primeng, another-css-library'
     }
 }`

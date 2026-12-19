@@ -16,8 +16,8 @@ export class DisableDoc {
     code: {
         typescript: `
 @media (prefers-reduced-motion: reduce) {
-    .p-anchored-overlay-enter-active,
-    .p-anchored-overlay-leave-active {
+    .ark-anchored-overlay-enter-active,
+    .ark-anchored-overlay-leave-active {
         animation-duration: 0s !important;
     }
 }`;

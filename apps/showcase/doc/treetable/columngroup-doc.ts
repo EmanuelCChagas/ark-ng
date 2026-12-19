@@ -1,8 +1,8 @@
 import { DeferredDemo } from '@/components/demo/deferreddemo';
 import { AppCode } from '@/components/doc/app.code';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { TreeNode } from 'primeng/api';
-import { TreeTableModule } from 'primeng/treetable';
+import { TreeNode } from 'ark-ng/api';
+import { TreeTableModule } from 'ark-ng/treetable';
 
 @Component({
     selector: 'columngroup-doc',
@@ -10,8 +10,8 @@ import { TreeTableModule } from 'primeng/treetable';
     imports: [TreeTableModule, DeferredDemo, AppCode],
     template: `
         <div class="card">
-            <p-deferred-demo (load)="loadDemoData()">
-                <p-treetable [value]="sales" [scrollable]="true" [tableStyle]="{ 'min-width': '50rem' }">
+            <ark-deferred-demo (load)="loadDemoData()">
+                <ark-treetable [value]="sales" [scrollable]="true" [tableStyle]="{ 'min-width': '50rem' }">
                     <ng-template #header>
                         <tr>
                             <th rowspan="3">Brand</th>
@@ -32,7 +32,7 @@ import { TreeTableModule } from 'primeng/treetable';
                         <tr [ttRow]="rowNode">
                             <td>
                                 <div class="flex items-center gap-2">
-                                    <p-treetable-toggler [rowNode]="rowNode" />
+                                    <ark-treetable-toggler [rowNode]="rowNode" />
                                     <span>{{ rowData.brand }}</span>
                                 </div>
                             </td>
@@ -49,8 +49,8 @@ import { TreeTableModule } from 'primeng/treetable';
                             <td>$2,126,925</td>
                         </tr>
                     </ng-template>
-                </p-treetable>
-            </p-deferred-demo>
+                </ark-treetable>
+            </ark-deferred-demo>
         </div>
         <app-code></app-code>
     `,

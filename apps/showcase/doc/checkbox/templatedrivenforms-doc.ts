@@ -1,11 +1,11 @@
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
-import { MessageService } from 'primeng/api';
-import { CheckboxModule } from 'primeng/checkbox';
-import { ButtonModule } from 'primeng/button';
-import { ToastModule } from 'primeng/toast';
-import { MessageModule } from 'primeng/message';
+import { MessageService } from 'ark-ng/api';
+import { CheckboxModule } from 'ark-ng/checkbox';
+import { ButtonModule } from 'ark-ng/button';
+import { ToastModule } from 'ark-ng/toast';
+import { MessageModule } from 'ark-ng/message';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 
@@ -15,23 +15,23 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
     imports: [CommonModule, FormsModule, CheckboxModule, ButtonModule, ToastModule, MessageModule, AppCode, AppDocSectionText],
     template: `
         <app-docsectiontext> </app-docsectiontext>
-        <p-toast />
+        <ark-toast />
         <div class="card flex justify-center">
             <form #form="ngForm" (ngSubmit)="onSubmit(form)" class="flex flex-col gap-4">
                 <div class="flex flex-wrap gap-4">
                     @for (item of formKeys; track item) {
                         <div class="flex items-center gap-2">
-                            <p-checkbox [inputId]="item" [name]="item" [(ngModel)]="formModel[item]" [binary]="true" [invalid]="isInvalid()"></p-checkbox>
+                            <ark-checkbox [inputId]="item" [name]="item" [(ngModel)]="formModel[item]" [binary]="true" [invalid]="isInvalid()"></ark-checkbox>
                             <label [for]="item">{{ item | titlecase }}</label>
                         </div>
                     }
                 </div>
                 @if (isInvalid()) {
-                    <p-message severity="error" size="small" variant="simple"> At least one ingredient must be selected. </p-message>
+                    <ark-message severity="error" size="small" variant="simple"> At least one ingredient must be selected. </ark-message>
                 }
 
-                <button pButton severity="secondary" type="submit">
-                    <span pButtonLabel>Submit</span>
+                <button arkButton severity="secondary" type="submit">
+                    <span arkButtonLabel>Submit</span>
                 </button>
             </form>
         </div>

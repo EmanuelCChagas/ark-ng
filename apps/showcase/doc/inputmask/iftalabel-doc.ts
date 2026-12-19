@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
-import { InputMaskModule } from 'primeng/inputmask';
-import { InputText } from 'primeng/inputtext';
-import { IftaLabelModule } from 'primeng/iftalabel';
+import { InputMaskModule } from 'ark-ng/inputmask';
+import { InputText } from 'ark-ng/inputtext';
+import { IftaLabelModule } from 'ark-ng/iftalabel';
 import { AppCodeModule } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 
@@ -16,10 +16,10 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             <p>IftaLabel is used to create infield top aligned labels. Visit <a routerLink="/iftalabel">IftaLabel</a> documentation for more information.</p>
         </app-docsectiontext>
         <div class="card flex justify-center">
-            <p-iftalabel>
-                <input pInputText id="ssn" [(ngModel)]="value" pInputMask="999-99-9999" autocomplete="off" />
+            <ark-iftalabel>
+                <input arkInputText id="ssn" [(ngModel)]="value" arkInputMask="999-99-9999" autocomplete="off" />
                 <label for="ssn">SSN</label>
-            </p-iftalabel>
+            </ark-iftalabel>
         </div>
         <app-code></app-code>
     `

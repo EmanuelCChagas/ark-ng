@@ -25,7 +25,7 @@ import { AppDocService } from '@/components/doc/app.doc.service';
     styles: [
         `
             :host ::ng-deep {
-                .p-megamenu-panel {
+                .ark-megamenu-panel {
                     z-index: 3;
                 }
             }

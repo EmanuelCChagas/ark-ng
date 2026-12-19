@@ -1,10 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { MenuItem } from 'primeng/api';
-import { DockModule } from 'primeng/dock';
-import { RadioButtonModule } from 'primeng/radiobutton';
-import { TooltipModule } from 'primeng/tooltip';
+import { MenuItem } from 'ark-ng/api';
+import { DockModule } from 'ark-ng/dock';
+import { RadioButtonModule } from 'ark-ng/radiobutton';
+import { TooltipModule } from 'ark-ng/tooltip';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 
@@ -22,16 +22,16 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
         <div class="card">
             <div class="flex flex-wrap gap-4 mb-8">
                 <div *ngFor="let pos of positionOptions" class="flex items-center">
-                    <p-radiobutton name="dock" [value]="pos.value" [label]="pos.label" [(ngModel)]="position" [inputId]="pos.label" />
+                    <ark-radiobutton name="dock" [value]="pos.value" [label]="pos.label" [(ngModel)]="position" [inputId]="pos.label" />
                     <label [for]="pos.label" class="ml-2"> {{ pos.label }} </label>
                 </div>
             </div>
             <div class="dock-window">
-                <p-dock [model]="items" [position]="position">
+                <ark-dock [model]="items" [position]="position">
                     <ng-template #item let-item>
-                        <img [pTooltip]="item.label" tooltipPosition="top" [src]="item.icon" [alt]="item.label" width="100%" />
+                        <img [arkTooltip]="item.label" tooltipPosition="top" [src]="item.icon" [alt]="item.label" width="100%" />
                     </ng-template>
-                </p-dock>
+                </ark-dock>
             </div>
         </div>
         <app-code></app-code>
@@ -48,7 +48,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                     background-size: cover;
                 }
 
-                .p-dock {
+                .ark-dock {
                     z-index: 1000;
                 }
             }

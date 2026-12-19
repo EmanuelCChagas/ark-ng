@@ -2,7 +2,7 @@ import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { Code } from '@/domain/code';
 import { Component } from '@angular/core';
-import { ButtonModule } from 'primeng/button';
+import { ButtonModule } from 'ark-ng/button';
 
 @Component({
     selector: 'verify-doc',
@@ -16,7 +16,7 @@ import { ButtonModule } from 'primeng/button';
             </p>
         </app-docsectiontext>
         <div class="card flex justify-center">
-            <p-button label="Check" />
+            <ark-button label="Save" icon="pi pi-check" />
         </div>
         <app-code [code]="code1" [hideStackBlitz]="true" [hideCodeSandbox]="true" [hideToggleCode]="true" class="block mb-4"></app-code>
         <app-code [code]="code2" [hideStackBlitz]="true" [hideCodeSandbox]="true" [hideToggleCode]="true"></app-code>
@@ -25,17 +25,18 @@ import { ButtonModule } from 'primeng/button';
 export class VerifyDoc {
     code1: Code = {
         typescript: `import { Component } from '@angular/core';
-import { ButtonModule } from 'primeng/button';
+import { ButtonModule } from 'ark-ng/button';
 
 @Component({
     selector: 'button-demo',
-    templateUrl: './button-demo.html',
-    imports: [ButtonModule]
+    standalone: true,
+    imports: [ButtonModule],
+    template: \`<ark-button label="Save" />\`
 })
 export class ButtonDemo {}`
     };
 
     code2: Code = {
-        html: `<p-button label="Check" />`
+        html: `<ark-button label="Save" />`
     };
 }

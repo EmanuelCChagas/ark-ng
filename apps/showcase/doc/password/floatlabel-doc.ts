@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
-import { PasswordModule } from 'primeng/password';
-import { FloatLabelModule } from 'primeng/floatlabel';
+import { PasswordModule } from 'ark-ng/password';
+import { FloatLabelModule } from 'ark-ng/floatlabel';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 
@@ -18,20 +18,20 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             </p>
         </app-docsectiontext>
         <div class="card flex flex-wrap justify-center items-end gap-4">
-            <p-floatlabel>
-                <p-password [(ngModel)]="value1" inputId="over_label" autocomplete="off" />
+            <ark-floatlabel>
+                <ark-password [(ngModel)]="value1" inputId="over_label" autocomplete="off" />
                 <label for="over_label">Over Label</label>
-            </p-floatlabel>
+            </ark-floatlabel>
 
-            <p-floatlabel variant="in">
-                <p-password [(ngModel)]="value2" inputId="in_label" autocomplete="off" />
+            <ark-floatlabel variant="in">
+                <ark-password [(ngModel)]="value2" inputId="in_label" autocomplete="off" />
                 <label for="in_label">In Label</label>
-            </p-floatlabel>
+            </ark-floatlabel>
 
-            <p-floatlabel variant="on">
-                <p-password [(ngModel)]="value3" inputId="on_label" autocomplete="off" />
+            <ark-floatlabel variant="on">
+                <ark-password [(ngModel)]="value3" inputId="on_label" autocomplete="off" />
                 <label for="on_label">On Label</label>
-            </p-floatlabel>
+            </ark-floatlabel>
         </div>
         <app-code></app-code>
     `

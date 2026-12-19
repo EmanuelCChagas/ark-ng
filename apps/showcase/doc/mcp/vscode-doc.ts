@@ -21,9 +21,9 @@ export class VSCodeDoc {
     code: Code = {
         typescript: `{
     "servers": {
-        "primeng": {
+        "ark-ng": {
             "command": "npx",
-            "args": ["-y", "@primeng/mcp"]
+            "args": ["-y", "@ark-ng/mcp"]
         }
     }
 }`

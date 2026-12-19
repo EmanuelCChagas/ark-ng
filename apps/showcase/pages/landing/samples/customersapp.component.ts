@@ -3,20 +3,20 @@ import { ChangeDetectionStrategy, Component, Inject, PLATFORM_ID } from '@angula
 import { FormsModule } from '@angular/forms';
 import { DomSanitizer } from '@angular/platform-browser';
 import { RouterModule } from '@angular/router';
-import { AvatarModule } from 'primeng/avatar';
-import { ButtonModule } from 'primeng/button';
-import { ChartModule } from 'primeng/chart';
-import { DividerModule } from 'primeng/divider';
-import { DrawerModule } from 'primeng/drawer';
-import { IconField } from 'primeng/iconfield';
-import { InputIcon } from 'primeng/inputicon';
-import { InputTextModule } from 'primeng/inputtext';
-import { OverlayBadgeModule } from 'primeng/overlaybadge';
-import { PopoverModule } from 'primeng/popover';
-import { TableModule } from 'primeng/table';
-import { Tag } from 'primeng/tag';
-import { ToggleSwitchModule } from 'primeng/toggleswitch';
-import { TooltipModule } from 'primeng/tooltip';
+import { AvatarModule } from 'ark-ng/avatar';
+import { ButtonModule } from 'ark-ng/button';
+import { ChartModule } from 'ark-ng/chart';
+import { DividerModule } from 'ark-ng/divider';
+import { DrawerModule } from 'ark-ng/drawer';
+import { IconField } from 'ark-ng/iconfield';
+import { InputIcon } from 'ark-ng/inputicon';
+import { InputTextModule } from 'ark-ng/inputtext';
+import { OverlayBadgeModule } from 'ark-ng/overlaybadge';
+import { PopoverModule } from 'ark-ng/popover';
+import { TableModule } from 'ark-ng/table';
+import { Tag } from 'ark-ng/tag';
+import { ToggleSwitchModule } from 'ark-ng/toggleswitch';
+import { TooltipModule } from 'ark-ng/tooltip';
 
 @Component({
     selector: 'customers-app',
@@ -46,28 +46,28 @@ import { TooltipModule } from 'primeng/tooltip';
                 <div class="text-2xl leading-8 text-color font-medium">Customers</div>
                 <div class="mt-1 leading-6 text-muted-color">The analysis list here shows all users</div>
             </div>
-            <p-button icon="pi pi-circle-fill text-green-500" label="950 Active User" outlined severity="secondary" />
+            <ark-button icon="pi pi-circle-fill text-green-500" label="950 Active User" outlined severity="secondary" />
         </div>
         <div class="mt-10 mb-4 flex items-center justify-between">
-            <p-iconfield iconPosition="left">
-                <p-inputicon class="pi pi-search"> </p-inputicon>
-                <input pInputText type="text" [(ngModel)]="search" placeholder="Search" />
-            </p-iconfield>
+            <ark-iconfield iconPosition="left">
+                <ark-inputicon class="pi pi-search"> </ark-inputicon>
+                <input arkInputText type="text" [(ngModel)]="search" placeholder="Search" />
+            </ark-iconfield>
             <div class="flex items-center gap-3">
-                <p-button icon="pi pi-filter" outlined severity="secondary" />
-                <p-divider layout="vertical" class="m-0 p-0" />
-                <p-button icon="pi pi-refresh" outlined severity="secondary" />
-                <p-button label="1 of 15" outlined severity="secondary" />
-                <p-button icon="pi pi-chevron-left" outlined severity="secondary" />
-                <p-button icon="pi pi-chevron-right" outlined severity="secondary" />
+                <ark-button icon="pi pi-filter" outlined severity="secondary" />
+                <ark-divider layout="vertical" class="m-0 p-0" />
+                <ark-button icon="pi pi-refresh" outlined severity="secondary" />
+                <ark-button label="1 of 15" outlined severity="secondary" />
+                <ark-button icon="pi pi-chevron-left" outlined severity="secondary" />
+                <ark-button icon="pi pi-chevron-right" outlined severity="secondary" />
             </div>
         </div>
         <div class="flex-1 last:[&>td]:border-0 rounded-lg border border-surface w-full overflow-auto">
-            <p-table [value]="tableData" [(selection)]="selectedRows" dataKey="id" [rows]="10" [dt]="tableTokens">
+            <ark-table [value]="tableData" [(selection)]="selectedRows" dataKey="id" [rows]="10" [dt]="tableTokens">
                 <ng-template #header>
                     <tr>
                         <th style="width: 1rem">
-                            <p-tableHeaderCheckbox />
+                            <ark-tableHeaderCheckbox />
                         </th>
                         <th>Name</th>
                         <th>Title</th>
@@ -81,12 +81,12 @@ import { TooltipModule } from 'primeng/tooltip';
                 <ng-template #body let-data>
                     <tr>
                         <td style="width: 1rem">
-                            <p-tableCheckbox [value]="data" />
+                            <ark-tableCheckbox [value]="data" />
                         </td>
                         <td>
                             <div class="flex items-center">
-                                <p-overlayBadge [severity]="data.active === undefined ? 'contrast' : data.active ? 'success' : 'danger'" styleClass="w-fit">
-                                    <p-avatar
+                                <ark-overlayBadge [severity]="data.active === undefined ? 'contrast' : data.active ? 'success' : 'danger'" styleClass="w-fit">
+                                    <ark-avatar
                                         [image]="data.image"
                                         [label]="!data.image ? data.capName : ''"
                                         [ngClass]="{
@@ -94,7 +94,7 @@ import { TooltipModule } from 'primeng/tooltip';
                                             'rounded-md overflow-hidden flex': true
                                         }"
                                     />
-                                </p-overlayBadge>
+                                </ark-overlayBadge>
 
                                 <div class="ml-4 leading-6 text-color font-medium">{{ data.name }}</div>
                             </div>
@@ -118,24 +118,24 @@ import { TooltipModule } from 'primeng/tooltip';
                             <div class="leading-6 text-muted-color">{{ data.lead }}</div>
                         </td>
                         <td>
-                            <p-tag [severity]="data.status === 'Active' ? 'success' : data.status === 'Inactive' ? 'danger' : 'info'" [value]="data.status" styleClass="font-medium" />
+                            <ark-tag [severity]="data.status === 'Active' ? 'success' : data.status === 'Inactive' ? 'danger' : 'info'" [value]="data.status" styleClass="font-medium" />
                         </td>
                         <td>
                             <div class="flex justify-end w-full">
-                                <p-button (onClick)="displayPopover($event, op)" icon="pi pi-search" rounded outlined severity="secondary" />
+                                <ark-button (onClick)="displayPopover($event, op)" icon="pi pi-search" rounded outlined severity="secondary" />
                             </div>
                         </td>
                     </tr>
                 </ng-template>
-            </p-table>
-            <p-popover #op>
-                <ng-template pTemplate="content">
+            </ark-table>
+            <ark-popover #op>
+                <ng-template arkTemplate="content">
                     <div class="flex gap-2">
-                        <p-button label="Details" size="small" outlined (onClick)="op.hide()"></p-button>
-                        <p-button label="Delete" severity="danger" size="small" outlined (onClick)="op.hide()"></p-button>
+                        <ark-button label="Details" size="small" outlined (onClick)="op.hide()"></ark-button>
+                        <ark-button label="Delete" severity="danger" size="small" outlined (onClick)="op.hide()"></ark-button>
                     </div>
                 </ng-template>
-            </p-popover>
+            </ark-popover>
         </div>
     `,
     host: {

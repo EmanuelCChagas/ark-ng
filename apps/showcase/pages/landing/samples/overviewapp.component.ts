@@ -4,21 +4,21 @@ import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, effect, inject, PLATFORM_ID } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
-import { MenuItem } from 'primeng/api';
-import { AvatarModule } from 'primeng/avatar';
-import { ButtonModule } from 'primeng/button';
-import { ChartModule } from 'primeng/chart';
-import { DatePickerModule } from 'primeng/datepicker';
-import { IconFieldModule } from 'primeng/iconfield';
-import { InputIconModule } from 'primeng/inputicon';
-import { InputTextModule } from 'primeng/inputtext';
-import { MenuModule } from 'primeng/menu';
-import { MeterGroupModule } from 'primeng/metergroup';
-import { OverlayBadgeModule } from 'primeng/overlaybadge';
-import { SelectButtonModule } from 'primeng/selectbutton';
-import { TableModule } from 'primeng/table';
-import { TagModule } from 'primeng/tag';
-import { TooltipModule } from 'primeng/tooltip';
+import { MenuItem } from 'ark-ng/api';
+import { AvatarModule } from 'ark-ng/avatar';
+import { ButtonModule } from 'ark-ng/button';
+import { ChartModule } from 'ark-ng/chart';
+import { DatePickerModule } from 'ark-ng/datepicker';
+import { IconFieldModule } from 'ark-ng/iconfield';
+import { InputIconModule } from 'ark-ng/inputicon';
+import { InputTextModule } from 'ark-ng/inputtext';
+import { MenuModule } from 'ark-ng/menu';
+import { MeterGroupModule } from 'ark-ng/metergroup';
+import { OverlayBadgeModule } from 'ark-ng/overlaybadge';
+import { SelectButtonModule } from 'ark-ng/selectbutton';
+import { TableModule } from 'ark-ng/table';
+import { TagModule } from 'ark-ng/tag';
+import { TooltipModule } from 'ark-ng/tooltip';
 
 @Component({
     selector: 'overview-app',
@@ -51,22 +51,22 @@ import { TooltipModule } from 'primeng/tooltip';
                     <div class="text-color text-3xl font-semibold leading-normal">Welcome to PrimeNG</div>
                 </div>
                 <div class="flex gap-2 whitespace-nowrap flex-nowrap">
-                    <p-iconfield iconPosition="left">
-                        <p-inputicon class="pi pi-search"></p-inputicon>
-                        <input type="text" pInputText placeholder="Search" />
-                    </p-iconfield>
-                    <p-button severity="secondary" outlined>
-                        <p-overlayBadge severity="danger" styleClass="!min-w-0 !w-2.5 !h-2.5">
+                    <ark-iconfield iconPosition="left">
+                        <ark-inputicon class="pi pi-search"></ark-inputicon>
+                        <input type="text" arkInputText placeholder="Search" />
+                    </ark-iconfield>
+                    <ark-button severity="secondary" outlined>
+                        <ark-overlayBadge severity="danger" styleClass="!min-w-0 !w-2.5 !h-2.5">
                             <i class="pi pi-bell"></i>
-                        </p-overlayBadge>
-                    </p-button>
+                        </ark-overlayBadge>
+                    </ark-button>
                 </div>
             </div>
             <div class="mt-4 flex flex-wrap gap-6 items-center justify-between p-1">
-                <p-selectbutton [(ngModel)]="selectedTime" [options]="timeOptions" aria-labelledby="basic" [allowEmpty]="false" (onChange)="changeSelect()" />
+                <ark-selectbutton [(ngModel)]="selectedTime" [options]="timeOptions" aria-labelledby="basic" [allowEmpty]="false" (onChange)="changeSelect()" />
                 <div class="flex items-center gap-2">
-                    <p-button label="Download" icon="pi pi-download" iconPos="right" />
-                    <p-datepicker [(ngModel)]="dates" appendTo="body" dateFormat="dd.mm.yy" selectionMode="range" showIcon iconDisplay="input" placeholder="06/11/2024 - 06/22/2024" />
+                    <ark-button label="Download" icon="pi pi-download" iconPos="right" />
+                    <ark-datepicker [(ngModel)]="dates" appendTo="body" dateFormat="dd.mm.yy" selectionMode="range" showIcon iconDisplay="input" placeholder="06/11/2024 - 06/22/2024" />
                 </div>
             </div>
             <div class="flex flex-col gap-6 mt-6">
@@ -80,16 +80,16 @@ import { TooltipModule } from 'primeng/tooltip';
                             </div>
                         </div>
                     </div>
-                    <p-chart type="bar" [data]="chartData" [options]="chartOptions" [height]="'20rem'" />
+                    <ark-chart type="bar" [data]="chartData" [options]="chartOptions" [height]="'20rem'" />
                 </div>
                 <div class="flex gap-6 xl:flex-row flex-col">
                     <div class="flex-1 border border-surface rounded-2xl py-5 px-7">
                         <div class="flex items-center gap-6 mb-4">
                             <div class="flex-1 text-color font-semibold leading-6">Transactions</div>
-                            <p-button type="button" icon="pi pi-ellipsis-h" severity="secondary" text (click)="menu.toggle($event)" aria-haspopup="true" aria-controls="overlay_menu" />
-                            <p-menu #menu id="overlay_menu" [model]="menuItems" [popup]="true" />
+                            <ark-button type="button" icon="pi pi-ellipsis-h" severity="secondary" text (click)="menu.toggle($event)" aria-haspopup="true" aria-controls="overlay_menu" />
+                            <ark-menu #menu id="overlay_menu" [model]="menuItems" [popup]="true" />
                         </div>
-                        <p-table
+                        <ark-table
                             datakey="id"
                             [value]="sampleAppsTableDatas"
                             [paginator]="true"
@@ -119,7 +119,7 @@ import { TooltipModule } from 'primeng/tooltip';
                                     </td>
                                     <td class="w-1/4">
                                         <div class="flex items-center">
-                                            <p-avatar [label]="item.name.label" class="mr-2 text-xs font-medium" [style]="{ 'background-color': '#ece9fc', color: '#2a1261' }" shape="circle" />
+                                            <ark-avatar [label]="item.name.label" class="mr-2 text-xs font-medium" [style]="{ 'background-color': '#ece9fc', color: '#2a1261' }" shape="circle" />
                                             <div class="leading-6 text-muted-color flex-1">{{ item.name.text }}</div>
                                         </div>
                                     </td>
@@ -138,23 +138,23 @@ import { TooltipModule } from 'primeng/tooltip';
                                         <div class="text-muted-color">{{ item.date }}</div>
                                     </td>
                                     <td class="w-1/6">
-                                        <p-tag [severity]="item.process.type" [value]="item.process.value" styleClass="font-medium"></p-tag>
+                                        <ark-tag [severity]="item.process.type" [value]="item.process.value" styleClass="font-medium"></ark-tag>
                                     </td>
                                     <td class="w-1/6">
                                         <div class="text-muted-color text-right">{{ item.amount }}</div>
                                     </td>
                                 </tr>
                             </ng-template>
-                        </p-table>
+                        </ark-table>
                     </div>
                     <div class="xl:w-96 border border-surface rounded-2xl py-5 px-7 flex flex-col justify-between">
                         <div>
                             <div class="flex items-center mb-6">
                                 <div class="flex-1 text-color font-semibold leading-6">My Wallet</div>
-                                <p-button type="button" icon="pi pi-ellipsis-h" severity="secondary" text (click)="menu.toggle($event)" aria-haspopup="true" aria-controls="overlay_menu" />
-                                <p-menu #menu id="overlay_menu" [model]="menuItems" [popup]="true" styleClass="ml-6" />
+                                <ark-button type="button" icon="pi pi-ellipsis-h" severity="secondary" text (click)="menu.toggle($event)" aria-haspopup="true" aria-controls="overlay_menu" />
+                                <ark-menu #menu id="overlay_menu" [model]="menuItems" [popup]="true" styleClass="ml-6" />
                             </div>
-                            <p-metergroup [value]="metersData" labelPosition="end">
+                            <ark-metergroup [value]="metersData" labelPosition="end">
                                 <ng-template #label>
                                     <div class="flex flex-col gap-6 mt-4">
                                         <ng-container *ngFor="let val of metersData; let index = index">
@@ -169,9 +169,9 @@ import { TooltipModule } from 'primeng/tooltip';
                                         </ng-container>
                                     </div>
                                 </ng-template>
-                            </p-metergroup>
+                            </ark-metergroup>
                         </div>
-                        <p-button label="Show All" outlined styleClass="w-full" />
+                        <ark-button label="Show All" outlined styleClass="w-full" />
                     </div>
                 </div>
             </div>
@@ -347,11 +347,11 @@ export class OverviewApp {
     setChartData(timeUnit: string) {
         const datasets = this.createDatasets(timeUnit);
         const documentStyle = getComputedStyle(document.documentElement);
-        const primary200 = documentStyle.getPropertyValue('--p-primary-200');
-        const primary300 = documentStyle.getPropertyValue('--p-primary-300');
-        const primary400 = documentStyle.getPropertyValue('--p-primary-400');
-        const primary500 = documentStyle.getPropertyValue('--p-primary-500');
-        const primary600 = documentStyle.getPropertyValue('--p-primary-600');
+        const primary200 = documentStyle.getPropertyValue('--ark-primary-200');
+        const primary300 = documentStyle.getPropertyValue('--ark-primary-300');
+        const primary400 = documentStyle.getPropertyValue('--ark-primary-400');
+        const primary500 = documentStyle.getPropertyValue('--ark-primary-500');
+        const primary600 = documentStyle.getPropertyValue('--ark-primary-600');
         return {
             labels: datasets.labels,
             datasets: [
@@ -391,10 +391,10 @@ export class OverviewApp {
     setChartOptions() {
         const { darkTheme } = this.configService.appState();
         const documentStyle = getComputedStyle(document.documentElement);
-        const surface100 = documentStyle.getPropertyValue('--p-surface-100');
-        const surface900 = documentStyle.getPropertyValue('--p-surface-900');
-        const surface400 = documentStyle.getPropertyValue('--p-surface-400');
-        const surface500 = documentStyle.getPropertyValue('--p-surface-500');
+        const surface100 = documentStyle.getPropertyValue('--ark-surface-100');
+        const surface900 = documentStyle.getPropertyValue('--ark-surface-900');
+        const surface400 = documentStyle.getPropertyValue('--ark-surface-400');
+        const surface500 = documentStyle.getPropertyValue('--ark-surface-500');
 
         return {
             maintainAspectRatio: false,

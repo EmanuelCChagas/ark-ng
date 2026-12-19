@@ -4,7 +4,7 @@ import { isPlatformBrowser } from '@angular/common';
 import { ChangeDetectorRef, Component, effect, inject, OnInit, PLATFORM_ID } from '@angular/core';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
-import { ChartModule } from 'primeng/chart';
+import { ChartModule } from 'ark-ng/chart';
 
 @Component({
     selector: 'polararea-doc',
@@ -15,7 +15,7 @@ import { ChartModule } from 'primeng/chart';
             <p>Polar area charts are similar to pie charts, but each segment has the same angle - the radius of the segment differs depending on the value.</p>
         </app-docsectiontext>
         <div class="card flex justify-center">
-            <p-chart type="polarArea" [data]="data" [options]="options" class="w-full md:w-[30rem]" />
+            <ark-chart type="polarArea" [data]="data" [options]="options" class="w-full md:w-[30rem]" />
         </div>
         <app-code></app-code>
     `
@@ -48,19 +48,19 @@ export class PolarAreaDoc implements OnInit {
     initChart() {
         if (isPlatformBrowser(this.platformId)) {
             const documentStyle = getComputedStyle(document.documentElement);
-            const textColor = documentStyle.getPropertyValue('--p-text-color');
-            const surfaceBorder = documentStyle.getPropertyValue('--p-content-border-color');
+            const textColor = documentStyle.getPropertyValue('--ark-text-color');
+            const surfaceBorder = documentStyle.getPropertyValue('--ark-content-border-color');
 
             this.data = {
                 datasets: [
                     {
                         data: [11, 16, 7, 3, 14],
                         backgroundColor: [
-                            documentStyle.getPropertyValue('--p-pink-500'),
-                            documentStyle.getPropertyValue('--p-gray-500'),
-                            documentStyle.getPropertyValue('--p-orange-500'),
-                            documentStyle.getPropertyValue('--p-purple-500'),
-                            documentStyle.getPropertyValue('--p-cyan-500')
+                            documentStyle.getPropertyValue('--ark-pink-500'),
+                            documentStyle.getPropertyValue('--ark-gray-500'),
+                            documentStyle.getPropertyValue('--ark-orange-500'),
+                            documentStyle.getPropertyValue('--ark-purple-500'),
+                            documentStyle.getPropertyValue('--ark-cyan-500')
                         ],
                         label: 'My dataset'
                     }

@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
-import { TimelineModule } from 'primeng/timeline';
+import { TimelineModule } from 'ark-ng/timeline';
 
 @Component({
     selector: 'basic-doc',
@@ -15,11 +15,11 @@ import { TimelineModule } from 'primeng/timeline';
             </p>
         </app-docsectiontext>
         <div class="card">
-            <p-timeline [value]="events">
+            <ark-timeline [value]="events">
                 <ng-template #content let-event>
                     {{ event.status }}
                 </ng-template>
-            </p-timeline>
+            </ark-timeline>
         </div>
         <app-code></app-code>
     `

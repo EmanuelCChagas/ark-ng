@@ -28,6 +28,6 @@ export class DiamondSeparator {
     configService = inject(AppConfigService);
 
     get fillColor() {
-        return this.configService.appState().darkTheme ? 'var(--p-surface-0)' : 'var(--p-surface-900)';
+        return this.configService.appState().darkTheme ? 'var(--ark-surface-0)' : 'var(--ark-surface-900)';
     }
 }

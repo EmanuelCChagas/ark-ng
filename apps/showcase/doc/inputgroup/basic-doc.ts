@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { InputGroupModule } from 'primeng/inputgroup';
-import { InputGroupAddonModule } from 'primeng/inputgroupaddon';
-import { InputTextModule } from 'primeng/inputtext';
-import { InputNumberModule } from 'primeng/inputnumber';
-import { SelectModule } from 'primeng/select';
+import { InputGroupModule } from 'ark-ng/inputgroup';
+import { InputGroupAddonModule } from 'ark-ng/inputgroupaddon';
+import { InputTextModule } from 'ark-ng/inputtext';
+import { InputNumberModule } from 'ark-ng/inputnumber';
+import { SelectModule } from 'ark-ng/select';
 import { AppCodeModule } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 
@@ -18,33 +18,33 @@ interface City {
     imports: [AppDocSectionText, AppCodeModule, FormsModule, InputGroupModule, InputGroupAddonModule, InputTextModule, InputNumberModule, SelectModule],
     template: `
         <app-docsectiontext>
-            <p>A group is created by wrapping the input and add-ons with the <i>p-inputgroup</i> component. Each add-on element is defined as a child of <i>p-inputgroup-addon</i> component.</p>
+            <p>A group is created by wrapping the input and add-ons with the <i>ark-inputgroup</i> component. Each add-on element is defined as a child of <i>ark-inputgroup-addon</i> component.</p>
         </app-docsectiontext>
         <div class="card grid grid-cols-1 md:grid-cols-2 gap-4">
-            <p-inputgroup>
-                <p-inputgroup-addon>
+            <ark-inputgroup>
+                <ark-inputgroup-addon>
                     <i class="pi pi-user"></i>
-                </p-inputgroup-addon>
-                <input pInputText [(ngModel)]="text1" placeholder="Username" />
-            </p-inputgroup>
+                </ark-inputgroup-addon>
+                <input arkInputText [(ngModel)]="text1" placeholder="Username" />
+            </ark-inputgroup>
 
-            <p-inputgroup>
-                <p-inputgroup-addon>$</p-inputgroup-addon>
-                <p-inputnumber [(ngModel)]="number" placeholder="Price" />
-                <p-inputgroup-addon>.00</p-inputgroup-addon>
-            </p-inputgroup>
+            <ark-inputgroup>
+                <ark-inputgroup-addon>$</ark-inputgroup-addon>
+                <ark-inputnumber [(ngModel)]="number" placeholder="Price" />
+                <ark-inputgroup-addon>.00</ark-inputgroup-addon>
+            </ark-inputgroup>
 
-            <p-inputgroup>
-                <p-inputgroup-addon>www</p-inputgroup-addon>
-                <input pInputText [(ngModel)]="text2" placeholder="Website" />
-            </p-inputgroup>
+            <ark-inputgroup>
+                <ark-inputgroup-addon>www</ark-inputgroup-addon>
+                <input arkInputText [(ngModel)]="text2" placeholder="Website" />
+            </ark-inputgroup>
 
-            <p-inputgroup>
-                <p-inputgroup-addon>
+            <ark-inputgroup>
+                <ark-inputgroup-addon>
                     <i class="pi pi-map"></i>
-                </p-inputgroup-addon>
-                <p-select [(ngModel)]="selectedCity" [options]="cities" optionLabel="name" placeholder="City" />
-            </p-inputgroup>
+                </ark-inputgroup-addon>
+                <ark-select [(ngModel)]="selectedCity" [options]="cities" optionLabel="name" placeholder="City" />
+            </ark-inputgroup>
         </div>
         <app-code></app-code>
     `

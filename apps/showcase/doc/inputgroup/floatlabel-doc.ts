@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
-import { InputGroupModule } from 'primeng/inputgroup';
-import { InputGroupAddonModule } from 'primeng/inputgroupaddon';
-import { InputTextModule } from 'primeng/inputtext';
-import { FloatLabelModule } from 'primeng/floatlabel';
+import { InputGroupModule } from 'ark-ng/inputgroup';
+import { InputGroupAddonModule } from 'ark-ng/inputgroupaddon';
+import { InputTextModule } from 'ark-ng/inputtext';
+import { FloatLabelModule } from 'ark-ng/floatlabel';
 import { AppCodeModule } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 
@@ -20,32 +20,32 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             </p>
         </app-docsectiontext>
         <div class="card flex flex-col md:items-end md:flex-row gap-4">
-            <p-inputgroup>
-                <p-inputgroup-addon>
+            <ark-inputgroup>
+                <ark-inputgroup-addon>
                     <i class="pi pi-user"></i>
-                </p-inputgroup-addon>
-                <p-floatlabel>
-                    <input pInputText id="over_label" [(ngModel)]="value1" />
+                </ark-inputgroup-addon>
+                <ark-floatlabel>
+                    <input arkInputText id="over_label" [(ngModel)]="value1" />
                     <label for="over_label">Over Label</label>
-                </p-floatlabel>
-            </p-inputgroup>
+                </ark-floatlabel>
+            </ark-inputgroup>
 
-            <p-inputgroup>
-                <p-inputgroup-addon>$</p-inputgroup-addon>
-                <p-floatlabel variant="in">
-                    <input pInputText id="in_label" [(ngModel)]="value2" />
+            <ark-inputgroup>
+                <ark-inputgroup-addon>$</ark-inputgroup-addon>
+                <ark-floatlabel variant="in">
+                    <input arkInputText id="in_label" [(ngModel)]="value2" />
                     <label for="in_label">In Label</label>
-                </p-floatlabel>
-                <p-inputgroup-addon>.00</p-inputgroup-addon>
-            </p-inputgroup>
+                </ark-floatlabel>
+                <ark-inputgroup-addon>.00</ark-inputgroup-addon>
+            </ark-inputgroup>
 
-            <p-inputgroup>
-                <p-inputgroup-addon>www</p-inputgroup-addon>
-                <p-floatlabel variant="on">
-                    <input pInputText id="on_label" [(ngModel)]="value3" />
+            <ark-inputgroup>
+                <ark-inputgroup-addon>www</ark-inputgroup-addon>
+                <ark-floatlabel variant="on">
+                    <input arkInputText id="on_label" [(ngModel)]="value3" />
                     <label for="on_label">On Label</label>
-                </p-floatlabel>
-            </p-inputgroup>
+                </ark-floatlabel>
+            </ark-inputgroup>
         </div>
         <app-code></app-code>
     `

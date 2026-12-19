@@ -116,11 +116,12 @@ export class AppDoc implements OnInit, OnChanges {
 
     ngOnChanges(changes: SimpleChanges) {
         if (changes.docTitle && changes.docTitle.currentValue) {
-            this.titleService.setTitle(changes.docTitle.currentValue);
+            const normalizedTitle = String(changes.docTitle.currentValue).replace(/PrimeNG/g, 'ArkNG');
+            this.titleService.setTitle(normalizedTitle.includes('ArkNG') ? normalizedTitle : `${normalizedTitle} - ArkNG`);
         }
 
         if (changes.description && changes.description.currentValue) {
-            this.metaService.updateTag({ name: 'description', content: changes.description.currentValue });
+            this.metaService.updateTag({ name: 'description', content: String(changes.description.currentValue).replace(/PrimeNG/g, 'ArkNG') });
         }
     }
 

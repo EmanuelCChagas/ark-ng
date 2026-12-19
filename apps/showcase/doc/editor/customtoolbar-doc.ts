@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { EditorModule } from 'primeng/editor';
+import { EditorModule } from 'ark-ng/editor';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 
@@ -13,7 +13,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             <p>Editor provides a default toolbar with common options, to customize it define your elements inside the header element. Refer to <a href="http://quilljs.com/docs/modules/toolbar/">Quill documentation</a> for available controls.</p>
         </app-docsectiontext>
         <div class="card">
-            <p-editor [(ngModel)]="text" [style]="{ height: '320px' }">
+            <ark-editor [(ngModel)]="text" [style]="{ height: '320px' }">
                 <ng-template #header>
                     <span class="ql-formats">
                         <button type="button" class="ql-bold" aria-label="Bold"></button>
@@ -21,7 +21,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                         <button type="button" class="ql-underline" aria-label="Underline"></button>
                     </span>
                 </ng-template>
-            </p-editor>
+            </ark-editor>
         </div>
         <app-code></app-code>
     `

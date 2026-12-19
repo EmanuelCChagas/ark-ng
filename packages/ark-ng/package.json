@@ -1,0 +1,75 @@
+{
+    "name": "ark-ng",
+    "version": "22.0.0",
+    "author": "Emanuel Chagas (forked from PrimeNG 21.1.10 by PrimeTek Informatics)",
+    "description": "ArkNG is a 100% MIT-licensed community fork of PrimeNG 21.1.10 ported to Angular 22, featuring 80+ standalone UI components, ark-* selectors and design tokens, a built-in Tailwind plugin, and an automated migration CLI.",
+    "homepage": "https://github.com/EmanuelCChagas/ark-ng",
+    "license": "MIT",
+    "bin": {
+        "ark-ng-migrate": "./bin/ark-ng-migrate.mjs"
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/EmanuelCChagas/ark-ng.git",
+        "directory": "packages/ark-ng"
+    },
+    "bugs": {
+        "url": "https://github.com/EmanuelCChagas/ark-ng/issues"
+    },
+    "keywords": [
+        "ark-ng",
+        "arkng",
+        "primeng",
+        "angular",
+        "angular-22",
+        "ui library",
+        "component library",
+        "mit",
+        "tailwind"
+    ],
+    "publishConfig": {
+        "directory": "dist",
+        "linkDirectory": false,
+        "access": "public"
+    },
+    "scripts": {
+        "build": "cross-env NODE_ENV=production INPUT_DIR=src/ OUTPUT_DIR=dist/ pnpm run build:package",
+        "build:package": "pnpm run build:prebuild && ng build ark-ng && pnpm run build:postbuild",
+        "build:prebuild": "node ./scripts/prebuild.mjs",
+        "build:postbuild": "node ./scripts/postbuild.mjs",
+        "dev:link": "pnpm link --global && npm link",
+        "lint": "ng lint",
+        "test:unit": "ng test ark-ng --watch=false --browsers=ChromeHeadless",
+        "test:unit:watch": "ng test ark-ng",
+        "test:unit:coverage": "ng test ark-ng --coverage"
+    },
+    "devDependencies": {
+        "@angular/animations": "catalog:angular22",
+        "@angular/cdk": "catalog:angular22",
+        "@angular/common": "catalog:angular22",
+        "@angular/compiler": "catalog:angular22",
+        "@angular/compiler-cli": "catalog:angular22",
+        "@angular/core": "catalog:angular22",
+        "@angular/forms": "catalog:angular22",
+        "@angular/platform-browser": "catalog:angular22",
+        "@angular/router": "catalog:angular22",
+        "karma": "~6.4.4",
+        "karma-chrome-launcher": "~3.2.0",
+        "karma-coverage": "~2.2.1",
+        "karma-jasmine": "~5.1.0",
+        "karma-jasmine-html-reporter": "~2.1.0",
+        "tslib": "^2.8.1"
+    },
+    "peerDependencies": {
+        "@angular/cdk": "^21.0.0 || ^22.0.0",
+        "@angular/common": "^21.0.0 || ^22.0.0",
+        "@angular/core": "^21.0.0 || ^22.0.0",
+        "@angular/forms": "^21.0.0 || ^22.0.0",
+        "@angular/router": "^21.0.0 || ^22.0.0",
+        "@angular/platform-browser": "^21.0.0 || ^22.0.0",
+        "rxjs": "^6.0.0 || ^7.8.1"
+    },
+    "dependencies": {
+        "tslib": "^2.3.0"
+    }
+}

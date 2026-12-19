@@ -39,12 +39,12 @@ export class PluginDoc {
 
     code2 = {
         typescript: `@import "tailwindcss";
-@import "tailwindcss-primeui";`
+@import "ark-ng/tailwind";`
     };
 
     code3 = {
         typescript: `// tailwind.config.js
-import PrimeUI from 'tailwindcss-primeui';
+import PrimeUI from 'ark-ng/tailwind';
 
 export default {
     // ...

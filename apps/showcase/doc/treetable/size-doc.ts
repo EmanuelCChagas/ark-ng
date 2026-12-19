@@ -5,9 +5,9 @@ import { NodeService } from '@/service/nodeservice';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { TreeNode } from 'primeng/api';
-import { SelectButtonModule } from 'primeng/selectbutton';
-import { TreeTableModule } from 'primeng/treetable';
+import { TreeNode } from 'ark-ng/api';
+import { SelectButtonModule } from 'ark-ng/selectbutton';
+import { TreeTableModule } from 'ark-ng/treetable';
 
 @Component({
     selector: 'size-doc',
@@ -15,14 +15,14 @@ import { TreeTableModule } from 'primeng/treetable';
     imports: [CommonModule, FormsModule, TreeTableModule, SelectButtonModule, DeferredDemo, AppCode, AppDocSectionText],
     template: ` <section class="py-6">
         <app-docsectiontext>
-            <p>In addition to a regular treetable, alternatives with alternative sizes are available. Add <i>p-treetable-sm</i> class to reduce the size of treetable or <i>p-treetable-lg</i> to enlarge it.</p>
+            <p>In addition to a regular treetable, alternatives with alternative sizes are available. Add <i>ark-treetable-sm</i> class to reduce the size of treetable or <i>ark-treetable-lg</i> to enlarge it.</p>
         </app-docsectiontext>
         <div class="card">
             <div class="flex justify-center mb-4">
-                <p-selectbutton [options]="sizes" [(ngModel)]="selectedSize" [multiple]="false" optionLabel="name" optionValue="class" />
+                <ark-selectbutton [options]="sizes" [(ngModel)]="selectedSize" [multiple]="false" optionLabel="name" optionValue="class" />
             </div>
-            <p-deferred-demo (load)="loadDemoData()">
-                <p-treetable [value]="files" [scrollable]="true" [tableStyle]="{ 'min-width': '50rem' }" [class]="selectedSize">
+            <ark-deferred-demo (load)="loadDemoData()">
+                <ark-treetable [value]="files" [scrollable]="true" [tableStyle]="{ 'min-width': '50rem' }" [class]="selectedSize">
                     <ng-template #header>
                         <tr>
                             <th>Name</th>
@@ -34,7 +34,7 @@ import { TreeTableModule } from 'primeng/treetable';
                         <tr [ttRow]="rowNode">
                             <td>
                                 <div class="flex items-center gap-2">
-                                    <p-treetable-toggler [rowNode]="rowNode" />
+                                    <ark-treetable-toggler [rowNode]="rowNode" />
                                     <span>{{ rowData.name }}</span>
                                 </div>
                             </td>
@@ -42,8 +42,8 @@ import { TreeTableModule } from 'primeng/treetable';
                             <td>{{ rowData.type }}</td>
                         </tr>
                     </ng-template>
-                </p-treetable>
-            </p-deferred-demo>
+                </ark-treetable>
+            </ark-deferred-demo>
         </div>
         <app-code></app-code>
     </section>`,
@@ -62,9 +62,9 @@ export class SizeDoc {
         this.nodeService.getFilesystem().then((files) => (this.files = files));
 
         this.sizes = [
-            { name: 'Small', class: 'p-treetable-sm' },
+            { name: 'Small', class: 'ark-treetable-sm' },
             { name: 'Normal', class: '' },
-            { name: 'Large', class: 'p-treetable-lg' }
+            { name: 'Large', class: 'ark-treetable-lg' }
         ];
     }
 }

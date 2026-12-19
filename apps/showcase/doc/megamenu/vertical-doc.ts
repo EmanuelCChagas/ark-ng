@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { MegaMenuItem } from 'primeng/api';
-import { MegaMenuModule } from 'primeng/megamenu';
+import { MegaMenuItem } from 'ark-ng/api';
+import { MegaMenuModule } from 'ark-ng/megamenu';
 import { AppCodeModule } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 
@@ -13,7 +13,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             <p>Layout of the MegaMenu is changed with the <i>orientation</i> property that accepts <i>horizontal</i> and <i>vertical</i> as options.</p>
         </app-docsectiontext>
         <div class="card">
-            <p-megamenu [model]="items" orientation="vertical" />
+            <ark-megamenu [model]="items" orientation="vertical" />
         </div>
         <app-code></app-code>
     `

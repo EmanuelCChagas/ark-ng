@@ -1,7 +1,7 @@
 import { CommonModule, Location } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, ElementRef, inject, input, viewChild } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { addClass, find, removeClass } from '@primeuix/utils/dom';
+import { addClass, find, removeClass } from 'ark-ng/utils';
 import { AppConfigService } from '../../service/appconfigservice';
 import { AppDocSectionText } from './app.docsectiontext';
 
@@ -45,7 +45,7 @@ type PtTableData = PtOptionItem[] | DocData[];
             @if (showViewer() && isNestedData()) {
                 <app-docsectiontext>
                     <p>
-                        Some sections may not be visible due to the availability of the particular feature. Section names that start with the <i>pc</i> prefix indicate that the element is a PrimeNG component not a DOM element. Visit the
+                        Some sections may not be visible due to the availability of the particular feature. Section names that start with the <i>pc</i> prefix indicate that the element is an ArkNG component not a DOM element. Visit the
                         <a routerLink="/passthrough">pass-through</a> documentation for more information.
                     </p>
                 </app-docsectiontext>
@@ -197,17 +197,17 @@ export class AppDocPtTable {
         if (componentName === 'ConfirmDialog') cmpName = 'Dialog';
 
         if (componentName === 'ScrollTop') {
-            selector = `[data-pc-extend="button"][data-pc-section="root"]`;
+            selector = `[data-arkc-extend="button"][data-arkc-section="root"]`;
         } else if (item.label === 'host') {
-            selector = `p-${cmpName.toLowerCase()}[data-pc-section="host"]`;
+            selector = `p-${cmpName.toLowerCase()}[data-arkc-section="host"]`;
         } else if (item.label === 'root') {
-            selector = `[data-pc-name="${cmpName.toLowerCase()}"][data-pc-section="root"]`;
+            selector = `[data-arkc-name="${cmpName.toLowerCase()}"][data-arkc-section="root"]`;
         } else if (item.label.startsWith('pc')) {
-            selector = `[data-pc-name="${item.label.toLowerCase()}"][data-pc-section="root"]`;
+            selector = `[data-arkc-name="${item.label.toLowerCase()}"][data-arkc-section="root"]`;
         } else if (componentName === 'InputMask') {
-            selector = `[data-pc-name="inputtext"][data-pc-section="root"]`;
+            selector = `[data-arkc-name="inputtext"][data-arkc-section="root"]`;
         } else {
-            selector = `[data-pc-section="${item.label.toLowerCase()}"]`;
+            selector = `[data-arkc-section="${item.label.toLowerCase()}"]`;
         }
 
         if (this.hoveredElements.length === 0) {

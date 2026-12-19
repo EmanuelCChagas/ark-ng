@@ -1,7 +1,7 @@
 import { PhotoService } from '@/service/photoservice';
 import { Component, inject, model, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { GalleriaModule } from 'primeng/galleria';
+import { GalleriaModule } from 'ark-ng/galleria';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 
@@ -14,7 +14,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             <p>Navigators and Indicators can be combined as well.</p>
         </app-docsectiontext>
         <div class="card">
-            <p-galleria
+            <ark-galleria
                 [(value)]="images"
                 [showItemNavigators]="true"
                 [showThumbnails]="false"
@@ -30,7 +30,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                 <ng-template #thumbnail let-item>
                     <img [src]="item.thumbnailImageSrc" style="display: block;" />
                 </ng-template>
-            </p-galleria>
+            </ark-galleria>
         </div>
         <app-code></app-code>
     `,

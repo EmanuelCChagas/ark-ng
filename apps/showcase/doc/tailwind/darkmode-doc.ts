@@ -25,9 +25,9 @@ import { Component } from '@angular/core';
 })
 export class DarkModeDoc {
     code1 = {
-        typescript: `providePrimeNG({
+        typescript: `provideArkNG({
     theme: {
-        preset: Aura,
+        preset: ArkTheme,
         options: {
             darkModeSelector: '.my-app-dark'
         }
@@ -37,13 +37,13 @@ export class DarkModeDoc {
 
     code2 = {
         typescript: `@import "tailwindcss";
-@import "tailwindcss-primeui";
+@import "ark-ng/tailwind";
 @custom-variant dark (&:where(.my-app-dark, .my-app-dark *));     //dark mode configuration`
     };
 
     code3 = {
         typescript: `// tailwind.config.js
-import PrimeUI from 'tailwindcss-primeui';
+import PrimeUI from 'ark-ng/tailwind';
 
 export default {
     darkMode: ['selector', '[class~="my-app-dark"]'],           //dark mode configuration

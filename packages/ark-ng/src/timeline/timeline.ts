@@ -1,0 +1,147 @@
+import { CommonModule } from '@angular/common';
+import { ChangeDetectionStrategy, Component, ContentChild, ContentChildren, inject, InjectionToken, Input, NgModule, QueryList, TemplateRef, ViewEncapsulation } from '@angular/core';
+import { BlockableUI, ArkTemplate, SharedModule } from 'ark-ng/api';
+import { BaseComponent, PARENT_INSTANCE } from 'ark-ng/basecomponent';
+import { Bind } from 'ark-ng/bind';
+import { Nullable } from 'ark-ng/ts-helpers';
+import { TimelineItemTemplateContext, TimelinePassThrough } from 'ark-ng/types/timeline';
+import { TimelineStyle } from './style/timelinestyle';
+
+const TIMELINE_INSTANCE = new InjectionToken<Timeline>('TIMELINE_INSTANCE');
+
+/**
+ * Timeline visualizes a series of chained events.
+ * @group Components
+ */
+@Component({
+    selector: 'ark-timeline',
+    standalone: true,
+    imports: [CommonModule, SharedModule, Bind],
+    template: `
+        <div [arkBind]="ptm('event')" *ngFor="let event of value; let last = last" [class]="cx('event')" [attr.data-ark]="dataP">
+            <div [arkBind]="ptm('eventOpposite')" [class]="cx('eventOpposite')" [attr.data-ark]="dataP">
+                <ng-container *ngTemplateOutlet="oppositeTemplate || _oppositeTemplate; context: { $implicit: event }"></ng-container>
+            </div>
+            <div [arkBind]="ptm('eventSeparator')" [class]="cx('eventSeparator')" [attr.data-ark]="dataP">
+                <ng-container *ngIf="markerTemplate || _markerTemplate; else marker">
+                    <ng-container *ngTemplateOutlet="markerTemplate || _markerTemplate; context: { $implicit: event }"></ng-container>
+                </ng-container>
+                <ng-template #marker>
+                    <div [arkBind]="ptm('eventMarker')" [class]="cx('eventMarker')" [attr.data-ark]="dataP"></div>
+                </ng-template>
+                <div [arkBind]="ptm('eventConnector')" *ngIf="!last" [class]="cx('eventConnector')" [attr.data-ark]="dataP"></div>
+            </div>
+            <div [arkBind]="ptm('eventContent')" [class]="cx('eventContent')" [attr.data-ark]="dataP">
+                <ng-container *ngTemplateOutlet="contentTemplate || _contentTemplate; context: { $implicit: event }"></ng-container>
+            </div>
+        </div>
+    `,
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    encapsulation: ViewEncapsulation.None,
+    providers: [TimelineStyle, { provide: TIMELINE_INSTANCE, useExisting: Timeline }, { provide: PARENT_INSTANCE, useExisting: Timeline }],
+    host: {
+        '[class]': "cn(cx('root'), styleClass)",
+        '[attr.data-ark]': 'dataP'
+    },
+    hostDirectives: [Bind]
+})
+export class Timeline extends BaseComponent<TimelinePassThrough> implements BlockableUI {
+    componentName = 'Timeline';
+
+    bindDirectiveInstance = inject(Bind, { self: true });
+
+    $pcTimeline: Timeline | undefined = inject(TIMELINE_INSTANCE, { optional: true, skipSelf: true }) ?? undefined;
+
+    onAfterViewChecked(): void {
+        this.bindDirectiveInstance.setAttrs(this.ptms(['host', 'root']));
+    }
+    /**
+     * An array of events to display.
+     * @group Props
+     */
+    @Input() value: any[] | undefined;
+    /**
+     * Style class of the component.
+     * @deprecated since v20.0.0, use `class` instead.
+     * @group Props
+     */
+    @Input() styleClass: string | undefined;
+    /**
+     * Position of the timeline bar relative to the content. Valid values are "left", "right" for vertical layout and "top", "bottom" for horizontal layout.
+     * @group Props
+     */
+    @Input() align: string = 'left';
+    /**
+     * Orientation of the timeline.
+     * @group Props
+     */
+    @Input() layout: 'vertical' | 'horizontal' = 'vertical';
+    /**
+     * Custom content template.
+     * @param {TimelineItemTemplateContext} context - item context.
+     * @see {@link TimelineItemTemplateContext}
+     * @group Templates
+     */
+    @ContentChild('content', { descendants: false }) contentTemplate: Nullable<TemplateRef<TimelineItemTemplateContext>>;
+
+    /**
+     * Custom opposite item template.
+     * @param {TimelineItemTemplateContext} context - item context.
+     * @see {@link TimelineItemTemplateContext}
+     * @group Templates
+     */
+    @ContentChild('opposite', { descendants: false }) oppositeTemplate: Nullable<TemplateRef<TimelineItemTemplateContext>>;
+
+    /**
+     * Custom marker template.
+     * @param {TimelineItemTemplateContext} context - item context.
+     * @see {@link TimelineItemTemplateContext}
+     * @group Templates
+     */
+    @ContentChild('marker', { descendants: false }) markerTemplate: Nullable<TemplateRef<TimelineItemTemplateContext>>;
+
+    @ContentChildren(ArkTemplate) templates: Nullable<QueryList<any>>;
+
+    _contentTemplate: TemplateRef<TimelineItemTemplateContext> | undefined;
+
+    _oppositeTemplate: TemplateRef<TimelineItemTemplateContext> | undefined;
+
+    _markerTemplate: TemplateRef<TimelineItemTemplateContext> | undefined;
+
+    _componentStyle = inject(TimelineStyle);
+
+    getBlockableElement(): HTMLElement {
+        return this.el.nativeElement.children[0];
+    }
+
+    onAfterContentInit() {
+        (this.templates as QueryList<ArkTemplate>).forEach((item) => {
+            switch (item.getType()) {
+                case 'content':
+                    this._contentTemplate = item.template;
+                    break;
+
+                case 'opposite':
+                    this._oppositeTemplate = item.template;
+                    break;
+
+                case 'marker':
+                    this._markerTemplate = item.template;
+                    break;
+            }
+        });
+    }
+
+    get dataP() {
+        return this.cn({
+            [this.layout]: this.layout,
+            [this.align]: this.align
+        });
+    }
+}
+
+@NgModule({
+    imports: [Timeline, SharedModule],
+    exports: [Timeline, SharedModule]
+})
+export class TimelineModule {}

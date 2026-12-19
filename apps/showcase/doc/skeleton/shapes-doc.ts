@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { AppCode } from '@/components/doc/app.code';
-import { SkeletonModule } from 'primeng/skeleton';
+import { SkeletonModule } from 'ark-ng/skeleton';
 
 @Component({
     selector: 'shapes-doc',
@@ -15,36 +15,36 @@ import { SkeletonModule } from 'primeng/skeleton';
             <div class="flex flex-wrap">
                 <div class="w-full xl:w-6/12 p-4">
                     <h5>Rectangle</h5>
-                    <p-skeleton class="mb-2" />
-                    <p-skeleton width="10rem" class="mb-2" />
-                    <p-skeleton width="5rem" class="mb-2" />
-                    <p-skeleton height="2rem" class="mb-2" />
-                    <p-skeleton width="10rem" height="4rem" />
+                    <ark-skeleton class="mb-2" />
+                    <ark-skeleton width="10rem" class="mb-2" />
+                    <ark-skeleton width="5rem" class="mb-2" />
+                    <ark-skeleton height="2rem" class="mb-2" />
+                    <ark-skeleton width="10rem" height="4rem" />
                 </div>
                 <div class="w-full xl:w-6/12 p-4">
                     <h5>Rounded</h5>
-                    <p-skeleton class="mb-2" borderRadius="16px" />
-                    <p-skeleton width="10rem" class="mb-2" borderRadius="16px" />
-                    <p-skeleton width="5rem" class="mb-2" borderRadius="16px" />
-                    <p-skeleton height="2rem" class="mb-2" borderRadius="16px" />
-                    <p-skeleton width="10rem" height="4rem" borderRadius="16px" />
+                    <ark-skeleton class="mb-2" borderRadius="16px" />
+                    <ark-skeleton width="10rem" class="mb-2" borderRadius="16px" />
+                    <ark-skeleton width="5rem" class="mb-2" borderRadius="16px" />
+                    <ark-skeleton height="2rem" class="mb-2" borderRadius="16px" />
+                    <ark-skeleton width="10rem" height="4rem" borderRadius="16px" />
                 </div>
                 <div class="w-full xl:w-6/12 p-4">
                     <h5 class="mt-4">Square</h5>
                     <div class="flex items-end">
-                        <p-skeleton size="2rem" class="mr-2" />
-                        <p-skeleton size="3rem" class="mr-2" />
-                        <p-skeleton size="4rem" class="mr-2" />
-                        <p-skeleton size="5rem" />
+                        <ark-skeleton size="2rem" class="mr-2" />
+                        <ark-skeleton size="3rem" class="mr-2" />
+                        <ark-skeleton size="4rem" class="mr-2" />
+                        <ark-skeleton size="5rem" />
                     </div>
                 </div>
                 <div class="field w-full xl:w-6/12 p-4">
                     <h5 class="mt-4">Circle</h5>
                     <div class="flex items-end">
-                        <p-skeleton shape="circle" size="2rem" class="mr-2" />
-                        <p-skeleton shape="circle" size="3rem" class="mr-2" />
-                        <p-skeleton shape="circle" size="4rem" class="mr-2" />
-                        <p-skeleton shape="circle" size="5rem" />
+                        <ark-skeleton shape="circle" size="2rem" class="mr-2" />
+                        <ark-skeleton shape="circle" size="3rem" class="mr-2" />
+                        <ark-skeleton shape="circle" size="4rem" class="mr-2" />
+                        <ark-skeleton shape="circle" size="5rem" />
                     </div>
                 </div>
             </div>

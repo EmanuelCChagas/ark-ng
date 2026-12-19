@@ -34,11 +34,11 @@ import { Component } from '@angular/core';
 export class PTOptionsDoc {
     codeGlobal: Code = {
         typescript: `import { ApplicationConfig } from '@angular/core';
-import { providePrimeNG } from 'primeng/config';
+import { provideArkNG } from 'ark-ng/config';
 
 export const appConfig: ApplicationConfig = {
     providers: [
-        providePrimeNG({
+        provideArkNG({
             pt: {
                 panel: {
                     header: {
@@ -55,14 +55,14 @@ export const appConfig: ApplicationConfig = {
 
     codeComponent: Code = {
         typescript: `import { Component } from '@angular/core';
-import { Panel, PanelModule, PanelPassThrough } from 'primeng/panel';
+import { Panel, PanelModule, PanelPassThrough } from 'ark-ng/panel';
 
 @Component({
     selector: 'ptoptions-doc',
     template: \`
-        <p-panel [pt]="pt">
+        <ark-panel [pt]="pt">
             Content
-        </p-panel>
+        </ark-panel>
     \`,
     standalone: true,
     imports: [PanelModule]
@@ -83,14 +83,14 @@ export class PanelPtDemo {
 
     codeComponentTrueTrue: Code = {
         typescript: `import { Component } from '@angular/core';
-import { Panel, PanelModule, PanelPassThrough } from 'primeng/panel';
+import { Panel, PanelModule, PanelPassThrough } from 'ark-ng/panel';
 
 @Component({
     selector: 'ptoptions-doc',
     template: \`
-        <p-panel [pt]="pt" [ptOptions]="{mergeSections: true, mergeProps: true}">
+        <ark-panel [pt]="pt" [ptOptions]="{mergeSections: true, mergeProps: true}">
             Content
-        </p-panel>
+        </ark-panel>
     \`,
     standalone: true,
     imports: [PanelModule]
@@ -111,14 +111,14 @@ export class PanelPtDemo {
 
     codeComponentFalseTrue: Code = {
         typescript: `import { Component } from '@angular/core';
-import { Panel, PanelModule, PanelPassThrough } from 'primeng/panel';
+import { Panel, PanelModule, PanelPassThrough } from 'ark-ng/panel';
 
 @Component({
     selector: 'ptoptions-doc',
     template: \`
-        <p-panel [pt]="pt" [ptOptions]="{mergeSections: false, mergeProps: true}">
+        <ark-panel [pt]="pt" [ptOptions]="{mergeSections: false, mergeProps: true}">
             Content
-        </p-panel>
+        </ark-panel>
     \`,
     standalone: true,
     imports: [PanelModule]
@@ -137,14 +137,14 @@ export class PanelPtDemo {
 
     codeComponentFalseFalse: Code = {
         typescript: `import { Component } from '@angular/core';
-import { Panel, PanelModule, PanelPassThrough } from 'primeng/panel';
+import { Panel, PanelModule, PanelPassThrough } from 'ark-ng/panel';
 
 @Component({
     selector: 'ptoptions-doc',
     template: \`
-        <p-panel [pt]="pt" [ptOptions]="{mergeSections: false, mergeProps: false}">
+        <ark-panel [pt]="pt" [ptOptions]="{mergeSections: false, mergeProps: false}">
             Content
-        </p-panel>
+        </ark-panel>
     \`,
     standalone: true,
     imports: [PanelModule]

@@ -6,19 +6,19 @@ import { ProductService } from '@/service/productservice';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { InputTextModule } from 'primeng/inputtext';
-import { TableModule } from 'primeng/table';
+import { InputTextModule } from 'ark-ng/inputtext';
+import { TableModule } from 'ark-ng/table';
 
 @Component({
     selector: 'celledit-doc',
     standalone: true,
     imports: [CommonModule, FormsModule, TableModule, InputTextModule, AppDocSectionText, AppCode, DeferredDemo],
     template: ` <app-docsectiontext>
-            <p>In-cell editing is enabled by adding <i>pEditableColumn</i> directive to an editable cell that has a <i>p-cellEditor</i> helper component to define the input-output templates for the edit and view modes respectively.</p>
+            <p>In-cell editing is enabled by adding <i>arkEditableColumn</i> directive to an editable cell that has a <i>ark-cellEditor</i> helper component to define the input-output templates for the edit and view modes respectively.</p>
         </app-docsectiontext>
-        <p-deferred-demo (load)="loadDemoData()">
+        <ark-deferred-demo (load)="loadDemoData()">
             <div class="card">
-                <p-table [value]="products" dataKey="id" [tableStyle]="{ 'min-width': '50rem' }">
+                <ark-table [value]="products" dataKey="id" [tableStyle]="{ 'min-width': '50rem' }">
                     <ng-template #header>
                         <tr>
                             <th style="width:25%">Code</th>
@@ -29,51 +29,51 @@ import { TableModule } from 'primeng/table';
                     </ng-template>
                     <ng-template #body let-product let-editing="editing">
                         <tr>
-                            <td [pEditableColumn]="product.code" pEditableColumnField="code">
-                                <p-cellEditor>
+                            <td [arkEditableColumn]="product.code" arkEditableColumnField="code">
+                                <ark-cellEditor>
                                     <ng-template #input>
-                                        <input pInputText type="text" [(ngModel)]="product.code" fluid />
+                                        <input arkInputText type="text" [(ngModel)]="product.code" fluid />
                                     </ng-template>
                                     <ng-template #output>
                                         {{ product.code }}
                                     </ng-template>
-                                </p-cellEditor>
+                                </ark-cellEditor>
                             </td>
-                            <td [pEditableColumn]="product.name" pEditableColumnField="name">
-                                <p-cellEditor>
+                            <td [arkEditableColumn]="product.name" arkEditableColumnField="name">
+                                <ark-cellEditor>
                                     <ng-template #input>
-                                        <input pInputText type="text" [(ngModel)]="product.name" required fluid />
+                                        <input arkInputText type="text" [(ngModel)]="product.name" required fluid />
                                     </ng-template>
                                     <ng-template #output>
                                         {{ product.name }}
                                     </ng-template>
-                                </p-cellEditor>
+                                </ark-cellEditor>
                             </td>
-                            <td [pEditableColumn]="product.quantity" pEditableColumnField="quantity">
-                                <p-cellEditor>
+                            <td [arkEditableColumn]="product.quantity" arkEditableColumnField="quantity">
+                                <ark-cellEditor>
                                     <ng-template #input>
-                                        <input pInputText [(ngModel)]="product.quantity" fluid />
+                                        <input arkInputText [(ngModel)]="product.quantity" fluid />
                                     </ng-template>
                                     <ng-template #output>
                                         {{ product.quantity }}
                                     </ng-template>
-                                </p-cellEditor>
+                                </ark-cellEditor>
                             </td>
-                            <td [pEditableColumn]="product.price" pEditableColumnField="price">
-                                <p-cellEditor>
+                            <td [arkEditableColumn]="product.price" arkEditableColumnField="price">
+                                <ark-cellEditor>
                                     <ng-template #input>
-                                        <input pInputText type="text" [(ngModel)]="product.price" fluid />
+                                        <input arkInputText type="text" [(ngModel)]="product.price" fluid />
                                     </ng-template>
                                     <ng-template #output>
                                         {{ product.price | currency: 'USD' }}
                                     </ng-template>
-                                </p-cellEditor>
+                                </ark-cellEditor>
                             </td>
                         </tr>
                     </ng-template>
-                </p-table>
+                </ark-table>
             </div>
-        </p-deferred-demo>
+        </ark-deferred-demo>
         <app-code [extFiles]="['Product']"></app-code>`,
     changeDetection: ChangeDetectionStrategy.OnPush
 })

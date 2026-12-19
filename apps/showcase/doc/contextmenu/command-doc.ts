@@ -1,9 +1,9 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { MenuItem, MessageService } from 'primeng/api';
-import { ContextMenu, ContextMenuModule } from 'primeng/contextmenu';
-import { ToastModule } from 'primeng/toast';
-import { Tag } from 'primeng/tag';
+import { MenuItem, MessageService } from 'ark-ng/api';
+import { ContextMenu, ContextMenuModule } from 'ark-ng/contextmenu';
+import { ToastModule } from 'ark-ng/toast';
+import { Tag } from 'ark-ng/tag';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 interface Users {
@@ -22,7 +22,7 @@ interface Users {
             <p>The function to invoke when an item is clicked is defined using the <i>command</i> property.</p>
         </app-docsectiontext>
         <div class="card flex sm:justify-center">
-            <p-toast />
+            <ark-toast />
             <ul class="m-0 list-none border border-surface rounded p-4 flex flex-col gap-2 w-full sm:w-96">
                 <li
                     *ngFor="let user of users"
@@ -34,11 +34,11 @@ interface Users {
                         <img class="w-8 h-8" [alt]="user.name" [src]="'https://primefaces.org/cdn/primeng/images/demo/avatar/' + user.image" />
                         <span class="font-bold">{{ user.name }}</span>
                     </div>
-                    <p-tag [value]="user.role" [severity]="getBadge(user)" />
+                    <ark-tag [value]="user.role" [severity]="getBadge(user)" />
                 </li>
             </ul>
 
-            <p-contextmenu #cm [model]="items" (onHide)="onHide()" />
+            <ark-contextmenu #cm [model]="items" (onHide)="onHide()" />
         </div>
 
         <app-code></app-code>

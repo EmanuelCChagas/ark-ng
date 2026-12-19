@@ -1,7 +1,6 @@
-import { definePreset } from '@primeuix/themes';
-import Aura from '@primeuix/themes/aura';
+import { ArkTheme, definePreset } from 'ark-ng/config';
 
-const Noir = definePreset(Aura, {
+const Noir = definePreset(ArkTheme, {
     semantic: {
         primary: {
             50: '{surface.50}',
@@ -52,6 +51,6 @@ const Noir = definePreset(Aura, {
 export default {
     preset: Noir,
     options: {
-        darkModeSelector: '.p-dark'
+        darkModeSelector: '.ark-dark'
     }
 };

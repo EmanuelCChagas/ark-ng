@@ -1,8 +1,8 @@
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { Component, OnInit, signal } from '@angular/core';
-import { TreeDragDropService, TreeNode } from 'primeng/api';
-import { TreeModule } from 'primeng/tree';
+import { TreeDragDropService, TreeNode } from 'ark-ng/api';
+import { TreeModule } from 'ark-ng/tree';
 
 @Component({
     selector: 'multiple-drag-drop-doc',
@@ -16,23 +16,23 @@ import { TreeModule } from 'primeng/tree';
             </p>
         </app-docsectiontext>
         <div class="card flex flex-col md:flex-row gap-4">
-            <p-tree [value]="value1()" class="flex-1 border border-surface rounded-lg" [draggableNodes]="true" [droppableNodes]="true" draggableScope="first" droppableScope="none">
+            <ark-tree [value]="value1()" class="flex-1 border border-surface rounded-lg" [draggableNodes]="true" [droppableNodes]="true" draggableScope="first" droppableScope="none">
                 <ng-template #empty> No Items Left </ng-template>
-            </p-tree>
-            <p-tree [value]="value2()" class="flex-1 border border-surface rounded-lg" [draggableNodes]="true" [droppableNodes]="true" draggableScope="second" droppableScope="first">
+            </ark-tree>
+            <ark-tree [value]="value2()" class="flex-1 border border-surface rounded-lg" [draggableNodes]="true" [droppableNodes]="true" draggableScope="second" droppableScope="first">
                 <ng-template #empty> Drag Nodes Here </ng-template>
-            </p-tree>
-            <p-tree [value]="value3()" class="flex-1 border border-surface rounded-lg" [draggableNodes]="true" [droppableNodes]="true" [droppableScope]="['first', 'second']">
+            </ark-tree>
+            <ark-tree [value]="value3()" class="flex-1 border border-surface rounded-lg" [draggableNodes]="true" [droppableNodes]="true" [droppableScope]="['first', 'second']">
                 <ng-template #empty> Drag Nodes Here </ng-template>
-            </p-tree>
+            </ark-tree>
         </div>
         <app-code></app-code>
     `,
     providers: [TreeDragDropService],
     styles: [
         `
-            .p-tree-node-dragover {
-                border: 1px dashed var(--p-primary-color);
+            .ark-tree-node-dragover {
+                border: 1px dashed var(--ark-primary-color);
             }
         `
     ]

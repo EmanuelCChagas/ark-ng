@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
-import { TimelineModule } from 'primeng/timeline';
+import { TimelineModule } from 'ark-ng/timeline';
 
 interface EventItem {
     status?: string;
@@ -20,23 +20,23 @@ interface EventItem {
             <p>Content location relative the line is defined with the <i>align</i> property.</p>
         </app-docsectiontext>
         <div class="card flex flex-wrap gap-12">
-            <p-timeline [value]="events" class="w-full md:w-80">
+            <ark-timeline [value]="events" class="w-full md:w-80">
                 <ng-template #content let-event>
                     {{ event.status }}
                 </ng-template>
-            </p-timeline>
+            </ark-timeline>
 
-            <p-timeline [value]="events" class="w-full md:w-80" align="right">
+            <ark-timeline [value]="events" class="w-full md:w-80" align="right">
                 <ng-template #content let-event>
                     {{ event.status }}
                 </ng-template>
-            </p-timeline>
+            </ark-timeline>
 
-            <p-timeline [value]="events" class="w-full md:w-80" align="alternate">
+            <ark-timeline [value]="events" class="w-full md:w-80" align="alternate">
                 <ng-template #content let-event>
                     {{ event.status }}
                 </ng-template>
-            </p-timeline>
+            </ark-timeline>
         </div>
         <app-code></app-code>
     `

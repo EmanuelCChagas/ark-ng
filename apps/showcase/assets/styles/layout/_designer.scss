@@ -23,7 +23,7 @@
         outline-offset: 2px;
     }
 
-    .p-icon,
+    .ark-icon,
     .pi {
         font-size: 14px !important;
         width: 14px !important;
@@ -37,25 +37,25 @@
         border: 0 none;
     }
 
-    .p-fieldset-toggleable>.p-fieldset-legend:hover {
+    .ark-fieldset-toggleable>.ark-fieldset-legend:hover {
         background: transparent;
     }
 
-    &.p-drawer {
+    &.ark-drawer {
         background: var(--overlay-background);
         border-color: var(--border-color);
         color: var(--high-contrast-text-color);
         box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
     }
 
-    .p-fieldset {
+    .ark-fieldset {
         background: transparent;
         border-color: var(--border-color);
         border-radius: 4px;
         color: inherit;
         padding: 0 1.125rem 1.125rem 1.125rem;
 
-        .p-fieldset-legend {
+        .ark-fieldset-legend {
             background: transparent;
             border-radius: 4px;
             border-width: 0;
@@ -63,16 +63,16 @@
             transition: none;
         }
 
-        .p-fieldset-legend-label {
+        .ark-fieldset-legend-label {
             font-weight: 600;
             color: var(--text-color);
         }
 
-        .p-fieldset-toggler {
+        .ark-fieldset-toggler {
             color: var(--text-color);
         }
 
-        .p-fieldset-toggle-button {
+        .ark-fieldset-toggle-button {
             gap: 0.5rem;
             padding: 0.5rem 0.75rem;
             background: transparent;
@@ -85,36 +85,36 @@
             }
         }
 
-        .p-fieldset-toggle-icon {
+        .ark-fieldset-toggle-icon {
             color: inherit;
             transition: none;
         }
 
-        &.p-fieldset-toggleable {
-            >.p-fieldset-legend:hover {
+        &.ark-fieldset-toggleable {
+            >.ark-fieldset-legend:hover {
                 color: inherit;
                 background: transparent;
 
-                .p-fieldset-toggle-icon {
+                .ark-fieldset-toggle-icon {
                     color: inherit;
                 }
             }
         }
 
-        .p-fieldset-content {
+        .ark-fieldset-content {
             padding: 0;
         }
     }
 
-    .p-tabs {
-        .p-tablist-tab-list {
+    .ark-tabs {
+        .ark-tablist-tab-list {
             background: transparent;
             border-style: solid;
             border-color: var(--border-color);
             border-width: 0 0 1px 0;
         }
 
-        .p-tab {
+        .ark-tab {
             background: transparent;
             border-width: 0 0 1px 0;
             border-color: var(--border-color);
@@ -130,19 +130,19 @@
             }
         }
 
-        .p-tab:not(.p-tab-active):not(.p-disabled):hover {
+        .ark-tab:not(.ark-tab-active):not(.ark-disabled):hover {
             background: transparent;
             border-color: transparent;
             color: var(--high-contrast-text-color);
         }
 
-        .p-tab-active {
+        .ark-tab-active {
             background: transparent;
             border-color: var(--high-contrast-text-color);
             color: var(--high-contrast-text-color);
         }
 
-        .p-tablist-active-bar {
+        .ark-tablist-active-bar {
             display: none;
             inset-block-end: -1px;
             height: 1px;
@@ -150,13 +150,13 @@
             transition: 250ms cubic-bezier(0.35, 0, 0.25, 1);
         }
 
-        .p-tabpanels {
+        .ark-tabpanels {
             background: transparent;
             color: inherit;
             padding: 0.875rem 0 1.125rem 0;
         }
 
-        .p-tabpanel {
+        .ark-tabpanel {
             &:focus-visible {
                 outline: 1px solid var(--designer-focus-outline-color);
                 outline-offset: 0;
@@ -164,13 +164,13 @@
         }
     }
 
-    .p-accordion {
-        .p-accordionpanel {
+    .ark-accordion {
+        .ark-accordionpanel {
             border-width: 0 0 1px 0;
             border-color: var(--border-color);
         }
 
-        .p-accordionheader {
+        .ark-accordionheader {
             padding: 1.125rem;
             color: var(--text-secondary-color);
             background: transparent;
@@ -186,38 +186,38 @@
             }
         }
 
-        .p-accordionpanel:first-child>.p-accordionheader {
+        .ark-accordionpanel:first-child>.ark-accordionheader {
             border-width: 0;
             border-start-start-radius: 4px;
             border-start-end-radius: 4px;
         }
 
-        .p-accordionpanel:last-child>.p-accordionheader {
+        .ark-accordionpanel:last-child>.ark-accordionheader {
             border-end-start-radius: 4px;
             border-end-end-radius: 4px;
         }
 
-        .p-accordionpanel:last-child.p-accordionpanel-active>.p-accordionheader {
+        .ark-accordionpanel:last-child.ark-accordionpanel-active>.ark-accordionheader {
             border-end-start-radius: 4px;
             border-end-end-radius: 4px;
         }
 
-        .p-accordionheader-toggle-icon {
+        .ark-accordionheader-toggle-icon {
             color: var(--text-secondary-color);
         }
 
-        .p-accordionpanel:not(.p-accordionpanel-active):not(.p-disabled)>.p-accordionheader:hover,
-        .p-accordionpanel:not(.p-disabled).p-accordionpanel-active>.p-accordionheader {
+        .ark-accordionpanel:not(.ark-accordionpanel-active):not(.ark-disabled)>.ark-accordionheader:hover,
+        .ark-accordionpanel:not(.ark-disabled).ark-accordionpanel-active>.ark-accordionheader {
             background: transparent;
             color: var(--text-color);
         }
 
-        .p-accordionpanel:not(.p-accordionpanel-active):not(.p-disabled) .p-accordionheader:hover .p-accordionheader-toggle-icon,
-        .p-accordionpanel:not(.p-disabled).p-accordionpanel-active>.p-accordionheader:hover .p-accordionheader-toggle-icon {
+        .ark-accordionpanel:not(.ark-accordionpanel-active):not(.ark-disabled) .ark-accordionheader:hover .ark-accordionheader-toggle-icon,
+        .ark-accordionpanel:not(.ark-disabled).ark-accordionpanel-active>.ark-accordionheader:hover .ark-accordionheader-toggle-icon {
             color: inherit;
         }
 
-        .p-accordioncontent-content {
+        .ark-accordioncontent-content {
             border-width: 0;
             border-color: var(--border-color);
             background-color: transparent;
@@ -250,7 +250,7 @@
         }
     }
 
-    .p-divider-horizontal::before {
+    .ark-divider-horizontal::before {
         border-block-start: 1px solid var(--designer-divider-color);
     }
 }

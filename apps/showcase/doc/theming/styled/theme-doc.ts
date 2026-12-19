@@ -17,14 +17,13 @@ import { Component } from '@angular/core';
 export class ThemeDoc {
     code: Code = {
         typescript: `import { ApplicationConfig } from '@angular/core';
-import { providePrimeNG } from 'primeng/config';
-import Aura from '@primeuix/themes/aura';
+import { ArkTheme, provideArkNG } from 'ark-ng/config';
 
 export const appConfig: ApplicationConfig = {
     providers: [
-        providePrimeNG({
+        provideArkNG({
             theme: {
-                preset: Aura
+                preset: ArkTheme
             }
         })
     ]

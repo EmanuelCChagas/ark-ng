@@ -1,8 +1,8 @@
 import { AppDocPtViewer, getPTOptions } from '@/components/doc/app.docptviewer';
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { MenuItem } from 'primeng/api';
-import { MenubarModule } from 'primeng/menubar';
+import { MenuItem } from 'ark-ng/api';
+import { MenubarModule } from 'ark-ng/menubar';
 
 @Component({
     selector: 'menubar-pt-viewer',
@@ -10,7 +10,7 @@ import { MenubarModule } from 'primeng/menubar';
     imports: [CommonModule, AppDocPtViewer, MenubarModule],
     template: `
         <app-docptviewer [docs]="docs">
-            <p-menubar [model]="items" />
+            <ark-menubar [model]="items" />
         </app-docptviewer>
     `
 })

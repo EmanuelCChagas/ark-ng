@@ -1,7 +1,7 @@
 import { AppDocPtViewer, getPTOptions } from '@/components/doc/app.docptviewer';
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { PanelMenuModule } from 'primeng/panelmenu';
+import { PanelMenuModule } from 'ark-ng/panelmenu';
 
 @Component({
     selector: 'panelmenu-pt-viewer',
@@ -9,7 +9,7 @@ import { PanelMenuModule } from 'primeng/panelmenu';
     imports: [CommonModule, AppDocPtViewer, PanelMenuModule],
     template: `
         <app-docptviewer [docs]="docs">
-            <p-panelmenu [model]="items" styleClass="w-full md:w-80" />
+            <ark-panelmenu [model]="items" styleClass="w-full md:w-80" />
         </app-docptviewer>
     `
 })

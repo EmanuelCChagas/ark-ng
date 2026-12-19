@@ -2,7 +2,7 @@ import { AppDocPtViewer, getPTOptions } from '@/components/doc/app.docptviewer';
 import { PhotoService } from '@/service/photoservice';
 import { CommonModule } from '@angular/common';
 import { Component, model } from '@angular/core';
-import { GalleriaModule } from 'primeng/galleria';
+import { GalleriaModule } from 'ark-ng/galleria';
 
 @Component({
     selector: 'galleria-pt-viewer',
@@ -10,14 +10,14 @@ import { GalleriaModule } from 'primeng/galleria';
     imports: [CommonModule, AppDocPtViewer, GalleriaModule],
     template: `
         <app-docptviewer [docs]="docs">
-            <p-galleria [(value)]="images" [responsiveOptions]="responsiveOptions" [containerStyle]="{ 'max-width': '640px' }" [numVisible]="5">
+            <ark-galleria [(value)]="images" [responsiveOptions]="responsiveOptions" [containerStyle]="{ 'max-width': '640px' }" [numVisible]="5">
                 <ng-template #item let-item>
                     <img [src]="item.itemImageSrc" style="width:100%" />
                 </ng-template>
                 <ng-template #thumbnail let-item>
                     <img [src]="item.thumbnailImageSrc" />
                 </ng-template>
-            </p-galleria>
+            </ark-galleria>
         </app-docptviewer>
     `
 })

@@ -4,8 +4,8 @@ import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { RouterModule } from '@angular/router';
-import { RippleModule } from 'primeng/ripple';
-import { TagModule } from 'primeng/tag';
+import { RippleModule } from 'ark-ng/ripple';
+import { TagModule } from 'ark-ng/tag';
 
 @Component({
     standalone: true,
@@ -52,7 +52,7 @@ import { TagModule } from 'primeng/tag';
                         <tbody>
                             <tr class="text-lg text-surface-800 dark:text-surface-50">
                                 <td class="p-2">
-                                    <p-tag value="v20" class="text-lg px-4"></p-tag>
+                                    <ark-tag value="v20" class="text-lg px-4"></ark-tag>
                                 </td>
                                 <td class="p-2">STS</td>
                                 <td class="p-2">After v21 release</td>
@@ -61,7 +61,7 @@ import { TagModule } from 'primeng/tag';
                             </tr>
                             <tr class="text-lg text-surface-800 dark:text-surface-50">
                                 <td class="p-2">
-                                    <p-tag value="v19" class="text-lg px-4" severity="success"></p-tag>
+                                    <ark-tag value="v19" class="text-lg px-4" severity="success"></ark-tag>
                                 </td>
                                 <td class="p-2">LTS</td>
                                 <td class="p-2">After v20 release</td>
@@ -70,7 +70,7 @@ import { TagModule } from 'primeng/tag';
                             </tr>
                             <tr class="text-lg text-surface-800 dark:text-surface-50">
                                 <td class="p-2">
-                                    <p-tag value="v18" class="text-lg px-4" severity="success"></p-tag>
+                                    <ark-tag value="v18" class="text-lg px-4" severity="success"></ark-tag>
                                 </td>
                                 <td class="p-2">LTS</td>
                                 <td class="p-2">After v19 release</td>
@@ -80,7 +80,7 @@ import { TagModule } from 'primeng/tag';
 
                             <tr class="text-lg text-surface-800 dark:text-surface-50">
                                 <td class="p-2">
-                                    <p-tag value="v17" class="text-lg px-4" severity="danger"></p-tag>
+                                    <ark-tag value="v17" class="text-lg px-4" severity="danger"></ark-tag>
                                 </td>
                                 <td class="p-2">Legacy</td>
                                 <td class="p-2">After v18 release</td>
@@ -89,7 +89,7 @@ import { TagModule } from 'primeng/tag';
                             </tr>
                             <tr class="text-lg text-surface-800 dark:text-surface-50">
                                 <td class="p-2">
-                                    <p-tag value="v16" class="text-lg px-4" severity="danger"></p-tag>
+                                    <ark-tag value="v16" class="text-lg px-4" severity="danger"></ark-tag>
                                 </td>
                                 <td class="p-2">Legacy</td>
                                 <td class="p-2">After v17 release</td>
@@ -98,7 +98,7 @@ import { TagModule } from 'primeng/tag';
                             </tr>
                             <tr class="text-lg text-surface-800 dark:text-surface-50">
                                 <td class="p-2">
-                                    <p-tag value="v15" class="text-lg px-4" severity="danger"></p-tag>
+                                    <ark-tag value="v15" class="text-lg px-4" severity="danger"></ark-tag>
                                 </td>
                                 <td class="p-2">Legacy</td>
                                 <td class="p-2">After v16 release</td>
@@ -107,7 +107,7 @@ import { TagModule } from 'primeng/tag';
                             </tr>
                             <tr class="text-lg text-surface-800 dark:text-surface-50">
                                 <td class="p-2">
-                                    <p-tag value="v14" class="text-lg px-4" severity="danger"></p-tag>
+                                    <ark-tag value="v14" class="text-lg px-4" severity="danger"></ark-tag>
                                 </td>
                                 <td class="p-2">Legacy</td>
                                 <td class="p-2">After v15 release</td>
@@ -116,7 +116,7 @@ import { TagModule } from 'primeng/tag';
                             </tr>
                             <tr class="text-lg text-surface-800 dark:text-surface-50">
                                 <td class="p-2">
-                                    <p-tag value="v13" class="text-lg px-4" severity="danger"></p-tag>
+                                    <ark-tag value="v13" class="text-lg px-4" severity="danger"></ark-tag>
                                 </td>
                                 <td class="p-2">Legacy</td>
                                 <td class="p-2">After v14 release</td>
@@ -125,7 +125,7 @@ import { TagModule } from 'primeng/tag';
                             </tr>
                             <tr class="text-lg text-surface-800 dark:text-surface-50">
                                 <td class="p-2">
-                                    <p-tag value="v12" class="text-lg px-4" severity="danger"></p-tag>
+                                    <ark-tag value="v12" class="text-lg px-4" severity="danger"></ark-tag>
                                 </td>
                                 <td class="p-2">Legacy</td>
                                 <td class="p-2">After v13 release</td>
@@ -210,7 +210,7 @@ import { TagModule } from 'primeng/tag';
                                     </li>
                                 </ul>
                                 <hr class="mb-4 mx-0 border-t border-0 border-surface mt-auto" />
-                                <a href="https://primeui.store/lts" pRipple class="bg-blue-500 text-white hover:bg-blue-400 p-4 w-full rounded-border text-center transition-colors duration-300 font-bold">Buy Now</a>
+                                <a href="https://primeui.store/lts" arkRipple class="bg-blue-500 text-white hover:bg-blue-400 p-4 w-full rounded-border text-center transition-colors duration-300 font-bold">Buy Now</a>
                             </div>
                         </div>
                     </div>
@@ -250,7 +250,7 @@ import { TagModule } from 'primeng/tag';
                                     </li>
                                 </ul>
                                 <hr class="mb-4 mx-0 border-t border-0 border-surface" />
-                                <a href="https://primeui.store/lts" pRipple class="bg-purple-500 text-white hover:bg-purple-400 p-4 w-full rounded-border text-center transition-colors duration-300 font-bold">Buy Now</a>
+                                <a href="https://primeui.store/lts" arkRipple class="bg-purple-500 text-white hover:bg-purple-400 p-4 w-full rounded-border text-center transition-colors duration-300 font-bold">Buy Now</a>
                             </div>
                         </div>
                     </div>
@@ -326,7 +326,7 @@ import { TagModule } from 'primeng/tag';
 export class LTSDemo {
     code: Code = {
         typescript: `import { Component } from '@angular/core';
-import { LicenseManager } from 'primeng/api';
+import { LicenseManager } from 'ark-ng/api';
 
 @Component({
     selector: 'app-root',

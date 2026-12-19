@@ -2,8 +2,8 @@ import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, signal } from '@angular/core';
-import { TreeNode } from 'primeng/api';
-import { TreeModule } from 'primeng/tree';
+import { TreeNode } from 'ark-ng/api';
+import { TreeModule } from 'ark-ng/tree';
 
 @Component({
     selector: 'template-doc',
@@ -11,17 +11,17 @@ import { TreeModule } from 'primeng/tree';
     imports: [TreeModule, AppCode, AppDocSectionText, CommonModule],
     template: `
         <app-docsectiontext>
-            <p>Custom node content instead of a node label is defined with the <i>pTemplate</i> property.</p>
+            <p>Custom node content instead of a node label is defined with the <i>arkTemplate</i> property.</p>
         </app-docsectiontext>
         <div class="card">
-            <p-tree [value]="nodes()" class="w-full md:w-[30rem]">
-                <ng-template let-node pTemplate="url">
+            <ark-tree [value]="nodes()" class="w-full md:w-[30rem]">
+                <ng-template let-node arkTemplate="url">
                     <a [href]="node.data" target="_blank" rel="noopener noreferrer" class="text-surface-700 dark:text-surface-100 hover:text-primary">{{ node.label }}</a>
                 </ng-template>
-                <ng-template let-node pTemplate="default">
+                <ng-template let-node arkTemplate="default">
                     <b>{{ node.label }}</b>
                 </ng-template>
-            </p-tree>
+            </ark-tree>
         </div>
         <app-code></app-code>
     `

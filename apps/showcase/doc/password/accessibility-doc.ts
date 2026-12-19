@@ -48,11 +48,11 @@ import { Component } from '@angular/core';
 export class AccessibilityDoc {
     code: Code = {
         html: `<label for="pwd1">Password</label>
-<p-password inputId="pwd1" />
+<ark-password inputId="pwd1" />
 
 <span id="pwd2">Password</span>
-<p-password ariaLabelledBy="pwd2" />
+<ark-password ariaLabelledBy="pwd2" />
 
-<p-password ariaLabel="Password" />`
+<ark-password ariaLabel="Password" />`
     };
 }

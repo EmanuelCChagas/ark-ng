@@ -1,7 +1,7 @@
 import { AppDocPtViewer, getPTOptions } from '@/components/doc/app.docptviewer';
 import { CommonModule } from '@angular/common';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { TerminalModule, TerminalService } from 'primeng/terminal';
+import { TerminalModule, TerminalService } from 'ark-ng/terminal';
 
 @Component({
     selector: 'terminal-pt-viewer',
@@ -15,7 +15,7 @@ import { TerminalModule, TerminalService } from 'primeng/terminal';
                     Enter "<strong>date</strong>" to display the current date, "<strong>greet {{ '{0}' }}</strong
                     >" for a message and "<strong>random</strong>" to get a random number.
                 </p>
-                <p-terminal welcomeMessage="Welcome to PrimeNG" prompt="primeng $" aria-label="PrimeNG Terminal Service"></p-terminal>
+                <ark-terminal welcomeMessage="Welcome to PrimeNG" prompt="primeng $" aria-label="PrimeNG Terminal Service"></ark-terminal>
             </div>
         </app-docptviewer>
     `

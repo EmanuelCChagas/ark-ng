@@ -2,8 +2,8 @@ import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { NodeService } from '@/service/nodeservice';
 import { Component, OnInit, signal } from '@angular/core';
-import { TreeNode } from 'primeng/api';
-import { TreeModule } from 'primeng/tree';
+import { TreeNode } from 'ark-ng/api';
+import { TreeModule } from 'ark-ng/tree';
 
 @Component({
     selector: 'filter-doc',
@@ -19,10 +19,10 @@ import { TreeModule } from 'primeng/tree';
         </app-docsectiontext>
         <div class="card flex flex-wrap gap-4">
             <div class="flex-auto md:flex md:justify-start md:items-center flex-col">
-                <p-tree [value]="files()" [filter]="true" filterPlaceholder="Lenient Filter" />
+                <ark-tree [value]="files()" [filter]="true" filterPlaceholder="Lenient Filter" />
             </div>
             <div class="flex-auto md:flex md:justify-start md:items-center flex-col">
-                <p-tree [value]="files2()" [filter]="true" filterMode="strict" filterPlaceholder="Strict Filter" />
+                <ark-tree [value]="files2()" [filter]="true" filterMode="strict" filterPlaceholder="Strict Filter" />
             </div>
         </div>
         <app-code></app-code>

@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
-import { MenuItem } from 'primeng/api';
+import { MenuItem } from 'ark-ng/api';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { AppCode } from '@/components/doc/app.code';
-import { TieredMenuModule } from 'primeng/tieredmenu';
+import { TieredMenuModule } from 'ark-ng/tieredmenu';
 
 @Component({
     selector: 'basic-doc',
@@ -13,7 +13,7 @@ import { TieredMenuModule } from 'primeng/tieredmenu';
             <p>TieredMenu requires a collection of menuitems as its <i>model</i>.</p>
         </app-docsectiontext>
         <div class="card flex justify-center">
-            <p-tieredmenu [model]="items" />
+            <ark-tieredmenu [model]="items" />
         </div>
         <app-code></app-code>
     `

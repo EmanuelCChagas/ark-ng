@@ -3,7 +3,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { Product } from '@/domain/product';
 import { ProductService } from '@/service/productservice';
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { PickListModule } from 'primeng/picklist';
+import { PickListModule } from 'ark-ng/picklist';
 
 @Component({
     selector: 'basic-doc',
@@ -18,11 +18,11 @@ import { PickListModule } from 'primeng/picklist';
             </p>
         </app-docsectiontext>
         <div class="card">
-            <p-picklist [source]="sourceProducts()" [target]="targetProducts()" [dragdrop]="true" [responsive]="true" breakpoint="1400px">
+            <ark-picklist [source]="sourceProducts()" [target]="targetProducts()" [dragdrop]="true" [responsive]="true" breakpoint="1400px">
                 <ng-template let-item #item>
                     {{ item.name }}
                 </ng-template>
-            </p-picklist>
+            </ark-picklist>
         </div>
         <app-code [extFiles]="['Product']"></app-code>
     `

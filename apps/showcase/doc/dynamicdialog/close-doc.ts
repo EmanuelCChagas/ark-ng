@@ -1,8 +1,8 @@
 import { Code } from '@/domain/code';
 import { Product } from '@/domain/product';
 import { Component } from '@angular/core';
-import { MessageService } from 'primeng/api';
-import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
+import { MessageService } from 'ark-ng/api';
+import { DialogService, DynamicDialogRef } from 'ark-ng/dynamicdialog';
 import { ProductListDemo } from './productlistdemo';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
@@ -49,17 +49,17 @@ export class CloseDoc {
     code: Code = {
         typescript: `
 import { Component, Input } from '@angular/core';
-import { MessageService } from 'primeng/api';
-import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
+import { MessageService } from 'ark-ng/api';
+import { DialogService, DynamicDialogRef } from 'ark-ng/dynamicdialog';
 import { Product } from '@/domain/product';
 import { ProductListDemo } from './productlistdemo';
-import { ButtonModule } from 'primeng/button';
-import { ToastModule } from 'primeng/toast';
+import { ButtonModule } from 'ark-ng/button';
+import { ToastModule } from 'ark-ng/toast';
 
 @Component({
     template: \`
-        <p-toast />
-        <p-button (click)="show()" label="Show" />
+        <ark-toast />
+        <ark-button (click)="show()" label="Show" />
     \`,
     imports: [ButtonModule, ToastModule],
     providers: [DialogService, MessageService]

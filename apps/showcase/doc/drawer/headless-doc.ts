@@ -1,13 +1,13 @@
 import { Component, ViewChild } from '@angular/core';
-import { Drawer } from 'primeng/drawer';
+import { Drawer } from 'ark-ng/drawer';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
-import { DrawerModule } from 'primeng/drawer';
-import { ButtonModule } from 'primeng/button';
+import { DrawerModule } from 'ark-ng/drawer';
+import { ButtonModule } from 'ark-ng/button';
 import { FormsModule } from '@angular/forms';
-import { AvatarModule } from 'primeng/avatar';
-import { RippleModule } from 'primeng/ripple';
-import { StyleClassModule } from 'primeng/styleclass';
+import { AvatarModule } from 'ark-ng/avatar';
+import { RippleModule } from 'ark-ng/ripple';
+import { StyleClassModule } from 'ark-ng/styleclass';
 
 @Component({
     selector: 'headless-doc',
@@ -18,18 +18,18 @@ import { StyleClassModule } from 'primeng/styleclass';
             <p><i>Headless</i> mode allows you to customize the entire user interface instead of the default elements.</p>
         </app-docsectiontext>
         <div class="card flex justify-center">
-            <p-drawer #drawerRef [(visible)]="visible">
+            <ark-drawer #drawerRef [(visible)]="visible">
                 <ng-template #headless>
                     <div class="flex flex-col h-full">
                         <div class="flex items-center justify-between px-6 pt-4 shrink-0">
                             <span class="inline-flex items-center gap-2">
                                 <svg width="31" height="33" viewBox="0 0 31 33" fill="none" xmlns="http://www.w3.org/2000/svg" class="block mx-auto">
-                                    <path d="M15.1934 0V0V0L0.0391235 5.38288L2.35052 25.3417L15.1934 32.427V32.427V32.427L28.0364 25.3417L30.3478 5.38288L15.1934 0Z" fill="var(--p-primary-color)" />
+                                    <path d="M15.1934 0V0V0L0.0391235 5.38288L2.35052 25.3417L15.1934 32.427V32.427V32.427L28.0364 25.3417L30.3478 5.38288L15.1934 0Z" fill="var(--ark-primary-color)" />
                                     <mask id="mask0_1_52" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="31" height="33">
                                         <path d="M15.1934 0V0V0L0.0391235 5.38288L2.35052 25.3417L15.1934 32.427V32.427V32.427L28.0364 25.3417L30.3478 5.38288L15.1934 0Z" fill="var(--ground-background)" />
                                     </mask>
                                     <g mask="url(#mask0_1_52)">
-                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M15.1935 0V3.5994V3.58318V20.0075V20.0075V32.427V32.427L28.0364 25.3417L30.3478 5.38288L15.1935 0Z" fill="var(--p-primary-color)" />
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M15.1935 0V3.5994V3.58318V20.0075V20.0075V32.427V32.427L28.0364 25.3417L30.3478 5.38288L15.1935 0Z" fill="var(--ark-primary-color)" />
                                     </g>
                                     <path d="M19.6399 15.3776L18.1861 15.0547L19.3169 16.6695V21.6755L23.1938 18.4458V12.9554L21.4169 13.6013L19.6399 15.3776Z" fill="var(--ground-background)" />
                                     <path d="M10.5936 15.3776L12.0474 15.0547L10.9166 16.6695V21.6755L7.03966 18.4458V12.9554L8.81661 13.6013L10.5936 15.3776Z" fill="var(--ground-background)" />
@@ -55,46 +55,46 @@ import { StyleClassModule } from 'primeng/styleclass';
                                 <span class="font-semibold text-2xl text-primary">Your Logo</span>
                             </span>
                             <span>
-                                <p-button type="button" (click)="closeCallback($event)" icon="pi pi-times" rounded="true" outlined="true" styleClass="h-8 w-8"></p-button>
+                                <ark-button type="button" (click)="closeCallback($event)" icon="pi pi-times" rounded="true" outlined="true" styleClass="h-8 w-8"></ark-button>
                             </span>
                         </div>
                         <div class="overflow-y-auto">
                             <ul class="list-none p-4 m-0">
                                 <li>
                                     <div
-                                        pRipple
-                                        pStyleClass="@next"
+                                        arkRipple
+                                        arkStyleClass="@next"
                                         enterFromClass="hidden"
                                         enterActiveClass="animate-slidedown"
                                         leaveToClass="hidden"
                                         leaveActiveClass="animate-slideup"
-                                        class="p-4 flex items-center justify-between text-surface-600 dark:text-surface-200 cursor-pointer p-ripple"
+                                        class="p-4 flex items-center justify-between text-surface-600 dark:text-surface-200 cursor-pointer ark-ripple"
                                     >
                                         <span class="font-medium">FAVORITES</span>
                                         <i class="pi pi-chevron-down"></i>
                                     </div>
                                     <ul class="list-none p-0 m-0 overflow-hidden">
                                         <li>
-                                            <a pRipple class="flex items-center cursor-pointer p-4 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors p-ripple">
+                                            <a arkRipple class="flex items-center cursor-pointer p-4 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors ark-ripple">
                                                 <i class="pi pi-home mr-2"></i>
                                                 <span class="font-medium">Dashboard</span>
                                             </a>
                                         </li>
                                         <li>
-                                            <a pRipple class="flex items-center cursor-pointer p-4 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors p-ripple">
+                                            <a arkRipple class="flex items-center cursor-pointer p-4 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors ark-ripple">
                                                 <i class="pi pi-bookmark mr-2"></i>
                                                 <span class="font-medium">Bookmarks</span>
                                             </a>
                                         </li>
                                         <li>
                                             <a
-                                                pRipple
-                                                pStyleClass="@next"
+                                                arkRipple
+                                                arkStyleClass="@next"
                                                 enterFromClass="hidden"
                                                 enterActiveClass="animate-slidedown"
                                                 leaveToClass="hidden"
                                                 leaveActiveClass="animate-slideup"
-                                                class="flex items-center cursor-pointer p-4 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors p-ripple"
+                                                class="flex items-center cursor-pointer p-4 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors ark-ripple"
                                             >
                                                 <i class="pi pi-chart-line mr-2"></i>
                                                 <span class="font-medium">Reports</span>
@@ -103,13 +103,13 @@ import { StyleClassModule } from 'primeng/styleclass';
                                             <ul class="list-none py-0 pl-4 pr-0 m-0 hidden overflow-y-hidden transition-all duration-[400ms] ease-in-out">
                                                 <li>
                                                     <a
-                                                        pRipple
-                                                        pStyleClass="@next"
+                                                        arkRipple
+                                                        arkStyleClass="@next"
                                                         enterFromClass="hidden"
                                                         enterActiveClass="animate-slidedown"
                                                         leaveToClass="hidden"
                                                         leaveActiveClass="animate-slideup"
-                                                        class="flex items-center cursor-pointer p-4 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors p-ripple"
+                                                        class="flex items-center cursor-pointer p-4 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors ark-ripple"
                                                     >
                                                         <i class="pi pi-chart-line mr-2"></i>
                                                         <span class="font-medium">Revenue</span>
@@ -118,8 +118,8 @@ import { StyleClassModule } from 'primeng/styleclass';
                                                     <ul class="list-none py-0 pl-4 pr-0 m-0 hidden overflow-y-hidden transition-all duration-[400ms] ease-in-out">
                                                         <li>
                                                             <a
-                                                                pRipple
-                                                                class="flex items-center cursor-pointer p-4 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors p-ripple"
+                                                                arkRipple
+                                                                class="flex items-center cursor-pointer p-4 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors ark-ripple"
                                                             >
                                                                 <i class="pi pi-table mr-2"></i>
                                                                 <span class="font-medium">View</span>
@@ -127,8 +127,8 @@ import { StyleClassModule } from 'primeng/styleclass';
                                                         </li>
                                                         <li>
                                                             <a
-                                                                pRipple
-                                                                class="flex items-center cursor-pointer p-4 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors p-ripple"
+                                                                arkRipple
+                                                                class="flex items-center cursor-pointer p-4 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors ark-ripple"
                                                             >
                                                                 <i class="pi pi-search mr-2"></i>
                                                                 <span class="font-medium">Search</span>
@@ -137,7 +137,7 @@ import { StyleClassModule } from 'primeng/styleclass';
                                                     </ul>
                                                 </li>
                                                 <li>
-                                                    <a pRipple class="flex items-center cursor-pointer p-4 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors p-ripple">
+                                                    <a arkRipple class="flex items-center cursor-pointer p-4 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors ark-ripple">
                                                         <i class="pi pi-chart-line mr-2"></i>
                                                         <span class="font-medium">Expenses</span>
                                                     </a>
@@ -145,26 +145,26 @@ import { StyleClassModule } from 'primeng/styleclass';
                                             </ul>
                                         </li>
                                         <li>
-                                            <a pRipple class="flex items-center cursor-pointer p-4 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors p-ripple">
+                                            <a arkRipple class="flex items-center cursor-pointer p-4 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors ark-ripple">
                                                 <i class="pi pi-users mr-2"></i>
                                                 <span class="font-medium">Team</span>
                                             </a>
                                         </li>
                                         <li>
-                                            <a pRipple class="flex items-center cursor-pointer p-4 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors p-ripple">
+                                            <a arkRipple class="flex items-center cursor-pointer p-4 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors ark-ripple">
                                                 <i class="pi pi-comments mr-2"></i>
                                                 <span class="font-medium">Messages</span>
                                                 <span class="inline-flex items-center justify-center ml-auto bg-primary text-primary-contrast rounded-full" style="min-width: 1.5rem; height: 1.5rem">3</span>
                                             </a>
                                         </li>
                                         <li>
-                                            <a pRipple class="flex items-center cursor-pointer p-4 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors p-ripple">
+                                            <a arkRipple class="flex items-center cursor-pointer p-4 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors ark-ripple">
                                                 <i class="pi pi-calendar mr-2"></i>
                                                 <span class="font-medium">Calendar</span>
                                             </a>
                                         </li>
                                         <li>
-                                            <a pRipple class="flex items-center cursor-pointer p-4 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors p-ripple">
+                                            <a arkRipple class="flex items-center cursor-pointer p-4 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors ark-ripple">
                                                 <i class="pi pi-cog mr-2"></i>
                                                 <span class="font-medium">Settings</span>
                                             </a>
@@ -175,32 +175,32 @@ import { StyleClassModule } from 'primeng/styleclass';
                             <ul class="list-none p-4 m-0">
                                 <li>
                                     <div
-                                        pRipple
-                                        pStyleClass="@next"
+                                        arkRipple
+                                        arkStyleClass="@next"
                                         enterFromClass="hidden"
                                         enterActiveClass="animate-slidedown"
                                         leaveToClass="hidden"
                                         leaveActiveClass="animate-slideup"
-                                        class="p-4 flex items-center justify-between text-surface-600 dark:text-surface-200 cursor-pointer p-ripple"
+                                        class="p-4 flex items-center justify-between text-surface-600 dark:text-surface-200 cursor-pointer ark-ripple"
                                     >
                                         <span class="font-medium">APPLICATION</span>
                                         <i class="pi pi-chevron-down"></i>
                                     </div>
                                     <ul class="list-none p-0 m-0 overflow-hidden">
                                         <li>
-                                            <a pRipple class="flex items-center cursor-pointer p-4 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors p-ripple">
+                                            <a arkRipple class="flex items-center cursor-pointer p-4 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors ark-ripple">
                                                 <i class="pi pi-folder mr-2"></i>
                                                 <span class="font-medium">Projects</span>
                                             </a>
                                         </li>
                                         <li>
-                                            <a pRipple class="flex items-center cursor-pointer p-4 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors p-ripple">
+                                            <a arkRipple class="flex items-center cursor-pointer p-4 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors ark-ripple">
                                                 <i class="pi pi-chart-bar mr-2"></i>
                                                 <span class="font-medium">Performance</span>
                                             </a>
                                         </li>
                                         <li>
-                                            <a pRipple class="flex items-center cursor-pointer p-4 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors p-ripple">
+                                            <a arkRipple class="flex items-center cursor-pointer p-4 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors ark-ripple">
                                                 <i class="pi pi-cog mr-2"></i>
                                                 <span class="font-medium">Settings</span>
                                             </a>
@@ -211,15 +211,15 @@ import { StyleClassModule } from 'primeng/styleclass';
                         </div>
                         <div class="mt-auto">
                             <hr class="mb-4 mx-4 border-t border-0 border-surface" />
-                            <a pRipple class="m-4 flex items-center cursor-pointer p-4 gap-2 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors p-ripple">
-                                <p-avatar image="https://primefaces.org/cdn/primeng/images/demo/avatar/amyelsner.png" shape="circle" />
+                            <a arkRipple class="m-4 flex items-center cursor-pointer p-4 gap-2 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors ark-ripple">
+                                <ark-avatar image="https://primefaces.org/cdn/primeng/images/demo/avatar/amyelsner.png" shape="circle" />
                                 <span class="font-bold">Amy Elsner</span>
                             </a>
                         </div>
                     </div>
                 </ng-template>
-            </p-drawer>
-            <p-button (click)="visible = true" icon="pi pi-bars" />
+            </ark-drawer>
+            <ark-button (click)="visible = true" icon="pi pi-bars" />
         </div>
         <app-code></app-code>
     `

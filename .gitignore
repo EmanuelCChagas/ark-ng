@@ -49,5 +49,5 @@ api-generator/themedoc.json
 .vercel
 .nx
 
-# primeng packages
-packages/primeng/src/package.json
+# ark-ng packages
+packages/ark-ng/src/package.json

@@ -1,7 +1,7 @@
 import { AppDocPtViewer, getPTOptions } from '@/components/doc/app.docptviewer';
 import { CommonModule } from '@angular/common';
 import { Component, signal } from '@angular/core';
-import { TimelineModule } from 'primeng/timeline';
+import { TimelineModule } from 'ark-ng/timeline';
 
 @Component({
     selector: 'timeline-pt-viewer',
@@ -9,11 +9,11 @@ import { TimelineModule } from 'primeng/timeline';
     imports: [CommonModule, AppDocPtViewer, TimelineModule],
     template: `
         <app-docptviewer [docs]="docs">
-            <p-timeline [value]="events()">
+            <ark-timeline [value]="events()">
                 <ng-template #content let-event>
                     {{ event.status }}
                 </ng-template>
-            </p-timeline>
+            </ark-timeline>
         </app-docptviewer>
     `
 })

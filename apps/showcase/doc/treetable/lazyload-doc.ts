@@ -3,8 +3,8 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { NodeService } from '@/service/nodeservice';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit } from '@angular/core';
-import { TreeNode } from 'primeng/api';
-import { TreeTableModule } from 'primeng/treetable';
+import { TreeNode } from 'ark-ng/api';
+import { TreeTableModule } from 'ark-ng/treetable';
 
 interface Column {
     field: string;
@@ -28,7 +28,7 @@ interface Column {
             <p>In addition, only the root elements should be loaded, children can be loaded on demand using <i>onNodeExpand</i> callback.</p>
         </app-docsectiontext>
         <div class="card">
-            <p-treetable
+            <ark-treetable
                 [value]="files"
                 [columns]="cols"
                 [paginator]="true"
@@ -56,7 +56,7 @@ interface Column {
                             <td>
                                 @if (first) {
                                     <div class="flex items-center gap-2">
-                                        <p-treetable-toggler [rowNode]="rowNode"></p-treetable-toggler>
+                                        <ark-treetable-toggler [rowNode]="rowNode"></ark-treetable-toggler>
                                         <span>{{ rowData[col.field] }}</span>
                                     </div>
                                 } @else {
@@ -66,7 +66,7 @@ interface Column {
                         }
                     </tr>
                 </ng-template>
-            </p-treetable>
+            </ark-treetable>
         </div>
         <app-code></app-code>
     `,

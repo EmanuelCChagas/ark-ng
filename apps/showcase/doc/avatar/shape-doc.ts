@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { AppCode } from '@/components/doc/app.code';
-import { AvatarModule } from 'primeng/avatar';
+import { AvatarModule } from 'ark-ng/avatar';
 
 @Component({
     selector: 'shape-doc',
@@ -12,8 +12,8 @@ import { AvatarModule } from 'primeng/avatar';
             <p>Avatar comes in two different styles specified with the <i>shape</i> property, <i>square</i> is the default and <i>circle</i> is the alternative.</p>
         </app-docsectiontext>
         <div class="card flex justify-center gap-2">
-            <p-avatar label="P" shape="circle" />
-            <p-avatar label="T" />
+            <ark-avatar label="P" shape="circle" />
+            <ark-avatar label="T" />
         </div>
         <app-code></app-code>
     `

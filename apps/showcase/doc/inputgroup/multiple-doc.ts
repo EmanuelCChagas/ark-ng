@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
-import { InputGroupModule } from 'primeng/inputgroup';
-import { InputGroupAddonModule } from 'primeng/inputgroupaddon';
-import { InputTextModule } from 'primeng/inputtext';
+import { InputGroupModule } from 'ark-ng/inputgroup';
+import { InputGroupAddonModule } from 'ark-ng/inputgroupaddon';
+import { InputTextModule } from 'ark-ng/inputtext';
 import { AppCodeModule } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 
@@ -14,17 +14,17 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             <p>Multiple add-ons can be placed inside the same group.</p>
         </app-docsectiontext>
         <div class="card flex justify-center">
-            <p-inputgroup class="w-full md:!w-[30rem]">
-                <p-inputgroup-addon>
+            <ark-inputgroup class="w-full md:!w-[30rem]">
+                <ark-inputgroup-addon>
                     <i class="pi pi-clock"></i>
-                </p-inputgroup-addon>
-                <p-inputgroup-addon>
+                </ark-inputgroup-addon>
+                <ark-inputgroup-addon>
                     <i class="pi pi-star-fill"></i>
-                </p-inputgroup-addon>
-                <input type="text" pInputText placeholder="Price" />
-                <p-inputgroup-addon>$</p-inputgroup-addon>
-                <p-inputgroup-addon>.00</p-inputgroup-addon>
-            </p-inputgroup>
+                </ark-inputgroup-addon>
+                <input type="text" arkInputText placeholder="Price" />
+                <ark-inputgroup-addon>$</ark-inputgroup-addon>
+                <ark-inputgroup-addon>.00</ark-inputgroup-addon>
+            </ark-inputgroup>
         </div>
         <app-code></app-code>
     `

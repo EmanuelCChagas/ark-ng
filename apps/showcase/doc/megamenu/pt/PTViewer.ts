@@ -1,7 +1,7 @@
 import { AppDocPtViewer, getPTOptions } from '@/components/doc/app.docptviewer';
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { MegaMenuModule } from 'primeng/megamenu';
+import { MegaMenuModule } from 'ark-ng/megamenu';
 
 @Component({
     selector: 'megamenu-pt-viewer',
@@ -9,7 +9,7 @@ import { MegaMenuModule } from 'primeng/megamenu';
     imports: [CommonModule, AppDocPtViewer, MegaMenuModule],
     template: `
         <app-docptviewer [docs]="docs">
-            <p-megamenu [model]="items" />
+            <ark-megamenu [model]="items" />
         </app-docptviewer>
     `
 })

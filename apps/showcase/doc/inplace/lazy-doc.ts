@@ -1,8 +1,8 @@
 import { Product } from '@/domain/product';
 import { ProductService } from '@/service/productservice';
 import { Component } from '@angular/core';
-import { InplaceModule } from 'primeng/inplace';
-import { TableModule } from 'primeng/table';
+import { InplaceModule } from 'ark-ng/inplace';
+import { TableModule } from 'ark-ng/table';
 import { AppCodeModule } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 
@@ -15,12 +15,12 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             <p>Using the <i>onActivate</i> event, data can be loaded in a lazy manner before displaying it in a table.</p>
         </app-docsectiontext>
         <div class="card">
-            <p-inplace (onActivate)="loadData()">
+            <ark-inplace (onActivate)="loadData()">
                 <ng-template #display>
                     <span>View Data</span>
                 </ng-template>
                 <ng-template #content>
-                    <p-table [value]="products" responsiveLayout="scroll">
+                    <ark-table [value]="products" responsiveLayout="scroll">
                         <ng-template #header>
                             <tr>
                                 <th>Code</th>
@@ -37,9 +37,9 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                                 <td>{{ product.quantity }}</td>
                             </tr>
                         </ng-template>
-                    </p-table>
+                    </ark-table>
                 </ng-template>
-            </p-inplace>
+            </ark-inplace>
         </div>
         <app-code></app-code>
     `

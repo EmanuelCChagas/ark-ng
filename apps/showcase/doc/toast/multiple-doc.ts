@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
-import { MessageService } from 'primeng/api';
+import { MessageService } from 'ark-ng/api';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { AppCode } from '@/components/doc/app.code';
-import { ToastModule } from 'primeng/toast';
-import { ButtonModule } from 'primeng/button';
-import { Ripple } from 'primeng/ripple';
+import { ToastModule } from 'ark-ng/toast';
+import { ButtonModule } from 'ark-ng/button';
+import { Ripple } from 'ark-ng/ripple';
 
 @Component({
     selector: 'multiple-doc',
@@ -15,8 +15,8 @@ import { Ripple } from 'primeng/ripple';
             <p>Multiple toasts are displayed by passing an array to the <i>showAll</i> method of the <i>messageService</i>.</p>
         </app-docsectiontext>
         <div class="card flex justify-center">
-            <p-toast />
-            <p-button pRipple (click)="show()" label="Multiple" severity="warn" />
+            <ark-toast />
+            <ark-button arkRipple (click)="show()" label="Multiple" severity="warn" />
         </div>
         <app-code></app-code>
     `,

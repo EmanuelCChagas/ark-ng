@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { MenuItem } from 'primeng/api';
-import { MenubarModule } from 'primeng/menubar';
+import { MenuItem } from 'ark-ng/api';
+import { MenubarModule } from 'ark-ng/menubar';
 import { AppCodeModule } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 
@@ -13,7 +13,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             <p>Menubar requires nested menuitems as its model.</p>
         </app-docsectiontext>
         <div class="card">
-            <p-menubar [model]="items" />
+            <ark-menubar [model]="items" />
         </div>
         <app-code></app-code>
     `

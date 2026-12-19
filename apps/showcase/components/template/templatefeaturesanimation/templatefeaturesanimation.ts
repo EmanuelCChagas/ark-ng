@@ -1,7 +1,7 @@
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, Inject, Input, PLATFORM_ID, ViewEncapsulation } from '@angular/core';
 import { TemplateFeaturesAnimationInline } from './templatefeaturesanimationinline';
-import { AnimateOnScrollModule } from 'primeng/animateonscroll';
+import { AnimateOnScrollModule } from 'ark-ng/animateonscroll';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 @Component({
     selector: 'template-features-animation',
@@ -14,7 +14,7 @@ import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
                     {{ title }}
                 </h2>
             </ng-container>
-            <div pAnimateOnScroll enterClass="animate-fadein" class="flex flex-col-reverse lg:flex-row items-start gap-10 w-full max-w-2xl lg:max-w-6xl mx-auto p-4 lg:p-7 rounded-3xl border border-surface animate-duration-500">
+            <div arkAnimateOnScroll enterClass="animate-fadein" class="flex flex-col-reverse lg:flex-row items-start gap-10 w-full max-w-2xl lg:max-w-6xl mx-auto p-4 lg:p-7 rounded-3xl border border-surface animate-duration-500">
                 <div class="flex flex-col gap-4 flex-1">
                     <div
                         *ngFor="let data of featuresData; let i = index"
@@ -27,7 +27,7 @@ import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
                         (click)="handleClick(data.id)"
                     >
                         <div class="template-features-animation-card-order w-14 h-full -mt-1 relative transition-all">
-                            <div class="text-[2.5rem] font-bold absolute top-0 left-0 text-primary-400 [-webkit-text-stroke:1.2px_var(--p-primary-400)]">
+                            <div class="text-[2.5rem] font-bold absolute top-0 left-0 text-primary-400 [-webkit-text-stroke:1.2px_var(--ark-primary-400)]">
                                 {{ (i + 1).toLocaleString('en-US', { minimumIntegerDigits: 2, useGrouping: false }) }}
                             </div>
                             <div

@@ -2,7 +2,7 @@ import { AppDocPtViewer, getPTOptions } from '@/components/doc/app.docptviewer';
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { KnobModule } from 'primeng/knob';
+import { KnobModule } from 'ark-ng/knob';
 
 @Component({
     selector: 'knob-pt-viewer',
@@ -10,7 +10,7 @@ import { KnobModule } from 'primeng/knob';
     imports: [CommonModule, AppDocPtViewer, KnobModule, FormsModule],
     template: `
         <app-docptviewer [docs]="docs">
-            <p-knob [(ngModel)]="value"></p-knob>
+            <ark-knob [(ngModel)]="value"></ark-knob>
         </app-docptviewer>
     `
 })

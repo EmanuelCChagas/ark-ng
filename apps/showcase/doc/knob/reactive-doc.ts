@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { KnobModule } from 'primeng/knob';
-import { ButtonModule } from 'primeng/button';
+import { KnobModule } from 'ark-ng/knob';
+import { ButtonModule } from 'ark-ng/button';
 import { AppCodeModule } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 
@@ -14,10 +14,10 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             <p>Knob can be controlled with custom controls as well.</p>
         </app-docsectiontext>
         <div class="card flex flex-col items-center gap-2">
-            <p-knob [(ngModel)]="value" size="150" readonly="true" />
+            <ark-knob [(ngModel)]="value" size="150" readonly="true" />
             <div class="flex gap-2">
-                <p-button icon="pi pi-plus" (click)="value = value + 1" [disabled]="value >= 100" />
-                <p-button icon="pi pi-minus" (click)="value = value - 1" [disabled]="value <= 0" />
+                <ark-button icon="pi pi-plus" (click)="value = value + 1" [disabled]="value >= 100" />
+                <ark-button icon="pi pi-minus" (click)="value = value - 1" [disabled]="value <= 0" />
             </div>
         </div>
         <app-code></app-code>

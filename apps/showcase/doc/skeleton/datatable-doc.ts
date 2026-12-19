@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { AppCode } from '@/components/doc/app.code';
-import { SkeletonModule } from 'primeng/skeleton';
-import { TableModule } from 'primeng/table';
+import { SkeletonModule } from 'ark-ng/skeleton';
+import { TableModule } from 'ark-ng/table';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -14,7 +14,7 @@ import { CommonModule } from '@angular/common';
             <p>Sample DataTable implementation using different Skeleton components and Tailwind CSS utilities.</p>
         </app-docsectiontext>
         <div class="card">
-            <p-table [value]="products" [tableStyle]="{ 'min-width': '50rem' }">
+            <ark-table [value]="products" [tableStyle]="{ 'min-width': '50rem' }">
                 <ng-template #header>
                     <tr>
                         <th>Code</th>
@@ -25,13 +25,13 @@ import { CommonModule } from '@angular/common';
                 </ng-template>
                 <ng-template #body let-product>
                     <tr>
-                        <td><p-skeleton /></td>
-                        <td><p-skeleton /></td>
-                        <td><p-skeleton /></td>
-                        <td><p-skeleton /></td>
+                        <td><ark-skeleton /></td>
+                        <td><ark-skeleton /></td>
+                        <td><ark-skeleton /></td>
+                        <td><ark-skeleton /></td>
                     </tr>
                 </ng-template>
-            </p-table>
+            </ark-table>
         </div>
         <app-code></app-code>
     `

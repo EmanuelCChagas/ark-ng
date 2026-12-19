@@ -37,20 +37,20 @@ import { Component } from '@angular/core';
 })
 export class OverrideDoc {
     code1 = {
-        html: `<input pInputText placeholder="Overriden" class="p-8!" />`
+        html: `<input arkInputText placeholder="Overriden" class="p-8!" />`
     };
 
     code2 = {
-        html: `<input pInputText placeholder="Overriden" class="!p-8" />`
+        html: `<input arkInputText placeholder="Overriden" class="!p-8" />`
     };
 
     code3 = {
-        typescript: `providePrimeNG({
+        typescript: `provideArkNG({
     theme: {
-        preset: Aura,
+        preset: ArkTheme,
         options: {
             cssLayer: {
-                name: 'primeng',
+                name: 'ark-ng',
                 order: 'theme, base, primeng'
             }
         }
@@ -60,16 +60,16 @@ export class OverrideDoc {
 
     code4 = {
         typescript: `@import "tailwindcss";
-@import "tailwindcss-primeui";`
+@import "ark-ng/tailwind";`
     };
 
     code5 = {
-        typescript: `providePrimeNG({
+        typescript: `provideArkNG({
     theme: {
-        preset: Aura,
+        preset: ArkTheme,
         options: {
             cssLayer: {
-                name: 'primeng',
+                name: 'ark-ng',
                 order: 'tailwind-base, primeng, tailwind-utilities'
             }
         }

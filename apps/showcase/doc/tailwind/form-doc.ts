@@ -3,10 +3,10 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { DatePickerModule } from 'primeng/datepicker';
-import { InputTextModule } from 'primeng/inputtext';
-import { SelectModule } from 'primeng/select';
-import { TextareaModule } from 'primeng/textarea';
+import { DatePickerModule } from 'ark-ng/datepicker';
+import { InputTextModule } from 'ark-ng/inputtext';
+import { SelectModule } from 'ark-ng/select';
+import { TextareaModule } from 'ark-ng/textarea';
 
 @Component({
     selector: 'form-doc',
@@ -21,39 +21,39 @@ import { TextareaModule } from 'primeng/textarea';
                 <div class="flex flex-col sm:flex-row sm:items-center gap-6">
                     <div class="flex-auto">
                         <label for="firstname" class="block font-semibold mb-2">Firstname</label>
-                        <input type="text" pInputText id="firstname" class="w-full" />
+                        <input type="text" arkInputText id="firstname" class="w-full" />
                     </div>
                     <div class="flex-auto">
                         <label for="lastname" class="block font-semibold mb-2">Lastname</label>
-                        <input type="text" pInputText id="lastname" class="w-full" />
+                        <input type="text" arkInputText id="lastname" class="w-full" />
                     </div>
                 </div>
                 <div class="flex flex-col sm:flex-row sm:items-center gap-6">
                     <div class="flex-1">
                         <label for="date" class="block font-semibold mb-2">Date</label>
-                        <p-datepicker inputId="date" class="w-full" />
+                        <ark-datepicker inputId="date" class="w-full" />
                     </div>
                     <div class="flex-1">
                         <label for="country" class="block font-semibold mb-2">Country</label>
-                        <p-select [options]="countries" [(ngModel)]="selectedCountry" optionLabel="name" [showClear]="true" placeholder="Select a Country">
-                            <ng-template pTemplate="selectedItem">
+                        <ark-select [options]="countries" [(ngModel)]="selectedCountry" optionLabel="name" [showClear]="true" placeholder="Select a Country">
+                            <ng-template arkTemplate="selectedItem">
                                 <div class="flex items-center gap-2" *ngIf="selectedCountry">
                                     <img src="https://primefaces.org/cdn/primeng/images/demo/flag/flag_placeholder.png" [class]="'flag flag-' + selectedCountry.code.toLowerCase()" style="width: 18px" />
                                     <div>{{ selectedCountry.name }}</div>
                                 </div>
                             </ng-template>
-                            <ng-template let-country pTemplate="item">
+                            <ng-template let-country arkTemplate="item">
                                 <div class="flex items-center gap-2">
                                     <img src="https://primefaces.org/cdn/primeng/images/demo/flag/flag_placeholder.png" [class]="'flag flag-' + country.code.toLowerCase()" style="width: 18px" />
                                     <div>{{ country.name }}</div>
                                 </div>
                             </ng-template>
-                        </p-select>
+                        </ark-select>
                     </div>
                 </div>
                 <div class="flex-auto">
                     <label for="message" class="block font-semibold mb-2">Message</label>
-                    <textarea pTextarea id="message" class="w-full" rows="4"></textarea>
+                    <textarea arkTextarea id="message" class="w-full" rows="4"></textarea>
                 </div>
             </div>
         </div>

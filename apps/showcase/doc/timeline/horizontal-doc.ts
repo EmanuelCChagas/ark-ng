@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
-import { TimelineModule } from 'primeng/timeline';
+import { TimelineModule } from 'ark-ng/timeline';
 
 @Component({
     selector: 'horizontal-doc',
@@ -12,22 +12,22 @@ import { TimelineModule } from 'primeng/timeline';
             <p>TimeLine orientation is controlled with the <i>layout</i> property, default is <i>vertical</i> having <i>horizontal</i> as the alternative.</p>
         </app-docsectiontext>
         <div class="card flex flex-col gap-4">
-            <p-timeline [value]="events" layout="horizontal" align="top">
+            <ark-timeline [value]="events" layout="horizontal" align="top">
                 <ng-template #content let-event>
                     {{ event }}
                 </ng-template>
-            </p-timeline>
-            <p-timeline [value]="events" layout="horizontal" align="bottom">
+            </ark-timeline>
+            <ark-timeline [value]="events" layout="horizontal" align="bottom">
                 <ng-template #content let-event>
                     {{ event }}
                 </ng-template>
-            </p-timeline>
-            <p-timeline [value]="events" layout="horizontal" align="alternate">
+            </ark-timeline>
+            <ark-timeline [value]="events" layout="horizontal" align="alternate">
                 <ng-template #content let-event>
                     {{ event }}
                 </ng-template>
                 <ng-template #opposite let-event><span>&nbsp;</span></ng-template>
-            </p-timeline>
+            </ark-timeline>
         </div>
         <app-code></app-code>
     `

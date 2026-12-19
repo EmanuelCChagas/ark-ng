@@ -2,8 +2,8 @@ import { AppDocPtViewer, getPTOptions } from '@/components/doc/app.docptviewer';
 import { NodeService } from '@/service/nodeservice';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectorRef, Component } from '@angular/core';
-import { TreeNode } from 'primeng/api';
-import { TreeTableModule } from 'primeng/treetable';
+import { TreeNode } from 'ark-ng/api';
+import { TreeTableModule } from 'ark-ng/treetable';
 
 @Component({
     selector: 'treetable-pt-viewer',
@@ -11,7 +11,7 @@ import { TreeTableModule } from 'primeng/treetable';
     imports: [CommonModule, AppDocPtViewer, TreeTableModule],
     template: `
         <app-docptviewer [docs]="docs">
-            <p-treetable [value]="nodes" [tableStyle]="{ 'min-width': '50rem' }">
+            <ark-treetable [value]="nodes" [tableStyle]="{ 'min-width': '50rem' }">
                 <ng-template #header>
                     <tr>
                         <th>Name</th>
@@ -22,14 +22,14 @@ import { TreeTableModule } from 'primeng/treetable';
                 <ng-template #body let-rowNode let-rowData="rowData">
                     <tr [ttRow]="rowNode">
                         <td>
-                            <p-treetable-toggler [rowNode]="rowNode" />
+                            <ark-treetable-toggler [rowNode]="rowNode" />
                             {{ rowData.name }}
                         </td>
                         <td>{{ rowData.size }}</td>
                         <td>{{ rowData.type }}</td>
                     </tr>
                 </ng-template>
-            </p-treetable>
+            </ark-treetable>
         </app-docptviewer>
     `
 })

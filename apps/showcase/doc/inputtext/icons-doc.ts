@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { InputTextModule } from 'primeng/inputtext';
+import { InputTextModule } from 'ark-ng/inputtext';
 import { AppCodeModule } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 
@@ -12,18 +12,18 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
         <app-docsectiontext>
             <p>
                 Icons can be placed inside an input element by wrapping both the input and the icon with an element that has either
-                <i>.p-input-icon-left</i> or <i>p-input-icon-right</i> class.
+                <i>.ark-input-icon-left</i> or <i>ark-input-icon-right</i> class.
             </p>
         </app-docsectiontext>
         <div class="card flex flex-wrap justify-center gap-4">
-            <span class="p-input-icon-left">
+            <span class="ark-input-icon-left">
                 <i class="pi pi-search"></i>
-                <input type="text" pInputText [(ngModel)]="value" />
+                <input type="text" arkInputText [(ngModel)]="value" />
             </span>
 
-            <span class="p-input-icon-right">
+            <span class="ark-input-icon-right">
                 <i class="pi pi-spin pi-spinner"></i>
-                <input type="text" pInputText [(ngModel)]="value2" />
+                <input type="text" arkInputText [(ngModel)]="value2" />
             </span>
         </div>
         <app-code></app-code>

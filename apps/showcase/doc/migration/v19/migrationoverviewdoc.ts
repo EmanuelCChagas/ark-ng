@@ -19,7 +19,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             </p>
             <p>
                 Names of some of the components have been changed to more common alternatives for example, <i>Popover</i> replaced <i>OverlayPanel</i> and <i>InputSwitch</i> is now called <i>ToggleSwitch</i>. Each component has been reviewed for a
-                consistent naming between CSS class names and sections. An example would be the <i>option</i> element of a Select component that uses <i>p-select-option</i> for the class name.
+                consistent naming between CSS class names and sections. An example would be the <i>option</i> element of a Select component that uses <i>ark-select-option</i> for the class name.
             </p>
             <p>
                 Components have been utilized more within other components, for instance Dialog close button is not actually a PrimeNG button so that <i>closeButtonProps</i> can be used to enable the features of button like outlined, raised and more.

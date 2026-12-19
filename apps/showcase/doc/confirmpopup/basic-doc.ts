@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
-import { ConfirmationService, MessageService } from 'primeng/api';
-import { ConfirmPopupModule } from 'primeng/confirmpopup';
-import { ToastModule } from 'primeng/toast';
-import { ButtonModule } from 'primeng/button';
+import { ConfirmationService, MessageService } from 'ark-ng/api';
+import { ConfirmPopupModule } from 'ark-ng/confirmpopup';
+import { ToastModule } from 'ark-ng/toast';
+import { ButtonModule } from 'ark-ng/button';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 
@@ -12,13 +12,13 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
     imports: [ConfirmPopupModule, ToastModule, ButtonModule, AppCode, AppDocSectionText],
     template: `
         <app-docsectiontext>
-            <p>ConfirmPopup is defined using <i>p-confirmPopup</i> tag and an instance of <i>ConfirmationService</i> is required to display it bycalling confirm method.</p>
+            <p>ConfirmPopup is defined using <i>ark-confirmPopup</i> tag and an instance of <i>ConfirmationService</i> is required to display it bycalling confirm method.</p>
         </app-docsectiontext>
         <div class="card flex justify-center gap-2">
-            <p-toast />
-            <p-confirmpopup />
-            <p-button (onClick)="confirm1($event)" label="Save" [outlined]="true" />
-            <p-button (onClick)="confirm2($event)" label="Delete" severity="danger" [outlined]="true" />
+            <ark-toast />
+            <ark-confirmpopup />
+            <ark-button (onClick)="confirm1($event)" label="Save" [outlined]="true" />
+            <ark-button (onClick)="confirm2($event)" label="Delete" severity="danger" [outlined]="true" />
         </div>
         <app-code></app-code>
     `,

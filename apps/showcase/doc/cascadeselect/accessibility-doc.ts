@@ -127,8 +127,8 @@ export class AccessibilityDoc {
 
     code: Code = {
         html: `<span id="dd1">Options</span>
-<p-cascadeselect ariaLabelledBy="dd1"/>
+<ark-cascadeselect ariaLabelledBy="dd1"/>
 
-<p-cascadeselect ariaLabel="Options"/>`
+<ark-cascadeselect ariaLabel="Options"/>`
     };
 }

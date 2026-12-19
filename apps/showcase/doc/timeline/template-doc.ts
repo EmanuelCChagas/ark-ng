@@ -2,9 +2,9 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
-import { ButtonModule } from 'primeng/button';
-import { CardModule } from 'primeng/card';
-import { TimelineModule } from 'primeng/timeline';
+import { ButtonModule } from 'ark-ng/button';
+import { CardModule } from 'ark-ng/card';
+import { TimelineModule } from 'ark-ng/timeline';
 
 interface EventItem {
     status?: string;
@@ -23,23 +23,23 @@ interface EventItem {
             <p>Sample implementation with custom content and styled markers.</p>
         </app-docsectiontext>
         <div class="card">
-            <p-timeline [value]="events" align="alternate" class="customized-timeline">
+            <ark-timeline [value]="events" align="alternate" class="customized-timeline">
                 <ng-template #marker let-event>
                     <span class="flex w-8 h-8 items-center justify-center text-white rounded-full z-10 shadow-sm" [style]="{ 'background-color': event.color }">
                         <i [class]="event.icon"></i>
                     </span>
                 </ng-template>
                 <ng-template #content let-event>
-                    <p-card [header]="event.status" [subheader]="event.date">
+                    <ark-card [header]="event.status" [subheader]="event.date">
                         <img *ngIf="event.image" [src]="'https://primefaces.org/cdn/primeng/images/demo/product/' + event.image" [alt]="event.name" width="200" class="shadow" />
                         <p>
                             Lorem ipsum dolor sit amet, consectetur adipisicing elit. Inventore sed consequuntur error repudiandae numquam deserunt quisquam repellat libero asperiores earum nam nobis, culpa ratione quam perferendis esse, cupiditate
                             neque quas!
                         </p>
-                        <p-button label="Read more" [text]="true" />
-                    </p-card>
+                        <ark-button label="Read more" [text]="true" />
+                    </ark-card>
                 </ng-template>
-            </p-timeline>
+            </ark-timeline>
         </div>
         <app-code></app-code>
     `

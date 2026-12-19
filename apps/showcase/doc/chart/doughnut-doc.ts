@@ -4,7 +4,7 @@ import { isPlatformBrowser } from '@angular/common';
 import { ChangeDetectorRef, Component, effect, inject, OnInit, PLATFORM_ID } from '@angular/core';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
-import { ChartModule } from 'primeng/chart';
+import { ChartModule } from 'ark-ng/chart';
 
 @Component({
     selector: 'doughnut-doc',
@@ -15,7 +15,7 @@ import { ChartModule } from 'primeng/chart';
             <p>A doughnut chart is a variant of the pie chart, with a blank center allowing for additional information about the data as a whole to be included.</p>
         </app-docsectiontext>
         <div class="card flex justify-center">
-            <p-chart type="doughnut" [data]="data" [options]="options" class="w-full md:w-[30rem]" />
+            <ark-chart type="doughnut" [data]="data" [options]="options" class="w-full md:w-[30rem]" />
         </div>
         <app-code></app-code>
     `
@@ -48,15 +48,15 @@ export class DoughnutDoc implements OnInit {
     initChart() {
         if (isPlatformBrowser(this.platformId)) {
             const documentStyle = getComputedStyle(document.documentElement);
-            const textColor = documentStyle.getPropertyValue('--p-text-color');
+            const textColor = documentStyle.getPropertyValue('--ark-text-color');
 
             this.data = {
                 labels: ['A', 'B', 'C'],
                 datasets: [
                     {
                         data: [300, 50, 100],
-                        backgroundColor: [documentStyle.getPropertyValue('--p-cyan-500'), documentStyle.getPropertyValue('--p-orange-500'), documentStyle.getPropertyValue('--p-gray-500')],
-                        hoverBackgroundColor: [documentStyle.getPropertyValue('--p-cyan-400'), documentStyle.getPropertyValue('--p-orange-400'), documentStyle.getPropertyValue('--p-gray-400')]
+                        backgroundColor: [documentStyle.getPropertyValue('--ark-cyan-500'), documentStyle.getPropertyValue('--ark-orange-500'), documentStyle.getPropertyValue('--ark-gray-500')],
+                        hoverBackgroundColor: [documentStyle.getPropertyValue('--ark-cyan-400'), documentStyle.getPropertyValue('--ark-orange-400'), documentStyle.getPropertyValue('--ark-gray-400')]
                     }
                 ]
             };

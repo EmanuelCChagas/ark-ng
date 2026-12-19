@@ -1,9 +1,9 @@
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { Component } from '@angular/core';
-import { MessageService } from 'primeng/api';
-import { ButtonModule } from 'primeng/button';
-import { ToastModule } from 'primeng/toast';
+import { MessageService } from 'ark-ng/api';
+import { ButtonModule } from 'ark-ng/button';
+import { ToastModule } from 'ark-ng/toast';
 
 @Component({
     selector: 'responsive-doc',
@@ -17,8 +17,8 @@ import { ToastModule } from 'primeng/toast';
             </p>
         </app-docsectiontext>
         <div class="card flex justify-center">
-            <p-toast [breakpoints]="{ '920px': { width: '50%', right: 'auto' } }" />
-            <p-button (click)="show()" label="Show" />
+            <ark-toast [breakpoints]="{ '920px': { width: '50%', right: 'auto' } }" />
+            <ark-button (click)="show()" label="Show" />
         </div>
         <app-code></app-code>
     `,

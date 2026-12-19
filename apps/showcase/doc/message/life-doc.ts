@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
-import { MessageModule } from 'primeng/message';
-import { ButtonModule } from 'primeng/button';
+import { MessageModule } from 'ark-ng/message';
+import { ButtonModule } from 'ark-ng/button';
 import { AppCodeModule } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { CommonModule } from '@angular/common';
@@ -14,9 +14,9 @@ import { CommonModule } from '@angular/common';
             <p>Messages can disappear automatically by defined the <i>life</i> in milliseconds.</p>
         </app-docsectiontext>
         <div class="card flex flex-col items-center justify-center">
-            <p-button label="Show" (onClick)="showMessage()" [disabled]="visible()" styleClass="mb-4" />
+            <ark-button label="Show" (onClick)="showMessage()" [disabled]="visible()" styleClass="mb-4" />
             @if (visible()) {
-                <p-message [life]="3000" severity="success">Auto disappear message</p-message>
+                <ark-message [life]="3000" severity="success">Auto disappear message</ark-message>
             }
         </div>
         <app-code></app-code>

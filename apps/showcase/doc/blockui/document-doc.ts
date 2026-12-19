@@ -1,6 +1,6 @@
 import { ChangeDetectorRef, Component } from '@angular/core';
-import { BlockUIModule } from 'primeng/blockui';
-import { ButtonModule } from 'primeng/button';
+import { BlockUIModule } from 'ark-ng/blockui';
+import { ButtonModule } from 'ark-ng/button';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 
@@ -13,8 +13,8 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             <p>If the target element is not specified, BlockUI blocks the document by default.</p>
         </app-docsectiontext>
         <div class="card">
-            <p-blockui [blocked]="blockedDocument" />
-            <p-button label="Block" (click)="blockDocument()" />
+            <ark-blockui [blocked]="blockedDocument" />
+            <ark-button label="Block" (click)="blockDocument()" />
         </div>
         <app-code></app-code>
     `

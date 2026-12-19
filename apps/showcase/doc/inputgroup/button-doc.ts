@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
-import { MenuItem } from 'primeng/api';
-import { InputGroupModule } from 'primeng/inputgroup';
-import { InputGroupAddonModule } from 'primeng/inputgroupaddon';
-import { InputTextModule } from 'primeng/inputtext';
-import { ButtonModule } from 'primeng/button';
-import { MenuModule } from 'primeng/menu';
+import { MenuItem } from 'ark-ng/api';
+import { InputGroupModule } from 'ark-ng/inputgroup';
+import { InputGroupAddonModule } from 'ark-ng/inputgroupaddon';
+import { InputTextModule } from 'ark-ng/inputtext';
+import { ButtonModule } from 'ark-ng/button';
+import { MenuModule } from 'ark-ng/menu';
 import { AppCodeModule } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 
@@ -17,28 +17,28 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             <p>Buttons can be placed at either side of an input element.</p>
         </app-docsectiontext>
         <div class="card flex flex-col md:flex-row gap-4">
-            <p-inputgroup>
-                <p-button label="Search" />
-                <input pInputText placeholder="Keyword" />
-            </p-inputgroup>
+            <ark-inputgroup>
+                <ark-button label="Search" />
+                <input arkInputText placeholder="Keyword" />
+            </ark-inputgroup>
 
-            <p-inputgroup>
-                <input pInputText placeholder="Keyword" />
-                <p-inputgroup-addon>
-                    <p-button icon="pi pi-search" severity="secondary" variant="text" (click)="menu.toggle($event)" />
-                </p-inputgroup-addon>
-            </p-inputgroup>
-            <p-menu #menu [model]="items" popup styleClass="!min-w-fit" />
+            <ark-inputgroup>
+                <input arkInputText placeholder="Keyword" />
+                <ark-inputgroup-addon>
+                    <ark-button icon="pi pi-search" severity="secondary" variant="text" (click)="menu.toggle($event)" />
+                </ark-inputgroup-addon>
+            </ark-inputgroup>
+            <ark-menu #menu [model]="items" popup styleClass="!min-w-fit" />
 
-            <p-inputgroup>
-                <p-inputgroup-addon>
-                    <p-button icon="pi pi-check" severity="secondary" />
-                </p-inputgroup-addon>
-                <input pInputText placeholder="Vote" />
-                <p-inputgroup-addon>
-                    <p-button icon="pi pi-times" severity="secondary" />
-                </p-inputgroup-addon>
-            </p-inputgroup>
+            <ark-inputgroup>
+                <ark-inputgroup-addon>
+                    <ark-button icon="pi pi-check" severity="secondary" />
+                </ark-inputgroup-addon>
+                <input arkInputText placeholder="Vote" />
+                <ark-inputgroup-addon>
+                    <ark-button icon="pi pi-times" severity="secondary" />
+                </ark-inputgroup-addon>
+            </ark-inputgroup>
         </div>
         <app-code></app-code>
     `

@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
-import { DialogModule } from 'primeng/dialog';
-import { ButtonModule } from 'primeng/button';
-import { InputTextModule } from 'primeng/inputtext';
+import { DialogModule } from 'ark-ng/dialog';
+import { ButtonModule } from 'ark-ng/button';
+import { InputTextModule } from 'ark-ng/inputtext';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 
@@ -14,22 +14,22 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             <p>Mask layer behind the Dialog is configured with the <i>modal</i> property. By default, no modal layer is added.</p>
         </app-docsectiontext>
         <div class="card flex justify-center">
-            <p-button (click)="showDialog()" label="Show" />
-            <p-dialog header="Edit Profile" [(visible)]="visible" [style]="{ width: '25rem' }">
-                <span class="p-text-secondary block mb-8">Update your information.</span>
+            <ark-button (click)="showDialog()" label="Show" />
+            <ark-dialog header="Edit Profile" [(visible)]="visible" [style]="{ width: '25rem' }">
+                <span class="ark-text-secondary block mb-8">Update your information.</span>
                 <div class="flex items-center gap-4 mb-4">
                     <label for="username" class="font-semibold w-24">Username</label>
-                    <input pInputText id="username" class="flex-auto" autocomplete="off" />
+                    <input arkInputText id="username" class="flex-auto" autocomplete="off" />
                 </div>
                 <div class="flex items-center gap-4 mb-8">
                     <label for="email" class="font-semibold w-24">Email</label>
-                    <input pInputText id="email" class="flex-auto" autocomplete="off" />
+                    <input arkInputText id="email" class="flex-auto" autocomplete="off" />
                 </div>
                 <div class="flex justify-end gap-2">
-                    <p-button label="Cancel" severity="secondary" (click)="visible = false" />
-                    <p-button label="Save" (click)="visible = false" />
+                    <ark-button label="Cancel" severity="secondary" (click)="visible = false" />
+                    <ark-button label="Save" (click)="visible = false" />
                 </div>
-            </p-dialog>
+            </ark-dialog>
         </div>
         <app-code></app-code>
     `

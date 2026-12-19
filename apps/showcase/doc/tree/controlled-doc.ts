@@ -2,9 +2,9 @@ import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { NodeService } from '@/service/nodeservice';
 import { Component, OnInit, signal } from '@angular/core';
-import { TreeNode } from 'primeng/api';
-import { ButtonModule } from 'primeng/button';
-import { TreeModule } from 'primeng/tree';
+import { TreeNode } from 'ark-ng/api';
+import { ButtonModule } from 'ark-ng/button';
+import { TreeModule } from 'ark-ng/tree';
 
 @Component({
     selector: 'controlled-doc',
@@ -16,10 +16,10 @@ import { TreeModule } from 'primeng/tree';
         </app-docsectiontext>
         <div class="card">
             <div class="flex flex-wrap gap-2 mb-6">
-                <p-button icon="pi pi-plus" label="Expand all" (click)="expandAll()" />
-                <p-button icon="pi pi-minus" label="Collapse all" (click)="collapseAll()" />
+                <ark-button icon="pi pi-plus" label="Expand all" (click)="expandAll()" />
+                <ark-button icon="pi pi-minus" label="Collapse all" (click)="collapseAll()" />
             </div>
-            <p-tree [value]="files()" class="w-full md:w-[30rem]" />
+            <ark-tree [value]="files()" class="w-full md:w-[30rem]" />
         </div>
         <app-code></app-code>
     `

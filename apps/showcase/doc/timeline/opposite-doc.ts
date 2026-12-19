@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
-import { TimelineModule } from 'primeng/timeline';
+import { TimelineModule } from 'ark-ng/timeline';
 
 interface EventItem {
     status?: string;
@@ -20,14 +20,14 @@ interface EventItem {
             <p>Additional content at the other side of the line can be provided with the <i>opposite</i> property.</p>
         </app-docsectiontext>
         <div class="card">
-            <p-timeline [value]="events">
+            <ark-timeline [value]="events">
                 <ng-template #opposite let-event>
                     <small class="text-surface-500 dark:text-surface-400">{{ event.date }}</small>
                 </ng-template>
                 <ng-template #content let-event>
                     {{ event.status }}
                 </ng-template>
-            </p-timeline>
+            </ark-timeline>
         </div>
         <app-code></app-code>
     `

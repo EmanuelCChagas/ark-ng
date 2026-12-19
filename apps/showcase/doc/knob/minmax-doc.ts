@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { KnobModule } from 'primeng/knob';
+import { KnobModule } from 'ark-ng/knob';
 import { AppCodeModule } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 
@@ -13,7 +13,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             <p>Boundaries are configured with the <i>min</i> and <i>max</i> properties whose defaults are 0 and 100 respectively.</p>
         </app-docsectiontext>
         <div class="card flex justify-center">
-            <p-knob [(ngModel)]="value" [min]="-50" [max]="50" />
+            <ark-knob [(ngModel)]="value" [min]="-50" [max]="50" />
         </div>
         <app-code></app-code>
     `

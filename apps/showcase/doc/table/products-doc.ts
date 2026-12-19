@@ -6,23 +6,23 @@ import { ProductService } from '@/service/productservice';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ConfirmationService, MessageService } from 'primeng/api';
-import { ButtonModule } from 'primeng/button';
-import { ConfirmDialogModule } from 'primeng/confirmdialog';
-import { DialogModule } from 'primeng/dialog';
-import { FileUploadModule } from 'primeng/fileupload';
-import { IconFieldModule } from 'primeng/iconfield';
-import { InputIconModule } from 'primeng/inputicon';
-import { InputNumberModule } from 'primeng/inputnumber';
-import { InputTextModule } from 'primeng/inputtext';
-import { RadioButtonModule } from 'primeng/radiobutton';
-import { RatingModule } from 'primeng/rating';
-import { SelectModule } from 'primeng/select';
-import { Table, TableModule } from 'primeng/table';
-import { TagModule } from 'primeng/tag';
-import { TextareaModule } from 'primeng/textarea';
-import { ToastModule } from 'primeng/toast';
-import { ToolbarModule } from 'primeng/toolbar';
+import { ConfirmationService, MessageService } from 'ark-ng/api';
+import { ButtonModule } from 'ark-ng/button';
+import { ConfirmDialogModule } from 'ark-ng/confirmdialog';
+import { DialogModule } from 'ark-ng/dialog';
+import { FileUploadModule } from 'ark-ng/fileupload';
+import { IconFieldModule } from 'ark-ng/iconfield';
+import { InputIconModule } from 'ark-ng/inputicon';
+import { InputNumberModule } from 'ark-ng/inputnumber';
+import { InputTextModule } from 'ark-ng/inputtext';
+import { RadioButtonModule } from 'ark-ng/radiobutton';
+import { RatingModule } from 'ark-ng/rating';
+import { SelectModule } from 'ark-ng/select';
+import { Table, TableModule } from 'ark-ng/table';
+import { TagModule } from 'ark-ng/tag';
+import { TextareaModule } from 'ark-ng/textarea';
+import { ToastModule } from 'ark-ng/toast';
+import { ToolbarModule } from 'ark-ng/toolbar';
 
 interface Column {
     field: string;
@@ -64,22 +64,22 @@ interface ExportColumn {
     template: ` <app-docsectiontext>
             <p>CRUD implementation example with a Dialog.</p>
         </app-docsectiontext>
-        <p-deferred-demo (load)="loadDemoData()">
+        <ark-deferred-demo (load)="loadDemoData()">
             <div class="card">
-                <p-toast />
-                <p-toolbar class="mb-6">
+                <ark-toast />
+                <ark-toolbar class="mb-6">
                     <ng-template #start>
-                        <p-button label="New" icon="pi pi-plus" class="mr-2" (onClick)="openNew()" />
-                        <p-button severity="danger" label="Delete" icon="pi pi-trash" outlined (onClick)="deleteSelectedProducts()" [disabled]="!selectedProducts || !selectedProducts.length" />
+                        <ark-button label="New" icon="pi pi-plus" class="mr-2" (onClick)="openNew()" />
+                        <ark-button severity="danger" label="Delete" icon="pi pi-trash" outlined (onClick)="deleteSelectedProducts()" [disabled]="!selectedProducts || !selectedProducts.length" />
                     </ng-template>
 
                     <ng-template #end>
-                        <p-fileUpload mode="basic" accept="image/*" [maxFileSize]="1000000" label="Import" chooseLabel="Import" auto customUpload class="mr-2 inline-block" [chooseButtonProps]="{ severity: 'secondary' }" />
-                        <p-button label="Export" icon="pi pi-upload" severity="secondary" (onClick)="exportCSV($event)" />
+                        <ark-fileUpload mode="basic" accept="image/*" [maxFileSize]="1000000" label="Import" chooseLabel="Import" auto customUpload class="mr-2 inline-block" [chooseButtonProps]="{ severity: 'secondary' }" />
+                        <ark-button label="Export" icon="pi pi-upload" severity="secondary" (onClick)="exportCSV($event)" />
                     </ng-template>
-                </p-toolbar>
+                </ark-toolbar>
 
-                <p-table
+                <ark-table
                     #dt
                     [value]="products"
                     [rows]="10"
@@ -96,47 +96,47 @@ interface ExportColumn {
                     <ng-template #caption>
                         <div class="flex items-center justify-between">
                             <h5 class="m-0">Manage Products</h5>
-                            <p-iconfield>
-                                <p-inputicon class="pi pi-search" />
-                                <input pInputText type="text" (input)="dt.filterGlobal($event.target.value, 'contains')" placeholder="Search..." />
-                            </p-iconfield>
+                            <ark-iconfield>
+                                <ark-inputicon class="pi pi-search" />
+                                <input arkInputText type="text" (input)="dt.filterGlobal($event.target.value, 'contains')" placeholder="Search..." />
+                            </ark-iconfield>
                         </div>
                     </ng-template>
                     <ng-template #header>
                         <tr>
                             <th style="width: 3rem">
-                                <p-tableHeaderCheckbox />
+                                <ark-tableHeaderCheckbox />
                             </th>
                             <th style="min-width: 16rem">Code</th>
-                            <th pSortableColumn="name" style="min-width:16rem">
+                            <th arkSortableColumn="name" style="min-width:16rem">
                                 <div class="flex items-center gap-2">
                                     Name
-                                    <p-sortIcon field="name" />
+                                    <ark-sortIcon field="name" />
                                 </div>
                             </th>
                             <th>Image</th>
-                            <th pSortableColumn="price" style="min-width: 8rem">
+                            <th arkSortableColumn="price" style="min-width: 8rem">
                                 <div class="flex items-center gap-2">
                                     Price
-                                    <p-sortIcon field="price" />
+                                    <ark-sortIcon field="price" />
                                 </div>
                             </th>
-                            <th pSortableColumn="category" style="min-width:10rem">
+                            <th arkSortableColumn="category" style="min-width:10rem">
                                 <div class="flex items-center gap-2">
                                     Category
-                                    <p-sortIcon field="category" />
+                                    <ark-sortIcon field="category" />
                                 </div>
                             </th>
-                            <th pSortableColumn="rating" style="min-width: 12rem">
+                            <th arkSortableColumn="rating" style="min-width: 12rem">
                                 <div class="flex items-center gap-2">
                                     Reviews
-                                    <p-sortIcon field="rating" />
+                                    <ark-sortIcon field="rating" />
                                 </div>
                             </th>
-                            <th pSortableColumn="inventoryStatus" style="min-width: 12rem">
+                            <th arkSortableColumn="inventoryStatus" style="min-width: 12rem">
                                 <div class="flex items-center gap-2">
                                     Status
-                                    <p-sortIcon field="inventoryStatus" />
+                                    <ark-sortIcon field="inventoryStatus" />
                                 </div>
                             </th>
                             <th style="min-width: 12rem"></th>
@@ -145,7 +145,7 @@ interface ExportColumn {
                     <ng-template #body let-product>
                         <tr>
                             <td style="width: 3rem">
-                                <p-tableCheckbox [value]="product" />
+                                <ark-tableCheckbox [value]="product" />
                             </td>
                             <td style="min-width: 12rem">{{ product.code }}</td>
                             <td style="min-width: 16rem">{{ product.name }}</td>
@@ -155,55 +155,55 @@ interface ExportColumn {
                             <td>{{ product.price | currency: 'USD' }}</td>
                             <td>{{ product.category }}</td>
                             <td>
-                                <p-rating [(ngModel)]="product.rating" [readonly]="true" [cancel]="false" />
+                                <ark-rating [(ngModel)]="product.rating" [readonly]="true" [cancel]="false" />
                             </td>
                             <td>
-                                <p-tag [value]="product.inventoryStatus" [severity]="getSeverity(product.inventoryStatus)" />
+                                <ark-tag [value]="product.inventoryStatus" [severity]="getSeverity(product.inventoryStatus)" />
                             </td>
                             <td>
-                                <p-button icon="pi pi-pencil" class="mr-2" [rounded]="true" [outlined]="true" (click)="editProduct(product)" />
-                                <p-button icon="pi pi-trash" severity="danger" [rounded]="true" [outlined]="true" (click)="deleteProduct(product)" />
+                                <ark-button icon="pi pi-pencil" class="mr-2" [rounded]="true" [outlined]="true" (click)="editProduct(product)" />
+                                <ark-button icon="pi pi-trash" severity="danger" [rounded]="true" [outlined]="true" (click)="deleteProduct(product)" />
                             </td>
                         </tr>
                     </ng-template>
-                </p-table>
+                </ark-table>
 
-                <p-dialog [(visible)]="productDialog" [style]="{ width: '450px' }" header="Product Details" [modal]="true">
+                <ark-dialog [(visible)]="productDialog" [style]="{ width: '450px' }" header="Product Details" [modal]="true">
                     <ng-template #content>
                         <div class="flex flex-col gap-6">
                             <img [src]="'https://primefaces.org/cdn/primeng/images/demo/product/' + product.image" [alt]="product.image" class="block m-auto pb-4" *ngIf="product.image" />
                             <div>
                                 <label for="name" class="block font-bold mb-3">Name</label>
-                                <input type="text" pInputText id="name" [(ngModel)]="product.name" required autofocus fluid />
+                                <input type="text" arkInputText id="name" [(ngModel)]="product.name" required autofocus fluid />
                                 <small class="text-red-500" *ngIf="submitted && !product.name">Name is required.</small>
                             </div>
                             <div>
                                 <label for="description" class="block font-bold mb-3">Description</label>
-                                <textarea id="description" pTextarea [(ngModel)]="product.description" required rows="3" cols="20" fluid></textarea>
+                                <textarea id="description" arkTextarea [(ngModel)]="product.description" required rows="3" cols="20" fluid></textarea>
                             </div>
 
                             <div>
                                 <label for="inventoryStatus" class="block font-bold mb-3">Inventory Status</label>
-                                <p-select [(ngModel)]="product.inventoryStatus" inputId="inventoryStatus" [options]="statuses" optionLabel="label" optionValue="label" placeholder="Select a Status" fluid />
+                                <ark-select [(ngModel)]="product.inventoryStatus" inputId="inventoryStatus" [options]="statuses" optionLabel="label" optionValue="label" placeholder="Select a Status" fluid />
                             </div>
 
                             <div>
                                 <span class="block font-bold mb-4">Category</span>
                                 <div class="grid grid-cols-12 gap-4">
                                     <div class="flex items-center gap-2 col-span-6">
-                                        <p-radiobutton id="category1" name="category" value="Accessories" [(ngModel)]="product.category" />
+                                        <ark-radiobutton id="category1" name="category" value="Accessories" [(ngModel)]="product.category" />
                                         <label for="category1">Accessories</label>
                                     </div>
                                     <div class="flex items-center gap-2 col-span-6">
-                                        <p-radiobutton id="category2" name="category" value="Clothing" [(ngModel)]="product.category" />
+                                        <ark-radiobutton id="category2" name="category" value="Clothing" [(ngModel)]="product.category" />
                                         <label for="category2">Clothing</label>
                                     </div>
                                     <div class="flex items-center gap-2 col-span-6">
-                                        <p-radiobutton id="category3" name="category" value="Electronics" [(ngModel)]="product.category" />
+                                        <ark-radiobutton id="category3" name="category" value="Electronics" [(ngModel)]="product.category" />
                                         <label for="category3">Electronics</label>
                                     </div>
                                     <div class="flex items-center gap-2 col-span-6">
-                                        <p-radiobutton id="category4" name="category" value="Fitness" [(ngModel)]="product.category" />
+                                        <ark-radiobutton id="category4" name="category" value="Fitness" [(ngModel)]="product.category" />
                                         <label for="category4">Fitness</label>
                                     </div>
                                 </div>
@@ -212,25 +212,25 @@ interface ExportColumn {
                             <div class="grid grid-cols-12 gap-4">
                                 <div class="col-span-6">
                                     <label for="price" class="block font-bold mb-3">Price</label>
-                                    <p-inputnumber id="price" [(ngModel)]="product.price" mode="currency" currency="USD" locale="en-US" fluid />
+                                    <ark-inputnumber id="price" [(ngModel)]="product.price" mode="currency" currency="USD" locale="en-US" fluid />
                                 </div>
                                 <div class="col-span-6">
                                     <label for="quantity" class="block font-bold mb-3">Quantity</label>
-                                    <p-inputnumber id="quantity" [(ngModel)]="product.quantity" fluid />
+                                    <ark-inputnumber id="quantity" [(ngModel)]="product.quantity" fluid />
                                 </div>
                             </div>
                         </div>
                     </ng-template>
 
                     <ng-template #footer>
-                        <p-button label="Cancel" icon="pi pi-times" text (click)="hideDialog()" />
-                        <p-button label="Save" icon="pi pi-check" (click)="saveProduct()" />
+                        <ark-button label="Cancel" icon="pi pi-times" text (click)="hideDialog()" />
+                        <ark-button label="Save" icon="pi pi-check" (click)="saveProduct()" />
                     </ng-template>
-                </p-dialog>
+                </ark-dialog>
 
-                <p-confirmdialog [style]="{ width: '450px' }" />
+                <ark-confirmdialog [style]="{ width: '450px' }" />
             </div>
-        </p-deferred-demo>
+        </ark-deferred-demo>
         <app-code [extFiles]="['Product']"></app-code>`,
     changeDetection: ChangeDetectionStrategy.OnPush,
     providers: [MessageService, ConfirmationService]

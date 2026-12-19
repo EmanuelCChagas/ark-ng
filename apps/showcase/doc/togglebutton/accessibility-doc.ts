@@ -49,8 +49,8 @@ import { Component } from '@angular/core';
 export class AccessibilityDoc {
     code: Code = {
         html: `<span id="rememberme">Remember Me</span>
-<p-togglebutton ariaLabelledBy="rememberme" />
+<ark-togglebutton ariaLabelledBy="rememberme" />
 
-<p-togglebutton ariaLabel="Remember Me" />`
+<ark-togglebutton ariaLabel="Remember Me" />`
     };
 }

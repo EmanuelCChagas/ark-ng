@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { PopoverModule } from 'primeng/popover';
-import { ButtonModule } from 'primeng/button';
-import { InputGroupModule } from 'primeng/inputgroup';
-import { InputGroupAddonModule } from 'primeng/inputgroupaddon';
-import { InputTextModule } from 'primeng/inputtext';
+import { PopoverModule } from 'ark-ng/popover';
+import { ButtonModule } from 'ark-ng/button';
+import { InputGroupModule } from 'ark-ng/inputgroup';
+import { InputGroupAddonModule } from 'ark-ng/inputgroupaddon';
+import { InputTextModule } from 'ark-ng/inputtext';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 
@@ -17,25 +17,25 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             <p>Popover is accessed via its reference and visibility is controlled using <i>toggle</i>, <i>show</i> and <i>hide</i> methods with an event of the target.</p>
         </app-docsectiontext>
         <div class="card flex justify-center">
-            <p-button (click)="op.toggle($event)" icon="pi pi-share-alt" label="Share" />
-            <p-popover #op>
+            <ark-button (click)="op.toggle($event)" icon="pi pi-share-alt" label="Share" />
+            <ark-popover #op>
                 <div class="flex flex-col gap-4 w-[25rem]">
                     <div>
                         <span class="font-medium text-surface-900 dark:text-surface-0 block mb-2">Share this document</span>
-                        <p-inputgroup>
-                            <input pInputText value="https://primeng.org/12323ff26t2g243g423g234gg52hy25XADXAG3" readonly class="w-[25rem]" />
-                            <p-inputgroup-addon>
+                        <ark-inputgroup>
+                            <input arkInputText value="https://primeng.org/12323ff26t2g243g423g234gg52hy25XADXAG3" readonly class="w-[25rem]" />
+                            <ark-inputgroup-addon>
                                 <i class="pi pi-copy"></i>
-                            </p-inputgroup-addon>
-                        </p-inputgroup>
+                            </ark-inputgroup-addon>
+                        </ark-inputgroup>
                     </div>
                     <div>
                         <span class="font-medium text-surface-900 dark:text-surface-0 block mb-2">Invite Member</span>
                         <div class="flex">
-                            <p-inputgroup>
-                                <input pInputText disabled />
-                                <button pButton label="Invite" icon="pi pi-users"></button>
-                            </p-inputgroup>
+                            <ark-inputgroup>
+                                <input arkInputText disabled />
+                                <button arkButton label="Invite" icon="pi pi-users"></button>
+                            </ark-inputgroup>
                         </div>
                     </div>
                     <div>
@@ -57,7 +57,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                         </ul>
                     </div>
                 </div>
-            </p-popover>
+            </ark-popover>
         </div>
         <app-code></app-code>
     `

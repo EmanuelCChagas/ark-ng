@@ -1,9 +1,9 @@
 import { AppConfigService } from '@/service/appconfigservice';
 import { Component, computed, inject, signal } from '@angular/core';
-import { AnimateOnScrollModule } from 'primeng/animateonscroll';
-import { ButtonModule } from 'primeng/button';
-import { DialogModule } from 'primeng/dialog';
-import { RippleModule } from 'primeng/ripple';
+import { AnimateOnScrollModule } from 'ark-ng/animateonscroll';
+import { ButtonModule } from 'ark-ng/button';
+import { DialogModule } from 'ark-ng/dialog';
+import { RippleModule } from 'ark-ng/ripple';
 
 @Component({
     standalone: true,
@@ -17,14 +17,14 @@ import { RippleModule } from 'primeng/ripple';
             <div class="flex flex-col md:flex-row items-center gap-6 md:gap-20 mb-20">
                 <div class="w-full md:w-6/12">
                     <img
-                        pAnimateOnScroll
+                        arkAnimateOnScroll
                         enterClass="animate-enter fade-in-10 slide-in-from-l-4 animate-duration-1000"
                         alt="PrimeNG UI Kit"
                         src="https://fqjltiegiezfetthbags.supabase.co/storage/v1/object/public/common.images/designer/feature-1.png"
                         class="w-full"
                     />
                 </div>
-                <div pAnimateOnScroll enterClass="animate-enter fade-in-10 slide-in-from-r-4 animate-duration-1000" class="w-full md:w-6/12">
+                <div arkAnimateOnScroll enterClass="animate-enter fade-in-10 slide-in-from-r-4 animate-duration-1000" class="w-full md:w-6/12">
                     <div class="text-primary font-bold mb-2">POWERFUL</div>
                     <div class="text-5xl font-bold mb-4">Visual Editor</div>
                     <p class="mb-4 text-lg">Transform your PrimeNG components with our advanced visual editor. Design, customize, and preview changes in real-time, all within an intuitive interface.</p>
@@ -59,7 +59,7 @@ import { RippleModule } from 'primeng/ripple';
             </div>
 
             <div class="flex flex-col md:flex-row items-center gap-6 md:gap-20 mb-20">
-                <div pAnimateOnScroll enterClass="animate-enter fade-in-10 slide-in-from-l-4 animate-duration-1000" class="w-full md:w-6/12">
+                <div arkAnimateOnScroll enterClass="animate-enter fade-in-10 slide-in-from-l-4 animate-duration-1000" class="w-full md:w-6/12">
                     <div class="text-primary font-bold mb-2">AUTOMATED</div>
                     <div class="text-5xl font-bold mb-4">Figma to Theme Code</div>
                     <p class="mb-4 text-lg">
@@ -96,7 +96,7 @@ import { RippleModule } from 'primeng/ripple';
                 </div>
                 <div class="w-full md:w-6/12">
                     <img
-                        pAnimateOnScroll
+                        arkAnimateOnScroll
                         enterClass="animate-enter fade-in-10 slide-in-from-r-4 animate-duration-1000"
                         alt="PrimeNG Designer"
                         src="https://fqjltiegiezfetthbags.supabase.co/storage/v1/object/public/common.images/designer/feature-2.png"
@@ -108,14 +108,14 @@ import { RippleModule } from 'primeng/ripple';
             <div class="flex flex-col md:flex-row items-center gap-6 md:gap-20 mb-20">
                 <div class="w-full md:w-6/12">
                     <img
-                        pAnimateOnScroll
+                        arkAnimateOnScroll
                         enterClass="animate-enter fade-in-10 slide-in-from-l-4 animate-duration-1000"
                         alt="PrimeNG Designer"
                         src="https://fqjltiegiezfetthbags.supabase.co/storage/v1/object/public/common.images/designer/feature-3.png"
                         class="w-full"
                     />
                 </div>
-                <div pAnimateOnScroll enterClass="animate-enter fade-in-10 slide-in-from-r-4 animate-duration-1000" class="w-full md:w-6/12">
+                <div arkAnimateOnScroll enterClass="animate-enter fade-in-10 slide-in-from-r-4 animate-duration-1000" class="w-full md:w-6/12">
                     <div class="text-primary font-bold mb-2">INTELLIGENT</div>
                     <div class="text-5xl font-bold mb-4">Migration Assistant</div>
                     <p class="mb-4 text-lg">Update your existing themes and design tokens into the latest version effortlessly. Our intelligent migration assistant handles the heavy lifting, ensuring a smooth transition for your design system.</p>
@@ -133,7 +133,7 @@ import { RippleModule } from 'primeng/ripple';
                 </div>
             </div>
 
-            <div pAnimateOnScroll enterClass="animate-enter fade-in-10 slide-in-from-l-4 animate-duration-1000" class="flex flex-col md:flex-row items-center gap-6 md:gap-20">
+            <div arkAnimateOnScroll enterClass="animate-enter fade-in-10 slide-in-from-l-4 animate-duration-1000" class="flex flex-col md:flex-row items-center gap-6 md:gap-20">
                 <div class="w-full md:w-6/12">
                     <div class="text-primary font-bold mb-2">REMOTE</div>
                     <div class="text-5xl font-bold mb-4">Cloud Storage</div>
@@ -152,7 +152,7 @@ import { RippleModule } from 'primeng/ripple';
                 </div>
                 <div class="w-full md:w-6/12">
                     <img
-                        pAnimateOnScroll
+                        arkAnimateOnScroll
                         enterClass="animate-enter fade-in-10 slide-in-from-r-4 animate-duration-1000"
                         alt="Tokens Support"
                         src="https://fqjltiegiezfetthbags.supabase.co/storage/v1/object/public/common.images/designer/feature-4.png"
@@ -166,13 +166,13 @@ import { RippleModule } from 'primeng/ripple';
             <div class="font-bold text-5xl mb-6 text-center">Pricing</div>
             <div class="mb-2 text-center leading-normal text-lg">Choose the right plan for your business. Whether you are an individual or a member of a team, Designer is available for affordable prices.</div>
             <div class="text-center mb-8">
-                <p-button [link]="true" styleClass="doc-link" (onClick)="showLicense()" label="View Terms and Conditions" />
+                <ark-button [link]="true" styleClass="doc-link" (onClick)="showLicense()" label="View Terms and Conditions" />
             </div>
 
             <div class="grid grid-cols-12 gap-4">
                 <div class="col-span-12 lg:col-span-4">
                     <div class="p-4 h-full">
-                        <div pAnimateOnScroll enterClass="animate-enter fade-in-10 slide-in-from-b-8 animate-duration-1000" class="shadow p-8 h-full flex flex-col bg-surface-0 dark:bg-surface-900" style="border-radius: 6px">
+                        <div arkAnimateOnScroll enterClass="animate-enter fade-in-10 slide-in-from-b-8 animate-duration-1000" class="shadow p-8 h-full flex flex-col bg-surface-0 dark:bg-surface-900" style="border-radius: 6px">
                             <div class="font-medium text-xl mb-2">Basic</div>
                             <div class="text-surface-500 dark:text-surface-400 font-medium">For small teams</div>
                             <hr class="my-4 mx-0 border-t border-0 border-surface-200 dark:border-surface-700" />
@@ -212,14 +212,14 @@ import { RippleModule } from 'primeng/ripple';
                                 </li>
                             </ul>
                             <hr class="mb-4 mx-0 border-t border-0 border-surface-200 dark:border-surface-700 mt-auto" />
-                            <a pRipple href="https://primeui.store/designer" class="bg-blue-500 text-white hover:bg-blue-400 p-4 w-full rounded text-center transition-colors duration-300 font-bold p-ripple">Buy Now</a>
+                            <a arkRipple href="https://primeui.store/designer" class="bg-blue-500 text-white hover:bg-blue-400 p-4 w-full rounded text-center transition-colors duration-300 font-bold ark-ripple">Buy Now</a>
                         </div>
                     </div>
                 </div>
 
                 <div class="col-span-12 lg:col-span-4">
                     <div class="p-4 h-full">
-                        <div pAnimateOnScroll enterClass="animate-enter fade-in-10 slide-in-from-b-8 animate-duration-1000" class="shadow p-8 h-full flex flex-col bg-surface-0 dark:bg-surface-900" style="border-radius: 6px">
+                        <div arkAnimateOnScroll enterClass="animate-enter fade-in-10 slide-in-from-b-8 animate-duration-1000" class="shadow p-8 h-full flex flex-col bg-surface-0 dark:bg-surface-900" style="border-radius: 6px">
                             <div class="font-medium text-xl mb-2">Extended</div>
                             <div class="text-surface-500 dark:text-surface-400 font-medium">For teams with UI/UX designers</div>
                             <hr class="my-4 mx-0 border-t border-0 border-surface-200 dark:border-surface-700" />
@@ -259,14 +259,14 @@ import { RippleModule } from 'primeng/ripple';
                                 </li>
                             </ul>
                             <hr class="mb-4 mx-0 border-t border-0 border-surface-200 dark:border-surface-700" />
-                            <a pRipple href="https://primeui.store/designer" class="bg-purple-500 text-white hover:bg-purple-400 p-4 w-full rounded text-center transition-colors duration-300 font-bold p-ripple">Buy Now</a>
+                            <a arkRipple href="https://primeui.store/designer" class="bg-purple-500 text-white hover:bg-purple-400 p-4 w-full rounded text-center transition-colors duration-300 font-bold ark-ripple">Buy Now</a>
                         </div>
                     </div>
                 </div>
 
                 <div class="col-span-12 lg:col-span-4">
                     <div class="p-4 h-full">
-                        <div pAnimateOnScroll enterClass="animate-enter fade-in-10 slide-in-from-b-8 animate-duration-1000" class="shadow p-8 flex flex-col bg-surface-0 dark:bg-surface-900" style="border-radius: 6px">
+                        <div arkAnimateOnScroll enterClass="animate-enter fade-in-10 slide-in-from-b-8 animate-duration-1000" class="shadow p-8 flex flex-col bg-surface-0 dark:bg-surface-900" style="border-radius: 6px">
                             <div class="font-medium text-xl mb-2">Enterprise</div>
                             <div class="text-surface-500 dark:text-surface-400 font-medium">For custom requirements</div>
                             <hr class="my-4 mx-0 border-t border-0 border-surface-200 dark:border-surface-700" />
@@ -305,7 +305,7 @@ import { RippleModule } from 'primeng/ripple';
                                 </li>
                             </ul>
                             <hr class="mb-4 mx-0 border-t border-0 border-surface-200 dark:border-surface-700" />
-                            <a pRipple href="mailto:contact@primetek.com.tr" class="bg-gray-500 text-white hover:bg-gray-400 p-4 w-full rounded text-center transition-colors duration-300 font-bold p-ripple">Contact Us</a>
+                            <a arkRipple href="mailto:contact@primetek.com.tr" class="bg-gray-500 text-white hover:bg-gray-400 p-4 w-full rounded text-center transition-colors duration-300 font-bold ark-ripple">Contact Us</a>
                         </div>
                     </div>
                 </div>
@@ -360,7 +360,7 @@ import { RippleModule } from 'primeng/ripple';
                 </div>
             </div>
         </div>
-        <p-dialog [(visible)]="termsVisible" [modal]="true" header="Terms and Conditions" styleClass="w-11/12">
+        <ark-dialog [(visible)]="termsVisible" [modal]="true" header="Terms and Conditions" styleClass="w-11/12">
             <div class="font-bold mb-4">Effective Date: April 7, 2025</div>
             <p>Welcome to PrimeNG Theme Designer. By accessing or using our services, you agree to comply with and be bound by the following terms and conditions. Please read them carefully.</p>
             <ol>
@@ -427,7 +427,7 @@ import { RippleModule } from 'primeng/ripple';
                     </p>
                 </li>
             </ol>
-        </p-dialog>
+        </ark-dialog>
     </div> `
 })
 export class DesignerDemo {

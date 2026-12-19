@@ -42,7 +42,7 @@ import { Component } from '@angular/core';
 })
 export class BackwardCompatibleDoc {
     code1: Code = {
-        command: `.p-inputtext.ng-invalid.ng-dirty {
+        command: `.ark-inputtext.ng-invalid.ng-dirty {
     border-color: \${dt('inputtext.invalid.border.color')};
 }`
     };
@@ -53,9 +53,9 @@ export class BackwardCompatibleDoc {
 
     code3: Code = {
         html: `<!-- Deprecated -->
-<p-select styleClass="mx-auto" />
+<ark-select styleClass="mx-auto" />
 
 <!-- New -->
-<p-select class="mx-auto" />`
+<ark-select class="mx-auto" />`
     };
 }

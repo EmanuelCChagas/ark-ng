@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { AppCode } from '@/components/doc/app.code';
-import { ScrollTop, ScrollTopModule } from 'primeng/scrolltop';
+import { ScrollTop, ScrollTopModule } from 'ark-ng/scrolltop';
 
 @Component({
     selector: 'basic-doc',
@@ -14,7 +14,7 @@ import { ScrollTop, ScrollTopModule } from 'primeng/scrolltop';
         <div class="card flex flex-col items-center">
             <p>Scroll down the page to display the ScrollTo component.</p>
             <i class="pi pi-angle-down animate-fadeout animate-duration-1000 animate-infinite" style="fontsize: 2rem; margin-bottom: 30rem"></i>
-            <p-scrolltop />
+            <ark-scrolltop />
         </div>
         <app-code></app-code>
     `

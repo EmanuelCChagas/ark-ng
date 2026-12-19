@@ -2,9 +2,9 @@ import { AppConfigService } from '@/service/appconfigservice';
 import { CommonModule } from '@angular/common';
 import { Component, computed, inject } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { BadgeModule } from 'primeng/badge';
-import { Ripple } from 'primeng/ripple';
-import { TooltipModule } from 'primeng/tooltip';
+import { BadgeModule } from 'ark-ng/badge';
+import { Ripple } from 'ark-ng/ripple';
+import { TooltipModule } from 'ark-ng/tooltip';
 
 @Component({
     selector: 'overview-doc',
@@ -238,7 +238,7 @@ import { TooltipModule } from 'primeng/tooltip';
                                 </li>
                                 <li class="flex items-center mb-4">
                                     <i class="pi pi-check-circle text-green-500 mr-2"></i>
-                                    <span class="inline-flex items-center gap-2">1 Year Free Updates <p-badge pTooltip="$99 for + 1 Year" value="?" severity="secondary" /></span>
+                                    <span class="inline-flex items-center gap-2">1 Year Free Updates <ark-badge arkTooltip="$99 for + 1 Year" value="?" severity="secondary" /></span>
                                 </li>
                                 <li class="flex items-center mb-4">
                                     <i class="pi pi-check-circle text-green-500 mr-2"></i>
@@ -246,7 +246,7 @@ import { TooltipModule } from 'primeng/tooltip';
                                 </li>
                             </ul>
                             <hr class="mb-4 mx-0 border-t border-0 border-surface mt-auto" />
-                            <a href="https://primeui.store/uikit" pRipple class="bg-blue-500 text-white hover:bg-blue-400 p-4 w-full rounded-border text-center transition-colors duration-300 font-bold">Buy Now</a>
+                            <a href="https://primeui.store/uikit" arkRipple class="bg-blue-500 text-white hover:bg-blue-400 p-4 w-full rounded-border text-center transition-colors duration-300 font-bold">Buy Now</a>
                         </div>
                     </div>
                 </div>
@@ -282,7 +282,7 @@ import { TooltipModule } from 'primeng/tooltip';
                                 </li>
                                 <li class="flex items-center mb-4">
                                     <i class="pi pi-check-circle text-green-500 mr-2"></i>
-                                    <span class="inline-flex items-center gap-2">1 Year Free Updates <p-badge pTooltip="$249 for + 1 Year" value="?" severity="secondary" /></span>
+                                    <span class="inline-flex items-center gap-2">1 Year Free Updates <ark-badge arkTooltip="$249 for + 1 Year" value="?" severity="secondary" /></span>
                                 </li>
                                 <li class="flex items-center mb-4">
                                     <i class="pi pi-check-circle text-green-500 mr-2"></i>
@@ -290,7 +290,7 @@ import { TooltipModule } from 'primeng/tooltip';
                                 </li>
                             </ul>
                             <hr class="mb-4 mx-0 border-t border-0 border-surface" />
-                            <a href="https://primeui.store/uikit" pRipple class="bg-purple-500 text-white hover:bg-purple-400 p-4 w-full rounded-border text-center transition-colors duration-300 font-bold">Buy Now</a>
+                            <a href="https://primeui.store/uikit" arkRipple class="bg-purple-500 text-white hover:bg-purple-400 p-4 w-full rounded-border text-center transition-colors duration-300 font-bold">Buy Now</a>
                         </div>
                     </div>
                 </div>
@@ -324,7 +324,7 @@ import { TooltipModule } from 'primeng/tooltip';
                                 </li>
                                 <li class="flex items-center mb-4">
                                     <i class="pi pi-check-circle text-green-500 mr-2"></i>
-                                    <span class="inline-flex items-center gap-2">1 Year Free Updates <p-badge pTooltip="Contact Us" value="?" severity="secondary" /></span>
+                                    <span class="inline-flex items-center gap-2">1 Year Free Updates <ark-badge arkTooltip="Contact Us" value="?" severity="secondary" /></span>
                                 </li>
                                 <li class="flex items-center mb-4">
                                     <i class="pi pi-check-circle text-green-500 mr-2"></i>
@@ -332,7 +332,7 @@ import { TooltipModule } from 'primeng/tooltip';
                                 </li>
                             </ul>
                             <hr class="mb-4 mx-0 border-t border-0 border-surface" />
-                            <a href="mailto:contact@primetek.com.tr" pRipple class="bg-slate-500 text-white hover:bg-slate-400 p-4 w-full rounded-border text-center transition-colors duration-300 font-bold">Contact Us</a>
+                            <a href="mailto:contact@primetek.com.tr" arkRipple class="bg-slate-500 text-white hover:bg-slate-400 p-4 w-full rounded-border text-center transition-colors duration-300 font-bold">Contact Us</a>
                         </div>
                     </div>
                 </div>

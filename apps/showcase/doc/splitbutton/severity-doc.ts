@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
-import { MenuItem, MessageService } from 'primeng/api';
+import { MenuItem, MessageService } from 'ark-ng/api';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
-import { SplitButtonModule } from 'primeng/splitbutton';
-import { ToastModule } from 'primeng/toast';
+import { SplitButtonModule } from 'ark-ng/splitbutton';
+import { ToastModule } from 'ark-ng/toast';
 import { RouterModule } from '@angular/router';
 
 @Component({
@@ -15,15 +15,15 @@ import { RouterModule } from '@angular/router';
             <p>The <i>severity</i> property defines the type of button.</p>
         </app-docsectiontext>
         <div class="card flex justify-center flex-wrap gap-4">
-            <p-toast />
-            <p-splitbutton label="Save" (onClick)="save()" [model]="items" />
-            <p-splitbutton label="Save" (onClick)="save()" [model]="items" severity="secondary" />
-            <p-splitbutton label="Save" (onClick)="save()" [model]="items" severity="success" />
-            <p-splitbutton label="Save" (onClick)="save()" [model]="items" severity="info" />
-            <p-splitbutton label="Save" (onClick)="save()" [model]="items" severity="warn" />
-            <p-splitbutton label="Save" (onClick)="save()" [model]="items" severity="help" />
-            <p-splitbutton label="Save" (onClick)="save()" [model]="items" severity="danger" />
-            <p-splitbutton label="Save" (onClick)="save()" [model]="items" severity="contrast" />
+            <ark-toast />
+            <ark-splitbutton label="Save" (onClick)="save()" [model]="items" />
+            <ark-splitbutton label="Save" (onClick)="save()" [model]="items" severity="secondary" />
+            <ark-splitbutton label="Save" (onClick)="save()" [model]="items" severity="success" />
+            <ark-splitbutton label="Save" (onClick)="save()" [model]="items" severity="info" />
+            <ark-splitbutton label="Save" (onClick)="save()" [model]="items" severity="warn" />
+            <ark-splitbutton label="Save" (onClick)="save()" [model]="items" severity="help" />
+            <ark-splitbutton label="Save" (onClick)="save()" [model]="items" severity="danger" />
+            <ark-splitbutton label="Save" (onClick)="save()" [model]="items" severity="contrast" />
         </div>
         <app-code></app-code>
     `,

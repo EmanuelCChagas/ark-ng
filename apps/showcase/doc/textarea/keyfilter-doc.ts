@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
-import { KeyFilterModule } from 'primeng/keyfilter';
-import { TextareaModule } from 'primeng/textarea';
+import { KeyFilterModule } from 'ark-ng/keyfilter';
+import { TextareaModule } from 'ark-ng/textarea';
 
 @Component({
     selector: 'keyfilter-doc',
@@ -13,7 +13,7 @@ import { TextareaModule } from 'primeng/textarea';
             <p>InputText has built-in key filtering support to block certain keys, refer to <a href="/keyfilter">keyfilter</a> page for more information.</p>
         </app-docsectiontext>
         <div class="card flex justify-center">
-            <textarea pKeyFilter="int" rows="5" cols="30" pTextarea></textarea>
+            <textarea arkKeyFilter="int" rows="5" cols="30" arkTextarea></textarea>
         </div>
         <app-code></app-code>
     `

@@ -23,6 +23,6 @@ codex mcp add primeng -- npx -y @primeng/mcp
 # Or edit ~/.codex/config.toml
 [mcp_servers.primeng]
 command = "npx"
-args = ["-y", "@primeng/mcp"]`
+args = ["-y", "@ark-ng/mcp"]`
     };
 }

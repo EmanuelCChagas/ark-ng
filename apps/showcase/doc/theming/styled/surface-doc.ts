@@ -19,7 +19,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 export class SurfaceDoc {
     code = {
         typescript: `
-const MyPreset = definePreset(Aura, {
+const MyPreset = definePreset(ArkTheme, {
     semantic: {
         colorScheme: {
             light: {

@@ -10,8 +10,8 @@
 }
 
 ::ng-deep {
-    .p-timeline-event-content,
-    .p-timeline-event-opposite {
+    .ark-timeline-event-content,
+    .ark-timeline-event-opposite {
         line-height: 1;
     }
 }
@@ -19,19 +19,19 @@
 @media screen and (max-width: 960px) {
     ::ng-deep {
         .customized-timeline {
-            .p-timeline-event:nth-child(even) {
+            .ark-timeline-event:nth-child(even) {
                 flex-direction: row !important;
                 
-                .p-timeline-event-content {
+                .ark-timeline-event-content {
                     text-align: left !important;
                 }
             }
 
-            .p-timeline-event-opposite {
+            .ark-timeline-event-opposite {
                 flex: 0;
             }
 
-            .p-card {
+            .ark-card {
                 margin-top: 1rem;
             }
         }

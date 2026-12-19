@@ -4,9 +4,9 @@ import { Product } from '@/domain/product';
 import { ProductService } from '@/service/productservice';
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { DragDropModule } from 'primeng/dragdrop';
-import { TableModule } from 'primeng/table';
-import { TagModule } from 'primeng/tag';
+import { DragDropModule } from 'ark-ng/dragdrop';
+import { TableModule } from 'ark-ng/table';
+import { TagModule } from 'ark-ng/tag';
 
 @Component({
     selector: 'datatable-doc',
@@ -20,7 +20,7 @@ import { TagModule } from 'primeng/tag';
         <div class="card grid grid-cols-12 gap-4 grid-nogutter">
             <div class="col-span-12 md:col-span-6 drag-column">
                 <div *ngFor="let product of availableProducts">
-                    <div class="product-item" pDraggable="products" (onDragStart)="dragStart(product)" (onDragEnd)="dragEnd()">
+                    <div class="product-item" arkDraggable="products" (onDragStart)="dragStart(product)" (onDragEnd)="dragEnd()">
                         <div class="image-container">
                             <img src="https://primefaces.org/cdn/primeng/images/demo/product/{{ product.image }}" [alt]="product.name" class="product-image" />
                         </div>
@@ -31,14 +31,14 @@ import { TagModule } from 'primeng/tag';
                         </div>
                         <div class="product-list-action">
                             <h6 class="mb-2">{{ product.price }}</h6>
-                            <p-tag [value]="product.inventoryStatus" [severity]="getSeverity(product.inventoryStatus)" />
+                            <ark-tag [value]="product.inventoryStatus" [severity]="getSeverity(product.inventoryStatus)" />
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="col-span-12 md:col-span-6 drop-column" pDroppable="products" (onDrop)="drop()">
-                <p-table [value]="selectedProducts">
-                    <ng-template pTemplate="header">
+            <div class="col-span-12 md:col-span-6 drop-column" arkDroppable="products" (onDrop)="drop()">
+                <ark-table [value]="selectedProducts">
+                    <ng-template arkTemplate="header">
                         <tr>
                             <th>ID</th>
                             <th>Category</th>
@@ -46,7 +46,7 @@ import { TagModule } from 'primeng/tag';
                             <th>Price</th>
                         </tr>
                     </ng-template>
-                    <ng-template pTemplate="body" let-product>
+                    <ng-template arkTemplate="body" let-product>
                         <tr>
                             <td>{{ product.id }}</td>
                             <td>{{ product.category }}</td>
@@ -54,7 +54,7 @@ import { TagModule } from 'primeng/tag';
                             <td>{{ product.price }}</td>
                         </tr>
                     </ng-template>
-                </p-table>
+                </ark-table>
             </div>
         </div>
         <app-code [extFiles]="['Product']"></app-code>

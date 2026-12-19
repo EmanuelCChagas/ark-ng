@@ -84,8 +84,8 @@ import { Component } from '@angular/core';
 export class AccessibilityDoc {
     code: Code = {
         html: `<span id="label_number">Number</span>
-<p-slider ariaLabelledBy="label_number" />
+<ark-slider ariaLabelledBy="label_number" />
 
-<p-slider ariaLabel="Number" />`
+<ark-slider ariaLabel="Number" />`
     };
 }

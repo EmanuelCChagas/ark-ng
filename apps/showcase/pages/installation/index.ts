@@ -10,7 +10,7 @@ import { AppDoc } from '@/components/doc/app.doc';
 @Component({
     standalone: true,
     imports: [CommonModule, AppDoc],
-    template: `<app-doc docTitle="Getting Started - PrimeNG" header="Installation" description="Setting up PrimeNG in an Angular CLI project." [docs]="docs" docType="page"></app-doc>`
+    template: `<app-doc docTitle="Getting Started - ArkNG" header="Installation" description="Setting up ArkNG in an Angular 22 project." [docs]="docs" docType="page"></app-doc>`
 })
 export class InstallationDemo {
     docs = [
@@ -30,19 +30,14 @@ export class InstallationDemo {
             component: VerifyDoc
         },
         {
-            id: 'examples',
-            label: 'Example',
+            id: 'tailwind-migration',
+            label: 'Tailwind & Migration CLI',
             component: ExamplesDoc
         },
         {
             id: 'nextsteps',
             label: 'Next Steps',
             component: NextStepsDoc
-        } /*,
-        {
-            id: 'videos',
-            label: 'Videos',
-            component: VideosDoc,
-        },*/
+        }
     ];
 }

@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ScrollerModule } from 'primeng/scroller';
-import { Skeleton } from 'primeng/skeleton';
+import { ScrollerModule } from 'ark-ng/scroller';
+import { Skeleton } from 'ark-ng/skeleton';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 import { CommonModule } from '@angular/common';
@@ -15,27 +15,27 @@ import { CommonModule } from '@angular/common';
         </app-docsectiontext>
         <div class="card flex flex-wrap justify-center gap-4">
             <div>
-                <p-virtualscroller [items]="items" [itemSize]="50" [showLoader]="true" [delay]="250" styleClass="border border-surface" [style]="{ width: '200px', height: '200px' }">
+                <ark-virtualscroller [items]="items" [itemSize]="50" [showLoader]="true" [delay]="250" styleClass="border border-surface" [style]="{ width: '200px', height: '200px' }">
                     <ng-template #item let-item let-options="options">
                         <div class="flex items-center p-2" [ngClass]="{ 'bg-surface-100 dark:bg-surface-700': options.odd }" style="height: 50px;">
                             {{ item }}
                         </div>
                     </ng-template>
-                </p-virtualscroller>
+                </ark-virtualscroller>
             </div>
             <div>
-                <p-virtualscroller [items]="items" [itemSize]="50" [showLoader]="true" [delay]="250" styleClass="border border-surface" [style]="{ width: '200px', height: '200px' }">
+                <ark-virtualscroller [items]="items" [itemSize]="50" [showLoader]="true" [delay]="250" styleClass="border border-surface" [style]="{ width: '200px', height: '200px' }">
                     <ng-template #item let-item let-options="options">
                         <div class="flex items-center p-2" [ngClass]="{ 'bg-surface-100 dark:bg-surface-700': options.odd }" style="height: 50px;">
                             {{ item }}
                         </div>
                     </ng-template>
-                    <ng-template pTemplate="loader" let-options="options">
+                    <ng-template arkTemplate="loader" let-options="options">
                         <div class="flex items-center p-2" [ngClass]="{ 'bg-surface-100 dark:bg-surface-700': options.odd }" style="height: 50px;">
-                            <p-skeleton [width]="options.even ? '60%' : '50%'" height="1.3rem"></p-skeleton>
+                            <ark-skeleton [width]="options.even ? '60%' : '50%'" height="1.3rem"></ark-skeleton>
                         </div>
                     </ng-template>
-                </p-virtualscroller>
+                </ark-virtualscroller>
             </div>
         </div>
         <app-code></app-code>

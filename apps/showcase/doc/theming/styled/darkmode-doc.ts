@@ -39,9 +39,9 @@ import { Component } from '@angular/core';
 })
 export class DarkModeDoc {
     code1: Code = {
-        typescript: `providePrimeNG({
+        typescript: `provideArkNG({
     theme: {
-        preset: Aura,
+        preset: ArkTheme,
         options: {
             darkModeSelector: '.my-app-dark'
         }
@@ -50,7 +50,7 @@ export class DarkModeDoc {
     };
 
     code2 = {
-        html: `<p-button label="Toggle Dark Mode" (onClick)="toggleDarkMode()"/>`
+        html: `<ark-button label="Toggle Dark Mode" (onClick)="toggleDarkMode()"/>`
     };
 
     code3 = {
@@ -65,9 +65,9 @@ export class DarkModeDoc {
     };
 
     code5: Code = {
-        typescript: `providePrimeNG({
+        typescript: `provideArkNG({
     theme: {
-        preset: Aura,
+        preset: ArkTheme,
         options: {
             darkModeSelector: false || 'none'
         }

@@ -1,22 +1,22 @@
 import { ChangeDetectionStrategy, Component, computed, inject, PLATFORM_ID, ViewChild } from '@angular/core';
-import { Drawer, DrawerModule } from 'primeng/drawer';
+import { Drawer, DrawerModule } from 'ark-ng/drawer';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { DesignerService } from '@/service/designerservice';
 import { AppConfigService } from '@/service/appconfigservice';
-import { ToastModule } from 'primeng/toast';
-import { PrimeNG } from 'primeng/config';
-import { ConfirmDialogModule } from 'primeng/confirmdialog';
+import { ToastModule } from 'ark-ng/toast';
+import { ArkNG } from 'ark-ng/config';
+import { ConfirmDialogModule } from 'ark-ng/confirmdialog';
 import { DesignDashboard } from '@/components/layout/designer/dashboard/designdashboard';
 import { DesignCreateTheme } from '@/components/layout/designer/create/designcreatetheme';
 import { DesignEditor } from '@/components/layout/designer/editor/designeditor';
 import { DesignEditorFooter } from '@/components/layout/designer/editor/designeditorfooter';
-import { ConfirmPopupModule } from 'primeng/confirmpopup';
+import { ConfirmPopupModule } from 'ark-ng/confirmpopup';
 
 @Component({
     selector: 'app-designer',
     standalone: true,
     imports: [CommonModule, DrawerModule, ToastModule, ConfirmDialogModule, DesignDashboard, DesignCreateTheme, DesignEditor, DesignEditorFooter, ConfirmPopupModule],
-    template: `<p-drawer #drawer [(visible)]="visible" position="right" styleClass="designer !w-screen md:!w-[48rem]" [modal]="false" [dismissible]="false">
+    template: `<ark-drawer #drawer [(visible)]="visible" position="right" styleClass="designer !w-screen md:!w-[48rem]" [modal]="false" [dismissible]="false">
             <ng-template #headless>
                 <div class="flex items-center justify-between p-5">
                     <div class="flex items-center gap-2">
@@ -45,9 +45,9 @@ import { ConfirmPopupModule } from 'primeng/confirmpopup';
                     <design-editor-footer *ngIf="activeView() === 'editor'" />
                 </div>
             </ng-template>
-        </p-drawer>
-        <p-toast key="designer" />
-        <p-confirm-dialog key="designer" />`,
+        </ark-drawer>
+        <ark-toast key="designer" />
+        <ark-confirm-dialog key="designer" />`,
     changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class AppDesigner {
@@ -59,7 +59,7 @@ export class AppDesigner {
 
     configService = inject(AppConfigService);
 
-    config: PrimeNG = inject(PrimeNG);
+    config: ArkNG = inject(ArkNG);
 
     activeView = computed(() => this.designerService.designer().activeView);
 

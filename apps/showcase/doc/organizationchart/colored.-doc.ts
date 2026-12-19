@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
-import { TreeNode } from 'primeng/api';
-import { OrganizationChartModule } from 'primeng/organizationchart';
+import { TreeNode } from 'ark-ng/api';
+import { OrganizationChartModule } from 'ark-ng/organizationchart';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 
@@ -13,8 +13,8 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
             <p>Styling a specific node is configured with <i>class</i> and <i>style</i> options of a TreeNode.</p></app-docsectiontext
         >
         <div class="card overflow-x-auto">
-            <p-organization-chart [value]="data" [collapsible]="true">
-                <ng-template let-node pTemplate="person">
+            <ark-organization-chart [value]="data" [collapsible]="true">
+                <ng-template let-node arkTemplate="person">
                     <div class="flex flex-col">
                         <div class="flex flex-col items-center">
                             <img [src]="node.data.image" class="mb-4 w-12 h-12" />
@@ -23,7 +23,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
                         </div>
                     </div>
                 </ng-template>
-            </p-organization-chart>
+            </ark-organization-chart>
         </div>
         <app-code></app-code>
     `

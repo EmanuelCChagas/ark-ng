@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { AppCode } from '@/components/doc/app.code';
 import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
-import { TextareaModule } from 'primeng/textarea';
+import { TextareaModule } from 'ark-ng/textarea';
 
 @Component({
     selector: 'autoresize-doc',
@@ -12,7 +12,7 @@ import { TextareaModule } from 'primeng/textarea';
             <p>When <i>autoResize</i> is enabled, textarea grows instead of displaying a scrollbar.</p>
         </app-docsectiontext>
         <div class="card flex justify-center">
-            <textarea rows="5" cols="30" pTextarea [autoResize]="true"></textarea>
+            <textarea rows="5" cols="30" arkTextarea [autoResize]="true"></textarea>
         </div>
         <app-code></app-code>
     `

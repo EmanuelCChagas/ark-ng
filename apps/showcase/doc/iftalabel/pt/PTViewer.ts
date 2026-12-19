@@ -2,8 +2,8 @@ import { AppDocPtViewer, getPTOptions } from '@/components/doc/app.docptviewer';
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { IftaLabelModule } from 'primeng/iftalabel';
-import { InputTextModule } from 'primeng/inputtext';
+import { IftaLabelModule } from 'ark-ng/iftalabel';
+import { InputTextModule } from 'ark-ng/inputtext';
 
 @Component({
     selector: 'iftalabel-pt-viewer',
@@ -11,10 +11,10 @@ import { InputTextModule } from 'primeng/inputtext';
     imports: [CommonModule, FormsModule, AppDocPtViewer, IftaLabelModule, InputTextModule],
     template: `
         <app-docptviewer [docs]="docs">
-            <p-iftalabel>
-                <input type="text" pInputText [(ngModel)]="value" />
+            <ark-iftalabel>
+                <input type="text" arkInputText [(ngModel)]="value" />
                 <label>Username</label>
-            </p-iftalabel>
+            </ark-iftalabel>
         </app-docptviewer>
     `
 })

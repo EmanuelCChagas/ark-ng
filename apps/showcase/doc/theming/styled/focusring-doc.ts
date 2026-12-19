@@ -15,7 +15,7 @@ import { AppDocSectionText } from '@/components/doc/app.docsectiontext';
 })
 export class FocusRingDoc {
     code = {
-        typescript: `const MyPreset = definePreset(Aura, {
+        typescript: `const MyPreset = definePreset(ArkTheme, {
     semantic: {
         focusRing: {
             width: '2px',
