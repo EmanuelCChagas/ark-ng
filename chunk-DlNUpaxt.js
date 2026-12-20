@@ -1,0 +1,134 @@
+import{Ai as I,Ba as bm,Bo as xm,Ca as Xw,Ci as F_,Co as tT,Cr as Ee,Da as ZT,Dn as K3,Dr as y$1,Fo as wm,Fr as ce,Gr as Zf,Ha as cT,Hr as Qf,Ir as te,Ja as f_,Ji as Om,Jo as zw,Ko as zT,Ln as So,Lo as xS,Lr as ve,Ma as _l,Ms as br,Oo as vf,Pa as aT,Pr as Te,Qa as hC,Si as FT,Ti as Gb,Tr as vt$1,Ua as c_,Uo as yf,Vn as Zo,Vo as yS,Wo as yl,Ya as fm,Yo as $e$1,Zr as re,_ as Ht,_o as qT,aa as Sm,ai as Af,ao as jV,ba as Wb,bi as Es,ca as Tl,co as lT,dr as vo,ec as r,eo as ht$1,fi as Cl,fo as nT,hr as T$1,ji as IS,jo as wT,js as be,lo as lm,mr as L,ni as $i,oa as T,oi as B,pi as Cm,qa as fI,qi as Nm,sa as TT,va as WT,vi as ES,wi as GT,wn as I2,wr as Qe,x as ys,xo as sh,yi as Ei,zn as V3}from"./main-YKVHQFDT.js";import{t as ve$1}from"./chunk-C3LWyvml.js";import{n as le,t as Y$1}from"./chunk-CzE3k3jB.js";import{s as ta}from"./chunk-DmzuOfK-.js";import{n as za,t as va}from"./chunk-DI4RYcpO.js";import{i as q,t as We$1}from"./chunk-CMVKuj3C.js";var qe=(()=>{class t{static ɵfac=function(i){return new(i||t)};static ɵcmp=zw({type:t,selectors:[[`accessibility-doc`]],decls:85,vars:0,consts:[[`href`,`/configuration/#locale`],[1,`doc-tablewrapper`],[1,`doc-table`]],template:function(i,o){i&1&&(Es(0,`app-docsectiontext`)(1,`h3`),FT(2,`Screen Reader`),Cl(),Es(3,`p`),FT(4,`The preview button is a native `),Es(5,`i`),FT(6,`button`),Cl(),FT(7,` element with an `),Es(8,`i`),FT(9,`aria-label`),Cl(),FT(10,` that refers to the `),Es(11,`i`),FT(12,`aria.zoomImage`),Cl(),FT(13,` property of the `),Es(14,`a`,0),FT(15,`locale`),Cl(),FT(16,` API by default.`),Cl(),Es(17,`p`),FT(18,`When preview is active, `),Es(19,`i`),FT(20,`dialog`),Cl(),FT(21,` role with `),Es(22,`i`),FT(23,`aria-modal`),Cl(),FT(24,` is applied to the overlay image container.`),Cl(),Es(25,`p`),FT(26,`Button controls use `),Es(27,`i`),FT(28,`aria.rotateRight`),Cl(),FT(29,`, `),Es(30,`i`),FT(31,`aria.rotateLeft`),Cl(),FT(32,`, `),Es(33,`i`),FT(34,`aria.zoomIn`),Cl(),FT(35,`, `),Es(36,`i`),FT(37,`aria.zoomOut`),Cl(),FT(38,` and `),Es(39,`i`),FT(40,`aria.close`),Cl(),FT(41,` from the `),Es(42,`a`,0),FT(43,`locale`),Cl(),FT(44,` API as `),Es(45,`i`),FT(46,`aria-label`),Cl(),FT(47,`.`),Cl(),Es(48,`h3`),FT(49,`ButtonBar Keyboard Support`),Cl(),Es(50,`p`),FT(51,`When preview is activated, close button receives the initial focus.`),Cl(),Es(52,`div`,1)(53,`table`,2)(54,`thead`)(55,`tr`)(56,`th`),FT(57,`Key`),Cl(),Es(58,`th`),FT(59,`Function`),Cl()()(),Es(60,`tbody`)(61,`tr`)(62,`td`)(63,`i`),FT(64,`tab`),Cl()(),Es(65,`td`),FT(66,`Moves focus through button bar.`),Cl()(),Es(67,`tr`)(68,`td`)(69,`i`),FT(70,`enter`),Cl()(),Es(71,`td`),FT(72,`Activates the button.`),Cl()(),Es(73,`tr`)(74,`td`)(75,`i`),FT(76,`space`),Cl()(),Es(77,`td`),FT(78,`Activates the button.`),Cl()(),Es(79,`tr`)(80,`td`)(81,`i`),FT(82,`esc`),Cl()(),Es(83,`td`),FT(84,`Closes the image preview.`),Cl()()()()()())},dependencies:[q,ys],encapsulation:2})}return t})();var He=`
+    .ark-image-mask {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .ark-image-preview {
+        position: relative;
+        display: inline-flex;
+        line-height: 0;
+    }
+
+    .ark-image-preview-mask {
+        position: absolute;
+        inset-inline-start: 0;
+        inset-block-start: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        border: 0 none;
+        padding: 0;
+        cursor: pointer;
+        background: transparent;
+        color: dt('image.preview.mask.color');
+        transition: background dt('image.transition.duration');
+    }
+
+    .ark-image-preview:hover > .ark-image-preview-mask,
+    .ark-image-preview-mask:focus-visible {
+        opacity: 1;
+        cursor: pointer;
+        background: dt('image.preview.mask.background');
+        outline: 0 none;
+    }
+
+    .ark-image-preview-icon {
+        font-size: dt('image.preview.icon.size');
+        width: dt('image.preview.icon.size');
+        height: dt('image.preview.icon.size');
+    }
+
+    .ark-image-toolbar {
+        position: absolute;
+        inset-block-start: dt('image.toolbar.position.top');
+        inset-inline-end: dt('image.toolbar.position.right');
+        inset-inline-start: dt('image.toolbar.position.left');
+        inset-block-end: dt('image.toolbar.position.bottom');
+        display: flex;
+        z-index: 1;
+        padding: dt('image.toolbar.padding');
+        background: dt('image.toolbar.background');
+        backdrop-filter: blur(dt('image.toolbar.blur'));
+        border-color: dt('image.toolbar.border.color');
+        border-style: solid;
+        border-width: dt('image.toolbar.border.width');
+        border-radius: dt('image.toolbar.border.radius');
+        gap: dt('image.toolbar.gap');
+    }
+
+    .ark-image-action {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        color: dt('image.action.color');
+        background: transparent;
+        width: dt('image.action.size');
+        height: dt('image.action.size');
+        margin: 0;
+        padding: 0;
+        border: 0 none;
+        cursor: pointer;
+        user-select: none;
+        border-radius: dt('image.action.border.radius');
+        outline-color: transparent;
+        transition:
+            background dt('image.transition.duration'),
+            color dt('image.transition.duration'),
+            outline-color dt('image.transition.duration'),
+            box-shadow dt('image.transition.duration');
+    }
+
+    .ark-image-action:hover {
+        color: dt('image.action.hover.color');
+        background: dt('image.action.hover.background');
+    }
+
+    .ark-image-action:focus-visible {
+        box-shadow: dt('image.action.focus.ring.shadow');
+        outline: dt('image.action.focus.ring.width') dt('image.action.focus.ring.style') dt('image.action.focus.ring.color');
+        outline-offset: dt('image.action.focus.ring.offset');
+    }
+
+    .ark-image-action .ark-icon {
+        font-size: dt('image.action.icon.size');
+        width: dt('image.action.icon.size');
+        height: dt('image.action.icon.size');
+    }
+
+    .ark-image-action.ark-disabled {
+        pointer-events: auto;
+    }
+
+    .ark-image-original {
+        max-width: 100vw;
+        max-height: 100vh;
+        transition: transform 300ms;
+    }
+
+    .ark-image-original-enter-active {
+        animation: ark-animate-image-original-enter 300ms cubic-bezier(.19,1,.22,1);
+    }
+
+    .ark-image-original-leave-active {
+        animation: ark-animate-image-original-leave 300ms cubic-bezier(.19,1,.22,1);
+    }
+
+    @keyframes ark-animate-image-original-enter {
+        from {
+            opacity: 0;
+            transform: scale(0.93);
+        }
+    }
+
+    @keyframes ark-animate-image-original-leave {
+        to {
+            opacity: 0;
+            transform: scale(0.93);
+        }
+    }
+`;var Ye={root:({instance:t})=>[`ark-image ark-component`,{"ark-image-preview":t.preview}],previewMask:`ark-image-preview-mask`,previewIcon:`ark-image-preview-icon`,mask:`ark-image-mask ark-overlay-mask`,toolbar:`ark-image-toolbar`,rotateRightButton:`ark-image-action ark-image-rotate-right-button`,rotateLeftButton:`ark-image-action ark-image-rotate-left-button`,zoomOutButton:({instance:t})=>[`ark-image-action ark-image-zoom-out-button`,{"ark-disabled":t.isZoomOutDisabled}],zoomInButton:({instance:t})=>[`ark-image-action ark-image-zoom-in-button`,{"ark-disabled":t.isZoomInDisabled}],closeButton:`ark-image-action ark-image-close-button`,original:`ark-image-original`};var Y=(()=>{class t extends re{name=`image`;style=He;classes=Ye;static ɵfac=(()=>{let e;return function(o){return(e||(e=sh(t)))(o||t)}})();static ɵprov=B({token:t,factory:t.ɵfac})}return t})();var et=[`indicator`];var tt=[`rotaterighticon`];var it=[`rotatelefticon`];var ot=[`zoomouticon`];var nt=[`zoominicon`];var at=[`closeicon`];var rt=[`preview`];var mt=[`image`];var lt=[`mask`];var st=[`previewButton`];var ct=[`closeButton`];var pt=t=>({errorCallback:t});var dt=(t,s)=>({height:t,width:s});var gt=(t,s,e)=>({class:t,style:s,previewCallback:e});function ut(t,s){if(t&1){let e=tT();Tl(0),Es(1,`img`,8),Nm(`error`,function(o){yf(e);let c=nT();return vf(c.imageError(o))}),Cl(),_l()}if(t&2){let e=nT();hC(),TT(e.imageClass),wm(`ngStyle`,e.imageStyle)(`arkBind`,e.ptm(`image`)),Cm(`src`,e.src)(`srcset`,e.srcSet)(`sizes`,e.sizes)(`alt`,e.alt)(`width`,e.width)(`height`,e.height)(`loading`,e.loading)}}function ft(t,s){t&1&&Sm(0)}function _t(t,s){t&1&&Sm(0)}function vt(t,s){if(t&1&&(Tl(0),fm(1,_t,1,0,`ng-container`,11),_l()),t&2){let e=nT(2);hC(),wm(`ngTemplateOutlet`,e.indicatorTemplate||e._indicatorTemplate)}}function ht(t,s){if(t&1&&(Af(),bm(0,`svg`,12)),t&2){let e=nT(2);TT(e.cx(`previewIcon`)),wm(`arkBind`,e.ptm(`previewIcon`))}}function kt(t,s){if(t&1){let e=tT();Es(0,`button`,9,0),Nm(`click`,function(){yf(e);let o=nT();return vf(o.onImageClick())}),fm(2,vt,2,1,`ng-container`,10)(3,ht,1,3,`ng-template`,null,1,c_),Cl()}if(t&2){let e=lT(4),i=nT();TT(i.cx(`previewMask`)),wm(`ngStyle`,qT(7,dt,i.height+`px`,i.width+`px`))(`arkBind`,i.ptm(`previewMask`)),Cm(`aria-label`,i.zoomImageAriaLabel),hC(2),wm(`ngIf`,i.indicatorTemplate||i._indicatorTemplate)(`ngIfElse`,e)}}function wt(t,s){t&1&&(Af(),bm(0,`svg`,23))}function bt(t,s){}function It(t,s){t&1&&fm(0,bt,0,0,`ng-template`)}function Tt(t,s){t&1&&(Af(),bm(0,`svg`,24))}function yt(t,s){}function xt(t,s){t&1&&fm(0,yt,0,0,`ng-template`)}function Ct(t,s){t&1&&(Af(),bm(0,`svg`,25))}function St(t,s){}function Mt(t,s){t&1&&fm(0,St,0,0,`ng-template`)}function Et(t,s){t&1&&(Af(),bm(0,`svg`,26))}function zt(t,s){}function At(t,s){t&1&&fm(0,zt,0,0,`ng-template`)}function Bt(t,s){t&1&&(Af(),bm(0,`svg`,27))}function Dt(t,s){}function Ot(t,s){t&1&&fm(0,Dt,0,0,`ng-template`)}function Vt(t,s){if(t&1){let e=tT();Tl(0),Es(1,`img`,29),Nm(`click`,function(){yf(e);let o=nT(3);return vf(o.onPreviewImageClick())}),Cl(),_l()}if(t&2){let e=nT(3);hC(),TT(e.cx(`original`)),wm(`ngStyle`,e.imagePreviewStyle())(`arkBind`,e.ptm(`original`)),Cm(`src`,e.previewImageSrc?e.previewImageSrc:e.src)(`srcset`,e.previewImageSrcSet)(`sizes`,e.previewImageSizes)}}function Lt(t,s){t&1&&Sm(0)}function Pt(t,s){if(t&1){let e=tT();Es(0,`ark-motion`,28),Nm(`onBeforeEnter`,function(o){yf(e);let c=nT(2);return vf(c.onAnimationStart(o))})(`onBeforeLeave`,function(){yf(e);let o=nT(2);return vf(o.onBeforeLeave())})(`onAfterLeave`,function(o){yf(e);let c=nT(2);return vf(c.onAnimationEnd(o))}),fm(1,Vt,2,7,`ng-container`,4)(2,Lt,1,0,`ng-container`,5),Cl()}if(t&2){let e=nT(2);wm(`visible`,e.previewVisible)(`appear`,!0)(`options`,e.computedMotionOptions()),hC(),wm(`ngIf`,!e.previewTemplate&&!e._previewTemplate),hC(),wm(`ngTemplateOutlet`,e.previewTemplate||e._previewTemplate)(`ngTemplateOutletContext`,ZT(6,gt,e.cx(`original`),e.imagePreviewStyle(),e.onPreviewImageClick.bind(e)))}}function Rt(t,s){if(t&1){let e=tT();Es(0,`div`,13,2),Nm(`click`,function(){yf(e);let o=nT();return vf(o.onMaskClick())})(`keydown`,function(o){yf(e);let c=nT();return vf(c.onMaskKeydown(o))})(`arkMotionOnAfterLeave`,function(){yf(e);let o=nT();return vf(o.onMaskAfterLeave())}),Es(2,`div`,14),Nm(`click`,function(o){yf(e);let c=nT();return vf(c.handleToolbarClick(o))}),Es(3,`button`,15),Nm(`click`,function(){yf(e);let o=nT();return vf(o.rotateRight())}),fm(4,wt,1,0,`svg`,16)(5,It,1,0,null,11),Cl(),Es(6,`button`,15),Nm(`click`,function(){yf(e);let o=nT();return vf(o.rotateLeft())}),fm(7,Tt,1,0,`svg`,17)(8,xt,1,0,null,11),Cl(),Es(9,`button`,18),Nm(`click`,function(){yf(e);let o=nT();return vf(o.zoomOut())}),fm(10,Ct,1,0,`svg`,19)(11,Mt,1,0,null,11),Cl(),Es(12,`button`,18),Nm(`click`,function(){yf(e);let o=nT();return vf(o.zoomIn())}),fm(13,Et,1,0,`svg`,20)(14,At,1,0,null,11),Cl(),Es(15,`button`,15,3),Nm(`click`,function(){yf(e);let o=nT();return vf(o.closePreview())}),fm(17,Bt,1,0,`svg`,21)(18,Ot,1,0,null,11),Cl()(),Gb(19,Pt,3,10,`ark-motion`,22),Cl()}if(t&2){let e=nT();TT(e.cx(`mask`)),wm(`arkBind`,e.ptm(`mask`))(`arkMotion`,e.maskVisible)(`arkMotionAppear`,!0)(`arkMotionEnterActiveClass`,`ark-overlay-mask-enter-active`)(`arkMotionLeaveActiveClass`,`ark-overlay-mask-leave-active`)(`arkMotionOptions`,e.computedMaskMotionOptions()),Cm(`aria-modal`,e.maskVisible),hC(2),TT(e.cx(`toolbar`)),wm(`arkBind`,e.ptm(`toolbar`)),hC(),TT(e.cx(`rotateRightButton`)),wm(`arkBind`,e.ptm(`rotateRightButton`)),Cm(`aria-label`,e.rightAriaLabel()),hC(),wm(`ngIf`,!e.rotateRightIconTemplate&&!e._rotateRightIconTemplate),hC(),wm(`ngTemplateOutlet`,e.rotateRightIconTemplate||e._rotateRightIconTemplate),hC(),TT(e.cx(`rotateLeftButton`)),wm(`arkBind`,e.ptm(`rotateLeftButton`)),Cm(`aria-label`,e.leftAriaLabel()),hC(),wm(`ngIf`,!e.rotateLeftIconTemplate&&!e._rotateLeftIconTemplate),hC(),wm(`ngTemplateOutlet`,e.rotateLeftIconTemplate||e._rotateLeftIconTemplate),hC(),TT(e.cx(`zoomOutButton`)),wm(`disabled`,e.isZoomOutDisabled)(`arkBind`,e.ptm(`zoomOutButton`)),Cm(`aria-label`,e.zoomOutAriaLabel()),hC(),wm(`ngIf`,!e.zoomOutIconTemplate&&!e._zoomOutIconTemplate),hC(),wm(`ngTemplateOutlet`,e.zoomOutIconTemplate||e._zoomOutIconTemplate),hC(),TT(e.cx(`zoomInButton`)),wm(`disabled`,e.isZoomInDisabled)(`arkBind`,e.ptm(`zoomInButton`)),Cm(`aria-label`,e.zoomInAriaLabel()),hC(),wm(`ngIf`,!e.zoomInIconTemplate&&!e._zoomInIconTemplate),hC(),wm(`ngTemplateOutlet`,e.zoomInIconTemplate||e._zoomInIconTemplate),hC(),TT(e.cx(`closeButton`)),wm(`arkBind`,e.ptm(`closeButton`)),Cm(`aria-label`,e.closeAriaLabel()),hC(2),wm(`ngIf`,!e.closeIconTemplate&&!e._closeIconTemplate),hC(),wm(`ngTemplateOutlet`,e.closeIconTemplate||e._closeIconTemplate),hC(),Wb(e.renderPreview()?19:-1)}}var Ge=new T(`IMAGE_INSTANCE`);var y=(()=>{class t extends ce{componentName=`Image`;$pcImage=I(Ge,{optional:!0,skipSelf:!0})??void 0;bindDirectiveInstance=I(Te,{self:!0});imageClass;imageStyle;styleClass;src;srcSet;sizes;previewImageSrc;previewImageSrcSet;previewImageSizes;alt;width;height;loading;preview=!1;showTransitionOptions=`150ms cubic-bezier(0, 0, 0.2, 1)`;hideTransitionOptions=`150ms cubic-bezier(0, 0, 0.2, 1)`;modalEnterAnimation=jV(`ark-modal-enter`);modalLeaveAnimation=jV(`ark-modal-leave`);appendTo=jV(void 0);maskMotionOptions=jV(void 0);computedMaskMotionOptions=f_(()=>r(r({},this.ptm(`maskMotion`)),this.maskMotionOptions()));motionOptions=jV(void 0);computedMotionOptions=f_(()=>r(r({},this.ptm(`motion`)),this.motionOptions()));onShow=new ht$1;onHide=new ht$1;onImageError=new ht$1;mask;previewButton;closeButton;indicatorTemplate;rotateRightIconTemplate;rotateLeftIconTemplate;zoomOutIconTemplate;zoomInIconTemplate;closeIconTemplate;previewTemplate;imageTemplate;renderMask=$i(!1);renderPreview=$i(!1);maskVisible=!1;previewVisible=!1;rotate=0;scale=1;previewClick=!1;container;wrapper;_componentStyle=I(Y);$appendTo=f_(()=>this.appendTo()||this.config.overlayAppendTo());get isZoomOutDisabled(){return this.scale-this.zoomSettings.step<=this.zoomSettings.min}get isZoomInDisabled(){return this.scale+this.zoomSettings.step>=this.zoomSettings.max}zoomSettings={default:1,step:.1,max:1.5,min:.5};templates;_indicatorTemplate;_rotateRightIconTemplate;_rotateLeftIconTemplate;_zoomOutIconTemplate;_zoomInIconTemplate;_closeIconTemplate;_imageTemplate;_previewTemplate;onAfterViewChecked(){this.bindDirectiveInstance.setAttrs(this.ptms([`host`,`root`]))}onAfterContentInit(){this.templates?.forEach(e=>{switch(e.getType()){case`indicator`:this._indicatorTemplate=e.template;break;case`rotaterighticon`:this._rotateRightIconTemplate=e.template;break;case`rotatelefticon`:this._rotateLeftIconTemplate=e.template;break;case`zoomouticon`:this._zoomOutIconTemplate=e.template;break;case`zoominicon`:this._zoomInIconTemplate=e.template;break;case`closeicon`:this._closeIconTemplate=e.template;break;case`image`:this._imageTemplate=e.template;break;case`preview`:this._previewTemplate=e.template;break;default:this._indicatorTemplate=e.template}})}onImageClick(){this.preview&&(this.maskVisible=!0,this.previewVisible=!0,this.renderMask.set(!0),this.renderPreview.set(!0),T$1())}onMaskClick(){this.previewClick||this.closePreview(),this.previewClick=!1}onMaskKeydown(e){e.code===`Escape`&&(this.onMaskClick(),setTimeout(()=>{$e$1(this.previewButton?.nativeElement)},25),e.preventDefault())}onPreviewImageClick(){this.previewClick=!0}rotateRight(){this.rotate+=90,this.previewClick=!0}rotateLeft(){this.rotate-=90,this.previewClick=!0}zoomIn(){this.scale=this.scale+this.zoomSettings.step,this.previewClick=!0}zoomOut(){this.scale=this.scale-this.zoomSettings.step,this.previewClick=!0}onAnimationStart(e){this.container=e.element,this.wrapper=this.container?.parentElement,this.$attrSelector&&this.wrapper?.setAttribute(this.$attrSelector,``),this.appendContainer(),this.moveOnTop(),this.onShow.emit({}),setTimeout(()=>{$e$1(this.closeButton?.nativeElement)},25)}onBeforeLeave(){this.maskVisible=!1}onAnimationEnd(){this.renderPreview.set(!1)}onMaskAfterLeave(){this.renderPreview()||this.renderMask.set(!1),br.clear(this.wrapper),this.container=null,this.wrapper=null,this.rotate=0,this.scale=this.zoomSettings.default,L(),this.onHide.emit({}),this.cd.markForCheck()}moveOnTop(){br.set(`modal`,this.wrapper,this.config.zIndex.modal)}appendContainer(){this.$appendTo()&&this.$appendTo()!==`self`&&(this.$appendTo()===`body`&&this.wrapper?this.document.body.appendChild(this.wrapper):this.wrapper&&be(this.$appendTo(),this.wrapper))}imagePreviewStyle(){return{transform:`rotate(`+this.rotate+`deg) scale(`+this.scale+`)`}}get zoomImageAriaLabel(){return this.config.translation.aria?this.config.translation.aria.zoomImage:void 0}handleToolbarClick(e){e.stopPropagation()}closePreview(){this.previewVisible=!1}imageError(e){this.onImageError.emit(e)}rightAriaLabel(){return this.config.translation.aria?this.config.translation.aria.rotateRight:void 0}leftAriaLabel(){return this.config.translation.aria?this.config.translation.aria.rotateLeft:void 0}zoomInAriaLabel(){return this.config.translation.aria?this.config.translation.aria.zoomIn:void 0}zoomOutAriaLabel(){return this.config.translation.aria?this.config.translation.aria.zoomOut:void 0}closeAriaLabel(){return this.config.translation.aria?this.config.translation.aria.close:void 0}onKeydownHandler(){this.previewVisible&&this.closePreview()}static ɵfac=(()=>{let e;return function(o){return(e||(e=sh(t)))(o||t)}})();static ɵcmp=zw({type:t,selectors:[[`ark-image`]],contentQueries:function(i,o,c){if(i&1&&xm(c,et,4)(c,tt,4)(c,it,4)(c,ot,4)(c,nt,4)(c,at,4)(c,rt,4)(c,mt,4)(c,Qf,4),i&2){let g;aT(g=cT())&&(o.indicatorTemplate=g.first),aT(g=cT())&&(o.rotateRightIconTemplate=g.first),aT(g=cT())&&(o.rotateLeftIconTemplate=g.first),aT(g=cT())&&(o.zoomOutIconTemplate=g.first),aT(g=cT())&&(o.zoomInIconTemplate=g.first),aT(g=cT())&&(o.closeIconTemplate=g.first),aT(g=cT())&&(o.previewTemplate=g.first),aT(g=cT())&&(o.imageTemplate=g.first),aT(g=cT())&&(o.templates=g)}},viewQuery:function(i,o){if(i&1&&Om(lt,5)(st,5)(ct,5),i&2){let c;aT(c=cT())&&(o.mask=c.first),aT(c=cT())&&(o.previewButton=c.first),aT(c=cT())&&(o.closeButton=c.first)}},hostVars:2,hostBindings:function(i,o){i&1&&Nm(`keydown.escape`,function(){return o.onKeydownHandler()},fI),i&2&&TT(o.cn(o.cx(`root`),o.styleClass))},inputs:{imageClass:`imageClass`,imageStyle:`imageStyle`,styleClass:`styleClass`,src:`src`,srcSet:`srcSet`,sizes:`sizes`,previewImageSrc:`previewImageSrc`,previewImageSrcSet:`previewImageSrcSet`,previewImageSizes:`previewImageSizes`,alt:`alt`,width:`width`,height:`height`,loading:`loading`,preview:[2,`preview`,`preview`,F_],showTransitionOptions:`showTransitionOptions`,hideTransitionOptions:`hideTransitionOptions`,modalEnterAnimation:[1,`modalEnterAnimation`],modalLeaveAnimation:[1,`modalLeaveAnimation`],appendTo:[1,`appendTo`],maskMotionOptions:[1,`maskMotionOptions`],motionOptions:[1,`motionOptions`]},outputs:{onShow:`onShow`,onHide:`onHide`,onImageError:`onImageError`},features:[GT([Y,{provide:Ge,useExisting:t},{provide:te,useExisting:t}]),Xw([Te]),lm],decls:4,vars:7,consts:[[`previewButton`,``],[`defaultTemplate`,``],[`mask`,``],[`closeButton`,``],[4,`ngIf`],[4,`ngTemplateOutlet`,`ngTemplateOutletContext`],[`type`,`button`,3,`class`,`ngStyle`,`arkBind`,`click`,4,`ngIf`],[`role`,`dialog`,`arkFocusTrap`,``,3,`class`,`arkBind`,`arkMotion`,`arkMotionAppear`,`arkMotionEnterActiveClass`,`arkMotionLeaveActiveClass`,`arkMotionOptions`],[3,`error`,`ngStyle`,`arkBind`],[`type`,`button`,3,`click`,`ngStyle`,`arkBind`],[4,`ngIf`,`ngIfElse`],[4,`ngTemplateOutlet`],[`data-ark-icon`,`eye`,3,`arkBind`],[`role`,`dialog`,`arkFocusTrap`,``,3,`click`,`keydown`,`arkMotionOnAfterLeave`,`arkBind`,`arkMotion`,`arkMotionAppear`,`arkMotionEnterActiveClass`,`arkMotionLeaveActiveClass`,`arkMotionOptions`],[3,`click`,`arkBind`],[`type`,`button`,3,`click`,`arkBind`],[`data-ark-icon`,`refresh`,4,`ngIf`],[`data-ark-icon`,`undo`,4,`ngIf`],[`type`,`button`,3,`click`,`disabled`,`arkBind`],[`data-ark-icon`,`search-minus`,4,`ngIf`],[`data-ark-icon`,`search-plus`,4,`ngIf`],[`data-ark-icon`,`times`,4,`ngIf`],[`name`,`ark-image-original`,3,`visible`,`appear`,`options`],[`data-ark-icon`,`refresh`],[`data-ark-icon`,`undo`],[`data-ark-icon`,`search-minus`],[`data-ark-icon`,`search-plus`],[`data-ark-icon`,`times`],[`name`,`ark-image-original`,3,`onBeforeEnter`,`onBeforeLeave`,`onAfterLeave`,`visible`,`appear`,`options`],[3,`click`,`ngStyle`,`arkBind`]],template:function(i,o){i&1&&(fm(0,ut,2,11,`ng-container`,4)(1,ft,1,0,`ng-container`,5)(2,kt,5,10,`button`,6),Gb(3,Rt,20,45,`div`,7)),i&2&&(wm(`ngIf`,!o.imageTemplate&&!o._imageTemplate),hC(),wm(`ngTemplateOutlet`,o.imageTemplate||o._imageTemplate)(`ngTemplateOutletContext`,WT(5,pt,o.imageError.bind(o))),hC(),wm(`ngIf`,o.preview),hC(),Wb(o.renderMask()?3:-1))},dependencies:[xS,yS,IS,ES,vo,I2,K3,So,Zo,V3,y$1,Zf,ve,Te,vt$1,Ee,Qe],encapsulation:2})}return t})();var E=(()=>{class t{static ɵfac=function(i){return new(i||t)};static ɵmod=yl({type:t});static ɵinj=Ei({imports:[y,Zf,Zf]})}return t})();var Ft=()=>[`/galleria`];var $e=(()=>{class t{static ɵfac=function(i){return new(i||t)};static ɵcmp=zw({type:t,selectors:[[`basic-doc`]],decls:11,vars:2,consts:[[3,`routerLink`],[1,`card`,`flex`,`justify-center`],[`src`,`https://primefaces.org/cdn/primeng/images/galleria/galleria10.jpg`,`alt`,`Image`,`width`,`250`]],template:function(i,o){i&1&&(Es(0,`app-docsectiontext`)(1,`p`),FT(2,`Image is used as the native `),Es(3,`i`),FT(4,`img`),Cl(),FT(5,` element and supports all properties that the native element has. For multiple image, see `),Es(6,`a`,0),FT(7,`Galleria.`),Cl()()(),Es(8,`div`,1),bm(9,`ark-image`,2),Cl(),bm(10,`app-code`)),i&2&&(hC(6),wm(`routerLink`,zT(1,Ft)))},dependencies:[q,za,va,E,y,ys,Ht],encapsulation:2})}return t})();var Ze=(()=>{class t{code={typescript:`import { ImageModule } from 'ark-ng/image';`};static ɵfac=function(i){return new(i||t)};static ɵcmp=zw({type:t,selectors:[[`import-doc`]],decls:1,vars:2,consts:[[3,`code`,`hideToggleCode`]],template:function(i,o){i&1&&bm(0,`app-code`,0),i&2&&wm(`code`,o.code)(`hideToggleCode`,!0)},dependencies:[za,va],encapsulation:2})}return t})();var Ke=(()=>{class t{static ɵfac=function(i){return new(i||t)};static ɵcmp=zw({type:t,selectors:[[`preview-doc`]],decls:6,vars:1,consts:[[1,`card`,`flex`,`justify-center`],[`src`,`https://primefaces.org/cdn/primeng/images/galleria/galleria10.jpg`,`alt`,`Image`,`width`,`250`,3,`preview`]],template:function(i,o){i&1&&(Es(0,`app-docsectiontext`)(1,`p`),FT(2,`Preview mode displays a modal layer when the image is clicked that provides transformation options such as rotating and zooming.`),Cl()(),Es(3,`div`,0),bm(4,`ark-image`,1),Cl(),bm(5,`app-code`)),i&2&&(hC(4),wm(`preview`,!0))},dependencies:[q,za,va,E,y],encapsulation:2})}return t})();function Nt(t,s){t&1&&bm(0,`i`,5)}function jt(t,s){t&1&&bm(0,`img`,6)}function Qt(t,s){if(t&1){let e=tT();Es(0,`img`,7),Nm(`click`,function(){let o=yf(e).previewCallback;return vf(o())}),Cl()}if(t&2){let e=s.style;wT(e)}}var Ue=(()=>{class t{static ɵfac=function(i){return new(i||t)};static ɵcmp=zw({type:t,selectors:[[`template-doc`]],decls:15,vars:1,consts:[[`indicator`,``],[`image`,``],[`preview`,``],[1,`card`,`flex`,`justify-center`],[`src`,`https://primefaces.org/cdn/primeng/images/galleria/galleria11.jpg`,`alt`,`Image`,`width`,`250`,3,`preview`],[1,`pi`,`pi-search`],[`src`,`https://primefaces.org/cdn/primeng/images/galleria/galleria11.jpg`,`alt`,`image`,`width`,`250`],[`src`,`https://primefaces.org/cdn/primeng/images/galleria/galleria11.jpg`,`alt`,`image`,3,`click`]],template:function(i,o){i&1&&(Es(0,`app-docsectiontext`)(1,`p`),FT(2,`An eye icon is displayed by default when the image is hovered in preview mode. Use the `),Es(3,`i`),FT(4,`indicator`),Cl(),FT(5,` template for custom content.`),Cl()(),Es(6,`div`,3)(7,`ark-image`,4),fm(8,Nt,1,0,`ng-template`,null,0,c_)(10,jt,1,0,`ng-template`,null,1,c_)(12,Qt,1,2,`ng-template`,null,2,c_),Cl()(),bm(14,`app-code`)),i&2&&(hC(7),wm(`preview`,!0))},dependencies:[q,za,va,E,y],encapsulation:2})}return t})();var We=(()=>{class t{docs=[{data:Y$1(`Image`),key:`Image`}];static ɵfac=function(i){return new(i||t)};static ɵcmp=zw({type:t,selectors:[[`image-pt-viewer`]],decls:2,vars:2,consts:[[3,`docs`],[`src`,`https://primefaces.org/cdn/primeng/images/galleria/galleria1.jpg`,`alt`,`Image`,`width`,`250`,3,`preview`]],template:function(i,o){i&1&&(Es(0,`app-docptviewer`,0),bm(1,`ark-image`,1),Cl()),i&2&&(wm(`docs`,o.docs),hC(),wm(`preview`,!0))},dependencies:[xS,le,E,y],encapsulation:2})}return t})();var Je=(()=>{class t{docs=[{id:`pt.viewer`,label:`Viewer`,component:We},{id:`pt.doc.image`,label:`Image PT Options`,component:ve$1,data:Y$1(`Image`)}];static ɵfac=function(i){return new(i||t)};static ɵcmp=zw({type:t,selectors:[[`image-pt-component`]],decls:5,vars:1,consts:[[1,`doc-main`],[1,`doc-intro`],[3,`docs`]],template:function(i,o){i&1&&(Es(0,`div`,0)(1,`div`,1)(2,`h1`),FT(3,`Image Pass Through`),Cl()(),bm(4,`app-docsection`,2),Cl()),i&2&&(hC(4),wm(`docs`,o.docs))},dependencies:[xS,We$1],encapsulation:2})}return t})();var qt=()=>[`Image`];var co=[{path:``,component:(()=>{class t{docs=[{id:`import`,label:`Import`,component:Ze},{id:`basic`,label:`Basic`,component:$e},{id:`preview`,label:`Preview`,component:Ke},{id:`template`,label:`Template`,component:Ue},{id:`accessibility`,label:`Accessibility`,component:qe}];ptComponent=Je;static ɵfac=function(i){return new(i||t)};static ɵcmp=zw({type:t,selectors:[[`ng-component`]],decls:1,vars:4,consts:[[`docTitle`,`Angular Image Component`,`header`,`Image`,`description`,`Displays an image with preview and tranformation options.`,`themeDocs`,`image`,3,`docs`,`apiDocs`,`ptDocs`]],template:function(i,o){i&1&&bm(0,`app-doc`,0),i&2&&wm(`docs`,o.docs)(`apiDocs`,zT(3,qt))(`ptDocs`,o.ptComponent)},dependencies:[ta],encapsulation:2})}return t})()}];export{co as default};
