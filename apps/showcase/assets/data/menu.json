@@ -214,6 +214,11 @@
                             "routerLink": "/picklist"
                         },
                         {
+                            "name": "DataGrid",
+                            "routerLink": "/datagrid",
+                            "badge": "NEW"
+                        },
+                        {
                             "name": "Table",
                             "routerLink": "/table"
                         },

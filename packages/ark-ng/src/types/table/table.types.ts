@@ -864,3 +864,32 @@ export interface TableTemplates {
         $implicit: boolean;
     }): TemplateRef<{ $implicit: boolean }>;
 }
+
+/**
+ * Column sizing strategy for `<ark-table>`.
+ * @group Types
+ */
+export type TableColumnSizingMode = 'manual' | 'auto-fit';
+
+/**
+ * Options for `Table.autoFitColumns()`.
+ * @group Interface
+ */
+export interface TableAutoFitOptions {
+    /**
+     * When true, clears manually dragged column locks before re-measuring all columns.
+     */
+    resetUserResized?: boolean;
+}
+
+/**
+ * Custom labels for `<ark-table [viewMenu]="true">`.
+ * @group Interface
+ */
+export interface TableViewMenuLabels {
+    title?: string;
+    columns?: string;
+    autoFit?: string;
+    clearFilters?: string;
+    resetView?: string;
+}

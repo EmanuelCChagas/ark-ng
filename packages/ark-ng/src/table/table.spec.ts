@@ -2052,4 +2052,168 @@ describe('Table ArkNG Core Bug Fixes', () => {
         fixture.detectChanges();
         expect(table.columns?.map((c) => c.field)).toEqual(['b', 'a']);
     });
+
+    it('autoFitColumns respects fixed width, minColumnWidth floor, surplus distribution, and preserves user-resized columns', async () => {
+        @Component({
+            standalone: false,
+            template: `
+                <div style="width: 700px;">
+                    <ark-table [value]="rows" [columns]="cols" [resizableColumns]="true" columnResizeMode="fit" columnSizing="auto-fit" [minColumnWidth]="80">
+                        <ng-template arkTemplate="header" let-columns>
+                            <tr>
+                                <th *ngFor="let col of columns" [attr.data-ark-col]="col.field" [attr.data-ark-fixed-width]="col.width || null" arkResizableColumn>
+                                    {{ col.header }}
+                                </th>
+                            </tr>
+                        </ng-template>
+                        <ng-template arkTemplate="body" let-row let-columns="columns">
+                            <tr>
+                                <td *ngFor="let col of columns">{{ row[col.field] }}</td>
+                            </tr>
+                        </ng-template>
+                    </ark-table>
+                </div>
+            `
+        })
+        class AutoFitTableComponent {
+            cols = [
+                { field: 'id', header: 'ID', width: 90 },
+                { field: 'code', header: 'Code' },
+                { field: 'description', header: 'Description' }
+            ];
+            rows = [
+                { id: 1, code: 'A1', description: 'Medium length description text for measurement' },
+                { id: 2, code: 'B2', description: 'Another content sample' }
+            ];
+        }
+
+        TestBed.resetTestingModule();
+        await TestBed.configureTestingModule({
+            imports: [TableModule, CommonModule],
+            declarations: [AutoFitTableComponent],
+            providers: [provideZonelessChangeDetection()]
+        }).compileComponents();
+
+        const fixture = TestBed.createComponent(AutoFitTableComponent);
+        fixture.detectChanges();
+        await fixture.whenStable();
+
+        const table = fixture.debugElement.query(By.directive(Table)).componentInstance as Table;
+        table.autoFitColumns();
+        fixture.detectChanges();
+
+        const initialWidths = [...(table as any)._initialColWidths] as number[];
+        expect(initialWidths.length).toBe(3);
+        expect(initialWidths[0]).toBe(90); // Fixed width respected
+        expect(initialWidths[1]).toBeGreaterThanOrEqual(80); // Min floor respected
+        expect(initialWidths[2]).toBeGreaterThanOrEqual(80);
+        expect(initialWidths.reduce((a, b) => a + b, 0)).toBeGreaterThanOrEqual(698);
+
+        // Simulate user dragging column "code" to 210px -> must be locked against subsequent autoFitColumns()
+        const headers: HTMLElement[] = Array.from(fixture.nativeElement.querySelectorAll('thead tr > th'));
+        (table as any)._userResizedCols.add('code');
+        (table as any).applyColumnWidths([90, 210, 400]);
+        fixture.detectChanges();
+        expect(headers[1].offsetWidth).toBe(210);
+
+        table.autoFitColumns();
+        fixture.detectChanges();
+        expect((table as any)._initialColWidths[1]).toBe(210);
+
+        // Explicit resetUserResized clears manual lock
+        table.autoFitColumns({ resetUserResized: true });
+        fixture.detectChanges();
+        expect((table as any)._userResizedCols.size).toBe(0);
+    });
+
+    it('fillViewport and viewMenu toggle column visibility, clear filters & sort, and reset persisted state', async () => {
+        const storageKey = 'ark-table-view-menu-spec';
+        window.sessionStorage.removeItem(storageKey);
+
+        @Component({
+            standalone: false,
+            template: `
+                <div style="width: 720px; height: 420px; display: flex; flex-direction: column;">
+                    <ark-table [value]="rows" [columns]="cols" [paginator]="true" [rows]="5" [fillViewport]="true" [viewMenu]="true" [stateKey]="stateKey" stateStorage="session" (onViewReset)="resetCount = resetCount + 1">
+                        <ng-template arkTemplate="header" let-columns>
+                            <tr>
+                                <th *ngFor="let col of columns" [attr.data-ark-col]="col.field">{{ col.header }}</th>
+                            </tr>
+                        </ng-template>
+                        <ng-template arkTemplate="body" let-row let-columns="columns">
+                            <tr>
+                                <td *ngFor="let col of columns">{{ row[col.field] }}</td>
+                            </tr>
+                        </ng-template>
+                    </ark-table>
+                </div>
+            `
+        })
+        class ViewMenuTableComponent {
+            stateKey = storageKey;
+            resetCount = 0;
+            cols = [
+                { field: 'name', header: 'Name' },
+                { field: 'role', header: 'Role' },
+                { field: 'region', header: 'Region' }
+            ];
+            rows = [
+                { name: 'Alice', role: 'Admin', region: 'EU' },
+                { name: 'Bruno', role: 'Ops', region: 'BR' }
+            ];
+        }
+
+        TestBed.resetTestingModule();
+        await TestBed.configureTestingModule({
+            imports: [TableModule, CommonModule],
+            declarations: [ViewMenuTableComponent],
+            providers: [provideZonelessChangeDetection()]
+        }).compileComponents();
+
+        const fixture = TestBed.createComponent(ViewMenuTableComponent);
+        fixture.detectChanges();
+        await fixture.whenStable();
+
+        const el: HTMLElement = fixture.nativeElement;
+        const table = fixture.debugElement.query(By.directive(Table)).componentInstance as Table;
+
+        // fillViewport activates scrollable + flex-scrollable + fill-viewport class
+        const rootEl = el.querySelector('ark-table') as HTMLElement;
+        expect(rootEl.classList.contains('ark-datatable-fill-viewport')).toBe(true);
+        expect(rootEl.classList.contains('ark-datatable-flex-scrollable')).toBe(true);
+
+        // Active filter badge shows count
+        table.filter('Alice', 'name', 'contains');
+        fixture.detectChanges();
+        expect(table.activeFilterCount).toBe(1);
+        expect(el.querySelector('.ark-datatable-view-menu-badge')?.textContent?.trim()).toBe('1');
+
+        // Open View Menu popover
+        const trigger = el.querySelector('.ark-datatable-view-menu-trigger') as HTMLButtonElement;
+        expect(trigger).toBeTruthy();
+        trigger.click();
+        fixture.detectChanges();
+        expect(el.querySelector('.ark-datatable-view-menu-panel')).toBeTruthy();
+
+        // Hide "region" column
+        table.setColumnVisibility(fixture.componentInstance.cols[2], false);
+        fixture.detectChanges();
+        expect(el.querySelectorAll('thead tr > th').length).toBe(2);
+
+        // Clear filters & sort
+        const clearBtn = el.querySelector('button[data-ark-view-action="clear-filters"]') as HTMLButtonElement;
+        clearBtn.click();
+        fixture.detectChanges();
+        expect(table.activeFilterCount).toBe(0);
+
+        // Reset view restores all columns, clears sessionStorage, and emits onViewReset
+        trigger.click();
+        fixture.detectChanges();
+        const resetBtn = el.querySelector('button[data-ark-view-action="reset-view"]') as HTMLButtonElement;
+        resetBtn.click();
+        fixture.detectChanges();
+        expect(el.querySelectorAll('thead tr > th').length).toBe(3);
+        expect(window.sessionStorage.getItem(storageKey)).toBeNull();
+        expect(fixture.componentInstance.resetCount).toBe(1);
+    });
 });

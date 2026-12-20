@@ -103,6 +103,7 @@
 /steps/seat
 /styleclass
 /support
+/datagrid
 /table
 /tabs
 /tag

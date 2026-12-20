@@ -41,6 +41,7 @@ export * from 'ark-ng/icons/refresh';
 export * from 'ark-ng/icons/search';
 export * from 'ark-ng/icons/searchminus';
 export * from 'ark-ng/icons/searchplus';
+export * from 'ark-ng/icons/sliders';
 export * from 'ark-ng/icons/sortalt';
 export * from 'ark-ng/icons/sortamountdown';
 export * from 'ark-ng/icons/sortamountupalt';

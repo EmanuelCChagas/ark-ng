@@ -54,4 +54,12 @@ export interface TableState {
      * The keys of the expanded rows in the table.
      */
     expandedRowKeys?: { [s: string]: boolean };
+    /**
+     * Keys of columns explicitly resized by user drag interactions.
+     */
+    userResizedColumns?: string[];
+    /**
+     * Keys of columns hidden via the table view menu.
+     */
+    hiddenColumns?: string[];
 }

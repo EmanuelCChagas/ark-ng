@@ -64,6 +64,20 @@ export const style = /*css*/ `
         height: 100%;
     }
 
+    .ark-datatable-fill-viewport {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+        height: 100%;
+        min-height: 0;
+    }
+
+    .ark-datatable-fill-viewport > .ark-datatable-table-container {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow: auto;
+    }
+
     .ark-datatable-scrollable-table > .ark-datatable-tbody > .ark-datatable-row-group-header {
         position: sticky;
         z-index: 1;

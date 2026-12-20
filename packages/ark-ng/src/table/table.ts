@@ -45,6 +45,8 @@ import { FilterIcon } from 'ark-ng/icons/filter';
 import { FilterFillIcon } from 'ark-ng/icons/filterfill';
 import { FilterSlashIcon } from 'ark-ng/icons/filterslash';
 import { PlusIcon } from 'ark-ng/icons/plus';
+import { RefreshIcon } from 'ark-ng/icons/refresh';
+import { SlidersIcon } from 'ark-ng/icons/sliders';
 import { SortAltIcon } from 'ark-ng/icons/sortalt';
 import { SortAmountDownIcon } from 'ark-ng/icons/sortamountdown';
 import { SortAmountUpAltIcon } from 'ark-ng/icons/sortamountupalt';
@@ -62,8 +64,10 @@ import { Nullable, VoidListener } from 'ark-ng/ts-helpers';
 import {
     ColumnFilterPassThrough,
     ExportCSVOptions,
+    TableAutoFitOptions,
     TableColResizeEvent,
     TableColumnReorderEvent,
+    TableColumnSizingMode,
     TableContextMenuSelectEvent,
     TableEditCancelEvent,
     TableEditCompleteEvent,
@@ -79,7 +83,8 @@ import {
     TableRowReorderEvent,
     TableRowSelectEvent,
     TableRowUnSelectEvent,
-    TableSelectAllChangeEvent
+    TableSelectAllChangeEvent,
+    TableViewMenuLabels
 } from 'ark-ng/types/table';
 import { ObjectUtils, UniqueComponentId, ZIndexUtils } from 'ark-ng/utils';
 import { Subject, Subscription } from 'rxjs';
@@ -151,7 +156,7 @@ export class TableService {
             [rowsPerPageOptions]="rowsPerPageOptions"
             *ngIf="paginator && (paginatorPosition === 'top' || paginatorPosition == 'both')"
             [templateLeft]="paginatorLeftTemplate || _paginatorLeftTemplate"
-            [templateRight]="paginatorRightTemplate || _paginatorRightTemplate"
+            [templateRight]="viewMenu && paginatorPosition === 'top' ? composedPaginatorRightTop : paginatorRightTemplate || _paginatorRightTemplate"
             [appendTo]="paginatorDropdownAppendTo"
             [dropdownScrollHeight]="paginatorDropdownScrollHeight"
             [currentPageReportTemplate]="currentPageReportTemplate"
@@ -187,12 +192,16 @@ export class TableService {
             </ng-template>
         </ark-paginator>
 
+        <div *ngIf="viewMenu && !paginator" class="ark-datatable-view-bar">
+            <ng-container *ngTemplateOutlet="viewMenuControl; context: { placement: 'bottom' }"></ng-container>
+        </div>
+
         <div #wrapper [class]="cx('tableContainer')" [ngStyle]="sx('tableContainer')" [arkBind]="ptm('tableContainer')" [attr.data-ark]="dataP">
             <ark-scroller
                 #scroller
                 *ngIf="virtualScroll"
                 [items]="processedData"
-                [columns]="columns"
+                [columns]="visibleColumns"
                 [style]="{
                     height: scrollHeight !== 'flex' ? scrollHeight : undefined
                 }"
@@ -228,7 +237,7 @@ export class TableService {
                         buildInTable;
                         context: {
                             $implicit: processedData,
-                            options: { columns }
+                            options: { columns: visibleColumns }
                         }
                     "
                 ></ng-container>
@@ -303,7 +312,7 @@ export class TableService {
             [rowsPerPageOptions]="rowsPerPageOptions"
             *ngIf="paginator && (paginatorPosition === 'bottom' || paginatorPosition == 'both')"
             [templateLeft]="paginatorLeftTemplate || _paginatorLeftTemplate"
-            [templateRight]="paginatorRightTemplate || _paginatorRightTemplate"
+            [templateRight]="viewMenu ? composedPaginatorRightBottom : paginatorRightTemplate || _paginatorRightTemplate"
             [appendTo]="paginatorDropdownAppendTo"
             [dropdownScrollHeight]="paginatorDropdownScrollHeight"
             [currentPageReportTemplate]="currentPageReportTemplate"
@@ -342,6 +351,60 @@ export class TableService {
         <div *ngIf="summaryTemplate || _summaryTemplate" [ngClass]="cx('footer')" [arkBind]="ptm('footer')">
             <ng-container *ngTemplateOutlet="summaryTemplate || _summaryTemplate"></ng-container>
         </div>
+
+        <ng-template #composedPaginatorRightTop let-state>
+            <div class="ark-datatable-paginator-right-group">
+                <ng-container *ngIf="paginatorRightTemplate || _paginatorRightTemplate" [ngTemplateOutlet]="paginatorRightTemplate || _paginatorRightTemplate" [ngTemplateOutletContext]="{ $implicit: state }"></ng-container>
+                <ng-container *ngTemplateOutlet="viewMenuControl; context: { placement: 'bottom' }"></ng-container>
+            </div>
+        </ng-template>
+
+        <ng-template #composedPaginatorRightBottom let-state>
+            <div class="ark-datatable-paginator-right-group">
+                <ng-container *ngIf="paginatorRightTemplate || _paginatorRightTemplate" [ngTemplateOutlet]="paginatorRightTemplate || _paginatorRightTemplate" [ngTemplateOutletContext]="{ $implicit: state }"></ng-container>
+                <ng-container *ngTemplateOutlet="viewMenuControl; context: { placement: 'top' }"></ng-container>
+            </div>
+        </ng-template>
+
+        <ng-template #viewMenuControl let-placement="placement">
+            <div class="ark-datatable-view-menu" (click)="$event.stopPropagation()">
+                <button type="button" class="ark-datatable-view-menu-trigger" [attr.aria-expanded]="viewMenuOpenSignal()" aria-haspopup="dialog" [attr.aria-label]="viewMenuLabels?.title || 'View options'" (click)="toggleViewMenu($event)">
+                    <svg data-ark-icon="sliders" />
+                    <span *ngIf="activeFilterCount > 0" class="ark-datatable-view-menu-badge">{{ activeFilterCount }}</span>
+                </button>
+                <div *ngIf="viewMenuOpenSignal()" role="dialog" [attr.aria-label]="viewMenuLabels?.title || 'View options'" [class]="'ark-datatable-view-menu-panel ark-datatable-view-menu-panel-' + (placement || 'top')">
+                    <div class="ark-datatable-view-menu-header">{{ viewMenuLabels?.title || 'View options' }}</div>
+                    <div class="ark-datatable-view-menu-actions">
+                        <button type="button" class="ark-datatable-view-menu-action" data-ark-view-action="autofit" (click)="autoFitColumns({ resetUserResized: true }); viewMenuOpen = false">
+                            {{ viewMenuLabels?.autoFit || 'Auto-fit columns' }}
+                        </button>
+                        <button
+                            type="button"
+                            class="ark-datatable-view-menu-action"
+                            data-ark-view-action="clear-filters"
+                            [disabled]="activeFilterCount === 0 && !sortField && (!multiSortMeta || !multiSortMeta.length)"
+                            (click)="clearFiltersAndSort(); viewMenuOpen = false"
+                        >
+                            {{ viewMenuLabels?.clearFilters || 'Clear filters & sort' }}
+                            <span *ngIf="activeFilterCount > 0" class="ark-datatable-view-menu-count">({{ activeFilterCount }})</span>
+                        </button>
+                        <button type="button" class="ark-datatable-view-menu-action ark-datatable-view-menu-action-reset" data-ark-view-action="reset-view" (click)="resetView()">
+                            <svg data-ark-icon="refresh" />
+                            <span>{{ viewMenuLabels?.resetView || 'Reset default view' }}</span>
+                        </button>
+                    </div>
+                    <div *ngIf="toggleableColumns.length > 0" class="ark-datatable-view-menu-section">
+                        <div class="ark-datatable-view-menu-section-title">{{ viewMenuLabels?.columns || 'Visible columns' }}</div>
+                        <div class="ark-datatable-view-menu-columns">
+                            <label *ngFor="let col of toggleableColumns" class="ark-datatable-view-menu-column">
+                                <input type="checkbox" [checked]="isColumnVisible(col)" [disabled]="isColumnVisible(col) && (visibleColumns?.length || 0) <= 1" (change)="setColumnVisibility(col, $any($event.target).checked)" />
+                                <span>{{ col.header || col.field || col.id }}</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </ng-template>
 
         <div #resizeHelper [ngClass]="cx('columnResizeIndicator')" [arkBind]="ptm('columnResizeIndicator')" [style.display]="'none'" *ngIf="resizableColumns"></div>
         <span #reorderIndicatorUp [ngClass]="cx('rowReorderIndicatorUp')" [arkBind]="ptm('rowReorderIndicatorUp')" [style.display]="'none'" *ngIf="reorderableColumns">
@@ -606,6 +669,41 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
      * @group Props
      */
     @Input() scrollHeight: string | undefined;
+    /**
+     * Column sizing mode. Use "auto-fit" to proportionally size flexible columns to their real header/body content while preserving fixed and user-resized widths.
+     * @group Props
+     */
+    @Input() columnSizing: TableColumnSizingMode = 'manual';
+    /**
+     * Minimum pixel width floor applied to flexible columns during auto-fit.
+     * @group Props
+     */
+    @Input({ transform: numberAttribute }) minColumnWidth: number = 80;
+    /**
+     * Maximum pixel width cap for auto-fitted flexible columns before distributing surplus space.
+     * @group Props
+     */
+    @Input({ transform: numberAttribute }) maxAutoColumnWidth: number = 480;
+    /**
+     * Enables flex-container viewport filling (automatically sets scrollable and scrollHeight="flex").
+     * @group Props
+     */
+    @Input({ transform: booleanAttribute }) fillViewport: boolean = false;
+    /**
+     * Enables the built-in anchored View Controls panel (column visibility, auto-fit, clear filters & sort, reset default view).
+     * @group Props
+     */
+    @Input({ transform: booleanAttribute }) viewMenu: boolean = false;
+    /**
+     * Optional localized labels for the built-in View Controls panel.
+     * @group Props
+     */
+    @Input() viewMenuLabels: TableViewMenuLabels = {};
+    /**
+     * Callback invoked after the user resets the table view to defaults.
+     * @group Emits
+     */
+    @Output() onViewReset: EventEmitter<void> = new EventEmitter<void>();
     /**
      * Whether the data should be loaded on demand during scroll.
      * @group Props
@@ -1223,6 +1321,13 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
     }
 
     onInit() {
+        if (this.fillViewport) {
+            this.scrollable = true;
+            if (!this.scrollHeight) {
+                this.scrollHeight = 'flex';
+            }
+        }
+
         if (this.lazy && this.lazyLoadOnInit) {
             if (!this.virtualScroll) {
                 this.onLazyLoad.emit(this.createLazyLoadMetadata());
@@ -1379,10 +1484,21 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
             if (this.isStateful() && this.resizableColumns) {
                 this.restoreColumnWidths();
             }
+
+            if (this.columnSizing === 'auto-fit' && !this.columnWidthsState) {
+                this.scheduleAutoFit();
+            }
         }
     }
 
     onChanges(simpleChange: SimpleChanges) {
+        if (simpleChange.fillViewport && this.fillViewport) {
+            this.scrollable = true;
+            if (!this.scrollHeight) {
+                this.scrollHeight = 'flex';
+            }
+        }
+
         if (simpleChange.totalRecords && simpleChange.totalRecords.firstChange) {
             this._totalRecords = simpleChange.totalRecords.currentValue;
         }
@@ -1412,16 +1528,32 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
             }
 
             this.tableService.onValueChange(simpleChange.value.currentValue);
+
+            if (this.columnSizing === 'auto-fit' && this.initialized) {
+                this.scheduleAutoFit();
+            }
         }
 
         if (simpleChange.columns) {
             this._columns = simpleChange.columns.currentValue;
+            if (Array.isArray(this._columns)) {
+                this._initialColumnsSnapshot = [...this._columns];
+            }
 
             if (this._columns && this.isStateful() && this.reorderableColumns && !this.columnOrderStateRestored && isPlatformBrowser(this.platformId)) {
                 this.restoreColumnOrder();
             }
 
-            this.tableService.onColumnsChange(this._columns || []);
+            this._viewMenuVersion.update((v) => v + 1);
+            this.tableService.onColumnsChange(this.visibleColumns || []);
+
+            if (this.columnSizing === 'auto-fit' && this.initialized) {
+                this.scheduleAutoFit();
+            }
+        }
+
+        if (simpleChange.columnSizing && this.columnSizing === 'auto-fit' && this.initialized) {
+            this.scheduleAutoFit();
         }
 
         if (simpleChange.sortField) {
@@ -1722,6 +1854,10 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
 
         if (this.scrollable) {
             this.resetScrollTop();
+        }
+
+        if (this.columnSizing === 'auto-fit') {
+            this.scheduleAutoFit();
         }
     }
 
@@ -2462,6 +2598,7 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
         } else if (this.filters[field]) {
             delete this.filters[field];
         }
+        this._viewMenuVersion.update((v) => v + 1);
 
         this.filterTimeout = setTimeout(() => {
             this._filter();
@@ -2591,6 +2728,10 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
         if (this.scrollable) {
             this.resetScrollTop();
         }
+
+        if (this.columnSizing === 'auto-fit') {
+            this.scheduleAutoFit();
+        }
     }
 
     executeLocalFilter(field: string, rowData: any, filterMeta: FilterMetadata): boolean {
@@ -2634,6 +2775,7 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
         this.tableService.onSort(null);
 
         this.clearFilterValues();
+        this._viewMenuVersion.update((v) => v + 1);
 
         this.filteredValue = null;
 
@@ -2971,6 +3113,13 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
                     this.setResizeTableWidth(tableWidth + 'px');
                 }
                 this.resizeTableCells(newColumnWidth, null);
+            }
+
+            const resizedTh = this.resizeColumnElement;
+            const resizedColIdx = resizedTh?.parentElement ? Array.from(resizedTh.parentElement.children).indexOf(resizedTh) : -1;
+            const resizedColKey = resizedTh?.getAttribute('data-ark-col') || (resizedColIdx >= 0 ? this.getColumnKey(this.visibleColumns?.[resizedColIdx], resizedColIdx) : '');
+            if (resizedColKey) {
+                this._userResizedCols.add(resizedColKey);
             }
 
             this.onColResize.emit({
@@ -3349,6 +3498,14 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
             state.expandedRowKeys = this.expandedRowKeys;
         }
 
+        if (this._userResizedCols.size > 0) {
+            state.userResizedColumns = Array.from(this._userResizedCols);
+        }
+
+        if (this._hiddenColKeys.size > 0) {
+            state.hiddenColumns = Array.from(this._hiddenColKeys);
+        }
+
         storage.setItem(<string>this.stateKey, JSON.stringify(state));
         this.onStateSave.emit(state);
     }
@@ -3415,6 +3572,14 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
 
             if (state.expandedRowKeys) {
                 this.expandedRowKeys = state.expandedRowKeys;
+            }
+
+            if (Array.isArray(state.userResizedColumns)) {
+                this._userResizedCols = new Set(state.userResizedColumns);
+            }
+
+            if (Array.isArray(state.hiddenColumns)) {
+                this._hiddenColKeys = new Set(state.hiddenColumns);
             }
 
             if (state.selection) {
@@ -3600,10 +3765,368 @@ export class Table<RowData = any> extends BaseComponent<TablePassThrough> implem
         this.bindDirectiveInstance.setAttrs(this.ptms(['host', 'root']));
     }
 
+    readonly viewMenuOpenSignal = signal<boolean>(false);
+    private readonly _viewMenuVersion = signal<number>(0);
+
+    get viewMenuOpen(): boolean {
+        return this.viewMenuOpenSignal();
+    }
+
+    set viewMenuOpen(value: boolean) {
+        this.viewMenuOpenSignal.set(Boolean(value));
+    }
+    private _userResizedCols = new Set<string>();
+    private _hiddenColKeys = new Set<string>();
+    private _initialColumnsSnapshot: any[] | null = null;
+    private _autoFitRafId: number | null = null;
+    private _autoFitResizeObserver: ResizeObserver | null = null;
+
+    getColumnKey(col: any, fallbackIndex?: number): string {
+        if (col && (col.id != null || col.key != null || col.field != null)) {
+            return String(col.id ?? col.key ?? col.field);
+        }
+        return fallbackIndex != null ? String(fallbackIndex) : '';
+    }
+
+    get visibleColumns(): any[] | undefined {
+        if (!this._columns) {
+            return this._columns;
+        }
+        if (this._hiddenColKeys.size === 0) {
+            return this._columns;
+        }
+        return this._columns.filter((col, idx) => !this._hiddenColKeys.has(this.getColumnKey(col, idx)));
+    }
+
+    get toggleableColumns(): any[] {
+        if (!this._columns) {
+            return [];
+        }
+        return this._columns.filter((col) => col && col.hideable !== false && (col.header || col.field || col.id));
+    }
+
+    isColumnVisible(col: any): boolean {
+        return !this._hiddenColKeys.has(this.getColumnKey(col));
+    }
+
+    setColumnVisibility(col: any, visible: boolean): void {
+        const key = this.getColumnKey(col);
+        if (!key) {
+            return;
+        }
+
+        if (!visible) {
+            const currentVisibleCount = this.visibleColumns?.length ?? 0;
+            if (currentVisibleCount <= 1) {
+                return;
+            }
+            this._hiddenColKeys.add(key);
+        } else {
+            this._hiddenColKeys.delete(key);
+        }
+
+        this._viewMenuVersion.update((v) => v + 1);
+        this.tableService.onColumnsChange(this.visibleColumns || []);
+        if (this.isStateful() && isPlatformBrowser(this.platformId)) {
+            this.saveState();
+        }
+        this.cd.markForCheck();
+        if (this.columnSizing === 'auto-fit') {
+            this.scheduleAutoFit();
+        }
+    }
+
+    get activeFilterCount(): number {
+        this._viewMenuVersion();
+        if (!this.filters) {
+            return 0;
+        }
+        let count = 0;
+        for (const meta of Object.values(this.filters)) {
+            const list = Array.isArray(meta) ? meta : [meta];
+            for (const entry of list) {
+                if (!entry) continue;
+                const val = entry.value;
+                if (val === null || val === undefined || val === '') continue;
+                if (Array.isArray(val) && val.length === 0) continue;
+                count++;
+            }
+        }
+        return count;
+    }
+
+    toggleViewMenu(event?: Event): void {
+        event?.stopPropagation();
+        this.viewMenuOpen = !this.viewMenuOpen;
+        this.cd.markForCheck();
+    }
+
+    @HostListener('document:click')
+    onDocumentClickForViewMenu(): void {
+        if (this.viewMenuOpen) {
+            this.viewMenuOpen = false;
+            this.cd.markForCheck();
+        }
+    }
+
+    @HostListener('document:keydown.escape')
+    onDocumentEscapeForViewMenu(): void {
+        if (this.viewMenuOpen) {
+            this.viewMenuOpen = false;
+            this.cd.markForCheck();
+        }
+    }
+
+    /**
+     * Clears active filters and sort order and notifies listeners.
+     * @group Method
+     */
+    public clearFiltersAndSort(): void {
+        this.clear();
+        this.onFilter.emit({
+            filters: this.filters as any,
+            filteredValue: null
+        });
+        if (this.isStateful() && isPlatformBrowser(this.platformId)) {
+            this.saveState();
+        }
+        if (this.columnSizing === 'auto-fit') {
+            this.scheduleAutoFit();
+        }
+        this.cd.markForCheck();
+    }
+
+    /**
+     * Resets column visibility, order, manually resized widths, filters, sort, and persisted table state.
+     * @group Method
+     */
+    public resetView(): void {
+        if (this.isStateful() && isPlatformBrowser(this.platformId)) {
+            this.clearState();
+        }
+        this._userResizedCols.clear();
+        this._hiddenColKeys.clear();
+        this.columnWidthsState = undefined;
+        this.tableWidthState = undefined;
+        this.columnOrderStateRestored = false;
+
+        if (this._initialColumnsSnapshot) {
+            this._columns = [...this._initialColumnsSnapshot];
+            this._viewMenuVersion.update((v) => v + 1);
+            this.tableService.onColumnsChange(this.visibleColumns || []);
+        }
+
+        this.destroyStyleElement();
+        this._initialColWidths = [];
+        if (this.tableViewChild?.nativeElement) {
+            this.tableViewChild.nativeElement.style.width = '';
+            this.tableViewChild.nativeElement.style.minWidth = '';
+        }
+
+        this.clear();
+        this.viewMenuOpen = false;
+        if (this.columnSizing === 'auto-fit') {
+            this.scheduleAutoFit();
+        }
+        this.onViewReset.emit();
+        this.cd.markForCheck();
+    }
+
+    private ensureAutoFitObserver(containerEl: HTMLElement): void {
+        if (this._autoFitResizeObserver || typeof ResizeObserver === 'undefined') {
+            return;
+        }
+        this._autoFitResizeObserver = new ResizeObserver((entries) => {
+            const width = entries[0]?.contentRect?.width ?? containerEl.clientWidth;
+            if (width > 0 && this.columnSizing === 'auto-fit') {
+                this._autoFitResizeObserver?.disconnect();
+                this._autoFitResizeObserver = null;
+                this.scheduleAutoFit();
+            }
+        });
+        this._autoFitResizeObserver.observe(containerEl);
+    }
+
+    public scheduleAutoFit(): void {
+        if (!isPlatformBrowser(this.platformId)) {
+            return;
+        }
+        if (this._autoFitRafId != null && typeof cancelAnimationFrame === 'function') {
+            cancelAnimationFrame(this._autoFitRafId);
+            this._autoFitRafId = null;
+        }
+        if (typeof requestAnimationFrame === 'function') {
+            this._autoFitRafId = requestAnimationFrame(() => {
+                this._autoFitRafId = null;
+                if (this.columnSizing === 'auto-fit') {
+                    this.autoFitColumns();
+                }
+            });
+        } else {
+            setTimeout(() => {
+                if (this.columnSizing === 'auto-fit') {
+                    this.autoFitColumns();
+                }
+            }, 0);
+        }
+    }
+
+    /**
+     * Proportionally sizes flexible columns based on measured header and body content while respecting
+     * fixed column widths, `minColumnWidth` floor, and manually user-resized column widths.
+     * @group Method
+     */
+    public autoFitColumns(options?: TableAutoFitOptions): void {
+        if (!isPlatformBrowser(this.platformId)) {
+            return;
+        }
+        if (options?.resetUserResized) {
+            this._userResizedCols.clear();
+        }
+
+        const containerEl = this.wrapperViewChild?.nativeElement as HTMLElement | undefined;
+        const tableEl = this.tableViewChild?.nativeElement as HTMLTableElement | undefined;
+        if (!containerEl || !tableEl) {
+            return;
+        }
+
+        const availWidth = containerEl.clientWidth;
+        if (availWidth <= 0) {
+            this.ensureAutoFitObserver(containerEl);
+            return;
+        }
+
+        const headerRow = tableEl.querySelector(':scope > thead > tr:first-child');
+        const headers = headerRow ? (Array.from(headerRow.children).filter((el) => el.tagName === 'TH') as HTMLElement[]) : [];
+        if (!headers.length) {
+            return;
+        }
+
+        const lockedBefore = headers.map((th) => th.offsetWidth);
+        const bodyRows = Array.from(tableEl.querySelectorAll(':scope > tbody > tr:not(.ark-datatable-emptymessage)')).slice(0, 50) as HTMLTableRowElement[];
+
+        const prevCss = this.styleElement?.innerHTML ?? '';
+        const prevTableLayout = tableEl.style.tableLayout;
+        const prevTableWidth = tableEl.style.width;
+        const prevTableMinWidth = tableEl.style.minWidth;
+
+        if (this.styleElement) {
+            this.styleElement.innerHTML = '';
+        }
+        tableEl.style.tableLayout = 'auto';
+        tableEl.style.width = 'max-content';
+        tableEl.style.minWidth = '0px';
+
+        const visibleCols = this.visibleColumns || [];
+        const colByKey = new Map<string, any>();
+        visibleCols.forEach((c, idx) => {
+            const k = this.getColumnKey(c, idx);
+            if (k) colByKey.set(k, c);
+        });
+
+        type ColSpec = { tier: 'fixed' | 'locked' | 'flex'; width: number; minWidth: number; maxWidth: number };
+        const specs: ColSpec[] = headers.map((th, i) => {
+            const attrKey = th.getAttribute('data-ark-col');
+            const col = attrKey ? colByKey.get(attrKey) : visibleCols[i];
+            const colKey = attrKey || this.getColumnKey(col, i);
+
+            const fixedAttr = th.getAttribute('data-ark-fixed-width');
+            const parsedFixed = typeof col?.width === 'number' ? col.width : typeof col?.width === 'string' && /^\d+(\.\d+)?(px)?$/.test(col.width.trim()) ? parseFloat(col.width) : fixedAttr ? parseFloat(fixedAttr) : null;
+
+            if (parsedFixed != null && parsedFixed > 0) {
+                return { tier: 'fixed', width: Math.round(parsedFixed), minWidth: Math.round(parsedFixed), maxWidth: Math.round(parsedFixed) };
+            }
+
+            if (colKey && this._userResizedCols.has(colKey) && lockedBefore[i] > 0) {
+                const locked = Math.round(lockedBefore[i]);
+                return { tier: 'locked', width: locked, minWidth: locked, maxWidth: locked };
+            }
+
+            const thIntrinsic = Math.ceil(th.scrollWidth + 10);
+            let maxTdIntrinsic = 0;
+            for (const row of bodyRows) {
+                const td = row.children[i] as HTMLElement | undefined;
+                if (td && (td as HTMLTableCellElement).colSpan <= 1) {
+                    maxTdIntrinsic = Math.max(maxTdIntrinsic, Math.ceil(td.scrollWidth + 6));
+                }
+            }
+
+            const colMin = Math.max(32, Number(col?.minWidth ?? this.minColumnWidth ?? 80));
+            const colMax = Math.max(colMin, Number(col?.maxWidth ?? this.maxAutoColumnWidth ?? 480));
+            const natural = Math.min(colMax, Math.max(colMin, thIntrinsic, maxTdIntrinsic));
+            return { tier: 'flex', width: natural, minWidth: colMin, maxWidth: colMax };
+        });
+
+        tableEl.style.tableLayout = prevTableLayout;
+        tableEl.style.width = prevTableWidth;
+        tableEl.style.minWidth = prevTableMinWidth;
+        if (this.styleElement) {
+            this.styleElement.innerHTML = prevCss;
+        }
+
+        const flexIndices = specs.map((s, idx) => (s.tier === 'flex' ? idx : -1)).filter((idx) => idx >= 0);
+        let total = specs.reduce((acc, s) => acc + s.width, 0);
+
+        if (availWidth > total && flexIndices.length > 0) {
+            for (let pass = 0; pass < 3; pass++) {
+                const surplus = availWidth - total;
+                if (surplus <= 0.5) break;
+                const uncapped = flexIndices.filter((idx) => specs[idx].width < specs[idx].maxWidth);
+                if (!uncapped.length) break;
+                const weightSum = uncapped.reduce((acc, idx) => acc + Math.sqrt(Math.max(1, specs[idx].width)), 0);
+                for (const idx of uncapped) {
+                    const share = surplus * (Math.sqrt(Math.max(1, specs[idx].width)) / weightSum);
+                    specs[idx].width = Math.min(specs[idx].maxWidth, specs[idx].width + share);
+                }
+                total = specs.reduce((acc, s) => acc + s.width, 0);
+            }
+
+            if (availWidth > total && this.columnResizeMode !== 'expand') {
+                const residual = (availWidth - total) / flexIndices.length;
+                for (const idx of flexIndices) {
+                    specs[idx].width += residual;
+                }
+            }
+        }
+
+        const finalWidths = specs.map((s) => Math.max(24, Math.round(s.width)));
+        if (flexIndices.length > 0 && availWidth >= specs.reduce((acc, s) => acc + s.minWidth, 0)) {
+            const sumFinal = finalWidths.reduce((acc, w) => acc + w, 0);
+            const diff = availWidth - sumFinal;
+            if (Math.abs(diff) <= flexIndices.length && diff !== 0) {
+                const targetIdx = flexIndices[flexIndices.length - 1];
+                finalWidths[targetIdx] = Math.max(specs[targetIdx].minWidth, finalWidths[targetIdx] + diff);
+            }
+        }
+
+        const finalTotal = finalWidths.reduce((acc, w) => acc + w, 0);
+        if (finalTotal > availWidth && (this.scrollable || this.fillViewport || this.columnResizeMode === 'expand')) {
+            this.setResizeTableWidth(finalTotal + 'px');
+        } else if (tableEl.style.width) {
+            tableEl.style.width = '';
+            tableEl.style.minWidth = '';
+        }
+
+        this.applyColumnWidths(finalWidths);
+
+        if (this.isStateful() && options?.resetUserResized) {
+            this.saveState();
+        }
+    }
+
     onDestroy() {
         this.unbindDocumentEditListener();
         this.editingCell = null;
         this.initialized = null;
+
+        if (this._autoFitRafId != null && typeof cancelAnimationFrame === 'function') {
+            cancelAnimationFrame(this._autoFitRafId);
+            this._autoFitRafId = null;
+        }
+        if (this._autoFitResizeObserver) {
+            this._autoFitResizeObserver.disconnect();
+            this._autoFitResizeObserver = null;
+        }
 
         this.destroyStyleElement();
         this.destroyResponsiveStyle();
@@ -7029,6 +7552,8 @@ export class ColumnFilterFormElement extends BaseComponent<ColumnFilterPassThrou
         FilterFillIcon,
         FilterSlashIcon,
         PlusIcon,
+        RefreshIcon,
+        SlidersIcon,
         TrashIcon,
         RadioButtonModule,
         BindModule,

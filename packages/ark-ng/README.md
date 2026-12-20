@@ -17,7 +17,7 @@
 - **Built-In Token-Customizable Design System (`ark-ng/theme`)** — Ships with `ArkTheme` (Aura-based design tokens) and compile-time-checked `theme.ts` registration (`registerArkTheme`, `defineArkTheme`, `palette`, `updatePreset`, `updatePrimaryPalette`, `updateSurfacePalette`, `$dt`, `$t`) — no separate themes package required.
 - **Built-In Tailwind CSS Plugin (`ark-ng/tailwind`)** — Wires Tailwind utilities and colors (`primary`, `surface-*`, `border-surface`, `text-muted-color`, enter/leave animations) directly to `var(--ark-*)`.
 - **Automated Migration CLI (`npx ark-ng-migrate`)** — Safely migrates PrimeNG 21 projects to ArkNG 22 with strict protection for Tailwind `p-4` padding classes and HTML `<p>` tags.
-- **80+ Standalone UI Components** — Full suite of tables, forms, overlays, menus, panels, trees, charts, and accessibility-ready primitives across **264** secondary entrypoints.
+- **80+ Standalone UI Components + Declarative `ark-ng/datagrid`** — Full suite of tables (with native `columnSizing="auto-fit"`, `[fillViewport]`, and `[viewMenu]`), strongly-typed `<ark-datagrid>` (`createArkColumns<TRow>()` with 12 column kinds and clean read-first editing), forms, overlays, menus, panels, trees, charts, and accessibility-ready primitives.
 - **Angular 21 & 22 Support** — Compiled with Angular `22.3+` and TypeScript `6.0`, with `"^21.0.0 || ^22.0.0"` peer dependencies.
 
 ## Quick Start

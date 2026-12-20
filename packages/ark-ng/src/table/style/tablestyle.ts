@@ -114,6 +114,162 @@ ark-sortIcon, ark-sort-icon, ark-sorticon {
     display: block;
     width: 100%;
 }
+
+.ark-datatable-view-bar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 0.375rem 0.5rem;
+    border-bottom: 1px solid dt('datatable.header.cell.border.color');
+    background: dt('datatable.header.cell.background');
+}
+
+.ark-datatable-paginator-right-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+}
+
+.ark-datatable-view-menu {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.ark-datatable-view-menu-trigger {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid dt('datatable.header.cell.border.color');
+    border-radius: dt('datatable.filter.overlay.select.border.radius');
+    background: transparent;
+    color: dt('datatable.header.cell.color');
+    cursor: pointer;
+    transition: background dt('datatable.transition.duration'), border-color dt('datatable.transition.duration');
+}
+
+.ark-datatable-view-menu-trigger:hover {
+    background: dt('datatable.header.cell.hover.background');
+}
+
+.ark-datatable-view-menu-badge {
+    position: absolute;
+    top: -0.35rem;
+    inset-inline-end: -0.35rem;
+    min-width: 1.05rem;
+    height: 1.05rem;
+    padding: 0 0.25rem;
+    border-radius: 9999px;
+    background: var(--ark-primary-color, #2563eb);
+    color: var(--ark-primary-contrast-color, #ffffff);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1.05rem;
+    text-align: center;
+}
+
+.ark-datatable-view-menu-panel {
+    position: absolute;
+    inset-inline-end: 0;
+    z-index: 1005;
+    min-width: 14.5rem;
+    max-width: 18rem;
+    padding: 0.625rem;
+    background: dt('datatable.filter.overlay.select.background');
+    color: dt('datatable.filter.overlay.select.color');
+    border: 1px solid dt('datatable.filter.overlay.select.border.color');
+    border-radius: dt('datatable.filter.overlay.select.border.radius');
+    box-shadow: dt('datatable.filter.overlay.select.shadow');
+    text-align: start;
+}
+
+.ark-datatable-view-menu-panel-top {
+    bottom: calc(100% + 0.375rem);
+}
+
+.ark-datatable-view-menu-panel-bottom {
+    top: calc(100% + 0.375rem);
+}
+
+.ark-datatable-view-menu-header {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    opacity: 0.72;
+    padding: 0.125rem 0.25rem 0.5rem;
+    border-bottom: 1px solid dt('datatable.filter.rule.border.color');
+    margin-bottom: 0.375rem;
+}
+
+.ark-datatable-view-menu-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.ark-datatable-view-menu-action {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.425rem 0.5rem;
+    border: 0;
+    border-radius: 0.375rem;
+    background: transparent;
+    color: inherit;
+    font-size: 0.875rem;
+    cursor: pointer;
+    text-align: start;
+}
+
+.ark-datatable-view-menu-action:hover:not(:disabled) {
+    background: dt('datatable.header.cell.hover.background');
+}
+
+.ark-datatable-view-menu-action:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.ark-datatable-view-menu-section {
+    margin-top: 0.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid dt('datatable.filter.rule.border.color');
+}
+
+.ark-datatable-view-menu-section-title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    opacity: 0.72;
+    margin-bottom: 0.375rem;
+    padding: 0 0.25rem;
+}
+
+.ark-datatable-view-menu-columns {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    max-height: 12rem;
+    overflow-y: auto;
+}
+
+.ark-datatable-view-menu-column {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.25rem;
+    border-radius: 0.25rem;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.ark-datatable-view-menu-column:hover {
+    background: dt('datatable.header.cell.hover.background');
+}
 `;
 
 const classes = {
@@ -123,8 +279,9 @@ const classes = {
             'ark-datatable-hoverable': instance.rowHover || instance.selectionMode,
             'ark-datatable-resizable': instance.resizableColumns,
             'ark-datatable-resizable-fit': instance.resizableColumns && instance.columnResizeMode === 'fit',
-            'ark-datatable-scrollable': instance.scrollable,
-            'ark-datatable-flex-scrollable': instance.scrollable && instance.scrollHeight === 'flex',
+            'ark-datatable-scrollable': instance.scrollable || instance.fillViewport,
+            'ark-datatable-flex-scrollable': (instance.scrollable && instance.scrollHeight === 'flex') || instance.fillViewport,
+            'ark-datatable-fill-viewport': instance.fillViewport,
             'ark-datatable-striped': instance.stripedRows,
             'ark-datatable-gridlines': instance.showGridlines,
             'ark-datatable-sm': instance.size === 'small',
